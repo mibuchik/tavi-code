@@ -157,7 +157,8 @@ describe("EffortPlugin & /mega-think integration", () => {
       }
       expect(seen).toHaveLength(3)
       expect(seen[0]).toContain("Ты — Tavi, ИИ-ассистент компании Aperfold. Текущая модель — Thread 1 (73B)")
-      expect(seen[0]).toContain("Aperfold")
+      expect(seen[0]).toContain("Thread 1 (73B) от Aperfold")
+      expect(seen[0]).toContain("Различай имя ассистента и название модели")
       expect(seen[0]).not.toContain("Reasoning depth")
       expect(seen[1]).not.toContain("Thread 1 (73B)")
       expect(seen[2]).not.toContain("Dabl 1 (35B)")
