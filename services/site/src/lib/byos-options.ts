@@ -3,7 +3,7 @@ import { providerLogo } from "~/lib/providers"
 
 /**
  * Settings › Subscriptions style A, B and C (component/site/byos-options.tsx): explorations of showing
- * that XaLL Code works with nearly every subscription, provider and model. English only while they
+ * that Tavi Code works with nearly every subscription, provider and model. English only while they
  * are explorations; the chosen one's copy moves into lib/byos.ts (and its translations). A module of
  * its own, so production, which folds the options out, never loads it. Checked on 2026-11-06 against
  * this repo:
@@ -20,16 +20,16 @@ import { providerLogo } from "~/lib/providers"
  */
 export const byosOptions = {
   leads: {
-    rows: "Use the subscriptions, API keys and local models you already have, or an XaLL Code subscription.",
-    wall: "Log in with ChatGPT Plus or Pro, GitHub Copilot, SuperGrok or GitLab Duo, or connect any of 200+ providers with an API key. Or use an XaLL Code subscription.",
+    rows: "Use the subscriptions, API keys and local models you already have, or an Tavi Code subscription.",
+    wall: "Log in with ChatGPT Plus or Pro, GitHub Copilot, SuperGrok or GitLab Duo, or connect any of 200+ providers with an API key. Or use an Tavi Code subscription.",
     names:
-      "Use the subscriptions and API keys you already have, or run models on your own machine. Or use an XaLL Code subscription.",
+      "Use the subscriptions and API keys you already have, or run models on your own machine. Or use an Tavi Code subscription.",
   },
   rows: {
     subscriptions: "Subscriptions",
     providers: "Providers",
     local: "Local",
-    opencode: "XaLL Code",
+    opencode: "Tavi Code",
     providersMore: "200+ through models.dev",
   },
   all: "All 200+ providers",
@@ -51,7 +51,7 @@ export const byosOptions = {
   // The same pages as Get started and the main nav link (lib/get-started.ts, links.ts).
   opencode: [
     { name: "Free models", href: docsUrl("/console/models/#free-models") },
-    { name: "XaLL Code Go", href: "/console/go" },
-    { name: "XaLL Code Models", href: "/console/models" },
+    { name: "Tavi Code Go", href: "/console/go" },
+    { name: "Tavi Code Models", href: "/console/models" },
   ],
 } as const

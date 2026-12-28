@@ -1,7 +1,7 @@
-import { showToast } from "@xall-ai/ui/toast"
+import { showToast } from "@aperfold/ui/toast"
 import { createSignal, lazy, onCleanup, Suspense, untrack } from "solid-js"
-import { MenuItem, Server, Style, type ServerEntry, type ServerState, type Plugin } from "@xall-ai/plugin/gui"
-import { onIdle } from "@xall-ai/plugin/gui/builtin"
+import { MenuItem, Server, Style, type ServerEntry, type ServerState, type Plugin } from "@aperfold/plugin/gui"
+import { onIdle } from "@aperfold/plugin/gui/builtin"
 import {
   initialWslAdd,
   transitionWslAdd,

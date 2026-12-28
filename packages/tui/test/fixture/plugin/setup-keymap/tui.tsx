@@ -1,4 +1,4 @@
-import { Plugin } from "@xall-ai/plugin/tui"
+import { Plugin } from "@aperfold/plugin/tui"
 import { batch, createSignal } from "solid-js"
 
 const generation = "generation 1"

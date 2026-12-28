@@ -1,7 +1,7 @@
-import type { ProviderApi } from "@xall-ai/client/effect/api"
-import type { Model } from "@xall-ai/schema/model"
-import type { Provider } from "@xall-ai/schema/provider"
-import type { ConnectionInfo } from "@xall-ai/client"
+import type { ProviderApi } from "@aperfold/client/effect/api"
+import type { Model } from "@aperfold/schema/model"
+import type { Provider } from "@aperfold/schema/provider"
+import type { ConnectionInfo } from "@aperfold/client"
 import type { Effect, Types } from "effect"
 import type { Transform } from "./registration.js"
 

@@ -1,18 +1,18 @@
-import { base64Encode } from "@xall-ai/util/encode"
+import { base64Encode } from "@aperfold/util/encode"
 import type {
   JsonValue,
   XallEvent,
   SessionMessageAssistant,
   SessionMessageAssistantTool,
   SessionMessageInfo,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import type { Page } from "@playwright/test"
-import { timelinePresets } from "@xall-ai/session-ui/timeline/detail"
+import { timelinePresets } from "@aperfold/session-ui/timeline/detail"
 import { createTwoFilesPatch } from "diff"
 import { mockXallServer } from "../../e2e/utils/mock-server"
 import { eventSource } from "./events"
 
-const directory = "C:/XaLL Code/TimelineStateRegression"
+const directory = "C:/Tavi Code/TimelineStateRegression"
 
 const projectID = "proj_timeline_state_regression"
 
@@ -441,7 +441,7 @@ function provider() {
     all: [
       {
         id: "opencode",
-        name: "XaLL Code",
+        name: "Tavi Code",
         models: { "claude-opus-4-6": { id: "claude-opus-4-6", name: "Claude Opus 4.6", limit: { context: 200_000 } } },
       },
     ],

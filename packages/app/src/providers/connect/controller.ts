@@ -1,4 +1,4 @@
-import { useDialog } from "@xall-ai/ui/context/dialog"
+import { useDialog } from "@aperfold/ui/context/dialog"
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import { consoleCatalogLoaded, consoleProviderGroup } from "@/providers/catalog/console"
 import { createConsoleCatalogSettler } from "@/providers/catalog/console-settle"

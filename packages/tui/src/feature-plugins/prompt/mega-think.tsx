@@ -1,5 +1,5 @@
-import type { Plugin } from "@xall-ai/plugin/tui"
-import { MegaThink } from "@xall-ai/schema/mega-think"
+import type { Plugin } from "@aperfold/plugin/tui"
+import { MegaThink } from "@aperfold/schema/mega-think"
 import { type Accessor, createEffect, createMemo, createSignal, onCleanup, useContext } from "solid-js"
 import { LocalContext } from "../../context/local"
 

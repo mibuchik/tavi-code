@@ -1,5 +1,5 @@
 import { createMemo } from "solid-js"
-import { BuiltinCommand } from "@xall-ai/plugin/gui/builtin"
+import { BuiltinCommand } from "@aperfold/plugin/gui/builtin"
 import { useCommand, type CommandSource } from "@/shell/commands/command"
 import { useSettings } from "@/settings/model"
 import { migrateKeybinds } from "@/settings/keybinds/migration"

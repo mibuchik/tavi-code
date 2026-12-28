@@ -1,4 +1,4 @@
-import { Plugin } from "@xall-ai/plugin/gui"
+import { Plugin } from "@aperfold/plugin/gui"
 import en from "./i18n/en"
 
 /** Read-only previews of Word, Excel and PowerPoint files in the file view. */

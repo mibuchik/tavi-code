@@ -1,5 +1,5 @@
 import { createMemo } from "solid-js"
-import { SettingsPage } from "@xall-ai/plugin/gui"
+import { SettingsPage } from "@aperfold/plugin/gui"
 import { usePluginHost } from "./host"
 
 /** The settings pages plugins contribute. */

@@ -2,9 +2,9 @@ import { TextField as Kobalte } from "@kobalte/core/text-field"
 import { createSignal, onCleanup, Show, splitProps, untrack } from "solid-js"
 import type { ComponentProps } from "solid-js"
 import { useI18n } from "../context/i18n"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Icon } from "@xall-ai/ui/icon"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Icon } from "@aperfold/ui/icon"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import {
   INITIAL_TEXT_FIELD_COPY_STATE,
   selectTextFieldCopied,

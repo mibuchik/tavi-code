@@ -47,7 +47,7 @@ type RegistrationGroup = {
   readonly report: (failure: Failure, refresh: Effect.Effect<void>) => void
 }
 
-const CurrentGroup = Context.Reference<RegistrationGroup | undefined>("@xall-ai/State/CurrentGroup", {
+const CurrentGroup = Context.Reference<RegistrationGroup | undefined>("@aperfold/State/CurrentGroup", {
   defaultValue: () => undefined,
 })
 
@@ -80,7 +80,7 @@ type Batch = {
   readonly notifications: Set<Effect.Effect<void>>
 }
 
-const CurrentBatch = Context.Reference<Batch | undefined>("@xall-ai/State/CurrentBatch", {
+const CurrentBatch = Context.Reference<Batch | undefined>("@aperfold/State/CurrentBatch", {
   defaultValue: () => undefined,
 })
 /** Coalesces notifications until the effect completes. Reads inside stay fresh; nothing is rolled back. */

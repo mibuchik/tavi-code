@@ -4,7 +4,7 @@ import {
   type FormInfo,
   type FormOption,
   type SessionFormReplyInput,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import { createEffect, createSignal, on, onCleanup } from "solid-js"
 import type { XallEventStream } from "@/runtime/server/client"
 import {

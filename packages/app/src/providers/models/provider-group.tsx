@@ -1,9 +1,9 @@
-import { Badge } from "@xall-ai/ui/badge"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { iconNames, type IconName } from "@xall-ai/ui/icons/provider"
-import { Menu } from "@xall-ai/ui/menu"
-import { ProviderIcon } from "@xall-ai/ui/provider-icon"
+import { Badge } from "@aperfold/ui/badge"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { iconNames, type IconName } from "@aperfold/ui/icons/provider"
+import { Menu } from "@aperfold/ui/menu"
+import { ProviderIcon } from "@aperfold/ui/provider-icon"
 import type { JSX } from "solid-js"
 import { createMemo, For, Match, Show, Switch } from "solid-js"
 import { consoleProviderGroup, consoleProviderName } from "@/providers/catalog/console"
@@ -52,7 +52,7 @@ export function consoleModelGroup<T extends ModelItem>(items: readonly T[]) {
   return consoleProviderGroup([...new Map(items.map((item) => [item.provider.id, item.provider])).values()])
 }
 
-/** Provider sections for a model list, with Console workspace providers nested under one XaLL Code Console section. */
+/** Provider sections for a model list, with Console workspace providers nested under one Tavi Code Console section. */
 export function ProviderModelSections<T extends ModelItem>(props: {
   groups: ModelGroup<T>[]
   managed: ReturnType<typeof consoleModelGroup<T>>

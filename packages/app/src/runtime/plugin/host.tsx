@@ -1,4 +1,4 @@
-import { abort } from "@xall-ai/util/abort"
+import { abort } from "@aperfold/util/abort"
 import {
   batch,
   catchError,
@@ -22,11 +22,11 @@ import {
   type ParentProps,
 } from "solid-js"
 import { createStore } from "solid-js/store"
-import { LifetimeContext, liveAccessor, PluginContext, type Bridge, type Entry } from "@xall-ai/plugin/gui/host"
-import type { BuiltinCatalog, BuiltinContext } from "@xall-ai/plugin/gui/builtin"
+import { LifetimeContext, liveAccessor, PluginContext, type Bridge, type Entry } from "@aperfold/plugin/gui/host"
+import type { BuiltinCatalog, BuiltinContext } from "@aperfold/plugin/gui/builtin"
 import { Predicate } from "effect"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { pluralCategory, resolveTemplate } from "@xall-ai/ui/context/i18n"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { pluralCategory, resolveTemplate } from "@aperfold/ui/context/i18n"
 import {
   LinkHandler,
   type BaseContext,
@@ -49,8 +49,8 @@ import {
   type SessionRef,
   type SetupContext,
   type Token,
-} from "@xall-ai/plugin/gui"
-import { Xall, type XallClient } from "@xall-ai/client/promise"
+} from "@aperfold/plugin/gui"
+import { Xall, type XallClient } from "@aperfold/client/promise"
 import { useLanguage } from "@/runtime/i18n/language"
 import {
   createPluginDialogState,

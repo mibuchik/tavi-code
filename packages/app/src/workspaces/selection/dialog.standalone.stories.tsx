@@ -1,5 +1,5 @@
-import { Button } from "@xall-ai/ui/button"
-import { useDialog } from "@xall-ai/ui/context/dialog"
+import { Button } from "@aperfold/ui/button"
+import { useDialog } from "@aperfold/ui/context/dialog"
 import { onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import { DialogStoryRuntime, STORY_DIRECTORY, STORY_SERVER } from "@/components-lab/dialog-story-runtime"

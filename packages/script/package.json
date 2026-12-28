@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package",
-  "name": "@xall-ai/script",
+  "name": "@aperfold/script",
   "type": "module",
   "license": "MIT",
   "scripts": {

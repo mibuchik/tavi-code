@@ -1,4 +1,4 @@
-import { motionTuning } from "@xall-ai/ui/motion-tuning"
+import { motionTuning } from "@aperfold/ui/motion-tuning"
 import { createStore } from "solid-js/store"
 
 export type SiteIconMode = "letters" | "site"

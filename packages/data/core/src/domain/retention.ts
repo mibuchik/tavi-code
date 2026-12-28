@@ -26,7 +26,7 @@ export declare namespace RetentionStatRepo {
 }
 
 export class RetentionStatRepo extends Context.Service<RetentionStatRepo, RetentionStatRepo.Service>()(
-  "@xall-ai/data/RetentionStatRepo",
+  "@aperfold/data/RetentionStatRepo",
 ) {
   static readonly layer: Layer.Layer<RetentionStatRepo, never, DrizzleClient> = Layer.effect(
     RetentionStatRepo,

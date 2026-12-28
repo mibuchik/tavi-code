@@ -1,4 +1,4 @@
-import type { BridgeMenubarItem, BridgeMessage } from "@xall-ai/plugin/gui/host"
+import type { BridgeMenubarItem, BridgeMessage } from "@aperfold/plugin/gui/host"
 
 /** One `bridge.on` call, so registering the same callback twice removes independently. */
 export type PluginBridgeSubscription = { readonly listener: (message: BridgeMessage) => void }

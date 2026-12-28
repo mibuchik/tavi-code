@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test"
 import { Effect, Schema, SchemaGetter } from "effect"
 import { z } from "zod"
-import { emptyInputJsonSchema } from "@xall-ai/ai/effect"
-import { Agent } from "@xall-ai/schema/agent"
-import { Session } from "@xall-ai/schema/session"
-import { SessionMessage } from "@xall-ai/schema/session-message"
-import type { Info } from "@xall-ai/schema/tool"
+import { emptyInputJsonSchema } from "@aperfold/ai/effect"
+import { Agent } from "@aperfold/schema/agent"
+import { Session } from "@aperfold/schema/session"
+import { SessionMessage } from "@aperfold/schema/session-message"
+import type { Info } from "@aperfold/schema/tool"
 import { Tool } from "../src/tool"
 import { definition, execute } from "../src/tool/runtime"
 
@@ -109,7 +109,7 @@ test("empty input normalization preserves explicit Effect overrides and raw JSON
   }
 })
 
-// Projection rules are covered by @xall-ai/ai; core must delegate to them and execute the decoded input.
+// Projection rules are covered by @aperfold/ai; core must delegate to them and execute the decoded input.
 test("Effect inputs delegate empty-input projection to the shared helper", async () => {
   // Callers send `{}`; the handler receives a token.
   const defaulted = Schema.Struct({}).pipe(

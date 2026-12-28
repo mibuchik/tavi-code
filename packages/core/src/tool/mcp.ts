@@ -1,9 +1,9 @@
 export * as McpTool from "./mcp.js"
 
-import { ToolFailure } from "@xall-ai/ai/effect"
-import { McpEvent } from "@xall-ai/schema/mcp-event"
+import { ToolFailure } from "@aperfold/ai/effect"
+import { McpEvent } from "@aperfold/schema/mcp-event"
 import { Context, Effect, Fiber, type JsonSchema, Layer, Option, PubSub, Schema, Semaphore, Stream } from "effect"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { extension } from "mime-types"
 import { Bus } from "../bus.js"
 
@@ -32,7 +32,7 @@ export interface Interface {
   readonly flush: Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/McpTool") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/McpTool") {}
 
 export const layer = Layer.effect(
   Service,

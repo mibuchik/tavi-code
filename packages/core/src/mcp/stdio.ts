@@ -1,11 +1,13 @@
 export * as McpStdio from "./stdio.js"
 
 import { deserializeMessage, serializeMessage, type JSONRPCMessage, type Transport } from "@modelcontextprotocol/client"
+import { serverOwner } from "@aperfold/util/marketplace/review"
 import { Cause, Duration, Effect, Fiber, Option, Queue, Result, Scope, Stream } from "effect"
 import { ChildProcess } from "effect/process"
 import type { ChildProcessHandle } from "effect/process/ChildProcessSpawner"
 import { Environment } from "../environment/index.js"
 import { FileAccess } from "../file-access.js"
+import { launchEnvironment } from "./marketplace.js"
 
 /** Mirrors StdioClientTransport: wait this long for a graceful exit after stdin closes. */
 const CLOSE_GRACE = Duration.seconds(2)
@@ -100,11 +102,12 @@ export const make = Effect.fnUntraced(function* (options: Options) {
       state.phase = "starting"
       startup = Effect.runPromise(
         Effect.gen(function* () {
+          const plugin = serverOwner(options.server)
           const handle = yield* environment.spawner.spawn(
             ChildProcess.make(options.command, [...options.args], {
               cwd: options.cwd,
-              env: options.environment,
-              extendEnv: true,
+              env: plugin ? launchEnvironment(process.env) : options.environment,
+              extendEnv: !plugin,
               stdin: { stream: Stream.encodeText(Stream.fromQueue(outgoing)), endOnDone: true },
               stdout: "pipe",
               stderr: "pipe",

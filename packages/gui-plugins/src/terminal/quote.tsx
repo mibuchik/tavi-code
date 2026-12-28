@@ -2,11 +2,11 @@ import { createMemo, createSignal, onCleanup, Show } from "solid-js"
 import { Portal } from "solid-js/web"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
-import { Button } from "@xall-ai/ui/button"
-import { Keybind } from "@xall-ai/ui/keybind"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { Button } from "@aperfold/ui/button"
+import { Keybind } from "@aperfold/ui/keybind"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import type { Terminal as Term } from "ghostty-web"
-import { usePlugin, type ComposerQuoteAnchor } from "@xall-ai/plugin/gui"
+import { usePlugin, type ComposerQuoteAnchor } from "@aperfold/plugin/gui"
 import {
   createQuoteDispatch,
   createQuoteState,

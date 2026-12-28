@@ -1,5 +1,5 @@
-import type { ConfigEntry, SkillInfo } from "@xall-ai/client/promise"
-import type { ServerConfig } from "@xall-ai/schema/mcp"
+import type { ConfigEntry, SkillInfo } from "@aperfold/client/promise"
+import type { ServerConfig } from "@aperfold/schema/mcp"
 import { Option, Result, Schema } from "effect"
 import { Base64Url } from "effect/encoding"
 
@@ -57,7 +57,7 @@ export function consoleMcpLinks(item: ConsoleMcp) {
 
 /**
  * Where a Console skill is managed. Skills have no source field yet, so a virtual `skill://` skill counts as Console's
- * while Console is signed in, except the ones XaLL Code ships. The page of one skill needs Console's internal ID, which
+ * while Console is signed in, except the ones Tavi Code ships. The page of one skill needs Console's internal ID, which
  * the app doesn't receive, so the link opens Console's skills filtered to this one.
  */
 export function consoleSkillLink(

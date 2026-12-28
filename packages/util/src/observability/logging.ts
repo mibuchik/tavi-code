@@ -90,7 +90,7 @@ export const trim = Effect.fn("Logging.trim")(function* (
   const max = options.max ?? LOG_MAX_BYTES
   const keep = options.keep ?? LOG_KEEP_BYTES
   const fs = yield* FileSystem.FileSystem
-  // Every xall process on the machine runs this against the same file. Two trimmers racing
+  // Every Tavi process on the machine runs this against the same file. Two trimmers racing
   // would have one compute its cut from a size the other already shrank, so only one may proceed
   // and the rest skip until the next interval. mkdir is the atomic primitive on every platform.
   // acquireRelease keeps the mkdir uninterruptible, so a scope closing mid-call cannot leave a lock

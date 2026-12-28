@@ -1,8 +1,8 @@
 import { describe, expect } from "bun:test"
 import { Effect, Scope } from "effect"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LocationWatcherPolicy } from "@xall-ai/core/filesystem/location-watcher-policy"
-import { State } from "@xall-ai/core/state"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LocationWatcherPolicy } from "@aperfold/core/filesystem/location-watcher-policy"
+import { State } from "@aperfold/core/state"
 import { testEffect } from "../lib/effect"
 
 const it = testEffect(AppNodeBuilder.build(LocationWatcherPolicy.node))

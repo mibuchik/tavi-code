@@ -1,5 +1,5 @@
-import type { SessionMessageUser } from "@xall-ai/client/promise"
-import { useDialog } from "@xall-ai/ui/context/dialog"
+import type { SessionMessageUser } from "@aperfold/client/promise"
+import { useDialog } from "@aperfold/ui/context/dialog"
 import { createEffect, createMemo, createSignal, onCleanup } from "solid-js"
 import { readPromptPresentation } from "@/composer/comment-note"
 import { useLanguage } from "@/runtime/i18n/language"

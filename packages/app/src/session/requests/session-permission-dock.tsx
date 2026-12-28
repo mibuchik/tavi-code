@@ -1,9 +1,9 @@
 import { Option, Schema } from "effect"
 import { For, Show } from "solid-js"
-import type { PermissionRequest } from "@xall-ai/client/promise"
-import { Button } from "@xall-ai/ui/button"
-import { DockPrompt } from "@xall-ai/session-ui/dock-prompt"
-import { Icon } from "@xall-ai/ui/icon"
+import type { PermissionRequest } from "@aperfold/client/promise"
+import { Button } from "@aperfold/ui/button"
+import { DockPrompt } from "@aperfold/session-ui/dock-prompt"
+import { Icon } from "@aperfold/ui/icon"
 import { useLanguage } from "@/runtime/i18n/language"
 
 const decodeToolInput = Schema.decodeUnknownOption(Schema.Record(Schema.String, Schema.Unknown))

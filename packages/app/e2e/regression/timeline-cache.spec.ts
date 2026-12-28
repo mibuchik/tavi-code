@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
-import type { XallEvent, SessionMessageInfo } from "@xall-ai/client/promise"
-import { timelinePresets } from "@xall-ai/session-ui/timeline/detail"
+import type { XallEvent, SessionMessageInfo } from "@aperfold/client/promise"
+import { timelinePresets } from "@aperfold/session-ui/timeline/detail"
 import { expected, messages } from "../utils/markdown-sessions"
 import { expectPath, holdRoute, seed, sessionHref, type SeedInput } from "../utils/app"
 import type { MockServerConfig } from "../utils/mock-server"
@@ -170,8 +170,8 @@ test("reloads a transcript only after inline file links have their final styling
 })
 
 test("keeps verified inline paths across a workspace tab switch", async ({ page }) => {
-  const directory = "C:/XaLL Code/InlinePaths"
-  const other = "C:/XaLL Code/OtherInlinePaths"
+  const directory = "C:/Tavi Code/InlinePaths"
+  const other = "C:/Tavi Code/OtherInlinePaths"
   const sourceID = "ses_inline_source"
   const targetID = "ses_inline_target"
   const queries: { query: string; directory: string }[] = []
@@ -343,7 +343,7 @@ test("focuses Find in the selected cached timeline", async ({ page }) => {
 })
 
 test("keeps the old workspace's shell on its own Location while destination history is loading", async ({ page }) => {
-  const destination = "C:/XaLL Code/OtherProject"
+  const destination = "C:/Tavi Code/OtherProject"
   const requested = Promise.withResolvers<void>()
   const release = Promise.withResolvers<void>()
   const reads: string[] = []

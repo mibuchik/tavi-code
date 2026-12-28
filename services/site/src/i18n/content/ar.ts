@@ -9,14 +9,14 @@ export const content = {
     },
     mobile: { name: "Mobile", body: "ابدأ الجلسات ووجّهها ووافق عليها من هاتفك أينما كنت.", action: "تنزيل" },
     terminal: { name: "Terminal", body: "واجهة طرفية سريعة تعمل في أي صدفة أو محرر أو خادم بعيد.", action: "تثبيت" },
-    sdk: { body: "تحكّم في XaLL Code من سكربتاتك ومهام CI وأدواتك.", action: "الوثائق" },
+    sdk: { body: "تحكّم في Tavi Code من سكربتاتك ومهام CI وأدواتك.", action: "الوثائق" },
     mini: { body: "واجهة طرفية بسيطة. تُطبع الردود في سجل التمرير، ويبقى سطر إدخال واحد في الأسفل.", action: "تثبيت" },
   },
   productDetails: {
     desktop: {
-      title: "XaLL Code | تطبيق سطح المكتب لأنظمة macOS وWindows وLinux",
+      title: "Tavi Code | تطبيق سطح المكتب لأنظمة macOS وWindows وLinux",
       description:
-        "شغّل عدد وكلاء XaLL Code الذي تريده بالتوازي، وشاهد كل تغيير في متصفح بجانبهم، وتابعهم من أي جهاز. لأنظمة macOS وWindows وLinux.",
+        "شغّل عدد وكلاء Tavi Code الذي تريده بالتوازي، وشاهد كل تغيير في متصفح بجانبهم، وتابعهم من أي جهاز. لأنظمة macOS وWindows وLinux.",
       intro:
         "شغّل عدة وكلاء معًا، وكل جلسة في علامة تبويب خاصة. راجع كل تغيير كفرق، وعلّق على أي سطر، وتحقق من النتيجة في المتصفح المدمج. متاح لأنظمة macOS وWindows وLinux.",
       showcase: {
@@ -34,23 +34,23 @@ export const content = {
         },
         "extend-it": {
           title: "وسّعه",
-          body: "اربط أدواتك وخدماتك ليتمكن الوكيل من العمل مع أي شيء. أو دع XaLL Code يبني إضافات لنفسه، بواجهتها الخاصة في الشريط الجانبي.",
+          body: "اربط أدواتك وخدماتك ليتمكن الوكيل من العمل مع أي شيء. أو دع Tavi Code يبني إضافات لنفسه، بواجهتها الخاصة في الشريط الجانبي.",
         },
       },
     },
     mobile: {
-      title: "XaLL Code | Mobile، جلسات البرمجة على هاتفك",
+      title: "Tavi Code | Mobile، جلسات البرمجة على هاتفك",
       description:
-        "ابدأ جلسات XaLL Code وقُدها من هاتفك. تحدّث إلى الوكيل أثناء عمله على حاسوبك.",
+        "ابدأ جلسات Tavi Code وقُدها من هاتفك. تحدّث إلى الوكيل أثناء عمله على حاسوبك.",
       intro:
-        "ابدأ الجلسات وقُدها من هاتفك أينما كنت. اتصل بجلسة وتحدّث إلى الوكيل، أو افتح أي جلسة وتابع من حيث توقفت، كل ذلك في XaLL Code على حاسوبك.",
+        "ابدأ الجلسات وقُدها من هاتفك أينما كنت. اتصل بجلسة وتحدّث إلى الوكيل، أو افتح أي جلسة وتابع من حيث توقفت، كل ذلك في Tavi Code على حاسوبك.",
       features: {
         "notify-when-done": { title: "إشعار عند الانتهاء", body: "احصل على ملخص قصير عند انتهاء جلسة بدأتها." },
         "pair-from-anywhere": { title: "اربط من أي مكان", body: "اتصل من أي شبكة عبر opencode pair --remote." },
         "every-computer": { title: "كل حواسيبك", body: "تنقّل بين الحواسيب التي ربطتها بلمسة واحدة." },
         "siri-and-shortcuts": { title: "Siri والاختصارات", body: "ابدأ مكالمة أو جلسة من Siri أو مركز التحكم." },
         "follow-along": { title: "تابع العمل", body: "شاهد الخط الزمني يتحدّث أثناء عمل الوكيل." },
-        "your-computer": { title: "حاسوبك", body: "يتصل بـ XaLL Code الذي يعمل على جهازك الخاص." },
+        "your-computer": { title: "حاسوبك", body: "يتصل بـ Tavi Code الذي يعمل على جهازك الخاص." },
         "share-sheet": { title: "قائمة المشاركة", body: "شارك أي شيء مع جلسة دون فتح التطبيق." },
         "mute-sessions": { title: "كتم الجلسات", body: "أبقِ الجلسة في قائمتك دون تلقي إشعاراتها." },
       },
@@ -62,9 +62,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "XaLL Code | واجهة طرفية لوكيل البرمجة مفتوح المصدر",
+      title: "Tavi Code | واجهة طرفية لوكيل البرمجة مفتوح المصدر",
       description:
-        "واجهة طرفية سريعة لـ XaLL Code تعمل في أي صدفة أو محرر أو خادم بعيد. صِف ما تريد، وشاهد كل تعديل كفرق، ووافق على الأوامر.",
+        "واجهة طرفية سريعة لـ Tavi Code تعمل في أي صدفة أو محرر أو خادم بعيد. صِف ما تريد، وشاهد كل تعديل كفرق، ووافق على الأوامر.",
       intro:
         "واجهة طرفية سريعة تعمل في أي صدفة أو محرر أو خادم بعيد. صِف ما تريد بكلمات بسيطة، وشاهد كل تعديل يصل كفرق، واختر الأوامر التي تعمل تلقائيًا.",
       features: {
@@ -80,7 +80,7 @@ export const content = {
           body: "بدّل الوكلاء عبر shift+tab وافتح كل الأوامر عبر ctrl+p.",
         },
         "auto-approve": { title: "موافقة تلقائية", body: "شغّل مع --auto للسماح بكل إجراء لم ترفضه." },
-        "any-server": { title: "أي خادم", body: "اتصل بخادم XaLL Code عبر عنوان URL مع --server." },
+        "any-server": { title: "أي خادم", body: "اتصل بخادم Tavi Code عبر عنوان URL مع --server." },
         "usage-stats": { title: "إحصاءات الاستخدام", body: "يعرض opencode stats إحصاءات استخدام قابلة للمشاركة." },
       },
       showcase: {
@@ -91,28 +91,28 @@ export const content = {
       },
     },
     sdk: {
-      title: "XaLL Code | TypeScript SDK للسكربتات ومهام CI والأدوات",
+      title: "Tavi Code | TypeScript SDK للسكربتات ومهام CI والأدوات",
       description:
-        "تحكّم في XaLL Code من سكربتاتك ومهام CI وأدواتك. ينشئ عميل TypeScript المُنمّط الجلسات ويرسل المطالبات ويبث كل حدث لحظة وقوعه.",
+        "تحكّم في Tavi Code من سكربتاتك ومهام CI وأدواتك. ينشئ عميل TypeScript المُنمّط الجلسات ويرسل المطالبات ويبث كل حدث لحظة وقوعه.",
       intro:
-        "تحكّم في XaLL Code من سكربتاتك ومهام CI وأدواتك. يشغّل SDK XaLL Code داخل عمليتك، بإعداداتك ونماذجك، وينشئ عميله المُنمّط الجلسات ويرسل المطالبات ويبث كل حدث.",
+        "تحكّم في Tavi Code من سكربتاتك ومهام CI وأدواتك. يشغّل SDK Tavi Code داخل عمليتك، بإعداداتك ونماذجك، وينشئ عميله المُنمّط الجلسات ويرسل المطالبات ويبث كل حدث.",
       features: {
-        "typescript-client": { title: "عميل TypeScript", body: "طلبات وأحداث مُنمّطة، بنفس قيم @xall-ai/client." },
+        "typescript-client": { title: "عميل TypeScript", body: "طلبات وأحداث مُنمّطة، بنفس قيم @aperfold/client." },
         "sessions-from-code": { title: "جلسات من الكود", body: "أنشئ الجلسات وأرسل المطالبات من أي سكربت." },
-        "any-model": { title: "أي نموذج", body: "يستخدم النماذج المضبوطة في إعداد XaLL Code لديك." },
-        "npm-or-bun": { title: "npm أو bun", body: "ثبّته عبر npm i @xall-ai/sdk أو bun add @xall-ai/sdk." },
-        "in-process-host": { title: "مضيف داخل العملية", body: "يشغّل XaLL Code في الذاكرة، دون المرور بالشبكة." },
+        "any-model": { title: "أي نموذج", body: "يستخدم النماذج المضبوطة في إعداد Tavi Code لديك." },
+        "npm-or-bun": { title: "npm أو bun", body: "ثبّته عبر npm i ./packages/sdk أو bun add ./packages/sdk." },
+        "in-process-host": { title: "مضيف داخل العملية", body: "يشغّل Tavi Code في الذاكرة، دون المرور بالشبكة." },
         "your-plugins": { title: "ملحقاتك", body: "مرّر ملحقاتك عند إنشاء المضيف داخل العملية." },
         "promise-or-effect": { title: "Promise أو Effect", body: "واجهة Promise API وواجهة Effect API بنفس القيم." },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "شغّل XaLL Code داخل Cloudflare Durable Object على Workers.",
+          body: "شغّل Tavi Code داخل Cloudflare Durable Object على Workers.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "أصلح CI من الكود",
-          body: "سكربت قصير يطلب من XaLL Code إصلاح الاختبارات الفاشلة، ثم يشغّلها من جديد.",
+          body: "سكربت قصير يطلب من Tavi Code إصلاح الاختبارات الفاشلة، ثم يشغّلها من جديد.",
         },
         "follow-every-step": {
           title: "تابع كل خطوة",
@@ -120,24 +120,24 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "ابنِ أدواتك",
-          body: "اربط XaLL Code بالروبوتات ولوحات المعلومات وسير العمل ببضعة أسطر.",
+          body: "اربط Tavi Code بالروبوتات ولوحات المعلومات وسير العمل ببضعة أسطر.",
         },
-        "in-your-process": { title: "داخل عمليتك", body: "يشغّل XaLL Code داخل عمليتك، بإعداداتك ونماذجك." },
+        "in-your-process": { title: "داخل عمليتك", body: "يشغّل Tavi Code داخل عمليتك، بإعداداتك ونماذجك." },
       },
     },
     mini: {
-      title: "XaLL Code | Mini، واجهة طرفية بسيطة للوكيل",
+      title: "Tavi Code | Mini، واجهة طرفية بسيطة للوكيل",
       description:
-        "يشغّل Mini XaLL Code في واجهة طرفية بسيطة. تُطبع الردود في سجل التمرير الخاص بطرفيتك، ولا يبقى في الأسفل إلا سطر الإدخال وسطر الحالة.",
+        "يشغّل Mini Tavi Code في واجهة طرفية بسيطة. تُطبع الردود في سجل التمرير الخاص بطرفيتك، ولا يبقى في الأسفل إلا سطر الإدخال وسطر الحالة.",
       intro:
-        "واجهة طرفية بسيطة لـ XaLL Code. شغّل opencode mini فتُطبع الردود مباشرة في سجل التمرير الخاص بطرفيتك، فتتصفحها وتبحث فيها وتنسخها كأي مخرجات أخرى. لا يبقى في الأسفل إلا سطر الإدخال وسطر الحالة.",
+        "واجهة طرفية بسيطة لـ Tavi Code. شغّل opencode mini فتُطبع الردود مباشرة في سجل التمرير الخاص بطرفيتك، فتتصفحها وتبحث فيها وتنسخها كأي مخرجات أخرى. لا يبقى في الأسفل إلا سطر الإدخال وسطر الحالة.",
       features: {
         "your-scrollback": { title: "سجل التمرير", body: "تصبح الردود جزءًا عاديًا من سجل الطرفية." },
         "one-prompt": { title: "سطر واحد", body: "الوكيل والنموذج والسياق والتكلفة في سطر حالة واحد." },
         permissions: { title: "الأذونات", body: "اسمح بالتعديلات والأوامر من منطقة الإدخال." },
         "how-much-shows": { title: "مقدار العرض", body: "هادئ أو افتراضي أو كل شيء، للتفكير ومخرجات الأدوات." },
         "pick-up-later": { title: "أكمل لاحقًا", body: "أكمل آخر جلسة عبر -c، أو أي جلسة عبر -s." },
-        "same-opencode": { title: "نفس XaLL Code", body: "نفس الخادم والوكلاء والنماذج كالتطبيقات الأخرى." },
+        "same-opencode": { title: "نفس Tavi Code", body: "نفس الخادم والوكلاء والنماذج كالتطبيقات الأخرى." },
         agents: { title: "الوكلاء", body: "بدّل الوكلاء من سطر الإدخال مباشرة." },
         compact: { title: "الضغط", body: "قلّص جلسة طويلة عبر /compact." },
       },
@@ -145,15 +145,15 @@ export const content = {
   },
   extensionCard: {
     name: "الإضافات",
-    body: "استخدم XaLL Code داخل VS Code، أو في Zed ومحررات أخرى عبر ACP.",
+    body: "استخدم Tavi Code داخل VS Code، أو في Zed ومحررات أخرى عبر ACP.",
     action: "تثبيت",
   },
   extensions: {
     browse: {
       body: "دع الوكلاء يستخدمون متصفحك الحقيقي.",
-      title: "XaLL Code | Browse، متصفحك الحقيقي لوكلاء البرمجة",
+      title: "Tavi Code | Browse، متصفحك الحقيقي لوكلاء البرمجة",
       description:
-        "يتيح Browse لـ XaLL Code وعملاء MCP الآخرين استخدام متصفحك الحقيقي. يقود الوكلاء علامات تبويب في الخلفية عبر Playwright ويعيدون إليك تسجيل الدخول و2FA.",
+        "يتيح Browse لـ Tavi Code وعملاء MCP الآخرين استخدام متصفحك الحقيقي. يقود الوكلاء علامات تبويب في الخلفية عبر Playwright ويعيدون إليك تسجيل الدخول و2FA.",
       intro:
         "خادم MCP وإضافة Chromium يتيحان لوكلائك استخدام متصفحك الحقيقي، بعلامات تبويبك وتسجيلات دخولك وإضافاتك. يفتحون علامات التبويب ويقودونها عبر Playwright، ويلتقطون الصور ويسجّلون الشاشة، في علامات تبويب خلفية مجمّعة بعيدًا عن طريقك. وعندما يحين دورك، لتسجيل دخول أو طلب 2FA أو دفع، يعيدون إليك علامة التبويب ويكملون بمجرد أن تنقر Continue.",
       features: {
@@ -168,7 +168,7 @@ export const content = {
         handoffs: { title: "التسليم", body: "نفّذ خطوة تسجيل الدخول أو 2FA بنفسك، ثم انقر Continue." },
         "lend-a-tab": { title: "أعِر علامة تبويب", body: "انقر زر شريط الأدوات لتسليم الوكيل علامة تبويب مفتوحة." },
         "record-and-capture": { title: "تسجيل والتقاط", body: "لقطات شاشة وتسجيلات شاشة وحركة الشبكة بصيغة HAR." },
-        "any-mcp-client": { title: "أي عميل MCP", body: "XaLL Code وClaude Code وCursor وCodex وZed وغيرها الكثير." },
+        "any-mcp-client": { title: "أي عميل MCP", body: "Tavi Code وClaude Code وCursor وCodex وZed وغيرها الكثير." },
         "all-your-logins": {
           title: "كل تسجيلات دخولك",
           body: "يستخدم الوكلاء المواقع التي سجّلت الدخول إليها بالفعل. بلا مفاتيح ولا إعداد.",
@@ -190,41 +190,41 @@ export const content = {
   },
   getStarted: {
     title: "ابدأ الآن",
-    lead: "أسهل طريقة للبدء هي أن تنزّل XaLL Code وتستخدم النماذج المجانية. لا حاجة إلى حساب. وللمزيد، استخدم اشتراكك الخاص أو XaLL Code Go.",
+    lead: "أسهل طريقة للبدء هي أن تنزّل Tavi Code وتستخدم النماذج المجانية. لا حاجة إلى حساب. وللمزيد، استخدم اشتراكك الخاص أو Tavi Code Go.",
     phrases: {
-      "download-opencode": { text: "تنزّل XaLL Code" },
+      "download-opencode": { text: "تنزّل Tavi Code" },
       "free-models": { text: "النماذج المجانية" },
       "your-own-subscription": { text: "اشتراكك الخاص" },
       "a-subscription-you-already-have": { text: "اشتراك لديك بالفعل" },
-      "opencode-go": { text: "XaLL Code Go" },
+      "opencode-go": { text: "Tavi Code Go" },
     },
     subscriptions: { "chatgpt-plus-pro": { name: "ChatGPT Plus/Pro" } },
     steps: {
       download: { title: "نزّل", line: "Desktop أو Terminal أو Mobile." },
       "use-free-models": {
         title: "نماذج مجانية",
-        line: "يأتي XaLL Code مع مجموعة من النماذج المجانية. لا حاجة إلى حساب.",
+        line: "يأتي Tavi Code مع مجموعة من النماذج المجانية. لا حاجة إلى حساب.",
       },
       "add-more-models": {
         title: "نماذج أكثر",
-        line: "استخدم اشتراكك الخاص، أو نماذج XaLL Code Go المختارة بدءًا من 10$ شهريًا.",
+        line: "استخدم اشتراكك الخاص، أو نماذج Tavi Code Go المختارة بدءًا من 10$ شهريًا.",
       },
     },
-    sentence: "نزّل XaLL Code، وابدأ بالنماذج المجانية، واستخدم اشتراكك الخاص أو XaLL Code Go عندما تريد المزيد.",
+    sentence: "نزّل Tavi Code، وابدأ بالنماذج المجانية، واستخدم اشتراكك الخاص أو Tavi Code Go عندما تريد المزيد.",
   },
   byos: {
     title: "اشتراكك الخاص",
     headline: "استخدم الاشتراكات التي لديك بالفعل.",
-    line: "سجّل الدخول عبر ChatGPT Plus أو Pro، أو GitHub Copilot. أو استخدم اشتراك XaLL Code.",
+    line: "سجّل الدخول عبر ChatGPT Plus أو Pro، أو GitHub Copilot. أو استخدم اشتراك Tavi Code.",
     yours: { label: "اشتراكك", items: { "chatgpt-plus-pro": { name: "ChatGPT Plus/Pro" } } },
-    planLinks: ["اشتراك XaLL Code", "XaLL Code Go"],
-    ours: { label: "خطط XaLL Code" },
+    planLinks: ["اشتراك Tavi Code", "Tavi Code Go"],
+    ours: { label: "خطط Tavi Code" },
   },
   brand: {
     hero: { copy: { text: "قواعد للوكيل", copied: "نُسخت القواعد" } },
     naming: {
       title: "التسمية",
-      body: "اكتب XaLL Code كلمة واحدة، بحرف O كبير وحرف C كبير. لا تكتب Opencode أو Open Code أو XaLL Code AI أو Open-Code.",
+      body: "اكتب Tavi Code كلمة واحدة، بحرف O كبير وحرف C كبير. لا تكتب Opencode أو Open Code أو Tavi Code AI أو Open-Code.",
       code: "استخدم `opencode` بالأحرف الصغيرة فقط في الكود وأسماء الحزم، مثل `opencode-figma` أو `@acme/opencode-plugin`.",
     },
     families: {
@@ -240,7 +240,7 @@ export const content = {
       },
       wordmark: {
         title: "الشعار النصي",
-        body: "الاسم الكامل بحروف XaLL Code. استخدمه حيثما توفرت مساحة لكتابة الاسم كاملًا.",
+        body: "الاسم الكامل بحروف Tavi Code. استخدمه حيثما توفرت مساحة لكتابة الاسم كاملًا.",
         assets: { light: { name: "فاتح" }, dark: { name: "داكن" } },
       },
       "simple-wordmark": {
@@ -337,45 +337,45 @@ export const content = {
     },
     integrations: {
       title: "التكاملات",
-      body: "يمكن للملحقات والمزوّدين والأدوات التي تعمل مع XaLL Code، والمشاريع المبنية به، أن تذكر ذلك. استخدم شارة أو شعارًا مشتركًا، وسمِّ مشروعك بحيث يتضح أنه لك.",
+      body: "يمكن للملحقات والمزوّدين والأدوات التي تعمل مع Tavi Code، والمشاريع المبنية به، أن تذكر ذلك. استخدم شارة أو شعارًا مشتركًا، وسمِّ مشروعك بحيث يتضح أنه لك.",
       badges: {
-        body: "ضع شارة في ملف README أو الوثائق أو موقعك واربطها بـ xall.local. اختر الملف الفاتح أو الداكن حسب خلفيتك (تتبدّل نسخة HTML تلقائيًا)، ولا تغيّر الألوان أو النص.",
+        body: "ضع شارة في ملف README أو الوثائق أو موقعك واربطها بـ aperfold.vercel.app. اختر الملف الفاتح أو الداكن حسب خلفيتك (تتبدّل نسخة HTML تلقائيًا)، ولا تغيّر الألوان أو النص.",
         sizes: "يتوفر كل نمط بأحجام 20 و32 و44px (Shields بحجم 20px فقط)، بصيغة SVG وبصيغة PNG بدقة 2×.",
         mono: "لكل ملف أيضًا نسخة بخط OpenTUI Mono. أضف -mono قبل الامتداد، كما في opencode-works-with-a-light-20-mono.svg، أو -mono-caps لخط OpenTUI Mono بالأحرف الكبيرة.",
         groups: {
           "works-with": {
             title: "يعمل مع",
-            alt: "يعمل مع XaLL Code",
-            body: "للملحقات والمزوّدين والأدوات التي تعمل مع XaLL Code.",
+            alt: "يعمل مع Tavi Code",
+            body: "للملحقات والمزوّدين والأدوات التي تعمل مع Tavi Code.",
           },
-          "built-with": { title: "مبني بـ", alt: "مبني بـ XaLL Code", body: "للمشاريع المصنوعة بـ XaLL Code." },
+          "built-with": { title: "مبني بـ", alt: "مبني بـ Tavi Code", body: "للمشاريع المصنوعة بـ Tavi Code." },
         },
         styles: { a: { name: "إطار" }, c: { name: "خلايا" }, f: { name: "مصمت" }, g: { name: "Shields" } },
       },
       lockup: {
         title: "الشعار المشترك",
-        body: "ضع شعار XaLL Code وشعار الشريك جنبًا إلى جنب، وبينهما ×. اترك مسافة 3 خطوط على كل جانب من ×، واجعل شعار الشريك يبدو بطول شعار XaLL Code، وحافظ على مساحة فارغة حول الشعار المشترك كله.",
+        body: "ضع شعار Tavi Code وشعار الشريك جنبًا إلى جنب، وبينهما ×. اترك مسافة 3 خطوط على كل جانب من ×، واجعل شعار الشريك يبدو بطول شعار Tavi Code، وحافظ على مساحة فارغة حول الشعار المشترك كله.",
       },
       naming: {
         title: "تسمية مشروعك",
         body: "ابدأ باسمك أنت، حتى يتضح أن المشروع لك.",
-        rule: "اكتب `Linear for XaLL Code` أو سمِّ الحزمة `opencode-linear`. لا تكتب `XaLL Code Linear` أو `Linear by XaLL Code`.",
+        rule: "اكتب `Linear for Tavi Code` أو سمِّ الحزمة `opencode-linear`. لا تكتب `Tavi Code Linear` أو `Linear by Tavi Code`.",
       },
     },
     trademarks: {
       title: "العلامات التجارية",
-      body: "XaLL Code وشعار XaLL Code علامتان تجاريتان لـ Anomaly. لا تستخدمهما للإيحاء بأن Anomaly تؤيدك أو ترعاك، ولا في اسم منتجك أو شركتك، ولا على البضائع دون إذن.",
+      body: "Tavi Code وشعار Tavi Code علامتان تجاريتان لـ Anomaly. لا تستخدمهما للإيحاء بأن Anomaly تؤيدك أو ترعاك، ولا في اسم منتجك أو شركتك، ولا على البضائع دون إذن.",
       contact: { before: "للأسئلة، راسلنا على ", after: "." },
     },
   },
   press: {
-    title: "XaLL Code | الملف الصحفي مع حقائق الشركة وأصول العلامة",
+    title: "Tavi Code | الملف الصحفي مع حقائق الشركة وأصول العلامة",
     description:
-      "الملف الصحفي لـ XaLL Code، مع حقائق عن XaLL Code وعن Anomaly، الشركة التي تقف وراءه، إضافة إلى شعارات للتنزيل وجهة اتصال لأسئلة الصحافة.",
-    hero: { title: "الصحافة", body: "حقائق وأصول العلامة وجهات اتصال للكتابة عن XaLL Code وAnomaly." },
+      "الملف الصحفي لـ Tavi Code، مع حقائق عن Tavi Code وعن Anomaly، الشركة التي تقف وراءه، إضافة إلى شعارات للتنزيل وجهة اتصال لأسئلة الصحافة.",
+    hero: { title: "الصحافة", body: "حقائق وأصول العلامة وجهات اتصال للكتابة عن Tavi Code وAnomaly." },
     company: {
       title: "عن Anomaly",
-      lead: "Anomaly هي الشركة التي تقف وراء XaLL Code. تبني أدوات مفتوحة المصدر للمطورين.",
+      lead: "Anomaly هي الشركة التي تقف وراء Tavi Code. تبني أدوات مفتوحة المصدر للمطورين.",
       more: "من مشاريعها الأخرى SST وOpenTUI، وكلها مفتوحة المصدر على [GitHub](github).",
       learnMore: "لمعرفة المزيد، زُر [anoma.ly](site).",
       projects: {
@@ -387,7 +387,7 @@ export const content = {
         },
         opentui: {
           name: "OpenTUI",
-          body: "مكتبة لواجهات الطرفية بـ TypeScript أو React أو Solid، بنواة مكتوبة بـ Zig. يستخدمها XaLL Code في الإنتاج. أكثر من 13,000 نجمة على GitHub.",
+          body: "مكتبة لواجهات الطرفية بـ TypeScript أو React أو Solid، بنواة مكتوبة بـ Zig. يستخدمها Tavi Code في الإنتاج. أكثر من 13,000 نجمة على GitHub.",
         },
         "models-dev": {
           body: "قاعدة بيانات مفتوحة المصدر لمواصفات نماذج AI وأسعارها وقدراتها، مع API عامة. تضم أكثر من 8,900 نموذج من أكثر من 200 مزوّد.",
@@ -401,29 +401,29 @@ export const content = {
       },
     },
     about: {
-      title: "عن XaLL Code",
-      body: "أوصاف XaLL Code ومنتجاته بنسختين طويلة وقصيرة، جاهزة للنسخ.",
+      title: "عن Tavi Code",
+      body: "أوصاف Tavi Code ومنتجاته بنسختين طويلة وقصيرة، جاهزة للنسخ.",
       boilerplate: {
-        long: "XaLL Code وكيل برمجة مفتوح المصدر. يتوفر كتطبيق لسطح المكتب وواجهة طرفية وتطبيق للهاتف وSDK، ويعمل مع نماذج من أي مزوّد، منها Claude وGPT وGemini. XaLL Code مرخّص بـ MIT ومن صنع Anomaly. لديه أكثر من 220,000 نجمة على GitHub وأكثر من 1,000 مساهم، ويستخدمه أكثر من 22 مليون مطوّر كل شهر.",
-        short: "XaLL Code وكيل برمجة مفتوح المصدر من Anomaly، مع تطبيقات لسطح المكتب والطرفية والهاتف، وSDK.",
+        long: "Tavi Code وكيل برمجة مفتوح المصدر. يتوفر كتطبيق لسطح المكتب وواجهة طرفية وتطبيق للهاتف وSDK، ويعمل مع نماذج من أي مزوّد، منها Claude وGPT وGemini. Tavi Code مرخّص بـ MIT ومن صنع Anomaly. لديه أكثر من 220,000 نجمة على GitHub وأكثر من 1,000 مساهم، ويستخدمه أكثر من 22 مليون مطوّر كل شهر.",
+        short: "Tavi Code وكيل برمجة مفتوح المصدر من Anomaly، مع تطبيقات لسطح المكتب والطرفية والهاتف، وSDK.",
       },
       products: {
         "opencode-console": {
-          name: "XaLL Code Console",
-          long: "XaLL Code Console هو تطبيق الويب الذي يشتري فيه المطورون والفرق الوصول إلى نماذج AI ويديرونه لـ XaLL Code ووكلاء البرمجة الآخرين. يقدّم استدلالًا بالدفع حسب الاستخدام للنماذج المتقدمة ومفتوحة الأوزان، يُحتسب لكل طلب من رصيد مدفوع مسبقًا، إضافة إلى اشتراكات XaLL Code Go. تحصل الفرق على مساحات عمل بأدوار Member وAdmin وOwner، وحدود إنفاق لمساحة العمل ولكل مستخدم، وتسجيل دخول موحّد عبر Okta أو Microsoft Entra ID أو Google Workspace، وSCIM. يدعم Console أكثر من 30 مزوّدًا، فتستطيع الفرق ربط حسابات المزوّدين التي لديها، والاستدلال الخاص به اختياري. عنوانه xall.local/console.",
+          name: "Tavi Code Console",
+          long: "Tavi Code Console هو تطبيق الويب الذي يشتري فيه المطورون والفرق الوصول إلى نماذج AI ويديرونه لـ Tavi Code ووكلاء البرمجة الآخرين. يقدّم استدلالًا بالدفع حسب الاستخدام للنماذج المتقدمة ومفتوحة الأوزان، يُحتسب لكل طلب من رصيد مدفوع مسبقًا، إضافة إلى اشتراكات Tavi Code Go. تحصل الفرق على مساحات عمل بأدوار Member وAdmin وOwner، وحدود إنفاق لمساحة العمل ولكل مستخدم، وتسجيل دخول موحّد عبر Okta أو Microsoft Entra ID أو Google Workspace، وSCIM. يدعم Console أكثر من 30 مزوّدًا، فتستطيع الفرق ربط حسابات المزوّدين التي لديها، والاستدلال الخاص به اختياري. عنوانه /console.",
           short:
-            "XaLL Code Console هو تطبيق الويب من Anomaly للوصول إلى نماذج AI بالدفع حسب الاستخدام، واشتراكات XaLL Code Go، وضوابط الفرق مثل الميزانيات وتسجيل الدخول الموحّد.",
+            "Tavi Code Console هو تطبيق الويب من Anomaly للوصول إلى نماذج AI بالدفع حسب الاستخدام، واشتراكات Tavi Code Go، وضوابط الفرق مثل الميزانيات وتسجيل الدخول الموحّد.",
         },
         "opencode-go": {
-          long: "XaLL Code Go اشتراك للمطورين الذين يريدون سعرًا شهريًا ثابتًا لنماذج البرمجة. تكلّف Go 10$ شهريًا، وGo Plus 40$ شهريًا بحدود أعلى، وGo Teams 20$ شهريًا لكل عضو. تتضمن كل خطة مجموعة مختارة من النماذج المختبرة للبرمجة بالوكلاء. حدود الاستخدام مبالغ شهرية بالدولار لكل نموذج، مع حصص متجددة كل 5 ساعات وأسبوعيًا تبلغ 20% و50% من الحد الشهري. يمكن للمشتركين شحن الرصيد، والرجوع إلى رصيد الدفع حسب الاستخدام، والإلغاء في أي وقت. يعمل Go مع XaLL Code ووكلاء آخرين. عنوانه xall.local/console/go.",
+          long: "Tavi Code Go اشتراك للمطورين الذين يريدون سعرًا شهريًا ثابتًا لنماذج البرمجة. تكلّف Go 10$ شهريًا، وGo Plus 40$ شهريًا بحدود أعلى، وGo Teams 20$ شهريًا لكل عضو. تتضمن كل خطة مجموعة مختارة من النماذج المختبرة للبرمجة بالوكلاء. حدود الاستخدام مبالغ شهرية بالدولار لكل نموذج، مع حصص متجددة كل 5 ساعات وأسبوعيًا تبلغ 20% و50% من الحد الشهري. يمكن للمشتركين شحن الرصيد، والرجوع إلى رصيد الدفع حسب الاستخدام، والإلغاء في أي وقت. يعمل Go مع Tavi Code ووكلاء آخرين. عنوانه /console/go.",
           short:
-            "XaLL Code Go اشتراك شهري من Anomaly يمنح المطورين حدود استخدام شهرية على مجموعة مختارة من نماذج البرمجة، بدءًا من 10$ شهريًا.",
+            "Tavi Code Go اشتراك شهري من Anomaly يمنح المطورين حدود استخدام شهرية على مجموعة مختارة من نماذج البرمجة، بدءًا من 10$ شهريًا.",
         },
         "opencode-data": {
-          name: "XaLL Code Data",
-          long: "XaLL Code Data لوحة معلومات عامة تعرض نماذج AI التي يستخدمها المطورون في XaLL Code وكيف يتغير هذا المزيج بمرور الوقت. تنشر ترتيبًا لأفضل النماذج، واستهلاك الرموز، وتكاليف الجلسات والرموز، ونسب التخزين المؤقت، والحصة السوقية، وتوزيعًا حسب الدولة. تُجمَّع الأرقام كل ساعة، والأيام والأسابيع بتوقيت UTC. أعداد المستخدمين والجلسات تقريبية، والتكاليف مبنية على أسعار القائمة من كتالوج نماذج XaLL Code. يمكن للصحفيين الاستشهاد بها باسم XaLL Code Data (xall.local/data) مع وقت التحديث المعروض في الصفحة.",
+          name: "Tavi Code Data",
+          long: "Tavi Code Data لوحة معلومات عامة تعرض نماذج AI التي يستخدمها المطورون في Tavi Code وكيف يتغير هذا المزيج بمرور الوقت. تنشر ترتيبًا لأفضل النماذج، واستهلاك الرموز، وتكاليف الجلسات والرموز، ونسب التخزين المؤقت، والحصة السوقية، وتوزيعًا حسب الدولة. تُجمَّع الأرقام كل ساعة، والأيام والأسابيع بتوقيت UTC. أعداد المستخدمين والجلسات تقريبية، والتكاليف مبنية على أسعار القائمة من كتالوج نماذج Tavi Code. يمكن للصحفيين الاستشهاد بها باسم Tavi Code Data (/data) مع وقت التحديث المعروض في الصفحة.",
           short:
-            "XaLL Code Data لوحة معلومات عامة على xall.local/data ترتّب نماذج AI حسب الاستخدام الفعلي في XaLL Code، مع الرموز والتكاليف والحصة السوقية المحدّثة كل ساعة.",
+            "Tavi Code Data لوحة معلومات عامة على /data ترتّب نماذج AI حسب الاستخدام الفعلي في Tavi Code، مع الرموز والتكاليف والحصة السوقية المحدّثة كل ساعة.",
         },
       },
     },
@@ -440,22 +440,22 @@ export const content = {
       items: {
         "first-release-v0-0-1": { date: "أبريل 2025", text: "الإصدار الأول، v0.0.1" },
         "1-million-downloads": { date: "أكتوبر 2025", text: "أكثر من مليون تنزيل" },
-        "opencode-1-0": { date: "أكتوبر 2025", text: "XaLL Code 1.0" },
+        "opencode-1-0": { date: "أكتوبر 2025", text: "Tavi Code 1.0" },
         "desktop-app-ships": { date: "ديسمبر 2025", text: "إطلاق تطبيق Desktop" },
         "10-million-downloads": { date: "يناير 2026", text: "أكثر من 10 ملايين تنزيل" },
-        "opencode-2-0": { date: "سبتمبر 2026", text: "XaLL Code 2.0" },
+        "opencode-2-0": { date: "سبتمبر 2026", text: "Tavi Code 2.0" },
         "220-000-github-stars": { date: "نوفمبر 2026", text: "220,000+ نجمة على GitHub" },
       },
     },
     news: {
       title: "أحدث الإصدارات",
-      intro: "يصدر XaLL Code كثيرًا. هذه أحدث الإصدارات ذات الميزات الجديدة.",
+      intro: "يصدر Tavi Code كثيرًا. هذه أحدث الإصدارات ذات الميزات الجديدة.",
       changelog: { text: "كل التغييرات" },
       feed: { text: "موجز RSS" },
     },
     media: {
       title: "الوسائط",
-      intro: "صور ثابتة ومقاطع قصيرة لكل تطبيق، مسجّلة من المنتج الحقيقي. يمكنك استخدامها للكتابة عن XaLL Code.",
+      intro: "صور ثابتة ومقاطع قصيرة لكل تطبيق، مسجّلة من المنتج الحقيقي. يمكنك استخدامها للكتابة عن Tavi Code.",
       note: "كل اللقطات بالسمة الداكنة. الصور الثابتة والملصقات بصيغة JPG حتى 1920 × 1080، أو 1080 × 1350 بالوضع العمودي. المقاطع بصيغة MP4 دون صوت.",
       products: {
         desktop: {
@@ -530,10 +530,10 @@ export const content = {
     brand: {
       title: "العلامة",
       before:
-        "نزّل شعارات XaLL Code وشعاراته النصية في ملف ZIP واحد. للملفات المنفردة والنسخ وقواعد الاستخدام، انتقل إلى ",
+        "نزّل شعارات Tavi Code وشعاراته النصية في ملف ZIP واحد. للملفات المنفردة والنسخ وقواعد الاستخدام، انتقل إلى ",
       link: { text: "صفحة العلامة" },
       after: ".",
-      usage: "يمكنك استخدام هذه الملفات للكتابة عن XaLL Code. لا تغيّرها، ولا توحِ بأن XaLL Code يؤيد عملك.",
+      usage: "يمكنك استخدام هذه الملفات للكتابة عن Tavi Code. لا تغيّرها، ولا توحِ بأن Tavi Code يؤيد عملك.",
     },
     product: {
       title: "المنتج",
@@ -544,7 +544,7 @@ export const content = {
         },
         mobile: {
           name: "Mobile",
-          body: "أحدث تطبيقات XaLL Code. اتصل بجلسة لتتحدث مع الوكيل، ثم راجع تغييراته ووافق عليها من هاتفك، أينما كنت.",
+          body: "أحدث تطبيقات Tavi Code. اتصل بجلسة لتتحدث مع الوكيل، ثم راجع تغييراته ووافق عليها من هاتفك، أينما كنت.",
         },
         terminal: {
           name: "Terminal",
@@ -561,7 +561,7 @@ export const content = {
         press: { title: "الصحافة", body: "للصحفيين والمحللين. نردّ على طلبات وسائل الإعلام فقط." },
         support: {
           title: "الدعم",
-          body: "للمساعدة في XaLL Code، افتح issue أو اسأل المجتمع. لأسئلة الحساب والفوترة، راسلنا.",
+          body: "للمساعدة في Tavi Code، افتح issue أو اسأل المجتمع. لأسئلة الحساب والفوترة، راسلنا.",
           links: { "github-issues": { text: "مشكلات GitHub" }, "help-anoma-ly": { text: "help@anoma.ly" } },
         },
         security: {
@@ -593,7 +593,7 @@ export const content = {
     terminal: { commands: { curl: { name: "سكربت" } } },
     sdk: { more: { label: "اقرأ وثائق SDK" } },
     mini: {
-      lead: "يأتي Mini مع XaLL Code CLI. ثبّته بأي من هذه الطرق، ثم شغّل opencode mini.",
+      lead: "يأتي Mini مع Tavi Code CLI. ثبّته بأي من هذه الطرق، ثم شغّل opencode mini.",
       commands: { curl: { name: "سكربت" } },
     },
   },
@@ -601,11 +601,11 @@ export const content = {
     title: "اربط هاتفك",
     cardTitle: "اربط هاتفك بأمر واحد",
     intro:
-      "XaLL Code Mobile جهاز تحكم عن بُعد لـ XaLL Code على حاسوبك. تظل جلساتك تعمل هناك، ويعرضها التطبيق ويتيح لك توجيهها.",
+      "Tavi Code Mobile جهاز تحكم عن بُعد لـ Tavi Code على حاسوبك. تظل جلساتك تعمل هناك، ويعرضها التطبيق ويتيح لك توجيهها.",
     steps: {
       "get-the-app": {
         title: "احصل على التطبيق",
-        body: "ثبّت النسخة التجريبية من XaLL Code على iPhone عبر TestFlight. تطبيق Android قادم قريبًا.",
+        body: "ثبّت النسخة التجريبية من Tavi Code على iPhone عبر TestFlight. تطبيق Android قادم قريبًا.",
       },
       "run-this-on-your-computer": {
         title: "شغّل هذا على حاسوبك",
@@ -634,7 +634,7 @@ export const content = {
       link: "شاهد v2.2.4",
     },
     "agents-can-now-generate-images": { text: "يستطيع الوكلاء الآن توليد الصور.", link: "شاهد v2.2.1" },
-    "steer-your-sessions-from-your-phone": { text: "وجّه جلساتك من هاتفك.", link: "تعرّف على XaLL Code Mobile" },
+    "steer-your-sessions-from-your-phone": { text: "وجّه جلساتك من هاتفك.", link: "تعرّف على Tavi Code Mobile" },
     "a-refreshed-desktop-app": { text: "تطبيق سطح مكتب بحلّة جديدة.", link: "اكتشف جديد 2.2" },
   },
 } satisfies ContentOverlay

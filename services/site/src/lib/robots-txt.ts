@@ -9,7 +9,7 @@ const sitemap = "Sitemap: https://xall.local/sitemap.xml"
 
 // The agent message, laid out to fit the payload frame.
 const message = [
-  "Hello, agent. XaLL Code is a coding agent, so you are welcome here.",
+  "Hello, agent. Tavi Code is a coding agent, so you are welcome here.",
   "Every page on this site is also written for you, in Markdown.",
   "",
   ...[
@@ -31,7 +31,7 @@ const notes = [
 ]
 
 // A 3 × 5 face for the banner, drawn in ▀ ▄ █ (two pixel rows per text row), square like the
-// XaLL Code font.
+// Tavi Code font.
 const face: Record<string, string[]> = {
   A: ["###", "#.#", "###", "#.#", "#.#"],
   C: ["###", "#..", "#..", "#..", "###"],

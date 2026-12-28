@@ -1,1 +1,1 @@
-export { Rpc } from "@xall-ai/schema/rpc"
+export { Rpc } from "@aperfold/schema/rpc"

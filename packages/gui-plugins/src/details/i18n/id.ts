@@ -35,15 +35,15 @@ export default {
   "move.recovery.remove": "Hapus worktree",
   "mcp.manage": "Kelola server MCP",
   timedOut: "Server terlalu lama merespons",
-  "setup.mcp": "Tambah server dengan XaLL Code",
+  "setup.mcp": "Tambah server dengan Tavi Code",
   "setup.mcp.prompt":
-    "Bantu saya menambahkan server MCP ke konfigurasi XaLL Code global saya. Tanyakan layanan mana yang ingin saya hubungkan, lalu siapkan dan periksa apakah koneksinya berhasil.",
-  "setup.plugins": "Tambah plugin dengan XaLL Code",
+    "Bantu saya menambahkan server MCP ke konfigurasi Tavi Code global saya. Tanyakan layanan mana yang ingin saya hubungkan, lalu siapkan dan periksa apakah koneksinya berhasil.",
+  "setup.plugins": "Tambah plugin dengan Tavi Code",
   "setup.plugins.prompt":
-    "Bantu saya menambahkan plugin ke konfigurasi XaLL Code global saya. Tanyakan apa yang ingin saya lakukan dengannya, sarankan plugin, lalu tambahkan.",
-  "setup.skills": "Keahlian baru dengan XaLL Code",
+    "Bantu saya menambahkan plugin ke konfigurasi Tavi Code global saya. Tanyakan apa yang ingin saya lakukan dengannya, sarankan plugin, lalu tambahkan.",
+  "setup.skills": "Keahlian baru dengan Tavi Code",
   "setup.skills.prompt":
-    "Bantu saya menulis keahlian XaLL Code baru di konfigurasi global saya. Tanyakan apa yang harus diajarkannya kepada Anda, lalu tulis SKILL.md-nya.",
+    "Bantu saya menulis keahlian Tavi Code baru di konfigurasi global saya. Tanyakan apa yang harus diajarkannya kepada Anda, lalu tulis SKILL.md-nya.",
   changesFailed: "Tidak dapat memuat perubahan",
   changesOffline: "Tidak dapat menjangkau server ini",
   "mcp.signIn": "Masuk",
@@ -55,7 +55,7 @@ export default {
   "mcp.error.actionLabel": "Detail untuk {{name}}",
   "mcp.signIn.open": "Masuk ke {{name}}",
   "mcp.signIn.description":
-    "Peramban Anda akan terbuka agar Anda dapat masuk ke {{name}}. Jika peramban tidak dapat menjangkau mesin yang menjalankan XaLL Code, tempel URL tujuan pengalihannya di bawah.",
+    "Peramban Anda akan terbuka agar Anda dapat masuk ke {{name}}. Jika peramban tidak dapat menjangkau mesin yang menjalankan Tavi Code, tempel URL tujuan pengalihannya di bawah.",
   "mcp.signIn.waiting": "Menunggu otorisasi…",
   "mcp.signIn.failed": "Otorisasi gagal: {{error}}",
   "mcp.signIn.expired": "Otorisasi kedaluwarsa",

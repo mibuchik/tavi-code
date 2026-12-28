@@ -1,4 +1,4 @@
-import type { Mutable } from "@xall-ai/plugin/gui"
+import type { Mutable } from "@aperfold/plugin/gui"
 
 /** A `Persisted` write, kept as data while it waits. */
 export type StoreWrite<T> =

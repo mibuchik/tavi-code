@@ -47,7 +47,7 @@ export namespace FSUtil {
     readonly globMatch: (pattern: string, filepath: string) => boolean
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@xall-ai/FSUtil") {}
+  export class Service extends Context.Service<Service, Interface>()("@aperfold/FSUtil") {}
 
   // Exported so simulation can wrap this layer and override the methods that
   // bypass the injected FileSystem (scan, globUp).

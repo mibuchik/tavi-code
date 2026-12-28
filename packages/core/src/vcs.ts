@@ -2,13 +2,13 @@ export * as Vcs from "./vcs.js"
 
 import path from "path"
 import { Cause, Context, Effect, FiberSet, Layer, Schema, Semaphore, Stream } from "effect"
-import type { VcsDefinition, VcsEditor } from "@xall-ai/plugin/effect/vcs"
-import { FileDiff } from "@xall-ai/schema/file-diff"
-import { FileSystem } from "@xall-ai/schema/filesystem"
-import { Base, BranchList, FileStatus, Info, Mode, Untracked } from "@xall-ai/schema/vcs"
-import { VcsEvent } from "@xall-ai/schema/vcs-event"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import type { VcsDefinition, VcsEditor } from "@aperfold/plugin/effect/vcs"
+import { FileDiff } from "@aperfold/schema/file-diff"
+import { FileSystem } from "@aperfold/schema/filesystem"
+import { Base, BranchList, FileStatus, Info, Mode, Untracked } from "@aperfold/schema/vcs"
+import { VcsEvent } from "@aperfold/schema/vcs-event"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Location } from "./location.js"
 import { Project } from "./project.js"
 import { Bus } from "./bus.js"
@@ -54,7 +54,7 @@ interface Data {
   selection?: string
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Vcs") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Vcs") {}
 
 const layer = Layer.effect(
   Service,

@@ -1,9 +1,9 @@
 import type { PromptResponse, SessionUpdate } from "@agentclientprotocol/sdk"
-import type { XallEvent } from "@xall-ai/client/effect"
-import type { Session } from "@xall-ai/schema/session"
-import type { SessionError } from "@xall-ai/schema/session-error"
-import type { SessionMessage } from "@xall-ai/schema/session-message"
-import { TokenUsage } from "@xall-ai/schema/token-usage"
+import type { XallEvent } from "@aperfold/client/effect"
+import type { Session } from "@aperfold/schema/session"
+import type { SessionError } from "@aperfold/schema/session-error"
+import type { SessionMessage } from "@aperfold/schema/session-message"
+import { TokenUsage } from "@aperfold/schema/token-usage"
 import { ACPChild } from "./child"
 import { ACPCompaction } from "./compaction"
 import { ACPError } from "./error"
@@ -145,7 +145,7 @@ export function failure(state: TurnState) {
   if (error?.type === "provider.auth") return new ACPError.AuthRequiredError()
   if (error && error.type !== "aborted" && error.type !== "provider.content-filter") {
     return new ACPError.ServiceFailureError({
-      safeMessage: error.message || "XaLL Code prompt failed",
+      safeMessage: error.message || "Tavi Code prompt failed",
       service: "session",
       errorName: error.type,
     })

@@ -2,9 +2,9 @@ export * as Instance from "./service.js"
 export type { Services } from "../instance.js"
 
 import { Context, type Effect } from "effect"
-import type { Session } from "@xall-ai/schema/session"
-import { Node } from "@xall-ai/util/effect/app-node"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
+import type { Session } from "@aperfold/schema/session"
+import { Node } from "@aperfold/util/effect/app-node"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
 import type { Services, Error } from "../instance.js"
 
 /** Selects Session capabilities; implementations own caching and lifetime. */
@@ -16,6 +16,6 @@ export interface Interface {
   readonly live?: (session: Session.Info) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Instance") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Instance") {}
 
 export const node = LayerNode.unbound(Service, Node.tags.values.global)

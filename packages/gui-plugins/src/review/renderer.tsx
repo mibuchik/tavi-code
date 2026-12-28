@@ -10,8 +10,8 @@ import {
   Suspense,
   untrack,
 } from "solid-js"
-import { Icon } from "@xall-ai/ui/icon"
-import type { FileDiffInfo } from "@xall-ai/client/promise"
+import { Icon } from "@aperfold/ui/icon"
+import type { FileDiffInfo } from "@aperfold/client/promise"
 import {
   Command,
   createKeyed,
@@ -24,9 +24,9 @@ import {
   type MountedSession,
   type Plugin,
   type ClosedPanelTab,
-} from "@xall-ai/plugin/gui"
-import { BuiltinPanel, onIdle, type BuiltinPanelTab } from "@xall-ai/plugin/gui/builtin"
-import { Changes, type ChangeKind } from "@xall-ai/plugin/gui/review"
+} from "@aperfold/plugin/gui"
+import { BuiltinPanel, onIdle, type BuiltinPanelTab } from "@aperfold/plugin/gui/builtin"
+import { Changes, type ChangeKind } from "@aperfold/plugin/gui/review"
 import type Review from "./index"
 import { ReviewDetails, type ReviewDetailsView } from "./contract"
 import { createReviewModel, type Demand, type ReviewModel } from "./model"

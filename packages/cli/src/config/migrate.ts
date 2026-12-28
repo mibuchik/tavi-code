@@ -1,8 +1,8 @@
 export * as ConfigMigration from "./migrate"
 
-import { TuiConfigV1 } from "@xall-ai/tui/config/v1"
-import { TuiKeybind } from "@xall-ai/tui/config/v1/keybind"
-import { Definitions } from "@xall-ai/tui/config/keybind"
+import { TuiConfigV1 } from "@aperfold/tui/config/v1"
+import { TuiKeybind } from "@aperfold/tui/config/v1/keybind"
+import { Definitions } from "@aperfold/tui/config/keybind"
 import { Effect, FileSystem, Option, Schema } from "effect"
 import { randomUUID } from "crypto"
 import { applyEdits, createScanner, modify, parse, parseTree, type Node, type ParseError } from "jsonc-parser"

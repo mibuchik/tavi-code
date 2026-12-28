@@ -1,5 +1,5 @@
-import type { SessionInfo } from "@xall-ai/client/promise"
-import { displayLabel } from "@xall-ai/util/session-title-fallback"
+import type { SessionInfo } from "@aperfold/client/promise"
+import { displayLabel } from "@aperfold/util/session-title-fallback"
 
 const pattern = /^(New session|Child session) - \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/
 

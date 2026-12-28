@@ -2,14 +2,14 @@
 // composer into its dock, an MCP elicitation grows in above it and closes, and the answered permission morphs back
 // to the composer. Every frame of the four flights steps the docks' springs and writes their styles.
 import { bench, web } from "@hona/strobe"
-import type { XallEvent } from "@xall-ai/client/promise"
+import type { XallEvent } from "@aperfold/client/promise"
 import { cached } from "./fixtures/mock"
 import { composer, mockTimelineSession, timeline } from "./fixtures/timeline"
 
 // The session `mockTimelineSession` serves.
 const sessionID = "ses_timeline_state_regression"
 
-const location = { directory: "C:/XaLL Code/TimelineStateRegression" }
+const location = { directory: "C:/Tavi Code/TimelineStateRegression" }
 
 const permission = '[data-component="dock-prompt"][data-kind="permission"]'
 
@@ -21,7 +21,7 @@ let round = 0
 export default bench({
   targets: {
     web: web({
-      expect: { title: "XaLL Code" },
+      expect: { title: "Tavi Code" },
       viewport: { width: 1366, height: 768 },
       prepare: (ctx) =>
         mockTimelineSession(cached(ctx), {

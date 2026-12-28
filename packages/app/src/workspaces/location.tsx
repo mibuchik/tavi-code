@@ -1,5 +1,5 @@
-import { createSimpleContext } from "@xall-ai/ui/context"
-import { isLocationNotFoundError, type LocationGetOutput, type LocationRef } from "@xall-ai/client/promise"
+import { createSimpleContext } from "@aperfold/ui/context"
+import { isLocationNotFoundError, type LocationGetOutput, type LocationRef } from "@aperfold/client/promise"
 import { type Accessor, createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { type LocationContext, useServerSDK } from "@/runtime/server/client"
 import { useData, useServer } from "@/runtime/server/current"

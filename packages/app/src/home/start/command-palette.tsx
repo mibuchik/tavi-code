@@ -1,4 +1,4 @@
-import { useDialog } from "@xall-ai/ui/context/dialog"
+import { useDialog } from "@aperfold/ui/context/dialog"
 import { createMemo } from "solid-js"
 import { commandPaletteOptions, useCommand } from "@/shell/commands/command"
 import { useGlobal } from "@/runtime/server/runtime"

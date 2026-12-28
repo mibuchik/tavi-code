@@ -14,8 +14,8 @@ test("bundles the Promise and Effect clients with the in-memory host", async () 
   const result = await Bun.build({
     entrypoints: Object.values(entrypoints),
     files: {
-      [entrypoints.promise]: 'export * from "@xall-ai/sdk"',
-      [entrypoints.effect]: 'export * from "@xall-ai/sdk/effect"',
+      [entrypoints.promise]: 'export * from "@aperfold/sdk"',
+      [entrypoints.effect]: 'export * from "@aperfold/sdk/effect"',
     },
     target: "bun",
     format: "esm",

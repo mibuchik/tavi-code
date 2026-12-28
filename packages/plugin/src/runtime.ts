@@ -12,7 +12,12 @@ export function provides(specifier: string) {
 export function ensurePluginRuntime() {
   if (typeof Bun === "undefined") return {}
   if (installed) return installed
-  const modules = loadRuntimeModules()
+  // Previously installed plugins must resolve the same host SDK instance, including in native builds.
+  const modules: Record<string, RuntimeModuleLoader> = { ...loadRuntimeModules() }
+  for (const [name, load] of Object.entries(modules)) {
+    if (name === "@aperfold/plugin" || name.startsWith("@aperfold/plugin/"))
+      modules[name.replace("@aperfold/", "@xall-ai/")] = load
+  }
   installed = modules
   Bun.plugin({
     name: "opencode-plugin-runtime",
@@ -29,7 +34,7 @@ export function ensurePluginRuntime() {
         const match = args.path.match(foreignPkgPattern)
         const target = match ? `${match[2] ?? match[3]}/${match[4]}`.replaceAll("\\", "/") : args.path
         throw new Error(
-          `Cannot load "${target}" from plugin node_modules: "${target}" is not provided by XaLL Code; plugins must use the host's "effect" and "@xall-ai/plugin" modules.`,
+          `Cannot load "${target}" from plugin node_modules: "${target}" is not provided by Tavi Code; plugins must use the host's "effect" and "@aperfold/plugin" modules.`,
         )
       })
     },

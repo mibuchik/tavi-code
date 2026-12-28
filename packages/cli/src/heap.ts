@@ -1,5 +1,5 @@
-import { Global } from "@xall-ai/util/global"
-import { HeapSnapshot } from "@xall-ai/util/heap-snapshot"
+import { Global } from "@aperfold/util/global"
+import { HeapSnapshot } from "@aperfold/util/heap-snapshot"
 import { Effect, Queue } from "effect"
 
 export const listen = Effect.gen(function* () {

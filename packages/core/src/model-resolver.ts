@@ -1,6 +1,6 @@
 export * as ModelResolver from "./model-resolver.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import {
   DecisionModel,
   DecisionModelCompatibility,
@@ -10,15 +10,15 @@ import {
   LanguageModel,
   ProviderConfigurationError,
   type ProviderPackage,
-} from "@xall-ai/ai/effect"
-import { Auth, mergeTransport } from "@xall-ai/ai/route"
+} from "@aperfold/ai/effect"
+import { Auth, mergeTransport } from "@aperfold/ai/route"
 import { Context, Effect, Layer, Schema, Struct } from "effect"
 import { AISDK } from "./aisdk.js"
 import { Credential } from "./credential.js"
 import { Integration } from "./integration.js"
 import { Capabilities, Compatibility, ID, Info, Model, Ref, VariantID } from "./model.js"
 import type { RuntimeInfo } from "./model.js"
-import { Npm } from "@xall-ai/util/npm"
+import { Npm } from "@aperfold/util/npm"
 import { Provider } from "./provider.js"
 
 export class VariantUnavailableError extends Schema.TaggedError<VariantUnavailableError>()(
@@ -156,7 +156,7 @@ export interface Interface {
   readonly resolveDecision: (ref: Ref) => Effect.Effect<DecisionModel | undefined, MediaError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/ModelResolver") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/ModelResolver") {}
 
 // Variant resolution adds request-local overlays without changing the committed model snapshot.
 export const withVariant = (
@@ -410,7 +410,7 @@ const nativeCredentialSettings = (model: RuntimeInfo, specifier: string, credent
   if (credential.type === "key") return { apiKey: credential.key }
   if (credential.type === "oauth") return tokenSettings(specifier, credential.access)
   // The Bedrock plugin projects the saved profile into settings; SigV4 keeps an ambient bearer token from taking over.
-  if (specifier.startsWith("@xall-ai/ai/providers/amazon-bedrock")) return { auth: "sigv4" }
+  if (specifier.startsWith("@aperfold/ai/providers/amazon-bedrock")) return { auth: "sigv4" }
   // The Azure plugin's request hooks replace this with an Entra ID token from the Azure CLI; it only gets the
   // request past the package's own credential check.
   if (model.providerID === Provider.ID.azure) return tokenSettings(specifier, "azure-cli")
@@ -418,11 +418,11 @@ const nativeCredentialSettings = (model: RuntimeInfo, specifier: string, credent
 }
 
 const tokenSettings = (specifier: string, token: string) => {
-  if (specifier === "@xall-ai/ai/providers/anthropic" || specifier === "@xall-ai/ai/providers/anthropic-compatible")
+  if (specifier === "@aperfold/ai/providers/anthropic" || specifier === "@aperfold/ai/providers/anthropic-compatible")
     return { authToken: token }
   if (
-    specifier === "@xall-ai/ai/providers/google-vertex" ||
-    specifier.startsWith("@xall-ai/ai/providers/google-vertex/")
+    specifier === "@aperfold/ai/providers/google-vertex" ||
+    specifier.startsWith("@aperfold/ai/providers/google-vertex/")
   )
     return { accessToken: token }
   return { apiKey: token }
@@ -584,27 +584,27 @@ const API_KEY_AUTH_PACKAGES: ReadonlySet<string> = new Set([
   "@ai-sdk/xai",
   "@openrouter/ai-sdk-provider",
   "@ai-sdk/azure",
-  "@xall-ai/ai/providers/openai",
-  "@xall-ai/ai/providers/anthropic",
-  "@xall-ai/ai/providers/anthropic-compatible",
-  "@xall-ai/ai/providers/baseten",
-  "@xall-ai/ai/providers/cerebras",
-  "@xall-ai/ai/providers/cloudflare-ai-gateway",
-  "@xall-ai/ai/providers/cloudflare-workers-ai",
-  "@xall-ai/ai/providers/deepinfra",
-  "@xall-ai/ai/providers/deepseek",
-  "@xall-ai/ai/providers/fireworks",
-  "@xall-ai/ai/providers/openai-compatible",
-  "@xall-ai/ai/providers/openai-compatible/decisions",
-  "@xall-ai/ai/providers/google",
-  "@xall-ai/ai/providers/google/interactions",
-  "@xall-ai/ai/providers/groq",
-  "@xall-ai/ai/providers/mistral",
-  "@xall-ai/ai/providers/togetherai",
-  "@xall-ai/ai/providers/vercel-ai-gateway",
-  "@xall-ai/ai/providers/xai",
-  "@xall-ai/ai/providers/openrouter",
-  "@xall-ai/ai/providers/azure",
+  "@aperfold/ai/providers/openai",
+  "@aperfold/ai/providers/anthropic",
+  "@aperfold/ai/providers/anthropic-compatible",
+  "@aperfold/ai/providers/baseten",
+  "@aperfold/ai/providers/cerebras",
+  "@aperfold/ai/providers/cloudflare-ai-gateway",
+  "@aperfold/ai/providers/cloudflare-workers-ai",
+  "@aperfold/ai/providers/deepinfra",
+  "@aperfold/ai/providers/deepseek",
+  "@aperfold/ai/providers/fireworks",
+  "@aperfold/ai/providers/openai-compatible",
+  "@aperfold/ai/providers/openai-compatible/decisions",
+  "@aperfold/ai/providers/google",
+  "@aperfold/ai/providers/google/interactions",
+  "@aperfold/ai/providers/groq",
+  "@aperfold/ai/providers/mistral",
+  "@aperfold/ai/providers/togetherai",
+  "@aperfold/ai/providers/vercel-ai-gateway",
+  "@aperfold/ai/providers/xai",
+  "@aperfold/ai/providers/openrouter",
+  "@aperfold/ai/providers/azure",
 ])
 
 function usesAPIKeyAuth(packageName: string | undefined) {
@@ -612,8 +612,8 @@ function usesAPIKeyAuth(packageName: string | undefined) {
   if (name === undefined) return false
   return (
     API_KEY_AUTH_PACKAGES.has(name) ||
-    name.startsWith("@xall-ai/ai/providers/openai/") ||
-    name.startsWith("@xall-ai/ai/providers/azure/")
+    name.startsWith("@aperfold/ai/providers/openai/") ||
+    name.startsWith("@aperfold/ai/providers/azure/")
   )
 }
 

@@ -1,5 +1,5 @@
-import type { DesktopMenuAction, DesktopZoomLevel } from "@xall-ai/app/desktop-menu"
-import type { DesktopNativeBundle } from "@xall-ai/app/i18n/desktop-native"
+import type { DesktopMenuAction, DesktopZoomLevel } from "@aperfold/app/desktop-menu"
+import type { DesktopNativeBundle } from "@aperfold/app/i18n/desktop-native"
 import type { StorageSnapshot } from "../shared/ipc-transport"
 import type { WindowBootstrap } from "../shared/window-bootstrap"
 import type {

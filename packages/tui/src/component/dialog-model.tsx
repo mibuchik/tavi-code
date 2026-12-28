@@ -1,4 +1,4 @@
-import type { ModelInfo } from "@xall-ai/client"
+import type { ModelInfo } from "@aperfold/client"
 import { createMemo, createSignal, Show } from "solid-js"
 import { useLocal } from "../context/local"
 import { DialogSelect } from "../ui/dialog-select"
@@ -72,7 +72,7 @@ function DialogConnectedModels(props: {
     if (newDesigns()) return favorite ? <FavoriteMarker /> : undefined
     return isFreeModel(model) ? "Free" : undefined
   }
-  // XaLL Code's own free models get their own group at the end of the list instead of joining "XaLL Code".
+  // Tavi Code's own free models get their own group at the end of the list instead of joining "Tavi Code".
   const freeGroup = (model: ModelInfo) =>
     newDesigns() && !props.providerID && model.providerID === "xall" && isFreeModel(model)
 

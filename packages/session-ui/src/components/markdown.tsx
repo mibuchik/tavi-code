@@ -1,6 +1,6 @@
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { abort } from "@xall-ai/util/abort"
-import { checksum } from "@xall-ai/util/encode"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { abort } from "@aperfold/util/abort"
+import { checksum } from "@aperfold/util/encode"
 import {
   type ComponentProps,
   createComputed,
@@ -16,9 +16,9 @@ import {
   untrack,
 } from "solid-js"
 import { isServer, render } from "solid-js/web"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import { canReusePendingBlock, completedProjection } from "./markdown-projection"
 import type { Block, Projection } from "./markdown-stream"
 import {

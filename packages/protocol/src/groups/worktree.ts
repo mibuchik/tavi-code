@@ -1,7 +1,7 @@
-import { Worktree } from "@xall-ai/schema/worktree"
+import { Worktree } from "@aperfold/schema/worktree"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
-import { Project } from "@xall-ai/schema/project"
+import { Project } from "@aperfold/schema/project"
 import { ProjectNotFoundError } from "../errors.js"
 
 const root = "/api/worktree"

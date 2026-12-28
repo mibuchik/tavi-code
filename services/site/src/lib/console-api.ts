@@ -13,7 +13,7 @@ import { liteQuitKey } from "~/lib/console-stub"
 // `opencode`. opencode.try() and opencode.install.pick() load Text.js console apps from /textjs/
 // (services/site/textjs) on demand, so React and Text.js never enter the site's own bundles.
 //
-// XaLL Code Lite also starts on its own once a visitor shows they want the console: DevTools docks,
+// Tavi Code Lite also starts on its own once a visitor shows they want the console: DevTools docks,
 // they press a DevTools shortcut on the page, or it already started in this tab. Text.js's
 // onConsoleIntent (in the stub) watches for that; its ~2 kB chunk is all a desktop visitor
 // downloads until then, and touch screens skip it. Quitting Lite turns this off for the browser
@@ -68,11 +68,11 @@ export function install() {
   }))
   const command = (id: string) => installs.find((item) => item.id === id)?.command
   const forThisComputer =
-    os === "Windows" ? ["npm", "bun"] : os === "macOS" ? ["brew", "curl"] : ["curl", "npm", "paru"]
+    os === "Windows" ? ["powershell", "bun"] : os === "macOS" ? ["bun"] : ["curl", "bun"]
 
   const manifest = {
     site: location.origin,
-    about: "XaLL Code, the open source coding agent",
+    about: "Tavi Code, the open source coding agent",
     pages: {
       product: url("/product"),
       docs: url(docsTopics[0].href),
@@ -105,13 +105,13 @@ export function install() {
       say(["› ", dim], [found, strong])
       return found
     }
-    say([`Install XaLL Code${os ? ` on ${os}` : ""}:`, dim])
+    say([`Install Tavi Code${os ? ` on ${os}` : ""}:`, dim])
     forThisComputer.forEach((id) => say(["› ", dim], [command(id) ?? "", strong], [`   # ${id}`, dim]))
-    say(["Others: opencode.install('npm' | 'bun' | 'brew' | 'paru' | 'curl'). Pick one: opencode.install.pick()", dim])
+    say(["Others: opencode.install('powershell' | 'bun' | 'curl'). Pick one: opencode.install.pick()", dim])
     return command(forThisComputer[0])
   }
 
-  // One XaLL Code Lite at a time. Quitting it brings the greeting back, and stops it from starting on
+  // One Tavi Code Lite at a time. Quitting it brings the greeting back, and stops it from starting on
   // its own in this browser (people who debug the site open DevTools all day) until opencode.try().
   let lite: Promise<{ stop: () => void }> | undefined
   const startLite = (reason?: string) => {
@@ -135,7 +135,7 @@ export function install() {
           )
           greet(colors, say)
           say([
-            "XaLL Code Lite won't start on its own in this browser again. Type opencode.try() to bring it back.",
+            "Tavi Code Lite won't start on its own in this browser again. Type opencode.try() to bring it back.",
             dim,
           ])
         },
@@ -146,14 +146,14 @@ export function install() {
   }
 
   const pick = async () => {
-    // Two apps can't share the console: the picker takes it from XaLL Code Lite.
+    // Two apps can't share the console: the picker takes it from Tavi Code Lite.
     await lite?.then((app) => app.stop()).catch(() => undefined)
     lite = undefined
     say(["Click an empty part of the page, then use ↑ ↓ and Enter: keys reach the console app through the page.", dim])
     const options = [
       ...installs.map((item) => ({ value: item.command, label: item.id, description: item.command })),
       ...builds.map((build) => ({ value: build.url, label: `desktop ${build.id}`, description: build.label })),
-      { value: desktopInstall.command, label: "desktop cask", description: desktopInstall.command },
+      { value: desktopInstall.command, label: "desktop source", description: desktopInstall.command },
     ]
     const picker = await textjs<{ pick: (input: unknown) => Promise<string | undefined> }>("picker").catch(
       () => undefined,
@@ -175,20 +175,20 @@ export function install() {
   const api = {
     help() {
       console.table({
-        "xall.install()": "the install command for this computer",
-        "xall.install('brew')": "or one of: curl, npm, bun, brew, paru",
-        "xall.install.pick()": "choose one with the arrow keys and copy it",
-        "xall.download()": "desktop builds; download('mac-arm') starts one",
-        "xall.mobile()": androidSoon
+        "opencode.install()": "the install command for this computer",
+        "opencode.install('bun')": "or one of: curl, powershell, bun",
+        "opencode.install.pick()": "choose one with the arrow keys and copy it",
+        "opencode.download()": "desktop builds; download('mac-arm') starts one",
+        "opencode.mobile()": androidSoon
           ? "the iPhone beta on TestFlight, Android coming soon"
           : "the iPhone beta and the Android app",
-        "xall.sdk()": "the TypeScript SDK",
-        "xall.models()": "the free models, live from models.dev",
-        "xall.docs('agents')": "open a docs page; docs() lists them",
-        "xall.agents()": "this site, for agents",
-        "xall.contribute()": "help build XaLL Code",
-        "xall.manifest": "all of the above, as one object",
-        "xall.try()": "XaLL Code Lite in this console: a sandbox, nothing to install",
+        "opencode.sdk()": "the TypeScript SDK",
+        "opencode.models()": "the free models, live from models.dev",
+        "opencode.docs('agents')": "open a docs page; docs() lists them",
+        "opencode.agents()": "this site, for agents",
+        "opencode.contribute()": "help build Tavi Code",
+        "opencode.manifest": "all of the above, as one object",
+        "opencode.try()": "Tavi Code Lite in this console: a sandbox, nothing to install",
       })
     },
     install: Object.assign(
@@ -206,22 +206,22 @@ export function install() {
         return build.url
       }
       console.table(Object.fromEntries(builds.map((build) => [build.id, { build: build.label, url: build.url }])))
-      say(["Homebrew: ", dim], [desktopInstall.command, strong])
+      say(["Desktop source: ", dim], [desktopInstall.command, strong])
       return builds.map((build) => build.url)
     },
     mobile() {
       const devices = (soon: boolean) =>
         mobileStores.filter((store) => store.soon === soon).map((store) => store.device)
-      say([`XaLL Code Mobile for ${devices(false).join(" and ")}: ${url("/mobile")}`])
+      say([`Tavi Code Mobile for ${devices(false).join(" and ")}: ${url("/mobile")}`])
       for (const store of mobileStores.filter((item) => item.beta))
         say([`The ${store.device} app is a public beta on TestFlight: ${store.href}`, dim])
       if (devices(true).length > 0) say([`Coming soon to ${devices(true).join(" and ")}.`, dim])
-      say(["Pair it with your computer: run xall pair in a terminal.", dim])
+      say(["Pair it with your computer: run tavi pair in a terminal.", dim])
       return url("/mobile")
     },
     sdk() {
       say(["› ", dim], [manifest.sdk.install, strong])
-      say(['import { Xall } from "@xall-ai/sdk"'])
+      say(['import { Tavi } from "@aperfold/sdk"'])
       say([`Docs: ${manifest.sdk.docs}`, dim])
       return manifest.sdk.install
     },
@@ -260,12 +260,12 @@ export function install() {
         "One page as Markdown": `${url("/desktop.md")} (or send Accept: text/markdown)`,
         Sitemap: manifest.agents.sitemap,
         Releases: `${manifest.agents.releases.rss}  ${manifest.agents.releases.json}`,
-        "XaLL Code server API": manifest.agents.openapi,
+        "Tavi Code server API": manifest.agents.openapi,
       })
       return manifest.agents.llms
     },
     contribute() {
-      say(["XaLL Code is open source (MIT). Come build it with us:"])
+      say(["Tavi Code is open source (MIT). Come build it with us:"])
       say([`  Good first issues  ${config.github.repoUrl}/contribute`, dim])
       say([`  Contributing       ${config.github.repoUrl}/blob/dev/CONTRIBUTING.md`, dim])
       say([`  Discord            ${config.social.discord}`, dim])
@@ -274,10 +274,10 @@ export function install() {
     manifest,
     async try() {
       localStorage.removeItem(liteQuitKey)
-      if (lite) return say(["XaLL Code Lite is already running. Click an empty part of the page, then type.", dim])
+      if (lite) return say(["Tavi Code Lite is already running. Click an empty part of the page, then type.", dim])
       say(["Click an empty part of the page, then type: keys reach the console app through the page.", dim])
       if (["ios", "android"].includes(detectPlatform() ?? ""))
-        return say(["XaLL Code Lite needs a desktop browser with DevTools. Try https://textjs.org/opencode", dim])
+        return say(["Tavi Code Lite needs a desktop browser with DevTools. Try https://textjs.org/opencode", dim])
       if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent))
         say(["In Safari, turn on Settings › Advanced › Show features for web developers.", dim])
       const started = await startLite().then(
@@ -286,7 +286,7 @@ export function install() {
       )
       if (!started)
         return say([
-          "XaLL Code Lite couldn't load here. Try it at https://textjs.org/opencode, or install XaLL Code: opencode.install()",
+          "Tavi Code Lite couldn't load here. Try it at https://textjs.org/opencode, or install Tavi Code: opencode.install()",
           dim,
         ])
     },
@@ -336,13 +336,13 @@ function greet(colors: typeof brand.light, say: (...parts: [string, string?][]) 
     text += "\n"
   })
   console.log(text, ...styles)
-  say(["XaLL Code, the open source coding agent.", `font-weight:bold;color:${colors.code}`])
+  say(["Tavi Code, the open source coding agent.", `font-weight:bold;color:${colors.code}`])
   say(
     ["Type ", `color:${colors.dim}`],
-    ["xall.help()", `color:${colors.link}`],
+    ["opencode.help()", `color:${colors.link}`],
     [" to install, download or read the docs from here.", `color:${colors.dim}`],
   )
-  say(["Or try XaLL Code right in this console: ", `color:${colors.dim}`], ["xall.try()", `color:${colors.link}`])
+  say(["Or try Tavi Code right in this console: ", `color:${colors.dim}`], ["opencode.try()", `color:${colors.link}`])
   const links = [
     ["Contribute", config.github.repoUrl],
     ["Good first issues", `${config.github.repoUrl}/labels/good%20first%20issue`],

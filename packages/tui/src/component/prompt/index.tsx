@@ -15,6 +15,8 @@ import { useLocal } from "../../context/local"
 import { useTheme, useThemes } from "../../context/theme"
 import { tint } from "../../theme/color"
 import { createAnimatable, tween } from "../../ui/animation"
+import { glow, illuminate, timing, useMotion } from "../../ui/motion"
+import { SweepText } from "../sweep-text"
 import { EmptyBorder, SplitBorder } from "../../ui/border"
 import { useTuiPaths, useTuiTerminalEnvironment } from "../../context/runtime"
 import { useClipboard } from "../../context/clipboard"
@@ -32,8 +34,8 @@ import { parseSlashHead } from "../../prompt/parse"
 import { createStore, produce, unwrap } from "solid-js/store"
 import { emptyPrompt, usePromptHistory, type PromptInfo, type PromptPartRef } from "../../prompt/history"
 import { registerComposer, saveDraft, takeDraft } from "./draft-stash"
-import { MegaThink } from "@xall-ai/schema/mega-think"
-import { Skill } from "@xall-ai/schema/skill"
+import { MegaThink } from "@aperfold/schema/mega-think"
+import { Skill } from "@aperfold/schema/skill"
 import { computePromptTraits } from "../../prompt/traits"
 import { expandPastedTextPlaceholders, expandTrackedPastedText } from "../../prompt/part"
 import { usePromptStash } from "../../prompt/stash"
@@ -59,7 +61,7 @@ import { Keymap, type KeymapCommand } from "../../context/keymap"
 import { useInteractivity } from "../../context/interactivity"
 import { abbreviateHome } from "../../runtime"
 import { Slot } from "../../plugin/render"
-import type { SessionInbox } from "@xall-ai/schema/session-inbox"
+import type { SessionInbox } from "@aperfold/schema/session-inbox"
 import {
   deduplicatePromptImages,
   preserveMentionlessPromptAttachments,
@@ -1574,7 +1576,7 @@ export function Prompt(props: PromptProps) {
       variant: undefined,
     },
   )
-  // What the workspace's limits leave for the selected model, once it is running low. Only XaLL Code Console limits
+  // What the workspace's limits leave for the selected model, once it is running low. Only Tavi Code Console limits
   // models, so only a model it serves loads them.
   const limits = useUsageLimits()
   createEffect(() => {
@@ -1610,7 +1612,19 @@ export function Prompt(props: PromptProps) {
   createEffect(() => {
     if (agentLabel()) revealedPromptMetadata.add(local)
   })
-  const borderHighlight = createMemo(() => tint(theme.border.base, highlight(), agentMetaAlpha()))
+  const edge = useMotion()
+  createEffect(
+    on(
+      [() => store.prompt.text, () => store.mode, status],
+      () => {
+        if (!muted() && props.visible !== false) edge.play(timing.focus, "join")
+      },
+      { defer: true },
+    ),
+  )
+  const borderHighlight = createMemo(() =>
+    illuminate(tint(theme.border.base, highlight(), agentMetaAlpha()), theme.text.base, glow(edge.progress()) * 0.5),
+  )
   const footerInput = () => ({
     sessionID: props.sessionID,
     mode: store.mode,
@@ -1621,14 +1635,20 @@ export function Prompt(props: PromptProps) {
     const value = (() => {
       if (store.mode === "shell") {
         if (!shell().length) return undefined
+        if (dimensions().width < 20) return "Run…"
+        if (dimensions().width < 38) return "Run a command…"
         return `Run a command… "${shell()[store.placeholder % shell().length]}"`
       }
       if (!list().length) return undefined
+      if (dimensions().width < 15) return "Ask…"
+      if (dimensions().width < 26) return "What next?"
+      if (!props.sessionID) return dimensions().width < 54 ? "What should we build?" : list()[0]
+      if (dimensions().width < 44) return "Ask anything…"
       return `Ask anything… "${list()[store.placeholder % list().length]}"`
     })()
     if (!value) return undefined
-    const width = dimensions().width < 44 ? dimensions().width - 5 : Math.min(75, dimensions().width - 4) - 5
-    return Locale.takeWidth(value, Math.max(1, width)).trimEnd()
+    const width = dimensions().width < 44 ? dimensions().width - 5 : Math.min(props.sessionID ? 75 : 86, dimensions().width - 4) - 5
+    return Locale.truncateWidth(value, Math.max(1, width)).trimEnd()
   })
   const footerLocation = createMemo(() => {
     if (!props.sessionID) {
@@ -1656,6 +1676,16 @@ export function Prompt(props: PromptProps) {
     directory: () => footerLocation()?.directory,
     onMove: () => void move.open(),
   })
+  const locationLight = useMotion()
+  createEffect(
+    on(
+      [locationLabel, locationActions.hovered],
+      ([label, hover], previous) => {
+        if (label && (hover || previous?.[0] !== label) && props.visible !== false) locationLight.play(timing.signal)
+      },
+      { defer: true },
+    ),
+  )
 
   const spinnerDef = createMemo(() => {
     const color = promptDisplay().agentColor ?? theme.border.base
@@ -1679,6 +1709,7 @@ export function Prompt(props: PromptProps) {
   const maxHeight = createMemo(() => Math.max(6, Math.floor(dimensions().height / 3)))
 
   const promptBg = createMemo(() => theme.decrease(theme.background.raised.base))
+  const compact = () => dimensions().height < 12
 
   return (
     <>
@@ -1695,7 +1726,7 @@ export function Prompt(props: PromptProps) {
           <box
             paddingLeft={dimensions().width < 44 ? 1 : 2}
             paddingRight={dimensions().width < 44 ? 1 : 2}
-            paddingTop={1}
+            paddingTop={compact() ? 0 : 1}
             flexShrink={0}
             backgroundColor={promptBg()}
             flexGrow={1}
@@ -1867,7 +1898,7 @@ export function Prompt(props: PromptProps) {
               cursorColor={disabled() ? theme.background.raised.base : theme.text.base}
               syntaxStyle={syntax()}
             />
-            <box flexDirection="row" flexShrink={0} paddingTop={1} gap={1} justifyContent="space-between">
+            <box flexDirection="row" flexShrink={0} paddingTop={compact() ? 0 : 1} gap={1} justifyContent="space-between">
               <PromptMetadataRow
                 mode={store.mode}
                 agent={agentLabel()}
@@ -1961,8 +1992,10 @@ export function Prompt(props: PromptProps) {
                   <Match when={true}>
                     <Show when={locationLabelDisplay()} fallback={<text />}>
                       {(location) => (
-                        <text
+                        <SweepText
                           id="prompt.footer.location"
+                          sweep={locationLight.progress()}
+                          light={theme.text.action.primary.selected}
                           fg={locationActions.hovered() ? theme.text.base : theme.text.muted}
                           wrapMode="none"
                           truncate
@@ -1973,7 +2006,7 @@ export function Prompt(props: PromptProps) {
                           onMouseUp={locationActions.onMouseUp}
                         >
                           {location()}
-                        </text>
+                        </SweepText>
                       )}
                     </Show>
                   </Match>

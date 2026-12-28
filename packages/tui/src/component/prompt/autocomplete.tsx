@@ -27,6 +27,7 @@ import { useData } from "../../context/data"
 import { getScrollAcceleration } from "../../util/scroll"
 import { useTuiPaths } from "../../context/runtime"
 import { useConfig, useNewDesigns } from "../../config"
+import { useSelectionPulse } from "../../ui/motion"
 import { useLocation } from "../../context/location"
 import { useTheme } from "../../context/theme"
 import { SplitBorder } from "../../ui/border"
@@ -36,8 +37,8 @@ import type { PromptInfo, PromptPartRef } from "../../prompt/history"
 import { useFrecency } from "../../prompt/frecency"
 import { Keymap, type KeymapCommand } from "../../context/keymap"
 import { mentionTriggerIndex, slashTriggerIndex } from "../../prompt/display"
-import type { FileSystemEntry } from "@xall-ai/client"
-import { Skill } from "@xall-ai/schema/skill"
+import type { FileSystemEntry } from "@aperfold/client"
+import { Skill } from "@aperfold/schema/skill"
 import { stringWidth } from "../../util/string-width"
 import { parseFileLineRange, stripFileLineRange } from "../../prompt/parse"
 import { moveSelection, reconcileSelectionWindow, revealSelectionOffset } from "../../ui/select-controller"
@@ -110,6 +111,7 @@ export function Autocomplete(props: {
   const [positionTick, setPositionTick] = createSignal(0)
   const [dismissedValue, setDismissedValue] = createSignal<string>()
   const [confirming, setConfirming] = createSignal<string>()
+  const focused = useSelectionPulse(theme, () => (store.visible ? store.selected : undefined))
 
   createEffect(() => {
     if (!store.visible) return
@@ -955,7 +957,7 @@ export function Autocomplete(props: {
                     confirmingAction()
                       ? theme.background.action.destructive.focused
                       : index === store.selected
-                        ? theme.background.action.primary.focused
+                        ? focused()
                         : rowBackground()
                   }
                   flexDirection="row"

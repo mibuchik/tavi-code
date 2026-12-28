@@ -1,5 +1,5 @@
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { showToast } from "@xall-ai/ui/toast"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { showToast } from "@aperfold/ui/toast"
 import { createContext, createEffect, createSignal, For, onCleanup, Show, untrack, useContext } from "solid-js"
 import type { ParentProps } from "solid-js"
 import { HomeProjectsView, type HomeProjectsViewProps } from "@/home/projects/view"

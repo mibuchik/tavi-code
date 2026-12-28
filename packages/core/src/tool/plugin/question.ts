@@ -1,11 +1,11 @@
 export * as QuestionTool from "./question.js"
 
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import { ToolFailure } from "@xall-ai/ai/effect"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import { ToolFailure } from "@aperfold/ai/effect"
 import { Effect, Schema } from "effect"
 import { Form } from "../../form.js"
 import { Permission } from "../../permission.js"
-import { Question } from "@xall-ai/schema/question"
+import { Question } from "@aperfold/schema/question"
 
 export const name = "question"
 

@@ -1,7 +1,7 @@
 import { Effect, Layer } from "effect"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { Credential } from "@xall-ai/core/credential"
-import { WellKnown } from "@xall-ai/core/wellknown"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { Credential } from "@aperfold/core/credential"
+import { WellKnown } from "@aperfold/core/wellknown"
 
 export const emptyCredentialNode = makeGlobalNode({
   service: Credential.Service,

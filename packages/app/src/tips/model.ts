@@ -1,4 +1,4 @@
-import { showToast, toaster } from "@xall-ai/ui/toast"
+import { showToast, toaster } from "@aperfold/ui/toast"
 import { Schema } from "effect"
 import { createEffect, createMemo, createSignal, onCleanup } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"

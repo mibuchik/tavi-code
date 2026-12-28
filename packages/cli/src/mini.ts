@@ -1,7 +1,7 @@
-import { Service, type Endpoint } from "@xall-ai/client/effect/service"
-import { ClientError, Xall, type XallClient } from "@xall-ai/client/promise"
-import type { MiniFrontendInput } from "@xall-ai/tui/mini"
-import { noTimeoutFetch } from "@xall-ai/util/no-timeout-fetch"
+import { Service, type Endpoint } from "@aperfold/client/effect/service"
+import { ClientError, Xall, type XallClient } from "@aperfold/client/promise"
+import type { MiniFrontendInput } from "@aperfold/tui/mini"
+import { noTimeoutFetch } from "@aperfold/util/no-timeout-fetch"
 import { setTimeout } from "node:timers/promises"
 import { readStdin } from "./util/io"
 import { createMiniHost, INTERACTIVE_INPUT_ERROR, usingInteractiveStdin } from "./mini-host"
@@ -36,7 +36,7 @@ export async function runMini(input: MiniCommandInput) {
     validate(input)
     await usingInteractiveStdin(async (terminal) => {
       const initialInput = mergeInput(process.stdin.isTTY ? undefined : await readStdin(), input.prompt)
-      const frontendTask = import("@xall-ai/tui/mini")
+      const frontendTask = import("@aperfold/tui/mini")
       const directory = localDirectory()
       const connection = createMiniConnection(input.server)
       const sdk = connection.sdk
@@ -183,7 +183,7 @@ export async function resolveMiniTarget<A>(input: {
 }
 
 export function validateMiniTerminal() {
-  if (!process.stdout.isTTY) fail("xall mini requires a TTY stdout")
+  if (!process.stdout.isTTY) fail("tavi mini requires a TTY stdout")
 }
 
 /** @internal Exported for testing. */

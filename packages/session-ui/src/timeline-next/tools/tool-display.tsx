@@ -1,4 +1,4 @@
-import { useI18n } from "@xall-ai/ui/context/i18n"
+import { useI18n } from "@aperfold/ui/context/i18n"
 import { createMemo, Match, Show, Switch, type Component } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { GenericTool } from "../../components/basic-tool"

@@ -1,8 +1,9 @@
-import { Model } from "@xall-ai/schema/model"
+import { Model } from "@aperfold/schema/model"
+import { taviModel } from "@aperfold/util/tavi-model"
 import { Provider } from "./provider.js"
 import type { DeepMutable } from "./schema.js"
 import { Context, Effect, Layer, Stream } from "effect"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Bus } from "./bus.js"
 import { State } from "./state.js"
 import { Location } from "./location.js"
@@ -56,7 +57,7 @@ export type RuntimeInfo = Omit<Info, "settings"> & { readonly settings?: Provide
 
 export type MutableInfo = DeepMutable<Info>
 
-export { Event } from "@xall-ai/schema/model"
+export { Event } from "@aperfold/schema/model"
 
 export interface Editor {
   /** Includes disabled candidates so later transforms can re-enable them. */
@@ -84,7 +85,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly small: (providerID: Provider.ID) => Effect.Effect<Info | undefined>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Model") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Model") {}
 
 type Data = {
   models: Map<Provider.ID, ReadonlyMap<ID, Info>>
@@ -203,9 +204,11 @@ const layer = Layer.effect(
             return [
               providerID,
               new Map(
-                Array.from(models, ([id, model]) => {
+                Array.from(models).flatMap(([id, model]) => {
+                  const entry = taviModel(model)
+                  if (entry === null) return []
                   const reusable = merged.get(model)
-                  if (reusable && reusable.provider === provider) return [id, reusable.model]
+                  if (reusable && reusable.provider === provider) return [[id, reusable.model] as const]
                   const value = {
                     ...model,
                     ...(provider?.canonical === undefined ? {} : { canonical: provider.canonical }),
@@ -220,9 +223,10 @@ const layer = Layer.effect(
                     ),
                     headers: Provider.mergeHeaders(provider?.headers, model.headers),
                     body: Provider.mergeOverlay(provider?.body, model.body),
+                    name: entry?.name ?? model.name,
                   } satisfies Info
                   merged.set(model, { provider, model: value })
-                  return [id, value]
+                  return [[id, value] as const]
                 }),
               ),
             ]
@@ -324,7 +328,7 @@ const layer = Layer.effect(
 
 export const node = makeLocationNode({ service: Service, layer, deps: [Provider.node, Bus.node, Location.node] })
 
-// Signed out, only free XaLL Code models are enabled. Clients default to the first available model, so keep
+// Signed out, only free Tavi Code models are enabled. Clients default to the first available model, so keep
 // these free models ahead of each new free launch instead of letting release order pick the default.
 const PREFERRED_FREE = [
   "big-pickle",

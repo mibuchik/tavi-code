@@ -1,4 +1,4 @@
-import { Browser } from "@xall-ai/plugin-browser/rpc"
+import { Browser } from "@aperfold/plugin-browser/rpc"
 import type { Protocol } from "devtools-protocol"
 import type { Cdp } from "./cdp"
 import {

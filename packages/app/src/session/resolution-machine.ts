@@ -1,4 +1,4 @@
-import { isFallbackTitle } from "@xall-ai/util/session-title-fallback"
+import { isFallbackTitle } from "@aperfold/util/session-title-fallback"
 import { isSessionNotFoundError } from "@/runtime/server/errors"
 import type { ServerHealth } from "@/runtime/server/health-machine"
 

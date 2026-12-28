@@ -1,4 +1,4 @@
-import { Button } from "@xall-ai/ui/button"
+import { Button } from "@aperfold/ui/button"
 import { useLanguage } from "@/runtime/i18n/language"
 
 export type ConnectMethod = "link" | "password"

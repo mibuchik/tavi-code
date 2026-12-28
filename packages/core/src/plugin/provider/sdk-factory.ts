@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { Npm } from "@xall-ai/util/npm"
-import { importModule, resolveModule } from "@xall-ai/util/runtime-import"
+import { Npm } from "@aperfold/util/npm"
+import { importModule, resolveModule } from "@aperfold/util/runtime-import"
 
 export const loadSDKFactory = Effect.fnUntraced(function* (npm: Npm.Interface, packageName: string) {
   const installedPath = packageName.startsWith("file://")

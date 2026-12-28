@@ -1,4 +1,4 @@
-name: Publish npm launcher (OIDC Trusted Publishing)
+name: Publish Tavi Code launcher (OIDC Trusted Publishing)
 
 on:
   workflow_dispatch:
@@ -26,8 +26,9 @@ jobs:
           registry-url: "https://registry.npmjs.org"
       - name: Prepare npm-launcher package
         run: |
+          node -e "if (require('./package.json').version !== require('./npm-launcher/package.json').version) throw new Error('Launcher version must match Tavi Code')"
           cp LICENSE npm-launcher/LICENSE
           cp NOTICE.md npm-launcher/NOTICE.md
-      - name: Publish xall-code to npm with provenance
+      - name: Publish Tavi Code to the existing npm package with provenance
         working-directory: npm-launcher
         run: npm publish --access public --provenance

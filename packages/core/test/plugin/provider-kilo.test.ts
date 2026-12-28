@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { ProviderPlugins } from "@xall-ai/core/plugin/provider"
-import { KiloPlugin } from "@xall-ai/core/plugin/provider/kilo"
-import { Provider } from "@xall-ai/core/provider"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { ProviderPlugins } from "@aperfold/core/plugin/provider"
+import { KiloPlugin } from "@aperfold/core/plugin/provider/kilo"
+import { Provider } from "@aperfold/core/provider"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -26,7 +26,7 @@ describe("KiloPlugin", () => {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.make("kilo"), (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.settings = { baseURL: "https://api.kilo.ai/api/gateway" }
           provider.headers = { Existing: "value" }
         })
@@ -35,8 +35,8 @@ describe("KiloPlugin", () => {
       yield* addPlugin()
       expect((yield* catalog.get(Provider.ID.make("kilo")))?.headers).toEqual({
         Existing: "value",
-        "HTTP-Referer": "https://xall.local/",
-        "X-Title": "opencode",
+        "HTTP-Referer": "https://aperfold.vercel.app/",
+        "X-Title": "Tavi Code",
       })
       expect((yield* catalog.get(Provider.ID.openrouter))?.headers).toBeUndefined()
     }),
@@ -47,15 +47,15 @@ describe("KiloPlugin", () => {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.make("kilo"), (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.settings = { baseURL: "https://api.kilo.ai/api/gateway" }
         })
       })
       yield* addPlugin()
 
       expect((yield* catalog.get(Provider.ID.make("kilo")))?.headers).toEqual({
-        "HTTP-Referer": "https://xall.local/",
-        "X-Title": "opencode",
+        "HTTP-Referer": "https://aperfold.vercel.app/",
+        "X-Title": "Tavi Code",
       })
       expect((yield* catalog.get(Provider.ID.make("kilo")))?.headers).not.toHaveProperty("http-referer")
       expect((yield* catalog.get(Provider.ID.make("kilo")))?.headers).not.toHaveProperty("x-title")
@@ -71,7 +71,7 @@ describe("KiloPlugin", () => {
           provider.package = Provider.aisdk("kilo")
         })
         catalog.update(Provider.ID.make("custom-kilo"), (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.settings = { baseURL: "https://api.kilo.ai/api/gateway" }
         })
       })
@@ -79,8 +79,8 @@ describe("KiloPlugin", () => {
 
       expect((yield* catalog.get(Provider.ID.make("kilo")))?.headers).toBeUndefined()
       expect((yield* catalog.get(Provider.ID.make("custom-kilo")))?.headers).toEqual({
-        "HTTP-Referer": "https://xall.local/",
-        "X-Title": "opencode",
+        "HTTP-Referer": "https://aperfold.vercel.app/",
+        "X-Title": "Tavi Code",
       })
     }),
   )

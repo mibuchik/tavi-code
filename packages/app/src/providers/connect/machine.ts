@@ -4,7 +4,7 @@ import type {
   IntegrationInfo,
   IntegrationMethod,
   IntegrationOauthConnectOutput,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import {
   createProviderFormState,
   selectProviderFormView,

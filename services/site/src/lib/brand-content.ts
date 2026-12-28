@@ -52,7 +52,7 @@ export function brandContent(t: Translate) {
     },
     naming: {
       title: "Naming",
-      body: "Write XaLL Code as one word, with a capital O and a capital C. Do not write Opencode, Open Code, XaLL Code AI or Open-Code.",
+      body: "Write Tavi Code as one word, with a capital O and a capital C. Do not write Opencode, Open Code, Tavi Code AI or Open-Code.",
       // Names between backticks show as code.
       code: "Use the lowercase `opencode` only in code and package names, such as `opencode-figma` or `@acme/opencode-plugin`.",
     },
@@ -82,7 +82,7 @@ export function brandContent(t: Translate) {
       },
       {
         title: "Wordmark",
-        body: "The full name in the XaLL Code letterforms. Use it wherever there is room to spell out the name.",
+        body: "The full name in the Tavi Code letterforms. Use it wherever there is room to spell out the name.",
         kind: "wordmark",
         assets: [
           {
@@ -300,7 +300,7 @@ export function brandContent(t: Translate) {
     },
     integrations: {
       title: "Integrations",
-      body: "Plugins, providers and tools that work with XaLL Code, and projects built with it, can say so. Use a badge or a partner lockup, and name your project so it is clear that it is yours.",
+      body: "Plugins, providers and tools that work with Tavi Code, and projects built with it, can say so. Use a badge or a partner lockup, and name your project so it is clear that it is yours.",
       badges: {
         body: "Put a badge in your README, docs or website and link it to xall.local. Pick the light or dark file for your background (the HTML switches by itself), and do not change the colors or the text.",
         sizes: "Every style comes in 20, 32 and 44px (Shields only in 20px), as SVG and as PNG at 2×.",
@@ -309,14 +309,14 @@ export function brandContent(t: Translate) {
           {
             label: "works-with",
             title: "Works with",
-            alt: "Works with XaLL Code",
-            body: "For plugins, providers and tools that run with XaLL Code.",
+            alt: "Works with Tavi Code",
+            body: "For plugins, providers and tools that run with Tavi Code.",
           },
           {
             label: "built-with",
             title: "Built with",
-            alt: "Built with XaLL Code",
-            body: "For projects made with XaLL Code.",
+            alt: "Built with Tavi Code",
+            body: "For projects made with Tavi Code.",
           },
         ],
         // The styles David picked from the badge options (A, C, F, G); G is shields.io "flat", 20px only.
@@ -329,19 +329,19 @@ export function brandContent(t: Translate) {
       },
       lockup: {
         title: "Partner lockup",
-        body: "Put the XaLL Code logo and the partner logo side by side, with a × between them. Leave 3 strokes of space on each side of the ×, size the partner logo to look as tall as the XaLL Code logo, and keep clear space around the whole lockup.",
+        body: "Put the Tavi Code logo and the partner logo side by side, with a × between them. Leave 3 strokes of space on each side of the ×, size the partner logo to look as tall as the Tavi Code logo, and keep clear space around the whole lockup.",
         partners: [{ name: "GitHub", tones: ["light", "dark"] }],
       },
       naming: {
         title: "Naming your project",
         body: "Lead with your own name, so it is clear that the project is yours.",
         // Names between backticks show as code.
-        rule: "Write `Linear for XaLL Code` or name the package `opencode-linear`. Do not write `XaLL Code Linear` or `Linear by XaLL Code`.",
+        rule: "Write `Linear for Tavi Code` or name the package `opencode-linear`. Do not write `Tavi Code Linear` or `Linear by Tavi Code`.",
       },
     },
     trademarks: {
       title: "Trademarks",
-      body: "XaLL Code and the XaLL Code logo are trademarks of Anomaly. Do not use them to suggest that Anomaly endorses or sponsors you, in your product or company name, or on merchandise without permission.",
+      body: "Tavi Code and the Tavi Code logo are trademarks of Anomaly. Do not use them to suggest that Anomaly endorses or sponsors you, in your product or company name, or on merchandise without permission.",
       contact: { before: "For questions, email ", email: pressEmail, after: "." },
     },
   }
@@ -539,9 +539,9 @@ export function brandMarkdown(context: MarkdownContext) {
 // For agents only: the "Rules for agent" copy and /brand.md end with it, and the page doesn't show it.
 // The values are the shared interface scale in site.css (--grey-1 to --grey-11), kept in step by
 // script/check-greys.ts, and the type tokens there (--fs-*). Change them together.
-const brandAgentStyle = `## Making it look like XaLL Code
+const brandAgentStyle = `## Making it look like Tavi Code
 
-For agents that make a page, a slide, a document or an interface that should look like XaLL Code. Partners who only use the logo can skip it.
+For agents that make a page, a slide, a document or an interface that should look like Tavi Code. Partners who only use the logo can skip it.
 
 ### Color
 
@@ -586,6 +586,6 @@ Use one grey scale. Each step has one job, the same in light and dark. Use no ot
 
 ### Writing
 
-- Write XaLL Code as one word with a capital O and C. Call it an "open source coding agent".
+- Write Tavi Code as one word with a capital O and C. Call it an "open source coding agent".
 - Write statements, not rhetorical questions, and use no colons in headings, buttons or captions.
 - Write short, plain sentences.`

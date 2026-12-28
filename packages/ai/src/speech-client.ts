@@ -4,7 +4,7 @@ import type { SpeechEvent, SpeechRequest, SpeechResponse } from "./speech.js"
 
 export type Interface = MediaClient.Interface<SpeechRequest, SpeechEvent, SpeechResponse>
 
-export class SpeechClientService extends Context.Service<SpeechClientService, Interface>()("@xall-ai/SpeechClient") {}
+export class SpeechClientService extends Context.Service<SpeechClientService, Interface>()("@aperfold/SpeechClient") {}
 export const Service = SpeechClientService
 export type Service = SpeechClientService
 

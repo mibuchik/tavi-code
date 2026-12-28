@@ -1,9 +1,9 @@
-import { Agent } from "@xall-ai/core/agent"
+import { Agent } from "@aperfold/core/agent"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
 import { response } from "../location"
-import { AgentNotFoundError } from "@xall-ai/protocol/errors"
+import { AgentNotFoundError } from "@aperfold/protocol/errors"
 
 export const AgentHandler = HttpApiBuilder.group(Api, "server.agent", (handlers) =>
   handlers

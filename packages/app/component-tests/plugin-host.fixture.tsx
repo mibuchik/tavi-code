@@ -1,7 +1,7 @@
-import type { PluginInfo, SessionMessageInfo } from "@xall-ai/client/promise"
-import { DialogProvider, useDialog } from "@xall-ai/ui/context/dialog"
-import { Menu } from "@xall-ai/ui/menu"
-import { Toast } from "@xall-ai/ui/toast"
+import type { PluginInfo, SessionMessageInfo } from "@aperfold/client/promise"
+import { DialogProvider, useDialog } from "@aperfold/ui/context/dialog"
+import { Menu } from "@aperfold/ui/menu"
+import { Toast } from "@aperfold/ui/toast"
 import {
   Panel,
   type Appearance,
@@ -18,8 +18,8 @@ import {
   type Storage,
   type StoreOptions,
   type Workspaces,
-} from "@xall-ai/plugin/gui"
-import type { BuiltinLayout, BuiltinLocale } from "@xall-ai/plugin/gui/builtin"
+} from "@aperfold/plugin/gui"
+import type { BuiltinLayout, BuiltinLocale } from "@aperfold/plugin/gui/builtin"
 import {
   createComponent,
   createMemo,
@@ -40,14 +40,14 @@ import { Persist, persisted } from "@/runtime/persistence/storage"
 import { ServerScope } from "@/runtime/server/scope"
 import { PluginHostProvider, usePluginHost, type HostApiFactories, type PluginInput } from "../src/runtime/plugin/host"
 import { createHostApis } from "../src/runtime/plugin/host-apis"
-import type { Bridge, Entry } from "@xall-ai/plugin/gui/host"
+import type { Bridge, Entry } from "@aperfold/plugin/gui/host"
 import { createRegion, RegionContent } from "../src/runtime/plugin/panels"
 import { createSessionScreenLayout } from "../src/session/screen-layout"
 import type { SessionModel } from "../src/session/model"
 import { createClosedTabs } from "../src/runtime/plugin/closed-tabs"
 import { PluginLinks, PluginSlot, PluginThemes } from "../src/runtime/plugin/render"
-import { Markdown } from "@xall-ai/session-ui/markdown"
-import { ThemeProvider, useTheme, type ColorScheme } from "@xall-ai/ui/theme/context"
+import { Markdown } from "@aperfold/session-ui/markdown"
+import { ThemeProvider, useTheme, type ColorScheme } from "@aperfold/ui/theme/context"
 import { persistedHandle } from "../src/runtime/plugin/stores"
 import { LanguageProvider } from "../src/runtime/i18n/language"
 import { ExtensionPlugins } from "../src/runtime/plugin/extension-plugins"
@@ -67,7 +67,7 @@ export {
   Slot,
   Store,
   Theme,
-} from "@xall-ai/plugin/gui"
+} from "@aperfold/plugin/gui"
 
 export { Schema }
 

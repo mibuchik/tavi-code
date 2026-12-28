@@ -1,6 +1,6 @@
-import { selectTheme } from "@xall-ai/theme/tui"
-import type { BackgroundDefinition, TextDefinition, ThemeDefinition, ThemeDocument } from "@xall-ai/theme/tui"
-import { getXallTheme } from "../../../src/theme"
+import { selectTheme } from "@aperfold/theme/tui"
+import type { BackgroundDefinition, TextDefinition, ThemeDefinition, ThemeDocument } from "@aperfold/theme/tui"
+import { getTaviTheme } from "../../../src/theme"
 
 const text = {
   base: "$hue.neutral.900",
@@ -40,17 +40,17 @@ const background = {
 } satisfies BackgroundDefinition
 
 const definition = {
-  ...selectTheme(getXallTheme(), "light"),
+  ...selectTheme(getTaviTheme(), "light"),
   "@dialog": { background: { base: "$background.raised.base" } },
 } satisfies ThemeDefinition
 
 export const document = {
-  base: getXallTheme().base,
+  base: getTaviTheme().base,
   light: { hue: definition.hue },
   dark: definition,
 } satisfies ThemeDocument
-export const lightOnly = { base: getXallTheme().base, light: { hue: definition.hue } } satisfies ThemeDocument
-export const darkOnly = { base: getXallTheme().base, dark: definition } satisfies ThemeDocument
+export const lightOnly = { base: getTaviTheme().base, light: { hue: definition.hue } } satisfies ThemeDocument
+export const darkOnly = { base: getTaviTheme().base, dark: definition } satisfies ThemeDocument
 // @ts-expect-error A theme document must provide at least one mode.
 export const empty = {} satisfies ThemeDocument
 // @ts-expect-error A base mode must be complete; partial tokens are only valid under @dialog.

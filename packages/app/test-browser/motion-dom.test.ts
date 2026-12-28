@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
-import { enter, frameLoop, prefersReducedMotion, slideFrom } from "@xall-ai/ui/motion"
-import { numberTween, slidingHighlight, springStyle, widthMorph } from "@xall-ai/ui/motion/solid"
+import { enter, frameLoop, prefersReducedMotion, slideFrom } from "@aperfold/ui/motion"
+import { numberTween, slidingHighlight, springStyle, widthMorph } from "@aperfold/ui/motion/solid"
 
 let frames: Map<number, FrameRequestCallback>
 

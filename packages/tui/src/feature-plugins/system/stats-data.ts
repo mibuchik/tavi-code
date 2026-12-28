@@ -1,5 +1,5 @@
-import type { SessionStatsInfo } from "@xall-ai/client"
-import { TokenUsage } from "@xall-ai/schema/token-usage"
+import type { SessionStatsInfo } from "@aperfold/client"
+import { TokenUsage } from "@aperfold/schema/token-usage"
 
 export function statsMetrics(stats: SessionStatsInfo) {
   return [

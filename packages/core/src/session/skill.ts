@@ -1,6 +1,6 @@
 export * as SessionSkill from "./skill.js"
 
-import type { Session } from "@xall-ai/schema/session"
+import type { Session } from "@aperfold/schema/session"
 import { Effect } from "effect"
 import { Instance } from "../instance/service.js"
 import { Plugin } from "../plugin/service.js"

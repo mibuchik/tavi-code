@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { ProviderPlugins } from "@xall-ai/core/plugin/provider"
-import { ZenmuxPlugin } from "@xall-ai/core/plugin/provider/zenmux"
-import { Provider } from "@xall-ai/core/provider"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { ProviderPlugins } from "@aperfold/core/plugin/provider"
+import { ZenmuxPlugin } from "@aperfold/core/plugin/provider/zenmux"
+import { Provider } from "@aperfold/core/provider"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -31,13 +31,13 @@ describe("ZenmuxPlugin", () => {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.make("zenmux"), (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.settings = { ...provider.settings, baseURL: "https://zenmux.ai/api/v1" }
         })
       })
       yield* addPlugin()
       const result = required(yield* catalog.get(Provider.ID.make("zenmux")))
-      expect(result.headers).toEqual({ "HTTP-Referer": "https://xall.local/", "X-Title": "opencode" })
+      expect(result.headers).toEqual({ "HTTP-Referer": "https://aperfold.vercel.app/", "X-Title": "Tavi Code" })
       expect(Object.keys(required(result.headers)).sort()).toEqual(["HTTP-Referer", "X-Title"])
     }),
   )
@@ -47,7 +47,7 @@ describe("ZenmuxPlugin", () => {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.make("zenmux"), (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.settings = { ...provider.settings, baseURL: "https://zenmux.ai/api/v1" }
           provider.headers = { ...provider.headers, Existing: "value" }
         })
@@ -56,8 +56,8 @@ describe("ZenmuxPlugin", () => {
 
       expect(required(yield* catalog.get(Provider.ID.make("zenmux"))).headers).toEqual({
         Existing: "value",
-        "HTTP-Referer": "https://xall.local/",
-        "X-Title": "opencode",
+        "HTTP-Referer": "https://aperfold.vercel.app/",
+        "X-Title": "Tavi Code",
       })
     }),
   )
@@ -67,7 +67,7 @@ describe("ZenmuxPlugin", () => {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.make("zenmux"), (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.settings = { ...provider.settings, baseURL: "https://zenmux.ai/api/v1" }
           provider.headers = { "HTTP-Referer": "https://example.com/", "X-Title": "custom-title" }
         })

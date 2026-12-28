@@ -1,4 +1,4 @@
-import { base64Encode } from "@xall-ai/util/encode"
+import { base64Encode } from "@aperfold/util/encode"
 import { ServerConnection } from "@/runtime/server/registry"
 import { decode64 } from "@/runtime/persistence/base64"
 

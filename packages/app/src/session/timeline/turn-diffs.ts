@@ -1,5 +1,5 @@
-import type { FileDiffInfo } from "@xall-ai/client/promise"
-import type { TurnDiffInput } from "@xall-ai/session-ui/context"
+import type { FileDiffInfo } from "@aperfold/client/promise"
+import type { TurnDiffInput } from "@aperfold/session-ui/context"
 import { createSignal, onCleanup, untrack } from "solid-js"
 import {
   createTurnDiffCacheState,

@@ -1,11 +1,11 @@
-import { Button } from "@xall-ai/ui/button"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@xall-ai/ui/dialog"
-import { Divider } from "@xall-ai/ui/divider"
-import { TextInput } from "@xall-ai/ui/text-input"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { uuid } from "@xall-ai/util/uuid"
+import { Button } from "@aperfold/ui/button"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@aperfold/ui/dialog"
+import { Divider } from "@aperfold/ui/divider"
+import { TextInput } from "@aperfold/ui/text-input"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { uuid } from "@aperfold/util/uuid"
 import { createMemo, createSignal, onCleanup, onMount, Show, untrack } from "solid-js"
-import { createKeyed, usePlugin } from "@xall-ai/plugin/gui"
+import { createKeyed, usePlugin } from "@aperfold/plugin/gui"
 import type { SshConfig } from "./contract"
 import {
   createSshDialogState,

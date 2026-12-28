@@ -1,14 +1,14 @@
 import { expect } from "bun:test"
 import { Context, Effect, Fiber, Layer, Scope, Stream } from "effect"
-import { Bus } from "@xall-ai/core/bus"
-import { Credential } from "@xall-ai/core/credential"
-import { Integration } from "@xall-ai/core/integration"
-import { Location } from "@xall-ai/core/location"
-import { Model } from "@xall-ai/core/model"
-import { Plugin } from "@xall-ai/core/plugin"
-import { Provider } from "@xall-ai/core/provider"
-import { State } from "@xall-ai/core/state"
-import { fromPromise } from "@xall-ai/plugin/promise/adapter"
+import { Bus } from "@aperfold/core/bus"
+import { Credential } from "@aperfold/core/credential"
+import { Integration } from "@aperfold/core/integration"
+import { Location } from "@aperfold/core/location"
+import { Model } from "@aperfold/core/model"
+import { Plugin } from "@aperfold/core/plugin"
+import { Provider } from "@aperfold/core/provider"
+import { State } from "@aperfold/core/state"
+import { fromPromise } from "@aperfold/plugin/promise/adapter"
 import { testEffect } from "./lib/effect"
 import { PluginTestLayer } from "./plugin/fixture"
 
@@ -466,4 +466,67 @@ it.effect(
       expect(yield* models.get(upstream, modelID)).toMatchObject({ limit: { context: 4096 } })
       expect(yield* models.get(custom, modelID)).toMatchObject({ limit: { context: 32_768 } })
     }),
+)
+
+it.effect("publishes current Tavi names without rewriting session IDs or touching unrelated models", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const models = yield* Model.Service
+    const local = Provider.ID.make("ollama")
+    const turbo = Provider.ID.make("xall-turbo")
+    const remote = Provider.ID.make("custom")
+    const inventory = (providerID: Provider.ID, ids: string[]) => ({
+      info: { ...Provider.Info.empty(providerID), activation: "enabled" as const },
+      models: ids.map((id) => Model.Info.default(providerID, Model.ID.make(id))),
+    })
+    const archived = Model.ID.make("xallmi-old:latest")
+    const thread = Model.ID.make("xallbi-nam:latest")
+    const disabled = Model.ID.make("xallbi-ion:q4")
+    yield* plugins.activate([
+      {
+        id: "xall-catalog",
+        revision: "1",
+        effect: (ctx) =>
+          ctx.provider
+            .transform((editor) => {
+              editor.add(
+                inventory(local, [archived, thread, "xallbi-ion", "xallmi-lem:latest", "xallbi-old:q4", disabled]),
+              )
+              editor.add(
+                inventory(turbo, [
+                  "nam",
+                  "ion",
+                  "lem",
+                  "old",
+                  "xall-auto-old",
+                  "xall-auto",
+                  "xallbi-vision",
+                  "vision",
+                ]),
+              )
+              editor.add(inventory(remote, ["ion", "old", "xallbi-old", "xallbi-nam:latest"]))
+            })
+            .pipe(Effect.asVoid),
+      },
+    ])
+    yield* models.transform((editor) => {
+      editor.default.set(local, archived)
+      editor.update(local, thread, (model) => {
+        model.name = "Old name"
+      })
+      editor.update(local, disabled, (model) => {
+        model.enabled = false
+      })
+    })
+
+    const available = yield* models.available()
+    const names = (providerID: Provider.ID) =>
+      available.filter((model) => model.providerID === providerID).map((model) => model.name)
+    expect(names(local)).toEqual(["Thread 1", "Dabl 1", "Fimno 1"])
+    expect(names(turbo)).toEqual(["Thread 1", "Dabl 1", "Fimno 1", "xall-auto", "xallbi-vision", "vision"])
+    expect(names(remote)).toEqual(["ion", "old", "xallbi-old", "xallbi-nam:latest"])
+    expect(yield* models.get(local, archived)).toBeUndefined()
+    expect(yield* models.get(local, disabled)).toMatchObject({ name: "Dabl 1", enabled: false })
+    expect(yield* models.default()).toMatchObject({ id: thread, modelID: thread, name: "Thread 1" })
+  }),
 )

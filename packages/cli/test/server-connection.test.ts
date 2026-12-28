@@ -1,5 +1,5 @@
 import { NodeFileSystem, NodeServices } from "@effect/platform-node"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { XALL_VERSION } from "../src/version"
 import { expect, test } from "bun:test"
 import { Console, Effect, FileSystem, Option, Scope } from "effect"
@@ -129,28 +129,28 @@ test("global --server and --standalone flags parse in any position for server-co
 
   const url = "http://127.0.0.1:43210"
   const serverCases: ReadonlyArray<readonly [ReadonlyArray<string>, string]> = [
-    [["--server", url, "session", "list"], "xall session list"],
-    [["session", "--server", url, "list"], "xall session list"],
-    [["session", "list", "--server", url], "xall session list"],
-    [["session", "--server", url, "delete", "ses_123"], "xall session delete"],
-    [["--server", url, "plugin", "list"], "xall plugin list"],
-    [["plugin", "--server", url, "list"], "xall plugin list"],
-    [["plugin", "list", "--server", url], "xall plugin list"],
-    [["plugin", "--server", url, "check"], "xall plugin check"],
-    [["plugin", "--server", url, "update"], "xall plugin update"],
-    [["--server", url, "mcp", "list"], "xall mcp list"],
-    [["mcp", "--server", url, "list"], "xall mcp list"],
-    [["mcp", "list", "--server", url], "xall mcp list"],
-    [["mcp", "--server", url, "auth", "linear"], "xall mcp auth"],
-    [["mcp", "--server", url, "logout", "linear"], "xall mcp logout"],
-    [["auth", "--server", url, "list"], "xall auth list"],
-    [["debug", "--server", url, "config"], "xall debug config"],
-    [["debug", "--server", url, "agents"], "xall debug agents"],
-    [["debug", "--server", url, "heap-dump"], "xall debug heap-dump"],
-    [["--server", url, "models"], "xall models"],
-    [["models", "--server", url], "xall models"],
-    [["--server", url, "run", "hello"], "xall run"],
-    [["run", "hello", "--server", url], "xall run"],
+    [["--server", url, "session", "list"], "tavi session list"],
+    [["session", "--server", url, "list"], "tavi session list"],
+    [["session", "list", "--server", url], "tavi session list"],
+    [["session", "--server", url, "delete", "ses_123"], "tavi session delete"],
+    [["--server", url, "plugin", "list"], "tavi plugin list"],
+    [["plugin", "--server", url, "list"], "tavi plugin list"],
+    [["plugin", "list", "--server", url], "tavi plugin list"],
+    [["plugin", "--server", url, "check"], "tavi plugin check"],
+    [["plugin", "--server", url, "update"], "tavi plugin update"],
+    [["--server", url, "mcp", "list"], "tavi mcp list"],
+    [["mcp", "--server", url, "list"], "tavi mcp list"],
+    [["mcp", "list", "--server", url], "tavi mcp list"],
+    [["mcp", "--server", url, "auth", "linear"], "tavi mcp auth"],
+    [["mcp", "--server", url, "logout", "linear"], "tavi mcp logout"],
+    [["auth", "--server", url, "list"], "tavi auth list"],
+    [["debug", "--server", url, "config"], "tavi debug config"],
+    [["debug", "--server", url, "agents"], "tavi debug agents"],
+    [["debug", "--server", url, "heap-dump"], "tavi debug heap-dump"],
+    [["--server", url, "models"], "tavi models"],
+    [["models", "--server", url], "tavi models"],
+    [["--server", url, "run", "hello"], "tavi run"],
+    [["run", "hello", "--server", url], "tavi run"],
   ]
 
   for (const [args, expectedPath] of serverCases) {
@@ -161,7 +161,7 @@ test("global --server and --standalone flags parse in any position for server-co
 
   captured.length = 0
   await runArgs(["session", "--standalone", "list"])
-  expect(captured).toEqual([{ path: "xall session list", server: undefined, standalone: true }])
+  expect(captured).toEqual([{ path: "tavi session list", server: undefined, standalone: true }])
 
   await expect(runArgs(["plugin", "add", "some-plugin", "--server", url])).rejects.toThrow()
   await expect(runArgs(["plugin", "remove", "some-plugin", "--server", url])).rejects.toThrow()

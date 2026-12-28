@@ -4,11 +4,11 @@ import { eq } from "drizzle-orm"
 import { Cause, Context, DateTime, Effect, Layer, Schema } from "effect"
 import { isSqlError } from "effect/sql/SqlError"
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core/errors"
-import type { Project } from "@xall-ai/schema/project"
+import type { Project } from "@aperfold/schema/project"
 import { Database } from "../database/database.js"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 import { PermissionTable } from "./sql.js"
-import { PermissionSaved } from "@xall-ai/schema/permission-saved"
+import { PermissionSaved } from "@aperfold/schema/permission-saved"
 
 export const ID = PermissionSaved.ID
 export type ID = typeof ID.Type
@@ -49,7 +49,7 @@ export interface Interface {
   readonly remove: (id: ID) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/PermissionSaved") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/PermissionSaved") {}
 
 const layer = Layer.effect(
   Service,

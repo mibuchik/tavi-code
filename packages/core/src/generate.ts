@@ -1,12 +1,12 @@
 export * as Generate from "./generate.js"
 
-import { ai, AIError, DecisionClient, ImageClient, LLMClient, Media } from "@xall-ai/ai/effect"
-import type { DecisionRequest, DecisionResult, ImageRequest, ImageResult } from "@xall-ai/schema/generate"
-import { Money } from "@xall-ai/schema/money"
-import { SessionID } from "@xall-ai/schema/session-id"
+import { ai, AIError, DecisionClient, ImageClient, LLMClient, Media } from "@aperfold/ai/effect"
+import type { DecisionRequest, DecisionResult, ImageRequest, ImageResult } from "@aperfold/schema/generate"
+import { Money } from "@aperfold/schema/money"
+import { SessionID } from "@aperfold/schema/session-id"
 import { Context, Effect, Layer, Schema } from "effect"
-import { RequestExecutor } from "@xall-ai/ai/route"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { RequestExecutor } from "@aperfold/ai/route"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { llmClient, requestExecutor } from "./effect/app-node-platform.js"
 import { Integration } from "./integration.js"
 import { ModelResolver } from "./model-resolver.js"
@@ -76,7 +76,7 @@ export interface Interface {
   readonly decisions: (input: DecisionRequest) => Effect.Effect<DecisionResult, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Generate") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Generate") {}
 
 // Image and decision clients are built here, on the shared request executor, so only Generate depends on them.
 export const layer = Layer.effect(

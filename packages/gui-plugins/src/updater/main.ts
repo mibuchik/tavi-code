@@ -1,8 +1,8 @@
 import { dialog } from "electron"
 import { Effect, Exit, Schema, Scope } from "effect"
-import { builtinMainContext } from "@xall-ai/plugin/gui/builtin"
-import { MenubarItem, type Plugin } from "@xall-ai/plugin/gui/main"
-import { Updater } from "@xall-ai/plugin/gui/updater"
+import { builtinMainContext } from "@aperfold/plugin/gui/builtin"
+import { MenubarItem, type Plugin } from "@aperfold/plugin/gui/main"
+import { Updater } from "@aperfold/plugin/gui/updater"
 import { logContext } from "./log"
 import { make } from "./machine"
 

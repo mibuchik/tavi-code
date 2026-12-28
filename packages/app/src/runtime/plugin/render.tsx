@@ -20,11 +20,11 @@ import {
   type MarkdownCodeAction,
   type MarkdownCodeBlock,
   type MarkdownCodeBlocks,
-} from "@xall-ai/session-ui/context/markdown"
-import { SourcesProvider } from "@xall-ai/session-ui/context/sources"
-import { sourcesExperiment } from "@xall-ai/session-ui/sources/experiment"
-import { useTheme } from "@xall-ai/ui/theme/context"
-import type { DesktopTheme } from "@xall-ai/ui/theme/types"
+} from "@aperfold/session-ui/context/markdown"
+import { SourcesProvider } from "@aperfold/session-ui/context/sources"
+import { sourcesExperiment } from "@aperfold/session-ui/sources/experiment"
+import { useTheme } from "@aperfold/ui/theme/context"
+import type { DesktopTheme } from "@aperfold/ui/theme/types"
 import {
   CodeBlock,
   CodeBlockAction,
@@ -32,9 +32,9 @@ import {
   Theme,
   type CodeBlockProps,
   type MountedSession,
-} from "@xall-ai/plugin/gui"
-import { BuiltinSlot, type BuiltinSlotMap } from "@xall-ai/plugin/gui/builtin"
-import { PluginContext } from "@xall-ai/plugin/gui/host"
+} from "@aperfold/plugin/gui"
+import { BuiltinSlot, type BuiltinSlotMap } from "@aperfold/plugin/gui/builtin"
+import { PluginContext } from "@aperfold/plugin/gui/host"
 import { usePluginHost, type Item } from "./host"
 import { createLinkCheck } from "./link-check"
 

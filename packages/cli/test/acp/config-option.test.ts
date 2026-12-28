@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
-import { Agent } from "@xall-ai/schema/agent"
-import { Model } from "@xall-ai/schema/model"
-import { Provider } from "@xall-ai/schema/provider"
+import { Agent } from "@aperfold/schema/agent"
+import { Model } from "@aperfold/schema/model"
+import { Provider } from "@aperfold/schema/provider"
 import type { Catalog } from "../../src/acp/catalog"
 import { configOptions, parseModelSelection } from "../../src/acp/config-option"
 

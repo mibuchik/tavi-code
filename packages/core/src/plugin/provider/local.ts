@@ -1,6 +1,6 @@
-import { define } from "@xall-ai/plugin/effect/plugin"
-import type { Entry } from "@xall-ai/schema/config"
-import { Effort } from "@xall-ai/schema/effort"
+import { define } from "@aperfold/plugin/effect/plugin"
+import type { Entry } from "@aperfold/schema/config"
+import { Effort } from "@aperfold/schema/effort"
 import { Duration, Effect, FiberSet, Option, Schedule, type Schema, Semaphore, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import photonWasm from "#photon-wasm"
@@ -79,7 +79,7 @@ export function createLocalProviderPlugin<Discovered>(input: {
           providers.update(input.providerID, (provider) => {
             provider.name = input.name
             provider.activation = "enabled"
-            provider.package = "@xall-ai/ai/providers/openai-compatible"
+            provider.package = "@aperfold/ai/providers/openai-compatible"
             provider.settings = {
               baseURL: source.current.baseURL,
               provider: input.providerID,
@@ -108,7 +108,7 @@ export function createLocalProviderPlugin<Discovered>(input: {
               if (typeof spec.output === "number" && spec.output > 0) model.limit.output = spec.output
               if (spec.type !== "decision") return
               model.type = "decision"
-              model.package = "@xall-ai/ai/providers/openai-compatible/decisions"
+              model.package = "@aperfold/ai/providers/openai-compatible/decisions"
               model.capabilities.output = ["decision"]
             })
           }

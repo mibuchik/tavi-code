@@ -1,5 +1,5 @@
 import { For } from "solid-js"
-import { Tabs } from "@xall-ai/ui/tabs"
+import { Tabs } from "@aperfold/ui/tabs"
 import { useSettingsSurface } from "@/settings/surface"
 import { Contribution } from "./render"
 

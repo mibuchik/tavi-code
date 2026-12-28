@@ -1,9 +1,9 @@
 export * as ManagedPolicy from "./managed-policy.js"
 
-import { Document, type Entry } from "@xall-ai/schema/config"
+import { Document, type Entry } from "@aperfold/schema/config"
 import { ConfigIntegration } from "./config/integration.js"
 import { Wildcard } from "./util/wildcard.js"
-import { ConfigPolicy } from "@xall-ai/schema/config/policy"
+import { ConfigPolicy } from "@aperfold/schema/config/policy"
 import type { Credential } from "./credential.js"
 
 /** Every policy statement in config, earliest-loaded first so it wins, each with the message a denial shows. */

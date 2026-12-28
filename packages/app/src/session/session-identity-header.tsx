@@ -1,15 +1,15 @@
-import type { SessionInfo } from "@xall-ai/client/promise"
-import type { MountedSession, SessionScreen } from "@xall-ai/plugin/gui"
-import { Icon } from "@xall-ai/ui/icon"
-import { Menu } from "@xall-ai/ui/menu"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import type { SessionInfo } from "@aperfold/client/promise"
+import type { MountedSession, SessionScreen } from "@aperfold/plugin/gui"
+import { Icon } from "@aperfold/ui/icon"
+import { Menu } from "@aperfold/ui/menu"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import {
   displayName,
   getProjectAvatarGenerated,
   getProjectAvatarSource,
   getProjectAvatarVariant,
   ProjectAvatar,
-} from "@xall-ai/ui/project-avatar"
+} from "@aperfold/ui/project-avatar"
 import { useNavigate } from "@solidjs/router"
 import {
   createContext,
@@ -23,7 +23,7 @@ import {
 } from "solid-js"
 import { createStore } from "solid-js/store"
 import { PluginSlot } from "@/runtime/plugin/render"
-import { containsDirectory, getFilename } from "@xall-ai/util/path"
+import { containsDirectory, getFilename } from "@aperfold/util/path"
 import { useServer } from "@/runtime/server/current"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
 import { ServerLabel } from "@/servers/registry/label"

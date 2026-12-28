@@ -1,7 +1,7 @@
 import { Context, Effect, Exit, Layer, LayerMap, RcMap } from "effect"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Node } from "@xall-ai/util/effect/app-node"
-import { AbsolutePath } from "@xall-ai/schema/schema"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Node } from "@aperfold/util/effect/app-node"
+import { AbsolutePath } from "@aperfold/schema/schema"
 import path from "path"
 import { Location } from "./location.js"
 import type { Instance } from "./instance.js"
@@ -9,7 +9,7 @@ import type { Instance } from "./instance.js"
 export class Service extends Context.Service<
   Service,
   LayerMap.LayerMap<Location.Ref, Instance.Services, Instance.Error>
->()("@xall-ai/example/LocationServiceMap") {
+>()("@aperfold/example/LocationServiceMap") {
   static get(ref: Location.Ref) {
     return Layer.unwrap(Effect.map(Service, (locations) => locations.get(ref)))
   }

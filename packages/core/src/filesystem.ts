@@ -1,14 +1,14 @@
 export * as FileSystem from "./filesystem.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import path from "path"
 import { Context, Effect, Layer, type Option, type PlatformError, Schema, type Stream } from "effect"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Location } from "./location.js"
 import { AbsolutePath, PositiveInt, RelativePath } from "./schema.js"
 import { FileSystemSearch } from "./filesystem/search.js"
-import { Entry, FileSystem, FindInput, Write } from "@xall-ai/schema/filesystem"
-export { Entry, Match, Submatch } from "@xall-ai/schema/filesystem"
+import { Entry, FileSystem, FindInput, Write } from "@aperfold/schema/filesystem"
+export { Entry, Match, Submatch } from "@aperfold/schema/filesystem"
 
 export interface ReadInput {
   readonly path: RelativePath
@@ -103,7 +103,7 @@ export interface Interface {
   readonly write: (input: WriteInput) => Effect.Effect<Write>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/FileSystem") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/FileSystem") {}
 
 const baseLayer = Layer.effect(
   Service,

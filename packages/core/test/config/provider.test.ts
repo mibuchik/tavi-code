@@ -1,20 +1,20 @@
 import { describe, expect } from "bun:test"
-import { Money } from "@xall-ai/schema/money"
-import { Document, Info, type Entry } from "@xall-ai/schema/config"
+import { Money } from "@aperfold/schema/money"
+import { Document, Info, type Entry } from "@aperfold/schema/config"
 import { Effect, Schema } from "effect"
-import { Config } from "@xall-ai/core/config"
-import { ConfigProviderPlugin } from "@xall-ai/core/config/plugin/provider"
-import { ConfigNormalize } from "@xall-ai/core/config/normalize"
-import { Integration } from "@xall-ai/core/integration"
-import { Model } from "@xall-ai/core/model"
-import { ModelResolver } from "@xall-ai/core/model-resolver"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { AzurePlugin } from "@xall-ai/core/plugin/provider/azure"
-import { OpenAIPlugin } from "@xall-ai/core/plugin/provider/openai"
-import { PromptCacheKeyPlugin } from "@xall-ai/core/plugin/provider/prompt-cache-key"
-import { XAIPlugin } from "@xall-ai/core/plugin/provider/xai"
-import { Provider } from "@xall-ai/core/provider"
+import { Config } from "@aperfold/core/config"
+import { ConfigProviderPlugin } from "@aperfold/core/config/plugin/provider"
+import { ConfigNormalize } from "@aperfold/core/config/normalize"
+import { Integration } from "@aperfold/core/integration"
+import { Model } from "@aperfold/core/model"
+import { ModelResolver } from "@aperfold/core/model-resolver"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { AzurePlugin } from "@aperfold/core/plugin/provider/azure"
+import { OpenAIPlugin } from "@aperfold/core/plugin/provider/openai"
+import { PromptCacheKeyPlugin } from "@aperfold/core/plugin/provider/prompt-cache-key"
+import { XAIPlugin } from "@aperfold/core/plugin/provider/xai"
+import { Provider } from "@aperfold/core/provider"
 import { withEnv } from "../fixture/env"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "../plugin/fixture"
@@ -45,18 +45,18 @@ describe("ConfigProviderPlugin.Plugin", () => {
           info: decode({
             providers: {
               custom: {
-                package: "@xall-ai/ai/providers/openai/responses",
+                package: "@aperfold/ai/providers/openai/responses",
                 settings: { compaction: { type: "native" } },
                 models: {
                   native: {},
                   local: {
                     settings: { compaction: { type: "summary" } },
-                    package: "@xall-ai/ai/providers/openai/chat",
+                    package: "@aperfold/ai/providers/openai/chat",
                   },
-                  unsupported: { package: "@xall-ai/ai/providers/openai/chat" },
+                  unsupported: { package: "@aperfold/ai/providers/openai/chat" },
                 },
               },
-              default: { package: "@xall-ai/ai/providers/openai/chat", models: { chat: {} } },
+              default: { package: "@aperfold/ai/providers/openai/chat", models: { chat: {} } },
             },
           }),
         }),
@@ -86,7 +86,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
       const providerID = Provider.ID.make("proxy")
       yield* providers.transform((editor) => {
         editor.update(providerID, (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai/chat"
+          provider.package = "@aperfold/ai/providers/openai/chat"
         })
         editor.models.update(providerID, Model.ID.make("catalog"), () => {})
       })
@@ -141,7 +141,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
       const providerID = Provider.ID.make("venice")
       yield* providers.transform((editor) => {
         editor.update(providerID, (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
         })
         editor.models.update(providerID, Model.ID.make("chat"), () => {})
         editor.models.update(providerID, Model.ID.make("keyed"), () => {})
@@ -182,7 +182,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
           info: decode({
             providers: {
               litellm: {
-                package: "@xall-ai/ai/providers/openai-compatible",
+                package: "@aperfold/ai/providers/openai-compatible",
                 settings: { baseURL: "https://litellm.test/v1" },
                 compatibility: { cacheFormat: "anthropic" },
                 models: { "claude-sonnet-5": {} },
@@ -205,7 +205,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
       const providerID = Provider.ID.make("proxy")
       yield* providers.transform((editor) => {
         editor.update(providerID, (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai/chat"
+          provider.package = "@aperfold/ai/providers/openai/chat"
         })
         editor.models.update(providerID, Model.ID.make("catalog"), (model) => {
           model.compatibility = { maxTokensField: "max_tokens" }
@@ -248,7 +248,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
       const providerID = Provider.ID.make("strict")
       yield* providers.transform((editor) => {
         editor.update(providerID, (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.settings = { baseURL: "https://strict.test/v1" }
         })
         editor.models.update(providerID, Model.ID.make("catalog"), () => {})
@@ -276,7 +276,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
           info: decode({
             providers: {
               custom: {
-                package: "@xall-ai/ai/providers/openai/responses",
+                package: "@aperfold/ai/providers/openai/responses",
                 settings: { transport: "http", timeout: 100, chunkTimeout: 200, shared: "provider" },
                 models: {
                   inherited: {
@@ -284,7 +284,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
                   },
                 },
               },
-              default: { package: "@xall-ai/ai/providers/openai/responses", models: { untouched: {} } },
+              default: { package: "@aperfold/ai/providers/openai/responses", models: { untouched: {} } },
             },
           }),
         }),
@@ -298,10 +298,10 @@ describe("ConfigProviderPlugin.Plugin", () => {
   )
 
   for (const builtin of [
-    { id: "openai", model: "gpt-5.6-sol", package: "@xall-ai/ai/providers/openai/responses", plugin: OpenAIPlugin },
-    { id: "xai", model: "grok-4.6", package: "@xall-ai/ai/providers/xai", plugin: XAIPlugin },
-    { id: "azure", model: "gpt-5.6-sol", package: "@xall-ai/ai/providers/azure/responses", plugin: AzurePlugin },
-    { id: "custom-azure", model: "deployment", package: "@xall-ai/ai/providers/azure/responses", plugin: AzurePlugin },
+    { id: "openai", model: "gpt-5.6-sol", package: "@aperfold/ai/providers/openai/responses", plugin: OpenAIPlugin },
+    { id: "xai", model: "grok-4.6", package: "@aperfold/ai/providers/xai", plugin: XAIPlugin },
+    { id: "azure", model: "gpt-5.6-sol", package: "@aperfold/ai/providers/azure/responses", plugin: AzurePlugin },
+    { id: "custom-azure", model: "deployment", package: "@aperfold/ai/providers/azure/responses", plugin: AzurePlugin },
   ]) {
     it.live(`configured provider transport overrides ${builtin.id} defaults`, () =>
       Effect.gen(function* () {
@@ -687,16 +687,16 @@ describe("ConfigProviderPlugin.Plugin", () => {
     {
       name: "built-in provider routes",
       legacy: {
-        npm: "@xall-ai/ai/providers/google-vertex",
+        npm: "@aperfold/ai/providers/google-vertex",
         options: { project: "my-project", location: "europe-west4" },
         models: {
           chat: { provider: { npm: "@opencode-ai/ai/providers/google-vertex/mistral" } },
         },
       },
       native: {
-        package: "@xall-ai/ai/providers/google-vertex",
+        package: "@aperfold/ai/providers/google-vertex",
         settings: { project: "my-project", location: "europe-west4" },
-        models: { chat: { package: "@xall-ai/ai/providers/google-vertex/mistral" } },
+        models: { chat: { package: "@aperfold/ai/providers/google-vertex/mistral" } },
       },
     },
     {
@@ -842,7 +842,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
       ])
 
       const model = required(yield* models.get(Provider.ID.make("custom"), Model.ID.make("claude")))
-      expect(model.package).toBe("@xall-ai/ai/providers/anthropic")
+      expect(model.package).toBe("@aperfold/ai/providers/anthropic")
       expect(model.variants.map((variant) => variant.id)).toEqual([
         Model.VariantID.make("low"),
         Model.VariantID.make("medium"),
@@ -912,7 +912,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
       const modelID = Model.ID.make("anthropic.claude-opus-5-5")
       yield* providers.transform((editor) => {
         editor.models.update(providerID, modelID, (model) => {
-          model.package = "@xall-ai/ai/providers/amazon-bedrock"
+          model.package = "@aperfold/ai/providers/amazon-bedrock"
           model.variants = [
             {
               id: Model.VariantID.make("high"),
@@ -926,14 +926,14 @@ describe("ConfigProviderPlugin.Plugin", () => {
           type: "document",
           info: decode({
             providers: {
-              bedrock: { models: { [modelID]: { package: "@xall-ai/ai/providers/amazon-bedrock/mantle" } } },
+              bedrock: { models: { [modelID]: { package: "@aperfold/ai/providers/amazon-bedrock/mantle" } } },
             },
           }),
         }),
       ])
 
       const model = required(yield* models.get(providerID, modelID))
-      expect(model.package).toBe("@xall-ai/ai/providers/amazon-bedrock/mantle/messages")
+      expect(model.package).toBe("@aperfold/ai/providers/amazon-bedrock/mantle/messages")
       expect(model.variants.find((variant) => variant.id === "high")).toEqual({
         id: Model.VariantID.make("high"),
         settings: { effort: "high", thinking: { type: "adaptive", display: "summarized" } },
@@ -949,7 +949,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
       const modelID = Model.ID.make("anthropic.claude-plain")
       yield* providers.transform((editor) => {
         editor.models.update(providerID, modelID, (model) => {
-          model.package = "@xall-ai/ai/providers/amazon-bedrock"
+          model.package = "@aperfold/ai/providers/amazon-bedrock"
         })
       })
       yield* addPlugin([
@@ -957,7 +957,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
           type: "document",
           info: decode({
             providers: {
-              bedrock: { models: { [modelID]: { package: "@xall-ai/ai/providers/amazon-bedrock/mantle" } } },
+              bedrock: { models: { [modelID]: { package: "@aperfold/ai/providers/amazon-bedrock/mantle" } } },
             },
           }),
         }),
@@ -1023,16 +1023,16 @@ describe("ConfigProviderPlugin.Plugin", () => {
         },
       ])
       const gpt = required(yield* models.get(providerID, Model.ID.make("gpt")))
-      expect(gpt.package).toBe("@xall-ai/ai/providers/openai")
+      expect(gpt.package).toBe("@aperfold/ai/providers/openai")
       expect(gpt.variants).toEqual(effort.variants)
       const claude = required(yield* models.get(providerID, Model.ID.make("claude-sonnet-4-5")))
-      expect(claude.package).toBe("@xall-ai/ai/providers/anthropic")
+      expect(claude.package).toBe("@aperfold/ai/providers/anthropic")
       expect(claude.variants).toEqual([
         { id: Model.VariantID.make("high"), settings: { thinking: { type: "enabled", budgetTokens: 16_000 } } },
         { id: Model.VariantID.make("max"), settings: { thinking: { type: "enabled", budgetTokens: 31_999 } } },
       ])
       const gemini = required(yield* models.get(providerID, Model.ID.make("gemini-3.1-pro")))
-      expect(gemini.package).toBe("@xall-ai/ai/providers/google")
+      expect(gemini.package).toBe("@aperfold/ai/providers/google")
       expect(gemini.variants).toEqual([
         {
           id: Model.VariantID.make("low"),
@@ -1044,7 +1044,7 @@ describe("ConfigProviderPlugin.Plugin", () => {
         },
       ])
       const magistral = required(yield* models.get(providerID, Model.ID.make("magistral-medium")))
-      expect(magistral.package).toBe("@xall-ai/ai/providers/mistral")
+      expect(magistral.package).toBe("@aperfold/ai/providers/mistral")
       expect(magistral.variants).toEqual([
         { id: Model.VariantID.make("low"), settings: { reasoningEffort: "low" } },
         { id: Model.VariantID.make("high"), settings: { reasoningEffort: "high" } },

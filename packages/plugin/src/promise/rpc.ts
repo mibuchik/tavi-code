@@ -1,8 +1,8 @@
-import type { RpcApi, RpcCallOptions } from "@xall-ai/client/promise/api"
-import type { Rpc } from "@xall-ai/schema/rpc"
+import type { RpcApi, RpcCallOptions } from "@aperfold/client/promise/api"
+import type { Rpc } from "@aperfold/schema/rpc"
 import type { Registration } from "./registration.js"
 
-export type { RpcEventPayload } from "@xall-ai/client/promise/api"
+export type { RpcEventPayload } from "@aperfold/client/promise/api"
 
 export interface RpcCallContext<M extends Rpc.Method> {
   readonly signal: AbortSignal

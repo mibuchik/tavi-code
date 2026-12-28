@@ -1,11 +1,11 @@
 import { DateTime, Schema } from "effect"
-import { Model } from "@xall-ai/schema/model"
-import { Provider } from "@xall-ai/schema/provider"
+import { Model } from "@aperfold/schema/model"
+import { Provider } from "@aperfold/schema/provider"
 import { AbsolutePath, RelativePath } from "../schema.js"
 import { SessionSchema } from "./schema.js"
 import type { SessionTable } from "./sql.js"
-import { PersistedRevert } from "@xall-ai/schema/session-revert"
-import { Money } from "@xall-ai/schema/money"
+import { PersistedRevert } from "@aperfold/schema/session-revert"
+import { Money } from "@aperfold/schema/money"
 
 const decodeRevert = Schema.decodeUnknownSync(PersistedRevert)
 

@@ -1,8 +1,8 @@
 import { confirm, log, multiselect, password, select, text, type Option } from "@clack/prompts"
 import { Effect, Schema } from "effect"
-import { Form } from "@xall-ai/schema/form"
-import { formValidateValue } from "@xall-ai/tui/util/form"
-import type { FormAnswer, FormField, FormFields } from "@xall-ai/client"
+import { Form } from "@aperfold/schema/form"
+import { formValidateValue } from "@aperfold/tui/util/form"
+import type { FormAnswer, FormField, FormFields } from "@aperfold/client"
 import { openUrl, prompt, requireInteractive } from "../../../ui/prompt"
 
 const skip = Symbol("skip")

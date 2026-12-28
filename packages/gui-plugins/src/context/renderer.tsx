@@ -1,6 +1,6 @@
 import { lazy, onCleanup, Show, Suspense } from "solid-js"
-import { Slot, usePanel, type Plugin } from "@xall-ai/plugin/gui"
-import { BuiltinPanel, onIdle, type BuiltinPanelTab } from "@xall-ai/plugin/gui/builtin"
+import { Slot, usePanel, type Plugin } from "@aperfold/plugin/gui"
+import { BuiltinPanel, onIdle, type BuiltinPanelTab } from "@aperfold/plugin/gui/builtin"
 import type definition from "./index"
 import { SessionContextUsage } from "./indicator"
 

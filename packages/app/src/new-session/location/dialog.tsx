@@ -1,20 +1,20 @@
-import { Badge } from "@xall-ai/ui/badge"
-import { Dialog, DialogBody } from "@xall-ai/ui/dialog"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { Icon } from "@xall-ai/ui/icon"
-import { Keybind } from "@xall-ai/ui/keybind"
-import { MenuScroll } from "@xall-ai/ui/menu-scroll"
+import { Badge } from "@aperfold/ui/badge"
+import { Dialog, DialogBody } from "@aperfold/ui/dialog"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { Icon } from "@aperfold/ui/icon"
+import { Keybind } from "@aperfold/ui/keybind"
+import { MenuScroll } from "@aperfold/ui/menu-scroll"
 import {
   displayName,
   getProjectAvatarGenerated,
   getProjectAvatarSource,
   getProjectAvatarVariant,
   ProjectAvatar,
-} from "@xall-ai/ui/project-avatar"
-import { TextInput } from "@xall-ai/ui/text-input"
-import { createTypeahead } from "@xall-ai/ui/typeahead"
+} from "@aperfold/ui/project-avatar"
+import { TextInput } from "@aperfold/ui/text-input"
+import { createTypeahead } from "@aperfold/ui/typeahead"
 import { createEventListener } from "@solid-primitives/event-listener"
-import { getFilename } from "@xall-ai/util/path"
+import { getFilename } from "@aperfold/util/path"
 import {
   createEffect,
   createMemo,

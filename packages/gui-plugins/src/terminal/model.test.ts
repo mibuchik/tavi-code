@@ -1,8 +1,8 @@
 import { describe, expect, jest, test } from "bun:test"
 import { createStore, produce } from "solid-js/store"
-import { ClientError, type PersistentPtyInfo } from "@xall-ai/client"
-import type { Layout, ServerRef, SessionRef, Storage, ToastOptions } from "@xall-ai/plugin/gui"
-import { PtyFeatureUnsupportedError, PtyNotFoundError, ServiceUnavailableError } from "@xall-ai/protocol/errors"
+import { ClientError, type PersistentPtyInfo } from "@aperfold/client"
+import type { Layout, ServerRef, SessionRef, Storage, ToastOptions } from "@aperfold/plugin/gui"
+import { PtyFeatureUnsupportedError, PtyNotFoundError, ServiceUnavailableError } from "@aperfold/protocol/errors"
 import { TERMINAL_REQUEST_TIMEOUT_MS } from "./machine"
 import { createTerminalModel } from "./model"
 

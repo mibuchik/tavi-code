@@ -1,5 +1,5 @@
-import { Location } from "@xall-ai/schema/location"
-import { WebSearch } from "@xall-ai/schema/websearch"
+import { Location } from "@aperfold/schema/location"
+import { WebSearch } from "@aperfold/schema/websearch"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import { InvalidRequestError, ServiceUnavailableError } from "../errors.js"

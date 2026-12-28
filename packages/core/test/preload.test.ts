@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import os from "os"
 import path from "path"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 
 describe("Core test environment", () => {
   test("disables public npm security audits", () => {

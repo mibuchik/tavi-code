@@ -1,6 +1,6 @@
 import { createEffect, For } from "solid-js"
-import { Icon } from "@xall-ai/ui/icon"
-import { iconNames } from "@xall-ai/ui/icons/catalog"
+import { Icon } from "@aperfold/ui/icon"
+import { iconNames } from "@aperfold/ui/icons/catalog"
 import { IconButton, type IconButtonProps } from "./icon-button"
 
 type Args = Pick<IconButtonProps, "variant" | "size" | "disabled"> & {

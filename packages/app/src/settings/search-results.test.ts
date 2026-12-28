@@ -1,12 +1,12 @@
 import { describe, expect, test } from "bun:test"
-import { dict } from "@xall-ai/ui/i18n/en"
+import { dict } from "@aperfold/ui/i18n/en"
 import en from "@/runtime/i18n/en"
 import { settingsSearchIndex, type SettingsSearchServer } from "./search-index"
 import { rankSettings } from "./search-results"
 
 const strings = new Map(Object.entries({ ...dict, ...en }))
 
-const project = { id: "proj_opencode", name: "XaLL Code", worktree: "/projects/opencode" }
+const project = { id: "proj_opencode", name: "Tavi Code", worktree: "/projects/opencode" }
 
 const servers: SettingsSearchServer[] = [
   { key: "local", name: "Local server", connected: true, projects: [project] },

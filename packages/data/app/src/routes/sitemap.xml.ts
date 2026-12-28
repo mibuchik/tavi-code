@@ -1,5 +1,5 @@
-import { getStatsHomeData } from "@xall-ai/data-core/domain/home"
-import { runtime } from "@xall-ai/data-core/runtime"
+import { getStatsHomeData } from "@aperfold/data-core/domain/home"
+import { runtime } from "@aperfold/data-core/runtime"
 import {
   canonicalFamilyComparisonPath,
   canonicalModelComparisonPath,

@@ -7,7 +7,7 @@ type Rgb = readonly [number, number, number]
 
 const rgb = (value: Rgb) => RGBA.fromInts(...value)
 
-describe("XaLL Code diagram palette", () => {
+describe("Tavi Code diagram palette", () => {
   test.each([
     {
       name: "dark theme",

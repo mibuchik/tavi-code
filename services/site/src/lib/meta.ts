@@ -54,7 +54,7 @@ function client(origin: string) {
   })
 }
 
-// Lets https://xall.local/pair links open the XaLL Code iOS app. Only /pair may open the app.
+// Lets https://xall.local/pair links open the Tavi Code iOS app. Only /pair may open the app.
 const APPLE_APP_SITE_ASSOCIATION = JSON.stringify({
   applinks: {
     details: [

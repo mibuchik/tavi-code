@@ -1,5 +1,5 @@
-import type { WebSearch } from "@xall-ai/schema/websearch"
-import type { WebSearchApi } from "@xall-ai/client/effect/api"
+import type { WebSearch } from "@aperfold/schema/websearch"
+import type { WebSearchApi } from "@aperfold/client/effect/api"
 import type { Effect } from "effect"
 import type { Transform } from "./registration.js"
 

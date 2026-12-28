@@ -1,8 +1,8 @@
-import type { SessionMessageShell } from "@xall-ai/client/promise"
+import type { SessionMessageShell } from "@aperfold/client/promise"
 import { Predicate } from "effect"
-import { type UiI18n, useI18n } from "@xall-ai/ui/context/i18n"
-import { Badge } from "@xall-ai/ui/badge"
-import { TextShimmer } from "@xall-ai/ui/text-shimmer"
+import { type UiI18n, useI18n } from "@aperfold/ui/context/i18n"
+import { Badge } from "@aperfold/ui/badge"
+import { TextShimmer } from "@aperfold/ui/text-shimmer"
 import { createComputed, createEffect, createMemo, createSignal, on, onCleanup, Show, untrack } from "solid-js"
 import { useData } from "../../context"
 import {

@@ -1,9 +1,9 @@
 export * as Mcp from "./index.js"
 
-import { Mcp } from "@xall-ai/schema/mcp"
-import { McpEvent } from "@xall-ai/schema/mcp-event"
-import { ephemeral } from "@xall-ai/schema/event"
-import type { Session } from "@xall-ai/schema/session"
+import { Mcp } from "@aperfold/schema/mcp"
+import { McpEvent } from "@aperfold/schema/mcp-event"
+import { ephemeral } from "@aperfold/schema/event"
+import type { Session } from "@aperfold/schema/session"
 import type { Transport } from "@modelcontextprotocol/client"
 import { createHash } from "node:crypto"
 import { isDeepStrictEqual } from "node:util"
@@ -25,8 +25,8 @@ import {
   Types,
 } from "effect"
 import { FetchHttpClient } from "effect/http"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { httpFetch } from "@xall-ai/util/effect/app-node-platform"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { httpFetch } from "@aperfold/util/effect/app-node-platform"
 import { Credential } from "../credential.js"
 import { Bus } from "../bus.js"
 import { Environment } from "../environment/index.js"
@@ -35,8 +35,8 @@ import { Form } from "../form.js"
 import { Integration } from "../integration.js"
 import { KeyedMutex } from "../effect/keyed-mutex.js"
 import { Location } from "../location.js"
-import { Hash } from "@xall-ai/util/hash"
-import { waitForAbort } from "@xall-ai/util/process"
+import { Hash } from "@aperfold/util/hash"
+import { waitForAbort } from "@aperfold/util/process"
 import { State } from "../state.js"
 import type { McpClient } from "./client.js"
 import { EventStreamRejectedError, EventStreamTerminatedError } from "./event-errors.js"
@@ -217,7 +217,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly subscriptions: () => Effect.Effect<ReadonlyArray<Subscription>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/MCP") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/MCP") {}
 
 /**
  * Why `subscribe` cannot follow a server's events.
@@ -585,6 +585,7 @@ export const layer = (options?: Options) =>
           attempt: { started, settled: Latch.makeUnsafe() },
           connection: (pooled ? share : McpConnection.make)({
             name,
+            workspace: location.workspaceID !== undefined,
             // Pooling offers 2026-07-28, the only revision a connection can be shared on.
             config: config.pool && config.protocol === undefined ? { ...config, protocol: "auto" } : config,
             directory: location.directory,

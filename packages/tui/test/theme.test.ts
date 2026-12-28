@@ -2,12 +2,12 @@ import { expect, test } from "bun:test"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import type { TerminalColors } from "@opentui/core"
-import { allThemes, hasTheme, getXallTheme, parseTheme, resolveTheme } from "../src/theme"
+import { allThemes, hasTheme, getTaviTheme, parseTheme, resolveTheme, themeLabel } from "../src/theme"
 import { discoverThemes } from "../src/theme/discovery"
 import { configDirectories } from "../src/util/config-directories"
 import { terminalMode } from "../src/theme/system"
 import opencodeSource from "../src/theme/assets/opencode.json" with { type: "json" }
-import type { ThemeV1Json } from "@xall-ai/theme/tui/v1"
+import type { ThemeV1Json } from "@aperfold/theme/tui/v1"
 import { tmpdir } from "./fixture/fixture"
 
 const opencodeV1 = opencodeSource as ThemeV1Json
@@ -17,14 +17,20 @@ test("rejects unrecognized theme structures", () => {
   expect(() => parseTheme({ version: 3 })).toThrow("Invalid theme")
 })
 
-test("registers xall as a native V2 theme", () => {
-  expect(allThemes().xall).toBe(getXallTheme())
-  expect(parseTheme(getXallTheme()).base).toBeDefined()
+test("registers tavi as a native V2 theme", () => {
+  expect(allThemes().tavi).toBe(getTaviTheme())
+  expect(parseTheme(getTaviTheme()).base).toBeDefined()
 })
 
-test("keeps the experimental xall-alt theme out of the global theme list", () => {
-  expect(allThemes()["xall-alt"]).toBeUndefined()
-  expect(hasTheme("xall-alt")).toBe(false)
+test("theme labels distinguish the built-in preset from user overrides", () => {
+  expect(themeLabel("tavi", getTaviTheme())).toBe("Tavi Code")
+  expect(themeLabel("tavi", structuredClone(getTaviTheme()))).toBe("tavi")
+  expect(themeLabel("custom", getTaviTheme())).toBe("custom")
+})
+
+test("keeps the experimental tavi-alt theme out of the global theme list", () => {
+  expect(allThemes()["tavi-alt"]).toBeUndefined()
+  expect(hasTheme("tavi-alt")).toBe(false)
 })
 
 test("detects V1 themes from their theme field and caches migrations", () => {
@@ -41,8 +47,8 @@ test("detects V1 themes from their theme field and caches migrations", () => {
 
 test("decodes native V2 themes lazily once", () => {
   const source = {
-    base: getXallTheme().base,
-    light: { ...getXallTheme().light, categorical: ["red"] },
+    base: getTaviTheme().base,
+    light: { ...getTaviTheme().light, categorical: ["red"] },
   } as const
 
   const document = parseTheme(source)
@@ -77,7 +83,7 @@ test("replacement sources receive independent parse caches", () => {
 
 test("hasTheme checks theme presence", () => {
   expect(hasTheme("missing-theme")).toBe(false)
-  expect(hasTheme("xall")).toBe(true)
+  expect(hasTheme("tavi")).toBe(true)
 })
 
 test("resolveTheme rejects circular color refs", () => {
@@ -139,9 +145,9 @@ test("theme directories include global config before project directories", async
   const global = path.join(tmp.path, "global")
   const project = path.join(tmp.path, "repo", "package")
   await mkdir(path.join(global, "themes"), { recursive: true })
-  await mkdir(path.join(project, ".xall", "themes"), { recursive: true })
+  await mkdir(path.join(project, ".tavi", "themes"), { recursive: true })
   await writeFile(path.join(global, "themes", "global.json"), JSON.stringify({ source: "global" }))
-  await writeFile(path.join(project, ".xall", "themes", "project.json"), JSON.stringify({ source: "project" }))
+  await writeFile(path.join(project, ".tavi", "themes", "project.json"), JSON.stringify({ source: "project" }))
 
   await expect(discoverThemes(configDirectories(global, project))).resolves.toEqual({
     global: { source: "global" },

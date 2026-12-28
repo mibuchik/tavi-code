@@ -1,6 +1,6 @@
-import type { VcsApi } from "@xall-ai/client/promise/api"
-import type { FileDiff } from "@xall-ai/schema/file-diff"
-import type { Vcs } from "@xall-ai/schema/vcs"
+import type { VcsApi } from "@aperfold/client/promise/api"
+import type { FileDiff } from "@aperfold/schema/file-diff"
+import type { Vcs } from "@aperfold/schema/vcs"
 import type { Transform } from "./registration.js"
 
 export interface VcsScope {

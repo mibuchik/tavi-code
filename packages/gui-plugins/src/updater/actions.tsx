@@ -1,9 +1,9 @@
-import { Button } from "@xall-ai/ui/button"
-import { Dialog, DialogFooter, DialogHeader, DialogTitleGroup } from "@xall-ai/ui/dialog"
-import { Icon } from "@xall-ai/ui/icon"
-import { showToast, toaster } from "@xall-ai/ui/toast"
-import type { DialogHandle, IpcClient, SetupContext } from "@xall-ai/plugin/gui"
-import type { Updater } from "@xall-ai/plugin/gui/updater"
+import { Button } from "@aperfold/ui/button"
+import { Dialog, DialogFooter, DialogHeader, DialogTitleGroup } from "@aperfold/ui/dialog"
+import { Icon } from "@aperfold/ui/icon"
+import { showToast, toaster } from "@aperfold/ui/toast"
+import type { DialogHandle, IpcClient, SetupContext } from "@aperfold/plugin/gui"
+import type { Updater } from "@aperfold/plugin/gui/updater"
 import type definition from "./index"
 
 type Client = IpcClient<typeof Updater.spec>

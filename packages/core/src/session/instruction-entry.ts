@@ -2,9 +2,9 @@ export * as InstructionEntry from "./instruction-entry.js"
 
 import { and, asc, eq, isNotNull, isNull, ne, or } from "drizzle-orm"
 import { Context, Effect, Layer, Schema } from "effect"
-import { InstructionEntry } from "@xall-ai/schema/instruction-entry"
+import { InstructionEntry } from "@aperfold/schema/instruction-entry"
 import { Database } from "../database/database.js"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 import { Instructions } from "../instructions/index.js"
 import { SessionSchema } from "./schema.js"
 import { InstructionEntryTable } from "./sql.js"
@@ -87,7 +87,7 @@ export interface Interface {
   readonly load: (sessionID: SessionSchema.ID) => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/InstructionEntry") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/InstructionEntry") {}
 
 const renderValue = (value: Schema.Json) => (typeof value === "string" ? value : JSON.stringify(value, null, 2))
 

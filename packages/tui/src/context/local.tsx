@@ -1,6 +1,6 @@
 import { createStore } from "solid-js/store"
 import { dedupeWith } from "effect/Array"
-import { Effort } from "@xall-ai/schema/effort"
+import { Effort } from "@aperfold/schema/effort"
 import { createSimpleContext } from "./helper"
 import { batch, createMemo, createSignal, onCleanup } from "solid-js"
 import { useEvent } from "./event"

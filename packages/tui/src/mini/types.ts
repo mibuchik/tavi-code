@@ -20,11 +20,11 @@ import type {
   PermissionRequest,
   ReferenceListOutput,
   SessionMessageAssistantTool,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import type { Config } from "../config"
 import type { Todo } from "../util/todo"
 import type { CliRenderer } from "@opentui/core"
-import type { SessionInbox } from "@xall-ai/schema/session-inbox"
+import type { SessionInbox } from "@aperfold/schema/session-inbox"
 
 export type RunFilePart = {
   type: "file"

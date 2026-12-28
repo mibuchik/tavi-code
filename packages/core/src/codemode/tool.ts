@@ -1,7 +1,7 @@
 export * as CodeModeTool from "./tool.js"
 
-import { ToolFailure } from "@xall-ai/ai/effect"
-import { CodeMode, Namespace, Tool } from "@xall-ai/codemode"
+import { ToolFailure } from "@aperfold/ai/effect"
+import { CodeMode, Namespace, Tool } from "@aperfold/codemode"
 import type {
   Content,
   Context as ToolContext,
@@ -10,7 +10,7 @@ import type {
   Metadata,
   Namespace as ToolNamespace,
   Result,
-} from "@xall-ai/schema/tool"
+} from "@aperfold/schema/tool"
 import { Clock, Context, Effect, Ref, Schema, Semaphore } from "effect"
 import { toSessionError } from "../session/to-session-error.js"
 import { definition, normalizedName } from "../tool/runtime.js"
@@ -64,7 +64,7 @@ class Run extends Context.Service<
     readonly executeTool: (name: string, tool: Info, input: unknown) => Effect.Effect<unknown, unknown>
     readonly hooks: CodeMode.Hooks
   }
->()("@xall-ai/CodeModeTool/Run") {}
+>()("@aperfold/CodeModeTool/Run") {}
 
 export type Inventory = {
   readonly tools: ReadonlyMap<string, Info>

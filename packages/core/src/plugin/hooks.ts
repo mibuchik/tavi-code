@@ -1,13 +1,13 @@
 export * as PluginHooks from "./hooks.js"
 
-import type { AISDKHooks } from "@xall-ai/plugin/effect/aisdk"
-import type { SessionHooks } from "@xall-ai/plugin/effect/session"
-import type { ShellHooks } from "@xall-ai/plugin/effect/shell"
-import type { ToolFailures, ToolHooks } from "@xall-ai/plugin/effect/tool"
-import type { ModelHookOptions } from "@xall-ai/plugin/effect/registration"
-import type { PermissionHooks } from "@xall-ai/plugin/effect/permission"
+import type { AISDKHooks } from "@aperfold/plugin/effect/aisdk"
+import type { SessionHooks } from "@aperfold/plugin/effect/session"
+import type { ShellHooks } from "@aperfold/plugin/effect/shell"
+import type { ToolFailures, ToolHooks } from "@aperfold/plugin/effect/tool"
+import type { ModelHookOptions } from "@aperfold/plugin/effect/registration"
+import type { PermissionHooks } from "@aperfold/plugin/effect/permission"
 import { Context, Effect, Layer, Scope } from "effect"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { State } from "../state.js"
 
 export interface Domains {
@@ -58,7 +58,7 @@ export interface Interface {
   ) => Effect.Effect<Domains[Domain][Name], Failures[Domain][Name]>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/PluginHooks") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/PluginHooks") {}
 
 const layer = Layer.effect(
   Service,

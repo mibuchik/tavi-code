@@ -1,5 +1,5 @@
-import type { ReferenceGitSource, ReferenceLocalSource } from "@xall-ai/client"
-import type { ReferenceApi } from "@xall-ai/client/effect/api"
+import type { ReferenceGitSource, ReferenceLocalSource } from "@aperfold/client"
+import type { ReferenceApi } from "@aperfold/client/effect/api"
 import type { Effect } from "effect"
 import type { Transform } from "./registration.js"
 

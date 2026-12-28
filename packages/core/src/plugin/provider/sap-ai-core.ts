@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { Npm } from "@xall-ai/util/npm"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { Npm } from "@aperfold/util/npm"
 import { Provider } from "../../provider.js"
 import { loadSDKFactory } from "./sdk-factory.js"
 

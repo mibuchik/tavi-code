@@ -1,9 +1,9 @@
 export * as ScheduleTools from "./schedule.js"
 
-import { ToolFailure } from "@xall-ai/ai/effect"
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import { optional } from "@xall-ai/schema/schema"
-import type { Session } from "@xall-ai/schema/session"
+import { ToolFailure } from "@aperfold/ai/effect"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import { optional } from "@aperfold/schema/schema"
+import type { Session } from "@aperfold/schema/session"
 import { DateTime, Effect, Option, Schema } from "effect"
 import { Config } from "../../config.js"
 import { ConfigEntryObserver } from "../../config/plugin/entry-observer.js"

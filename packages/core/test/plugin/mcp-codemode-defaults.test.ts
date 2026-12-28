@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
-import { McpCodeModeDefaultsPlugin } from "@xall-ai/core/plugin/mcp-codemode-defaults"
-import type { Mcp } from "@xall-ai/schema/mcp"
+import { McpCodeModeDefaultsPlugin } from "@aperfold/core/plugin/mcp-codemode-defaults"
+import type { Mcp } from "@aperfold/schema/mcp"
 import { Effect, type Types } from "effect"
 import { it } from "../lib/effect"
 import { host } from "./host"

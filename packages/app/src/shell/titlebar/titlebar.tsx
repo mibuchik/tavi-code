@@ -1,12 +1,12 @@
 import { createEffect, createMemo, createSignal, Match, on, onCleanup, Show, Switch, untrack } from "solid-js"
 import { Portal } from "solid-js/web"
 import { useLocation } from "@solidjs/router"
-import { uuid } from "@xall-ai/util/uuid"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Icon } from "@xall-ai/ui/icon"
-import { Keybind } from "@xall-ai/ui/keybind"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { uuid } from "@aperfold/util/uuid"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Icon } from "@aperfold/ui/icon"
+import { Keybind } from "@aperfold/ui/keybind"
+import { Tooltip } from "@aperfold/ui/tooltip"
 
 import { useLayout } from "@/shell/state/layout"
 import { usePlatform } from "@/runtime/platform/platform"
@@ -33,7 +33,7 @@ import { MobileDrawer, MobileDrawerContent, MobileDrawerLabel, MobileDrawerTrigg
 import { sessionTabTitle } from "./tab-title"
 import { SessionTabAvatarView } from "@/shell/layout/session-tab-avatar"
 import { useSessionTabAvatarState } from "@/shell/layout/project-avatar-state"
-import { ActivityRing } from "@xall-ai/ui/activity-ring"
+import { ActivityRing } from "@aperfold/ui/activity-ring"
 import { RecentlyClosedTabsMenu } from "./recently-closed-tabs-menu"
 import { useSettingsDialog } from "@/settings/command"
 import { TitlebarItems, useTitlebarItems } from "@/runtime/plugin/titlebar-items"
@@ -712,7 +712,7 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                                 class="flex h-7 shrink-0 items-center gap-2 rounded-[6px] px-2 text-[13px] leading-4 text-v2-text-text-faint hover:bg-v2-background-bg-layer-02 focus-visible:outline-none focus-visible:bg-v2-background-bg-layer-02"
                                 onClick={() => {
                                   closeMobileTabs()
-                                  platform.openExternal("https://xall.local/desktop-feedback")
+                                  platform.openExternal("https://github.com/mibuchik/tavi-code/issues")
                                 }}
                               >
                                 <Icon name="help" size="small" />

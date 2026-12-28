@@ -1,6 +1,6 @@
 import { notifySessionTabsRemoved } from "@/shell/titlebar/session-events"
 import type { ServerConnection } from "@/runtime/server/registry"
-import type { SessionInfo } from "@xall-ai/client/promise"
+import type { SessionInfo } from "@aperfold/client/promise"
 
 type HomeSession = Pick<SessionInfo, "id" | "location">
 

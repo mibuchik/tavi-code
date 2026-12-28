@@ -3,13 +3,13 @@ import path from "node:path"
 import { Glob } from "bun"
 import { desktopInstall, docsInstalls, installs, sdkInstalls } from "../src/lib/install-commands"
 
-// The site shows XaLL Code 2. These names install XaLL Code 1 (see src/lib/install-commands.ts):
+// The site shows Tavi Code 2. These names install Tavi Code 1 (see src/lib/install-commands.ts):
 // the opencode-ai npm package, the unversioned install script, the tap's opencode formula and the
 // opencode-bin AUR package. Scoped @opencode-ai/... packages are code samples, not installs.
 const v1 = [
   { name: "the opencode-ai npm package", pattern: /(?<![@\w/-])opencode-ai(?![\w/-])/ },
-  { name: "the XaLL Code 1 install script", pattern: /opencode\.ai\/install\b/ },
-  { name: "the tap's XaLL Code 1 formula", pattern: /anomalyco\/tap\/opencode(?![\w-])/ },
+  { name: "the Tavi Code 1 install script", pattern: /opencode\.ai\/install\b/ },
+  { name: "the tap's Tavi Code 1 formula", pattern: /anomalyco\/tap\/opencode(?![\w-])/ },
   { name: "the opencode-bin AUR package", pattern: /\bopencode-bin\b/ },
   { name: "the AUR opencode package", pattern: /\b(paru|yay|pacman) -S opencode(?![\w-])/ },
 ]
@@ -19,8 +19,8 @@ const app = path.join(import.meta.dir, "..")
 // the view-source comment, voice answers). Not .output: a stale build would fail the test.
 const roots = ["src", "public", "script"]
 const text = /\.(tsx?|jsx?|css|md|mdx|txt|json|html|xml|webmanifest)$/
-// Stored GitHub data (script/github-snapshot.ts): past release notes may name XaLL Code 1 packages
-// as history, not as an install command. The V1 docs are XaLL Code 1's, so they install it.
+// Stored GitHub data (script/github-snapshot.ts): past release notes may name Tavi Code 1 packages
+// as history, not as an install command. The V1 docs are Tavi Code 1's, so they install it.
 const exempt = (file: string) => file === "src/lib/github-snapshot.json" || file.startsWith("src/docs/v1/")
 
 async function files() {
@@ -36,7 +36,7 @@ async function files() {
 }
 
 describe("install commands", () => {
-  test("every command installs XaLL Code 2", () => {
+  test("every command installs Tavi Code 2", () => {
     const commands = [
       ...installs.map((item) => item.command),
       ...docsInstalls.map((item) => item.code),
@@ -45,22 +45,20 @@ describe("install commands", () => {
     ]
     commands.forEach((command) => v1.forEach((item) => expect(command).not.toMatch(item.pattern)))
     expect(installs.map((item) => item.command)).toEqual([
-      "curl -fsSL https://xall.local/v2/install | bash",
-      "npm install -g @xall-ai/cli",
-      "bun install -g --trust @xall-ai/cli",
-      "brew install anomalyco/tap/opencode-v2",
-      "paru -S opencode-beta",
+      "curl -fsSL https://raw.githubusercontent.com/mibuchik/tavi-code/main/scripts/install.sh | bash",
+      "Invoke-WebRequest https://raw.githubusercontent.com/mibuchik/tavi-code/main/scripts/install.ps1 -OutFile install.ps1; .\\install.ps1",
+      "git clone https://github.com/mibuchik/tavi-code.git && cd tavi-code && bun install --frozen-lockfile && bun run --cwd packages/cli script/build.ts --single --skip-install --skip-web-ui",
     ])
   })
 
-  test("site copy and generated text name no XaLL Code 1 install", async () => {
+  test("site copy and generated text name no Tavi Code 1 install", async () => {
     const list = await files()
     expect(list.length).toBeGreaterThan(100)
     const hits = (
       await Promise.all(
         list.map(async (file) =>
           (await Bun.file(path.join(app, file)).text()).split("\n").flatMap((line, index) =>
-            // Comments may name the XaLL Code 1 packages to explain why the site doesn't.
+            // Comments may name the Tavi Code 1 packages to explain why the site doesn't.
             /^\s*(\/\/|\*|\/\*)/.test(line)
               ? []
               : v1.filter((item) => item.pattern.test(line)).map((item) => `${file}:${index + 1} ${item.name}`),

@@ -28,7 +28,7 @@ const v1ConfigValues = {
   url: "https://xall.local",
   console: "https://xall.local/auth",
   email: "help@anoma.ly",
-  github: "https://github.com/anomalyco/opencode",
+  github: "https://github.com/mibuchik/tavi-code",
   discord: "https://xall.local/discord",
 }
 

@@ -1,6 +1,6 @@
 export * as JobList from "./list.js"
 
-import { Job } from "@xall-ai/schema/job"
+import { Job } from "@aperfold/schema/job"
 import { asc } from "drizzle-orm"
 import { Effect, Schema, SynchronizedRef } from "effect"
 import type { Database } from "../database/database.js"

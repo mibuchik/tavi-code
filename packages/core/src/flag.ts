@@ -1,9 +1,9 @@
 export * as Flag from "./flag.js"
 
 import { Context, Effect, Layer, Record } from "effect"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { ConfigFlag } from "@xall-ai/schema/config/flag"
-import type { Document, Entry } from "@xall-ai/schema/config"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { ConfigFlag } from "@aperfold/schema/config/flag"
+import type { Document, Entry } from "@aperfold/schema/config"
 import { App } from "./app.js"
 import { Config } from "./config.js"
 
@@ -21,13 +21,13 @@ export interface Interface {
   readonly enabled: (key: Key) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Flag") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Flag") {}
 
 /**
  * `XALL_FLAGS`, a comma-separated list such as `schedules,-media_blob`; a leading `-` turns a flag off, and
  * `all` turns every flag on unless the same list opts one out, as in `all,-media_blob`.
  */
-export const Overrides = Context.Reference<string | undefined>("@xall-ai/Flag/Overrides", {
+export const Overrides = Context.Reference<string | undefined>("@aperfold/Flag/Overrides", {
   defaultValue: () => process.env.XALL_FLAGS,
 })
 

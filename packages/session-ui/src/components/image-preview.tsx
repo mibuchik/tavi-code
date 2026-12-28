@@ -1,6 +1,6 @@
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { ImagePreview } from "@xall-ai/ui/image-preview"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { ImagePreview } from "@aperfold/ui/image-preview"
 
 export function createImagePreview() {
   const dialog = useDialog()

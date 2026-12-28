@@ -1,10 +1,10 @@
-export { CallID, Error } from "@xall-ai/schema/tool"
-export type { Metadata, Options, Result } from "@xall-ai/schema/tool"
+export { CallID, Error } from "@aperfold/schema/tool"
+export type { Metadata, Options, Result } from "@aperfold/schema/tool"
 
-import { Tool } from "@xall-ai/schema/tool"
-import type { Agent } from "@xall-ai/schema/agent"
-import type { Session } from "@xall-ai/schema/session"
-import type { SessionMessage } from "@xall-ai/schema/session-message"
+import { Tool } from "@aperfold/schema/tool"
+import type { Agent } from "@aperfold/schema/agent"
+import type { Session } from "@aperfold/schema/session"
+import type { SessionMessage } from "@aperfold/schema/session-message"
 import type { Types } from "effect"
 import type { Hooks, Transform } from "./registration.js"
 

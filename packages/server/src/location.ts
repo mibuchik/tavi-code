@@ -1,10 +1,10 @@
-import { FileSystem } from "@xall-ai/core/filesystem"
-import { Location } from "@xall-ai/core/location"
-import { Plugin } from "@xall-ai/core/plugin"
-import { LocationServiceMap } from "@xall-ai/core/location-services"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { Session } from "@xall-ai/core/session"
-import { LocationNotFoundError, InvalidRequestError, ServiceUnavailableError } from "@xall-ai/protocol/errors"
+import { FileSystem } from "@aperfold/core/filesystem"
+import { Location } from "@aperfold/core/location"
+import { Plugin } from "@aperfold/core/plugin"
+import { LocationServiceMap } from "@aperfold/core/location-services"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { Session } from "@aperfold/core/session"
+import { LocationNotFoundError, InvalidRequestError, ServiceUnavailableError } from "@aperfold/protocol/errors"
 import { Effect, Layer, Schema } from "effect"
 import { HttpServerRequest } from "effect/http"
 import { HttpApiMiddleware } from "effect/http-api"
@@ -13,7 +13,7 @@ import { missingSession } from "./handlers/session-error"
 export type LocationServices = Layer.Success<ReturnType<(typeof LocationServiceMap.Service)["get"]>>
 
 export class LocationMiddleware extends HttpApiMiddleware.Service<LocationMiddleware, { provides: LocationServices }>()(
-  "@xall-ai/HttpApiLocation",
+  "@aperfold/HttpApiLocation",
   { error: [LocationNotFoundError] },
 ) {}
 

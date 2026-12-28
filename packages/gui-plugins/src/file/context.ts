@@ -1,7 +1,7 @@
 import { createContext, useContext, type Accessor } from "solid-js"
-import type { Browser } from "@xall-ai/plugin/gui/browser"
-import type { Changes } from "@xall-ai/plugin/gui/review"
-import type { LineRange, Live, MountedSession, OpenOptions } from "@xall-ai/plugin/gui"
+import type { Browser } from "@aperfold/plugin/gui/browser"
+import type { Changes } from "@aperfold/plugin/gui/review"
+import type { LineRange, Live, MountedSession, OpenOptions } from "@aperfold/plugin/gui"
 import type { OpenApp } from "./apps"
 import type { PickerView } from "./picker-machine"
 

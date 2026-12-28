@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { BridgePluginGui, BridgePluginGuis } from "@xall-ai/plugin/gui/host"
+import type { BridgePluginGui, BridgePluginGuis } from "@aperfold/plugin/gui/host"
 import {
   createPluginGuiState,
   transitionPluginGui,

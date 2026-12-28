@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { Form } from "@xall-ai/schema/form"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { Form } from "@aperfold/schema/form"
 import { Provider } from "../../provider.js"
 import { configuredSettings } from "./configured.js"
 import { credentialSettings, metadataSettings } from "./credential-settings.js"
@@ -49,7 +49,7 @@ export const CloudflareWorkersAIPlugin = define({
         const accountId = resolveAccountId({ ...provider.settings, ...login.settings })
         if (!accountId) return
         provider.settings =
-          provider.package === "@xall-ai/ai/providers/cloudflare-workers-ai"
+          provider.package === "@aperfold/ai/providers/cloudflare-workers-ai"
             ? { ...provider.settings, accountId }
             : { ...provider.settings, baseURL: workersEndpoint(accountId) }
       })

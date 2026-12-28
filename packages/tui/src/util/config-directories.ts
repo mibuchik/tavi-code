@@ -1,15 +1,20 @@
+import { projectDirectories } from "@aperfold/util/config-names"
 import path from "node:path"
 import { stat } from "node:fs/promises"
 
+function projectPaths(directory: string) {
+  return projectDirectories.map((name) => path.join(directory, name))
+}
+
 export function configDirectories(config: string, cwd: string) {
-  return [...new Set([config, ...ancestors(cwd).map((directory) => path.join(directory, ".xall"))])]
+  return [...new Set([config, ...ancestors(cwd).flatMap(projectPaths)])]
 }
 
 export function projectConfigDirectories(project: string, cwd: string) {
   const directories = ancestors(cwd)
   return directories
     .slice(directories.indexOf(path.resolve(project)))
-    .map((directory) => path.join(directory, ".xall"))
+    .flatMap(projectPaths)
 }
 
 export async function localProjectDirectory(cwd: string) {

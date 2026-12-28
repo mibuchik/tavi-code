@@ -1,7 +1,7 @@
-import { Tool } from "@xall-ai/schema/tool"
-import type { Rpc } from "@xall-ai/schema/rpc"
-import type { XallEvent } from "@xall-ai/client"
-import type { RpcCallOptions, RpcEventPayload, SelectedEvent, SubscribeOptions } from "@xall-ai/client/promise/api"
+import { Tool } from "@aperfold/schema/tool"
+import type { Rpc } from "@aperfold/schema/rpc"
+import type { XallEvent } from "@aperfold/client"
+import type { RpcCallOptions, RpcEventPayload, SelectedEvent, SubscribeOptions } from "@aperfold/client/promise/api"
 import { Effect, Schema, SchemaAST, Stream } from "effect"
 import type { Scope } from "effect"
 import { HttpApiEndpoint, HttpApiSchema } from "effect/http-api"
@@ -221,7 +221,7 @@ export function fromPromise(plugin: Plugin) {
     effect: (host) =>
       Effect.gen(function* () {
         const [{ ClientApi }, { XallEvent }] = yield* Effect.promise(() =>
-          Promise.all([import("@xall-ai/protocol/client"), import("@xall-ai/protocol/groups/event")]),
+          Promise.all([import("@aperfold/protocol/client"), import("@aperfold/protocol/groups/event")]),
         )
         const encodeXallEvent = Schema.encodeUnknownEffect(XallEvent)
         const AgentEndpoints = ClientApi.groups["server.agent"].endpoints

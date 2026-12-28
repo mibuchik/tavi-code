@@ -60,7 +60,7 @@ function QueuePreview(props: QueueArgs) {
 }
 
 export default {
-  title: "XaLL Code/Session/Queue panel",
+  title: "Tavi Code/Session/Queue panel",
   id: "session-queue-panel",
   render: (args: QueueArgs) => <QueuePreview {...args} />,
   args: { count: 3, context: false, working: true, pending: false },

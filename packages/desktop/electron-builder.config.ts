@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 
 import { Arch, type Configuration } from "electron-builder"
 import { NativeArch } from "../../script/native-arch"
-import { DESKTOP_NATIVE_ENGLISH } from "@xall-ai/app/i18n/desktop-native"
+import { DESKTOP_NATIVE_ENGLISH } from "@aperfold/app/i18n/desktop-native"
 import { CLI_BINARIES, getCurrentCli, nodePtyPackage } from "./script/utils"
 
 const packageDir = path.dirname(fileURLToPath(import.meta.url))
@@ -173,7 +173,7 @@ const getBase = (appId: string): Configuration => {
       target: ["dmg", "zip"],
     },
     protocols: {
-      name: "XaLL Code",
+      name: "Tavi Code",
       schemes: ["opencode"],
     },
     win: {
@@ -218,7 +218,7 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "XaLL Code Dev",
+        productName: "Tavi Code Dev",
         publish: {
           provider: "generic",
           url: "https://xall.local/update/api/dev/desktop/opencode/",
@@ -236,8 +236,8 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "XaLL Code Beta",
-        protocols: { name: "XaLL Code Beta", schemes: ["opencode"] },
+        productName: "Tavi Code Beta",
+        protocols: { name: "Tavi Code Beta", schemes: ["opencode"] },
         publish: {
           provider: "generic",
           url: "https://xall.local/update/api/beta/desktop/opencode/",
@@ -255,8 +255,8 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "XaLL Code",
-        protocols: { name: "XaLL Code", schemes: ["opencode"] },
+        productName: "Tavi Code",
+        protocols: { name: "Tavi Code", schemes: ["opencode"] },
         // An Icon Composer package compiles to Assets.car, which macOS 26 and later draw the app icon from
         // (Dock, Finder, system dialogs and the system icon styles). Older macOS keeps using the ICNS.
         mac: { ...base.mac, icon: "resources/icons/icon.icon" },

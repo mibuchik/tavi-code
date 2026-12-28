@@ -9,13 +9,13 @@ import {
   type WebSocketChannelExecutor,
   type WebSocketConnection,
   type WebSocketConnector,
-} from "@xall-ai/ai/route"
-import { AIError, AIErrorReason, TransportError, type TransportOperation } from "@xall-ai/ai/effect"
-import { Hash } from "@xall-ai/util/hash"
+} from "@aperfold/ai/route"
+import { AIError, AIErrorReason, TransportError, type TransportOperation } from "@aperfold/ai/effect"
+import { Hash } from "@aperfold/util/hash"
 import { Cause, Clock, Context, Duration, Effect, Fiber, Layer, Metric, Queue, Scope, Semaphore, Stream } from "effect"
 import { Headers } from "effect/http"
 import { Socket } from "effect/socket"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 import { SessionSchema } from "./schema.js"
 import { webSocketConstructor } from "../effect/app-node-platform.js"
 
@@ -82,7 +82,7 @@ export interface Interface {
   readonly closeAll: Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/SessionModelTransport") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/SessionModelTransport") {}
 
 const transportError = (
   message: string,

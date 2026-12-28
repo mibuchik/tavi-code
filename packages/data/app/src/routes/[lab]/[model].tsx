@@ -1,9 +1,9 @@
 import { Meta, Title } from "@solidjs/meta"
-import { ProviderIcon } from "@xall-ai/ui/provider-icon"
+import { ProviderIcon } from "@aperfold/ui/provider-icon"
 import { scaleSqrt } from "d3-scale"
 import countryCodesSource from "i18n-iso-countries/codes.json?raw"
-import { type CountryEntry, type ModelUsagePoint } from "@xall-ai/data-core/domain/home"
-import { statModel } from "@xall-ai/data-core/domain/model-normalization"
+import { type CountryEntry, type ModelUsagePoint } from "@aperfold/data-core/domain/home"
+import { statModel } from "@aperfold/data-core/domain/model-normalization"
 import { createAsync, query, useParams } from "@solidjs/router"
 import { createMemo, createSignal, createUniqueId, For, onMount, Show, type JSX } from "solid-js"
 import { getRequestEvent } from "solid-js/web"
@@ -149,7 +149,7 @@ export default function StatsModel() {
           <FormatLinks path={modelPath()} />
           <LastModified value={stats()?.updatedAt} />
           <Meta property="og:type" content="website" />
-          <Meta property="og:site_name" content="XaLL Code" />
+          <Meta property="og:site_name" content="Tavi Code" />
           <Meta property="og:title" content={modelTitle()} />
           <Meta property="og:description" content={modelDescription()} />
           <Meta property="og:url" content={modelUrl()} />
@@ -401,7 +401,7 @@ function ModelHero(props: {
               <ModelHeroSparkline data={data()} />
             </span>
             <span>across last week's</span>
-            <span data-slot="model-hero-pill">XaLL Code</span>
+            <span data-slot="model-hero-pill">Tavi Code</span>
             <span>usage with</span>
             <span data-slot="model-hero-pill">{formatPercent(data().tokenShare)}</span>
             <span>of observed</span>

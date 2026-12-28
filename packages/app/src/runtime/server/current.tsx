@@ -1,5 +1,5 @@
 import { Show, type JSX, type ParentProps } from "solid-js"
-import { createSimpleContext } from "@xall-ai/ui/context"
+import { createSimpleContext } from "@aperfold/ui/context"
 import { ServerConnection } from "./registry"
 import { useGlobal, type ServerCtx } from "./runtime"
 

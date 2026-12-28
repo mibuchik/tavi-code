@@ -1,4 +1,4 @@
-import type { SessionInfo, SessionMessageInfo } from "@xall-ai/client/promise"
+import type { SessionInfo, SessionMessageInfo } from "@aperfold/client/promise"
 import type { ServerApi } from "@/runtime/server/api"
 import type { Platform } from "@/runtime/platform/platform"
 

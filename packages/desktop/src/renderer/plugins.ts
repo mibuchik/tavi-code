@@ -1,5 +1,5 @@
 import { Predicate } from "effect"
-import type { Bridge, BridgeMessage } from "@xall-ai/plugin/gui/host"
+import type { Bridge, BridgeMessage } from "@aperfold/plugin/gui/host"
 import type { PluginFailure } from "../shared/ipc-rpc/plugins"
 import { getOwner, onCleanup } from "solid-js"
 import { api } from "./api"

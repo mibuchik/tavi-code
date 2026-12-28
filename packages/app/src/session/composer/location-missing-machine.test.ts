@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import type { WorktreeDirectory } from "@xall-ai/client/promise"
+import type { WorktreeDirectory } from "@aperfold/client/promise"
 import {
   createLocationMissingState,
   selectLocationMissingView,

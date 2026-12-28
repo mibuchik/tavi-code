@@ -1,4 +1,4 @@
-import type { SessionMessageAssistant, SessionMessageAssistantTool } from "@xall-ai/client/promise"
+import type { SessionMessageAssistant, SessionMessageAssistantTool } from "@aperfold/client/promise"
 import { createMemo } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { createStore } from "solid-js/store"
@@ -19,7 +19,7 @@ import { timelinePresets, type TimelinePlacement } from "./detail"
 import { SessionTimeline } from "./session-timeline"
 
 export default {
-  title: "XaLL Code/Work/Research and agents",
+  title: "Tavi Code/Work/Research and agents",
   id: "current-session-research-agents",
   component: SessionTimeline,
   parameters: {
@@ -247,7 +247,7 @@ const LoadingSpecializedSkills = {
       description="Active and completed skills display their identifier or resolved name."
       document={storyDocument([
         storyTool("tool_skill_id", "skill", "running", { id: "frontend-design" }),
-        storyTool("tool_skill_name", "skill", "completed", { id: "opencode" }, { metadata: { name: "XaLL Code" } }),
+        storyTool("tool_skill_name", "skill", "completed", { id: "opencode" }, { metadata: { name: "Tavi Code" } }),
       ])}
     />
   ),

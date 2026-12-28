@@ -1,4 +1,4 @@
-import { Plugin } from "@xall-ai/plugin"
+import { Plugin } from "@aperfold/plugin"
 
 export default Plugin.define({
   id: "test.worktree-delegate",

@@ -1,4 +1,4 @@
-import type { Platform } from "@xall-ai/app/desktop"
+import type { Platform } from "@aperfold/app/desktop"
 import type { ElectronAPI } from "../api-types"
 import { resetZoom, zoomIn, zoomOut } from "../window/zoom"
 import {

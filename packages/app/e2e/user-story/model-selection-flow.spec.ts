@@ -4,7 +4,7 @@ import { mockXallServer } from "../utils/mock-server"
 import { expectAppVisible } from "../utils/waits"
 import { openSession } from "../utils/workspace"
 
-const directory = "C:/XaLL Code/NewProject"
+const directory = "C:/Tavi Code/NewProject"
 
 test("creates a session in a new project and selects its model", async ({ page }) => {
   // An empty draft must remain usable when the file viewer is unavailable.
@@ -26,7 +26,7 @@ test("creates a session in a new project and selects its model", async ({ page }
       all: [
         {
           id: "opencode",
-          name: "XaLL Code",
+          name: "Tavi Code",
           models: {
             "free-model": {
               id: "free-model",
@@ -38,7 +38,7 @@ test("creates a session in a new project and selects its model", async ({ page }
         },
         {
           id: "opencode-go",
-          name: "XaLL Code Go",
+          name: "Tavi Code Go",
           models: {
             "go-model-1": {
               id: "go-model-1",
@@ -55,7 +55,7 @@ test("creates a session in a new project and selects its model", async ({ page }
     sessions: [],
     pageMessages: () => ({ items: [] }),
     // Listings are requested by absolute path and returned relative to the stable Location.
-    fileList: (path) => (path === "C:/XaLL Code" ? [{ path: "./", type: "directory", ignored: false }] : []),
+    fileList: (path) => (path === "C:/Tavi Code" ? [{ path: "./", type: "directory", ignored: false }] : []),
   })
   await page.addInitScript(() => {
     localStorage.setItem(
@@ -81,7 +81,7 @@ test("creates a session in a new project and selects its model", async ({ page }
   const listing = page.waitForRequest((request) => {
     const url = new URL(request.url())
 
-    return url.pathname === "/api/fs/list" && url.searchParams.get("path") === "C:/XaLL Code"
+    return url.pathname === "/api/fs/list" && url.searchParams.get("path") === "C:/Tavi Code"
   })
 
   await picker.getByRole("button", { name: "Parent", exact: true }).click()
@@ -90,7 +90,7 @@ test("creates a session in a new project and selects its model", async ({ page }
   await expect(directoryItem).toBeVisible()
   await directoryItem.click()
   await expect(directoryItem).toHaveAttribute("aria-selected", "true")
-  await expect(picker.getByText("C:\\XaLL Code\\NewProject", { exact: true })).toBeVisible()
+  await expect(picker.getByText("C:\\Tavi Code\\NewProject", { exact: true })).toBeVisible()
   const selectFolder = picker.getByRole("button", { name: "Select folder", exact: true })
   await expect(selectFolder).toBeEnabled()
   await selectFolder.click()
@@ -169,8 +169,8 @@ test("restores each existing session's model and variant when switching tabs", a
 test("keeps a variant picked in another directory's session with that session across a reload", async ({ page }) => {
   // The session view stays mounted while its tabs switch between sessions in different directories.
   const sessions = [
-    { name: "Home", directory: "C:/XaLL Code/ModelHome" },
-    { name: "Away", directory: "C:/XaLL Code/ModelAway" },
+    { name: "Home", directory: "C:/Tavi Code/ModelHome" },
+    { name: "Away", directory: "C:/Tavi Code/ModelAway" },
   ].map((item) => ({
     id: `ses_model_${item.name.toLowerCase()}`,
     title: `${item.name} session`,

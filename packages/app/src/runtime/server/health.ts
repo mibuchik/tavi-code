@@ -12,7 +12,7 @@ import {
   type ServerProbeResult,
 } from "./health-machine"
 import { endpointCredentials } from "./machine"
-import { ClientError, isUnauthorizedError, Xall } from "@xall-ai/client"
+import { ClientError, isUnauthorizedError, Xall } from "@aperfold/client"
 import { Accessor, batch, createComputed, createSignal, onCleanup, untrack } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
 

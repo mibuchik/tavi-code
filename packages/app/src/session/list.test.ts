@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionApi, SessionInfo, SessionListInput } from "@xall-ai/client/promise"
+import type { SessionApi, SessionInfo, SessionListInput } from "@aperfold/client/promise"
 import { listAllSessions } from "./list"
 
 describe("listAllSessions", () => {

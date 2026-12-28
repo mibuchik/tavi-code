@@ -1,4 +1,4 @@
-import { decodePersistentPtyMessage, persistentPtyFrame, type PersistentPtyMessage } from "@xall-ai/client/solid"
+import { decodePersistentPtyMessage, persistentPtyFrame, type PersistentPtyMessage } from "@aperfold/client/solid"
 import { Option } from "effect"
 
 export type TerminalSize = { readonly cols: number; readonly rows: number }

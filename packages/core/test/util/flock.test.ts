@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { Flock } from "@xall-ai/util/flock"
-import { Hash } from "@xall-ai/util/hash"
+import { Flock } from "@aperfold/util/flock"
+import { Hash } from "@aperfold/util/hash"
 import { runLockWorker, spawnLockWorker, stopLockWorker, waitForFile } from "../fixture/lock-worker"
 import { tmpdir } from "../fixture/tmpdir"
 

@@ -1,13 +1,13 @@
-import { Icon } from "@xall-ai/ui/icon"
+import { Icon } from "@aperfold/ui/icon"
 import {
   displayName,
   getProjectAvatarVariant,
   ProjectAvatar,
   PROJECT_AVATAR_VARIANTS,
-} from "@xall-ai/ui/project-avatar"
-import { Select } from "@xall-ai/ui/select"
-import { Textarea } from "@xall-ai/ui/textarea"
-import { TextInput } from "@xall-ai/ui/text-input"
+} from "@aperfold/ui/project-avatar"
+import { Select } from "@aperfold/ui/select"
+import { Textarea } from "@aperfold/ui/textarea"
+import { TextInput } from "@aperfold/ui/text-input"
 import { For, Show, createMemo, type Component } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import type { LocalProject } from "@/shell/state/layout"

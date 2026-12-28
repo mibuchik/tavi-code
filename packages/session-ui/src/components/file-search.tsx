@@ -1,6 +1,6 @@
 import { Portal } from "solid-js/web"
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { Icon } from "@xall-ai/ui/icon"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { Icon } from "@aperfold/ui/icon"
 
 export function FileSearchBar(props: {
   pos: { top: number; right: number }

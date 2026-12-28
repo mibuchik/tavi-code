@@ -1,36 +1,36 @@
-import { Money } from "@xall-ai/schema/money"
-import { Agent } from "@xall-ai/schema/agent"
-import { Session } from "@xall-ai/core/session"
-import { OpenAIResponses } from "@xall-ai/ai/protocols/openai-responses"
-import { ai, AIError, HttpContext, Message, RateLimitError } from "@xall-ai/ai/effect"
-import { classifyProviderFailure } from "@xall-ai/ai/route"
-import { compileRequest } from "@xall-ai/ai/testing"
+import { Money } from "@aperfold/schema/money"
+import { Agent } from "@aperfold/schema/agent"
+import { Session } from "@aperfold/core/session"
+import { OpenAIResponses } from "@aperfold/ai/protocols/openai-responses"
+import { ai, AIError, HttpContext, Message, RateLimitError } from "@aperfold/ai/effect"
+import { classifyProviderFailure } from "@aperfold/ai/route"
+import { compileRequest } from "@aperfold/ai/testing"
 import { describe, expect } from "bun:test"
 // import { DateTime, Deferred, Effect, Schedule } from "effect"
 import { DateTime, Effect, Schedule } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"
 import { exportJWK, generateKeyPair, SignJWT } from "jose"
-import { App } from "@xall-ai/core/app"
-import { Credential } from "@xall-ai/core/credential"
-import { Integration } from "@xall-ai/core/integration"
-import { KV } from "@xall-ai/core/kv"
-import { Location } from "@xall-ai/core/location"
-import { Model } from "@xall-ai/core/model"
-import { ModelResolver } from "@xall-ai/core/model-resolver"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { PluginHooks } from "@xall-ai/core/plugin/hooks"
-import { GithubCopilotPlugin } from "@xall-ai/core/plugin/provider/github-copilot"
-import { ChatGPTPlugin, fetchModels, verifyIDToken } from "@xall-ai/core/plugin/provider/chatgpt"
-import { OpenAIPlugin } from "@xall-ai/core/plugin/provider/openai"
-import { Project } from "@xall-ai/core/project"
-import { Provider } from "@xall-ai/core/provider"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { SessionModelRequest } from "@xall-ai/core/session/model-request"
-import { SessionModelTransport } from "@xall-ai/core/session/model-transport"
-import { SessionRunnerModel } from "@xall-ai/core/session/runner/model"
-import { SessionRunnerRetry } from "@xall-ai/core/session/runner/retry"
-import { toSessionError } from "@xall-ai/core/session/to-session-error"
+import { App } from "@aperfold/core/app"
+import { Credential } from "@aperfold/core/credential"
+import { Integration } from "@aperfold/core/integration"
+import { KV } from "@aperfold/core/kv"
+import { Location } from "@aperfold/core/location"
+import { Model } from "@aperfold/core/model"
+import { ModelResolver } from "@aperfold/core/model-resolver"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { PluginHooks } from "@aperfold/core/plugin/hooks"
+import { GithubCopilotPlugin } from "@aperfold/core/plugin/provider/github-copilot"
+import { ChatGPTPlugin, fetchModels, verifyIDToken } from "@aperfold/core/plugin/provider/chatgpt"
+import { OpenAIPlugin } from "@aperfold/core/plugin/provider/openai"
+import { Project } from "@aperfold/core/project"
+import { Provider } from "@aperfold/core/provider"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { SessionModelRequest } from "@aperfold/core/session/model-request"
+import { SessionModelTransport } from "@aperfold/core/session/model-transport"
+import { SessionRunnerModel } from "@aperfold/core/session/runner/model"
+import { SessionRunnerRetry } from "@aperfold/core/session/runner/retry"
+import { toSessionError } from "@aperfold/core/session/to-session-error"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -404,7 +404,7 @@ describe("ChatGPTPlugin", () => {
       expect(`${url.origin}${url.pathname}`).toBe("https://auth.openai.com/api/accounts/authorize")
       expect(Object.fromEntries(url.searchParams)).toMatchObject({
         client_id: "dynamic_agent_client",
-        agent_name_hint: "XaLL Code",
+        agent_name_hint: "Tavi Code",
         response_type: "code",
         scope: "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct",
         resource: "https://api.openai.com/v1",
@@ -558,7 +558,7 @@ describe("ChatGPTPlugin", () => {
   //     const kv = yield* KV.Service
   //     yield* catalog.transform((editor) => {
   //       editor.update(Provider.ID.openai, (provider) => {
-  //         provider.package = "@xall-ai/ai/providers/openai"
+  //         provider.package = "@aperfold/ai/providers/openai"
   //       })
   //       editor.models.update(Provider.ID.openai, Model.ID.make("gpt-5.6-sol"), (model) => {
   //         model.limit = { context: 1_050_000, input: 922_000, output: 128_000 }
@@ -620,7 +620,7 @@ describe("ChatGPTPlugin", () => {
   //     expect(sol.settings?.compaction).toEqual({ type: "summary" })
   //     const future = required(available.find((model) => model.id === "gpt-6-future"))
   //     expect(future.name).toBe("GPT-6-Future")
-  //     expect(future.package).toBe("@xall-ai/ai/providers/openai")
+  //     expect(future.package).toBe("@aperfold/ai/providers/openai")
   //     expect(future.limit).toEqual({ context: 272_000, output: 32_000 })
   //   }),
   // )
@@ -633,7 +633,7 @@ describe("ChatGPTPlugin", () => {
   //     const kv = yield* KV.Service
   //     yield* catalog.transform((editor) => {
   //       editor.update(Provider.ID.openai, (provider) => {
-  //         provider.package = "@xall-ai/ai/providers/openai"
+  //         provider.package = "@aperfold/ai/providers/openai"
   //       })
   //       for (const id of ["gpt-5.5", "gpt-6-astra", "gpt-6-sol"])
   //         editor.models.update(Provider.ID.openai, Model.ID.make(id), () => {})
@@ -701,7 +701,7 @@ describe("ChatGPTPlugin", () => {
       const credentials = yield* Credential.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.openai, (draft) => {
-          draft.package = "@xall-ai/ai/providers/openai"
+          draft.package = "@aperfold/ai/providers/openai"
           draft.settings = { transport: "websocket" }
         })
         catalog.models.update(Provider.ID.openai, Model.ID.make("gpt-5.5"), (model) => {
@@ -773,7 +773,7 @@ describe("ChatGPTPlugin", () => {
       const direct = yield* request(Provider.ID.openai, "https://api.openai.com/v1")
 
       const provider = required(yield* catalog.get(Provider.ID.openai))
-      expect(provider.package).toBe("@xall-ai/ai/providers/openai")
+      expect(provider.package).toBe("@aperfold/ai/providers/openai")
       expect(provider.settings?.transport).toBe("http")
       expect(provider.settings?.baseURL).toBe("https://api.openai.com/v1")
       expect(provider.headers).not.toHaveProperty("x-openai-chatpass-test")
@@ -794,7 +794,7 @@ describe("ChatGPTPlugin", () => {
         "x-client-request-id": child.id,
       })
       const eligible = required(yield* models.get(Provider.ID.openai, Model.ID.make("gpt-5.5")))
-      expect(eligible.package).toBe("@xall-ai/ai/providers/openai")
+      expect(eligible.package).toBe("@aperfold/ai/providers/openai")
       expect(eligible.headers).not.toHaveProperty("x-openai-chatpass-test")
       expect(eligible.cost).toEqual([])
       expect(eligible.limit).toEqual({ context: 1_050_000, input: 922_000, output: 128_000 })
@@ -847,7 +847,7 @@ describe("ChatGPTPlugin", () => {
       const credentials = yield* Credential.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.openai, (draft) => {
-          draft.package = "@xall-ai/ai/providers/openai"
+          draft.package = "@aperfold/ai/providers/openai"
         })
         catalog.models.update(Provider.ID.openai, Model.ID.make("gpt-5.5"), (model) => {
           model.limit = { context: 1_050_000, input: 922_000, output: 128_000 }
@@ -865,7 +865,7 @@ describe("ChatGPTPlugin", () => {
 
       const provider = required(yield* catalog.get(Provider.ID.openai))
       const model = required(yield* models.get(Provider.ID.openai, Model.ID.make("gpt-5.5")))
-      expect(model.package).toBe("@xall-ai/ai/providers/openai")
+      expect(model.package).toBe("@aperfold/ai/providers/openai")
       expect(model.enabled).toBe(true)
       expect(model.limit).toEqual({ context: 1_050_000, input: 922_000, output: 128_000 })
       expect(provider.settings?.transport).toBe("websocket")
@@ -885,7 +885,7 @@ describe("ChatGPTPlugin", () => {
       const kv = yield* KV.Service
       yield* catalog.transform((editor) => {
         editor.update(Provider.ID.openai, (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai"
+          provider.package = "@aperfold/ai/providers/openai"
         })
         editor.models.update(Provider.ID.openai, Model.ID.make("gpt-5.5"), () => {})
       })
@@ -987,7 +987,7 @@ describe("ChatGPTPlugin", () => {
         // const kv = yield* KV.Service
         yield* catalog.transform((editor) => {
           editor.update(providerID, (provider) => {
-            provider.package = "@xall-ai/ai/providers/openai/responses"
+            provider.package = "@aperfold/ai/providers/openai/responses"
           })
           for (const id of [baseID, modelID, variantID])
             editor.models.update(providerID, id, (model) => {
@@ -1072,7 +1072,7 @@ describe("ChatGPTPlugin", () => {
         const modelID = Model.ID.make("gpt-6.1-sol")
         yield* catalog.transform((editor) => {
           editor.update(Provider.ID.openai, (provider) => {
-            provider.package = "@xall-ai/ai/providers/openai"
+            provider.package = "@aperfold/ai/providers/openai"
           })
           editor.models.update(Provider.ID.openai, modelID, (model) => {
             model.variants = ["high", "max"].map((effort) => ({

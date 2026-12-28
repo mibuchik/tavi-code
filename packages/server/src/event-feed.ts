@@ -1,8 +1,8 @@
 export * as EventFeed from "./event-feed"
 
-import { Bus } from "@xall-ai/core/bus"
-import { Event } from "@xall-ai/schema/event"
-import { isXallEvent, type XallEvent } from "@xall-ai/protocol/groups/event"
+import { Bus } from "@aperfold/core/bus"
+import { Event } from "@aperfold/schema/event"
+import { isXallEvent, type XallEvent } from "@aperfold/protocol/groups/event"
 import { Cause, Context, Effect, Layer, Queue, Schema, Scope, Stream } from "effect"
 
 export const SubscriberCapacity = 4_096
@@ -24,7 +24,7 @@ export interface Interface {
   readonly subscribe: (types?: ReadonlyArray<string>) => Effect.Effect<Stream.Stream<string, Error>, never, Scope.Scope>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/server/EventFeed") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/server/EventFeed") {}
 
 export function frame(event: XallEvent) {
   return `data: ${JSON.stringify(event)}\n\n`

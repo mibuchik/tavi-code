@@ -1,13 +1,13 @@
-import { Bus } from "@xall-ai/core/bus"
-import { Config } from "@xall-ai/core/config"
-import { Integration } from "@xall-ai/core/integration"
-import { Model } from "@xall-ai/core/model"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { ProviderPlugins } from "@xall-ai/core/plugin/provider"
-import { make, VLLMPlugin } from "@xall-ai/core/plugin/provider/vllm"
-import { Provider } from "@xall-ai/core/provider"
-import { Document, Event, Info } from "@xall-ai/schema/config"
+import { Bus } from "@aperfold/core/bus"
+import { Config } from "@aperfold/core/config"
+import { Integration } from "@aperfold/core/integration"
+import { Model } from "@aperfold/core/model"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { ProviderPlugins } from "@aperfold/core/plugin/provider"
+import { make, VLLMPlugin } from "@aperfold/core/plugin/provider/vllm"
+import { Provider } from "@aperfold/core/provider"
+import { Document, Event, Info } from "@aperfold/schema/config"
 import { describe, expect } from "bun:test"
 import { Duration, Effect, Layer, Logger, Schema } from "effect"
 import { TestClock } from "effect/testing"
@@ -80,7 +80,7 @@ describe("VLLMPlugin", () => {
           expect(yield* providers.get(providerID)).toEqual({
             id: providerID,
             name: "vLLM",
-            package: "@xall-ai/ai/providers/openai-compatible",
+            package: "@aperfold/ai/providers/openai-compatible",
             settings: { baseURL: `${server.url.origin}/v1`, provider: "vllm", apiKey: "" },
             activation: "enabled",
           })
@@ -271,7 +271,7 @@ describe("VLLMPlugin", () => {
           yield* providers.transform((editor) => {
             editor.update(providerID, (provider) => {
               provider.name = "vLLM"
-              provider.package = "@xall-ai/ai/providers/openai-compatible"
+              provider.package = "@aperfold/ai/providers/openai-compatible"
               provider.integrationID = Integration.ID.make("vllm")
               provider.activation = "auto"
             })

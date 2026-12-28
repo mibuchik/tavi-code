@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
-import { isPermissionNotFoundError, type FormInfo, type PermissionRequest } from "@xall-ai/client/promise"
-import { abort } from "@xall-ai/util/abort"
+import { isPermissionNotFoundError, type FormInfo, type PermissionRequest } from "@aperfold/client/promise"
+import { abort } from "@aperfold/util/abort"
 import { useParams } from "@solidjs/router"
 import { showToast } from "@/shell/notifications/toast"
 import { useServerSDK } from "@/runtime/server/client"

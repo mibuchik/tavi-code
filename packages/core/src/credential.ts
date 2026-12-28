@@ -2,13 +2,13 @@ export * as Credential from "./credential.js"
 
 import { asc, desc, eq, type SQL } from "drizzle-orm"
 import { Cause, Clock, Context, Duration, Effect, Fiber, Layer, Schema } from "effect"
-import { Credential } from "@xall-ai/schema/credential"
-import { CredentialLegacy } from "@xall-ai/schema/credential-legacy"
-import { Integration } from "@xall-ai/schema/integration"
+import { Credential } from "@aperfold/schema/credential"
+import { CredentialLegacy } from "@aperfold/schema/credential-legacy"
+import { Integration } from "@aperfold/schema/integration"
 import { Database } from "./database/database.js"
 import { Bus } from "./bus.js"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { EffectFlock } from "@xall-ai/util/effect-flock"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { EffectFlock } from "@aperfold/util/effect-flock"
 import { CredentialTable } from "./credential/sql.js"
 import { ErrorSummary } from "./util/error-summary.js"
 
@@ -80,7 +80,7 @@ export interface Interface {
   readonly remove: (id: ID) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Credential") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Credential") {}
 
 const layer = Layer.effect(
   Service,

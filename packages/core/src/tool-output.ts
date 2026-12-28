@@ -3,10 +3,10 @@ export * as ToolOutput from "./tool-output.js"
 import path from "path"
 import type { Tool } from "./tool.js"
 import { Context, Duration, Effect, Layer, Schedule } from "effect"
-import { makeGlobalNode, makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Global } from "@xall-ai/util/global"
-import { Identifier } from "@xall-ai/schema/identifier"
+import { makeGlobalNode, makeLocationNode } from "@aperfold/util/effect/app-node"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Global } from "@aperfold/util/global"
+import { Identifier } from "@aperfold/schema/identifier"
 import { FileRetention } from "./file-retention.js"
 import { State } from "./state.js"
 
@@ -35,7 +35,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly cleanup: () => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/ToolOutput") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/ToolOutput") {}
 
 const cleanup = Effect.fn("ToolOutput.cleanup")(function* (fs: FSUtil.Interface, directory: string) {
   const entries = yield* fs.readDirectory(directory).pipe(

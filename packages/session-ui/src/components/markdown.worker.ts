@@ -1,8 +1,8 @@
 /// <reference lib="webworker" />
 
 import { codeToTokens, isSupportedLanguage, LiveTokenizer, type ThemedToken } from "@pierre/highlights"
-import { createMarkdownParser } from "@xall-ai/ui/context/marked-parser"
-import { XallTheme } from "@xall-ai/ui/context/highlight-theme"
+import { createMarkdownParser } from "@aperfold/ui/context/marked-parser"
+import { XallTheme } from "@aperfold/ui/context/highlight-theme"
 import {
   diffProjectionBlocks,
   type MarkdownToken,

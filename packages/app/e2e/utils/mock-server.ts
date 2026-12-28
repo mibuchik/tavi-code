@@ -1,9 +1,9 @@
 import type { Page } from "@playwright/test"
-import type { XallEvent, SessionMessageInfo } from "@xall-ai/client/promise"
-import { Permission } from "@xall-ai/schema/permission"
-import { artifactKind, artifactMime } from "@xall-ai/util/artifact"
-import { Model } from "@xall-ai/schema/model"
-import { Worktree } from "@xall-ai/schema/worktree"
+import type { XallEvent, SessionMessageInfo } from "@aperfold/client/promise"
+import { Permission } from "@aperfold/schema/permission"
+import { artifactKind, artifactMime } from "@aperfold/util/artifact"
+import { Model } from "@aperfold/schema/model"
+import { Worktree } from "@aperfold/schema/worktree"
 import { Effect, Layer, Option, Predicate, Schema } from "effect"
 import { HttpRouter, HttpServer, HttpServerResponse } from "effect/http"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
@@ -945,7 +945,7 @@ function mockHandlers(
         configUpdate: () => noContent,
         websearchProviders: () =>
           Effect.sync(() => ({ location: location(config), data: resolve(config.websearchProviders ?? []) })),
-        // No scenario signs in to an XaLL Code Console workspace, so none has usage limits.
+        // No scenario signs in to an Tavi Code Console workspace, so none has usage limits.
         usageLimits: () => Effect.succeed({ location: location(config), data: null }),
         worktreeList: () =>
           Effect.sync(() => {
@@ -1156,7 +1156,7 @@ function mockHandlers(
                 ? Effect.fail(
                     new MockPtyFeatureUnsupported({
                       feature: "rename",
-                      message: "Terminal renaming will be available after XaLL Code's terminal service restarts",
+                      message: "Terminal renaming will be available after Tavi Code's terminal service restarts",
                     }),
                   )
                 : Effect.sync(() => ({ data: state.persistentPty.update(found.id, ctx.payload) })),

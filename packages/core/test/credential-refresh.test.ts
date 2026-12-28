@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test"
 import { Deferred, Effect, Fiber } from "effect"
-import { Credential } from "@xall-ai/core/credential"
-import { Integration } from "@xall-ai/schema/integration"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { Credential } from "@aperfold/core/credential"
+import { Integration } from "@aperfold/schema/integration"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(LayerNode.compile(Credential.node))

@@ -1,4 +1,4 @@
-import type { FileDiffInfo } from "@xall-ai/client/promise"
+import type { FileDiffInfo } from "@aperfold/client/promise"
 import { Contract } from "./core.js"
 import type { SessionRef, SessionScreen } from "./host-apis.js"
 

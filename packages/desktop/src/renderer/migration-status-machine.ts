@@ -1,4 +1,4 @@
-import type { ExperimentalMigrationV1StatusOutput } from "@xall-ai/client/promise"
+import type { ExperimentalMigrationV1StatusOutput } from "@aperfold/client/promise"
 
 export const MIGRATION_POLL_MS = 1_000
 

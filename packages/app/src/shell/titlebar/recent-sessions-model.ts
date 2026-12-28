@@ -1,4 +1,4 @@
-import type { XallEvent, SessionInfo } from "@xall-ai/client/promise"
+import type { XallEvent, SessionInfo } from "@aperfold/client/promise"
 import { ServerConnection } from "@/runtime/server/registry"
 
 const separator = "\u0000"

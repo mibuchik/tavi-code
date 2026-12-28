@@ -1,26 +1,26 @@
 import { describe, expect } from "bun:test"
 import { and, asc, eq } from "drizzle-orm"
 import { Effect, Schema } from "effect"
-import { Database } from "@xall-ai/core/database/database"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Bus } from "@xall-ai/core/bus"
-import { Event } from "@xall-ai/schema/event"
-import { EventTable } from "@xall-ai/core/event/sql"
-import { InstructionDiscovery } from "@xall-ai/core/instruction-discovery"
-import { Instructions } from "@xall-ai/core/instructions/index"
-import { Project } from "@xall-ai/core/project"
-import { ProjectTable } from "@xall-ai/core/project/sql"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { InstructionState } from "@xall-ai/core/session/instruction-state"
-import { SessionProjector } from "@xall-ai/core/session/projector"
-import { SessionSchema } from "@xall-ai/core/session/schema"
+import { Database } from "@aperfold/core/database/database"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Bus } from "@aperfold/core/bus"
+import { Event } from "@aperfold/schema/event"
+import { EventTable } from "@aperfold/core/event/sql"
+import { InstructionDiscovery } from "@aperfold/core/instruction-discovery"
+import { Instructions } from "@aperfold/core/instructions/index"
+import { Project } from "@aperfold/core/project"
+import { ProjectTable } from "@aperfold/core/project/sql"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { InstructionState } from "@aperfold/core/session/instruction-state"
+import { SessionProjector } from "@aperfold/core/session/projector"
+import { SessionSchema } from "@aperfold/core/session/schema"
 import {
   InstructionBlobTable,
   InstructionStateTable,
   SessionMessageTable,
   SessionTable,
-} from "@xall-ai/core/session/sql"
+} from "@aperfold/core/session/sql"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(

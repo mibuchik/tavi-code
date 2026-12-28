@@ -1,7 +1,7 @@
 export * as WorkspaceDriver from "./driver.js"
 
-import { Workspace } from "@xall-ai/schema/workspace"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { Workspace } from "@aperfold/schema/workspace"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import type { Scope } from "effect"
 import type { EnvironmentDriver } from "../environment/driver.js"
@@ -68,7 +68,7 @@ export interface Registry {
 }
 
 export class RegistryService extends Context.Service<RegistryService, Registry>()(
-  "@xall-ai/WorkspaceDriverRegistry",
+  "@aperfold/WorkspaceDriverRegistry",
 ) {}
 
 export const registry = (drivers: Readonly<Record<string, Interface>>): Registry => ({

@@ -1,5 +1,5 @@
-import { Xall, type SessionInfo } from "@xall-ai/client"
-import { Service } from "@xall-ai/client/effect/service"
+import { Xall, type SessionInfo } from "@aperfold/client"
+import { Service } from "@aperfold/client/effect/service"
 import { Effect, Option, Stream } from "effect"
 import { EOL } from "node:os"
 import { Commands } from "../../commands"
@@ -56,8 +56,8 @@ const handler = Effect.fn("cli.session.list")(function* (
     return
   }
 
-  const { AppProcess } = yield* Effect.promise(() => import("@xall-ai/util/process"))
-  const { LayerNode } = yield* Effect.promise(() => import("@xall-ai/util/effect/layer-node"))
+  const { AppProcess } = yield* Effect.promise(() => import("@aperfold/util/process"))
+  const { LayerNode } = yield* Effect.promise(() => import("@aperfold/util/effect/layer-node"))
   const { ChildProcess } = yield* Effect.promise(() => import("effect/process"))
   yield* Effect.gen(function* () {
     const processService = yield* AppProcess.Service

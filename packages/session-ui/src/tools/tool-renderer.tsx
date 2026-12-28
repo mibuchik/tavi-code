@@ -24,27 +24,27 @@ import { Effect, Option, Schema } from "effect"
 import { createTwoFilesPatch, diffLines } from "diff"
 import { Dynamic } from "solid-js/web"
 import { type SessionSummary, useData } from "../context"
-import { useFileComponent } from "@xall-ai/ui/context/file"
-import { type UiI18n, useI18n } from "@xall-ai/ui/context/i18n"
+import { useFileComponent } from "@aperfold/ui/context/file"
+import { type UiI18n, useI18n } from "@aperfold/ui/context/i18n"
 import { BasicTool, GenericTool } from "../components/basic-tool"
 import { createDisclosure } from "../components/disclosure"
-import { FileIcon } from "@xall-ai/ui/file-icon"
-import { Icon } from "@xall-ai/ui/icon"
+import { FileIcon } from "@aperfold/ui/file-icon"
+import { Icon } from "@aperfold/ui/icon"
 import { ToolErrorCard } from "../components/tool-error-card"
-import { DiffChanges } from "@xall-ai/ui/diff-changes"
+import { DiffChanges } from "@aperfold/ui/diff-changes"
 import { Markdown } from "../components/markdown"
 import { createMarkdownImages } from "../components/markdown-image"
 import { createImagePreview } from "../components/image-preview"
 import { useMarkdown } from "../context/markdown"
-import { getDirectory, getFilename } from "@xall-ai/util/path"
-import { checksum } from "@xall-ai/util/encode"
-import { formatExecuteOutput } from "@xall-ai/util/execute-output"
-import { Tooltip } from "@xall-ai/ui/tooltip"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { Dialog, DialogBody, DialogHeader, DialogTitle } from "@xall-ai/ui/dialog"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { TextShimmer } from "@xall-ai/ui/text-shimmer"
-import { AnimatedNumber } from "@xall-ai/ui/animated-number"
+import { getDirectory, getFilename } from "@aperfold/util/path"
+import { checksum } from "@aperfold/util/encode"
+import { formatExecuteOutput } from "@aperfold/util/execute-output"
+import { Tooltip } from "@aperfold/ui/tooltip"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { Dialog, DialogBody, DialogHeader, DialogTitle } from "@aperfold/ui/dialog"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { TextShimmer } from "@aperfold/ui/text-shimmer"
+import { AnimatedNumber } from "@aperfold/ui/animated-number"
 import { changedFileDiff, patchFileGroups } from "../components/apply-patch-file"
 import { animate } from "@kitlangton/solid-motion"
 import { SessionProgressIndicatorV2 } from "../v2/components/session-progress-indicator-v2"
@@ -53,7 +53,7 @@ import type {
   SessionMessageAssistantReasoning,
   SessionMessageAssistantTool,
   SessionMessageShell,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import {
   currentToolError,
   currentToolGroupedRead,
@@ -267,7 +267,7 @@ export function taskAgentName(raw: string | undefined, list?: readonly { name: s
 
 const webSearchProviderNames = new Map([
   ["tinyfish", "TinyFish"],
-  ["opencode", "XaLL Code"],
+  ["opencode", "Tavi Code"],
 ])
 
 function webSearchProviderLabel(provider: string | undefined, i18n: ReturnType<typeof useI18n>) {

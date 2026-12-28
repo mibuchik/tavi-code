@@ -1,4 +1,4 @@
-import { Slash } from "@xall-ai/ui/slash"
+import { Slash } from "@aperfold/ui/slash"
 
 /**
  * The slash between breadcrumb segments, with `gap` px of visible space on both sides. `before` and `after` are the

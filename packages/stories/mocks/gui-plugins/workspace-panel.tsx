@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
-import { File } from "@xall-ai/session-ui/file"
-import { FileComponentProvider } from "@xall-ai/ui/context/file"
+import { File } from "@aperfold/session-ui/file"
+import { FileComponentProvider } from "@aperfold/ui/context/file"
 import { Show, createMemo, createSignal, type Accessor } from "solid-js"
 import { createStore, produce } from "solid-js/store"
 import { PluginHostProvider, usePluginHost } from "@/runtime/plugin/host"

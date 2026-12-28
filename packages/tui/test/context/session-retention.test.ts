@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import type { XallEvent } from "@xall-ai/client"
-import { createData, createSessionRetention } from "@xall-ai/client/solid"
+import type { XallEvent } from "@aperfold/client"
+import { createData, createSessionRetention } from "@aperfold/client/solid"
 import { createGlobalEmitter } from "@solid-primitives/event-bus"
 import { createRoot, createSignal } from "solid-js"
 import { createApi, createFetch, directory, json } from "../fixture/tui-client"

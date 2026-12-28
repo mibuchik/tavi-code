@@ -1,8 +1,8 @@
-import { Project } from "@xall-ai/core/project"
+import { Project } from "@aperfold/core/project"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
-import { ProjectNotFoundError } from "@xall-ai/protocol/errors"
+import { ProjectNotFoundError } from "@aperfold/protocol/errors"
 
 export const ProjectHandler = HttpApiBuilder.group(Api, "server.project", (handlers) =>
   handlers

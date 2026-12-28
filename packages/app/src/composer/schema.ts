@@ -1,8 +1,8 @@
 import { Schema, SchemaGetter, Struct } from "effect"
-import { checksum } from "@xall-ai/util/encode"
-import { SessionMessage } from "@xall-ai/schema/session-message"
-import { Skill } from "@xall-ai/schema/skill"
-import { Session } from "@xall-ai/schema/session"
+import { checksum } from "@aperfold/util/encode"
+import { SessionMessage } from "@aperfold/schema/session-message"
+import { Skill } from "@aperfold/schema/skill"
+import { Session } from "@aperfold/schema/session"
 import { Persistence } from "@/runtime/persistence/schema"
 import { FileSelection, SelectedLineRange } from "@/workspaces/files/types"
 

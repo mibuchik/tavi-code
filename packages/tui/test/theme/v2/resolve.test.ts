@@ -9,11 +9,11 @@ import {
   type Mode,
   type ResolvedTheme,
   type ThemeDefinition,
-} from "@xall-ai/theme/tui"
-import { getXallAltTheme, getXallTheme, parseTheme, type ThemeDocumentSource } from "../../../src/theme"
+} from "@aperfold/theme/tui"
+import { getTaviAltTheme, getTaviTheme, parseTheme, type ThemeDocumentSource } from "../../../src/theme"
 
-const opencodeLight = selectTheme(getXallTheme(), "light")
-const opencodeDark = selectTheme(getXallTheme(), "dark")
+const opencodeLight = selectTheme(getTaviTheme(), "light")
+const opencodeDark = selectTheme(getTaviTheme(), "dark")
 const chromaticHues = ["gray", "red", "orange", "green", "cyan", "blue", "purple"] as const
 const light: ThemeDefinition = {
   ...opencodeLight,
@@ -95,10 +95,10 @@ test("resolves arbitrary hue names across aliases, categorical colors, and token
 })
 
 test("validates hue relationships in every provided mode while parsing", () => {
-  const source = structuredClone(getXallTheme()) as ThemeDocumentSource
+  const source = structuredClone(getTaviTheme()) as ThemeDocumentSource
   const darkMode = source.dark as Record<string, unknown>
   darkMode.hue = { ...(darkMode.hue as Record<string, unknown>), accent: "$hue.missing" }
-  const missingSemantic = structuredClone(getXallTheme()) as ThemeDocumentSource
+  const missingSemantic = structuredClone(getTaviTheme()) as ThemeDocumentSource
   const lightMode = missingSemantic.light as Record<string, unknown>
   const lightHues = lightMode.hue as Record<string, unknown>
   delete lightHues.neutral
@@ -122,7 +122,7 @@ test("generates syntax with one categorical hue", () => {
 
 test("draws paste chip text dark in dark mode and light in light mode", () => {
   for (const mode of ["dark", "light"] as const) {
-    const theme = resolveThemeDocument(getXallAltTheme(), mode)
+    const theme = resolveThemeDocument(getTaviAltTheme(), mode)
     const owner = new ResourceContext({ objectCapacity: 1, renderCellsMax: 1 })
     const syntax = generateSyntax(theme, owner)
     try {
@@ -174,9 +174,9 @@ test("resolves independent definitions and hue aliases", () => {
   expect(lightTheme.text.action.primary.base).toBe(lightTheme.text.base)
   // Surfaces re-resolve the palette after applying their theme-provided overrides.
   const dialog = lightTheme.surface("dialog")
-  expect(dialog.background.base).toBe(lightTheme.background.raised.base)
-  expect(dialog.background.formfield.base).toBe(lightTheme.background.raised.base)
-  expect(dialog.background.feedback.error.base).toBe(lightTheme.background.raised.base)
+  expect(dialog.background.base).toBe(lightTheme.hue.neutral[900])
+  expect(dialog.background.formfield.base).toBe(lightTheme.hue.neutral[900])
+  expect(dialog.background.feedback.error.base).toBe(lightTheme.hue.neutral[900])
   expect(dialog.background.action.primary.hovered).toBe(lightTheme.background.raised.high)
   expect(dialog.background.action.primary.base.equals(lightTheme.background.action.primary.base)).toBeTrue()
   expect(dialog.background.action.primary.focused.equals(lightTheme.background.action.primary.focused)).toBeTrue()
@@ -304,6 +304,7 @@ test("resolves dialog surfaces from direct colors", () => {
   const theme = resolveSource(
     {
       ...complete("light", {
+        "@dialog": { background: { base: "$background.raised.base" } },
         background: {
           ...light.background,
           raised: { ...light.background.raised, base: "#123456", high: "#234567" },
@@ -422,3 +423,18 @@ function merge(...values: unknown[]): Record<string, unknown> {
     return result
   }, {})
 }
+
+test("Tavi Code uses Apricot Paper surfaces, text, actions and logo only in light mode", () => {
+  const light = resolveThemeDocument(getTaviTheme(), "light")
+  const dark = resolveThemeDocument(getTaviTheme(), "dark")
+  expect(light.background.base.equals(RGBA.fromHex("#FBF2E6"))).toBeTrue()
+  expect(light.background.raised.base.equals(RGBA.fromHex("#F2E5D6"))).toBeTrue()
+  expect(light.decrease(light.background.raised.base).equals(RGBA.fromHex("#EFE0D0"))).toBeTrue()
+  expect(light.surface("dialog").background.base.equals(RGBA.fromHex("#FFF9F1"))).toBeTrue()
+  expect(light.text.base.equals(RGBA.fromHex("#332528"))).toBeTrue()
+  expect(light.text.muted.equals(RGBA.fromHex("#71605A"))).toBeTrue()
+  expect(light.text.action.primary.selected.equals(RGBA.fromHex("#AD3C20"))).toBeTrue()
+  expect(light.hue.accent[500].equals(RGBA.fromHex("#EF4F2B"))).toBeTrue()
+  expect(dark.background.base.equals(RGBA.fromHex("#101217"))).toBeTrue()
+  expect(dark.text.action.primary.selected.equals(RGBA.fromHex("#91caff"))).toBeTrue()
+})

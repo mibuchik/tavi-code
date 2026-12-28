@@ -9,8 +9,18 @@ import { roots } from "#global-roots"
 import { Flock } from "./flock.js"
 import { makeGlobalNode } from "./effect/app-node.js"
 
-const app = "xall"
-const { data, cache, config, state, tmp } = roots(app)
+// Keep each existing XDG root in place. A fresh installation never needs the
+// old directory, and creating a new config must not orphan an old session DB.
+const current = roots("tavi")
+const legacy = roots("xall")
+function userDirectory(key: "data" | "cache" | "config" | "state") {
+  return !fs.existsSync(current[key]) && fs.existsSync(legacy[key]) ? legacy[key] : current[key]
+}
+const data = userDirectory("data")
+const cache = userDirectory("cache")
+const config = userDirectory("config")
+const state = userDirectory("state")
+const tmp = current.tmp
 
 const paths = {
   get home() {
@@ -30,7 +40,7 @@ export const Path = paths
 
 Flock.setGlobal({ state })
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Global") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Global") {}
 
 export interface Interface {
   readonly home: string

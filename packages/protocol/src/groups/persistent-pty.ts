@@ -1,7 +1,7 @@
-import { PersistentPty } from "@xall-ai/schema/persistent-pty"
-import { Pty } from "@xall-ai/schema/pty"
-import { PtyTicket } from "@xall-ai/schema/pty-ticket"
-import { Session } from "@xall-ai/schema/session"
+import { PersistentPty } from "@aperfold/schema/persistent-pty"
+import { Pty } from "@aperfold/schema/pty"
+import { PtyTicket } from "@aperfold/schema/pty-ticket"
+import { Session } from "@aperfold/schema/session"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import {
@@ -123,7 +123,7 @@ export const PersistentPtyGroup = HttpApiGroup.make("server.experimental")
       OpenApi.annotations({
         identifier: "experimental.persistentPty.connect",
         summary: "Connect to a persistent PTY",
-        description: "Stream persistent PTY output through the XaLL Code server.",
+        description: "Stream persistent PTY output through the Tavi Code server.",
         transform: (operation) => ({
           ...operation,
           "x-websocket": true,

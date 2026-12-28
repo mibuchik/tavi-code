@@ -1,6 +1,6 @@
-import type { VcsApi } from "@xall-ai/client/effect/api"
-import type { FileDiff } from "@xall-ai/schema/file-diff"
-import type { Vcs } from "@xall-ai/schema/vcs"
+import type { VcsApi } from "@aperfold/client/effect/api"
+import type { FileDiff } from "@aperfold/schema/file-diff"
+import type { Vcs } from "@aperfold/schema/vcs"
 import type { Effect } from "effect"
 import type { Transform } from "./registration.js"
 

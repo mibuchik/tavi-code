@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { terminalToggleCommand } from "@xall-ai/gui-plugins/terminal"
+import { terminalToggleCommand } from "@aperfold/gui-plugins/terminal"
 import { settingsOpenCommand } from "@/settings/command"
 import { sidebarToggleCommand } from "@/shell/shell"
 import { previousSessionCommand, nextSessionCommand } from "@/shell/titlebar/tab-strip"

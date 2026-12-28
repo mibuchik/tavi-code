@@ -1,4 +1,4 @@
-import type { XallClient } from "@xall-ai/client/promise"
+import type { XallClient } from "@aperfold/client/promise"
 import type { Schema } from "effect"
 
 /**

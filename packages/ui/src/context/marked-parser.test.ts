@@ -5,14 +5,14 @@ import { parseSmallMarkdown } from "./marked-base"
 const parser = createMarkdownParser()
 
 test.each([
-  ["XaLL Code", "XaLL Code"],
+  ["Tavi Code", "Tavi Code"],
   ["**`#123`**", "<strong><code>#123</code></strong>"],
   ["*Review* ~~draft~~", "<em>Review</em> <del>draft</del>"],
   ["`<example>`", "<code>&lt;example&gt;</code>"],
   ["\\*literal\\*", "*literal*"],
 ])("renders link label %s with application attributes", async (label, html) => {
-  const markdown = `[${label}](https://xall.local)`
-  const expected = `<p><a href="https://xall.local" class="external-link" target="_blank" rel="noopener noreferrer">${html}</a></p>\n`
+  const markdown = `[${label}](https://aperfold.vercel.app)`
+  const expected = `<p><a href="https://aperfold.vercel.app" class="external-link" target="_blank" rel="noopener noreferrer">${html}</a></p>\n`
 
   expect(await parser.parse(markdown)).toBe(expected)
   expect(parseSmallMarkdown(markdown)).toBe(expected)

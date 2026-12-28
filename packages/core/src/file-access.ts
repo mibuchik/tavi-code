@@ -1,8 +1,8 @@
 export * as FileAccess from "./file-access.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Global } from "@xall-ai/util/global"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Global } from "@aperfold/util/global"
 import { Array, Context, Effect, Layer, Schema } from "effect"
 import path from "path"
 import { Environment } from "./environment/index.js"
@@ -62,7 +62,7 @@ export interface Interface {
   ) => Effect.Effect<Target, Environment.Failed | Permission.Error | SessionErrors.NotFoundError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/FileAccess") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/FileAccess") {}
 
 /** Expand a leading ~ and normalize Windows shell paths before lexical resolution. */
 export const resolvePath = (directory: string, input: string, home = Global.Path.home) => {

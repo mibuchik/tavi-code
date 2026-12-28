@@ -11,9 +11,9 @@ import fs from "fs/promises"
 import { mkdirSync, realpathSync, rmSync } from "fs"
 import os from "os"
 import path from "path"
-import type { LLMEvent } from "@xall-ai/ai/effect"
-import { Global } from "@xall-ai/util/global"
-import { AppProcess } from "@xall-ai/util/process"
+import type { LLMEvent } from "@aperfold/ai/effect"
+import { Global } from "@aperfold/util/global"
+import { AppProcess } from "@aperfold/util/process"
 import { Effect, Layer, Logger, ManagedRuntime, Stream } from "effect"
 import { AppNodeBuilder } from "../src/effect/app-node-builder"
 import { Git } from "../src/git"
@@ -235,11 +235,11 @@ const trace = [
 export async function session(snapshots: "on" | "off", ttft: number) {
   // Loaded here, not at the top: the snapshot cases then load at git refs whose session and model
   // APIs differ, and the first session call (a warmup run) pays for the import.
-  const { ai, LanguageModel } = await import("@xall-ai/ai/effect")
-  const { OpenAIChat } = await import("@xall-ai/ai/protocols/openai-chat")
-  const { TestLLM } = await import("@xall-ai/ai/testing")
-  const { LayerNode } = await import("@xall-ai/util/effect/layer-node")
-  const { Money } = await import("@xall-ai/schema/money")
+  const { ai, LanguageModel } = await import("@aperfold/ai/effect")
+  const { OpenAIChat } = await import("@aperfold/ai/protocols/openai-chat")
+  const { TestLLM } = await import("@aperfold/ai/testing")
+  const { LayerNode } = await import("@aperfold/util/effect/layer-node")
+  const { Money } = await import("@aperfold/schema/money")
   const { Agent } = await import("../src/agent")
   const { Bus } = await import("../src/bus")
   const { Database } = await import("../src/database/database")

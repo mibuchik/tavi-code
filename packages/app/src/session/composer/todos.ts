@@ -1,4 +1,4 @@
-import type { SessionMessageInfo } from "@xall-ai/client/promise"
+import type { SessionMessageInfo } from "@aperfold/client/promise"
 
 export type TodoStatus = "pending" | "in_progress" | "completed" | "cancelled"
 

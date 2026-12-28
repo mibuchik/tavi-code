@@ -1,4 +1,4 @@
-import type { Plugin } from "@xall-ai/plugin/tui"
+import type { Plugin } from "@aperfold/plugin/tui"
 import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import { batch, createEffect, createMemo, createSignal, For, Show } from "solid-js"

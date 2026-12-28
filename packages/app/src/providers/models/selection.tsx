@@ -1,5 +1,5 @@
-import { createSimpleContext } from "@xall-ai/ui/context"
-import { base64Encode } from "@xall-ai/util/encode"
+import { createSimpleContext } from "@aperfold/ui/context"
+import { base64Encode } from "@aperfold/util/encode"
 import { useParams } from "@solidjs/router"
 import { batch, createEffect, createMemo, createRoot, createSignal, onCleanup, untrack } from "solid-js"
 import { Predicate, Schema, SchemaGetter } from "effect"

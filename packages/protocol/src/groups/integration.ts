@@ -1,6 +1,6 @@
-import { Integration } from "@xall-ai/schema/integration"
-import { Location } from "@xall-ai/schema/location"
-import { Form } from "@xall-ai/schema/form"
+import { Integration } from "@aperfold/schema/integration"
+import { Location } from "@aperfold/schema/location"
+import { Form } from "@aperfold/schema/form"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import {

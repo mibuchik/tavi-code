@@ -1,4 +1,4 @@
-import type { XallEvent } from "@xall-ai/client/promise"
+import type { XallEvent } from "@aperfold/client/promise"
 import { expect, test } from "@playwright/test"
 import { openCommandPalette, paletteSession } from "../utils/command-palette"
 

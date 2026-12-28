@@ -30,12 +30,12 @@ export const appArchiveAsset = "app-archive.bin"
 
 function appAssetsPlugin(): Plugin {
   return {
-    name: "xall:app-assets",
+    name: "tavi:app-assets",
     resolveId(id) {
-      if (id === "virtual:xall-app-assets") return "\0virtual:xall-app-assets"
+      if (id === "virtual:tavi-app-assets") return "\0virtual:tavi-app-assets"
     },
     load(id) {
-      if (id !== "\0virtual:xall-app-assets") return
+      if (id !== "\0virtual:tavi-app-assets") return
       return `import { readFileSync } from "node:fs"
 import path from "node:path"
 import { getRawAsset, isSea } from "node:sea"
@@ -133,7 +133,7 @@ function nodePrelude(input: NodeBuildInput) {
       : undefined
   const opencodePtyAsset = input.target.opencodePtyAsset
   const promiseModule = `const sdk = globalThis[Symbol.for("xall.plugin.v2.promise")]
-if (!sdk) throw new Error("XaLL Code Promise plugin SDK is unavailable")
+if (!sdk) throw new Error("Tavi Code Promise plugin SDK is unavailable")
 export const Agent = sdk.Agent
 export const Command = sdk.Command
 export const Connection = sdk.Connection
@@ -148,14 +148,14 @@ export const Skill = sdk.Skill`
     .replace("xall.plugin.v2.promise", "xall.plugin.v2.effect")
     .replace("Promise plugin", "Effect plugin")
   const promisePluginModule = `const sdk = globalThis[Symbol.for("xall.plugin.v2.promise")]
-if (!sdk) throw new Error("XaLL Code Promise plugin SDK is unavailable")
+if (!sdk) throw new Error("Tavi Code Promise plugin SDK is unavailable")
 export const define = sdk.Plugin.define`
   const effectPluginModule = promisePluginModule
     .replace("xall.plugin.v2.promise", "xall.plugin.v2.effect")
     .replace("Promise plugin", "Effect plugin")
   const promiseToolModule = `export {}`
   const effectToolModule = `const sdk = globalThis[Symbol.for("xall.plugin.v2.effect")]
-if (!sdk) throw new Error("XaLL Code Effect plugin SDK is unavailable")
+if (!sdk) throw new Error("Tavi Code Effect plugin SDK is unavailable")
 export const Error = sdk.Tool.Error
 `
   return `#!/usr/bin/env -S node ${nodeExecArgv.join(" ")}
@@ -169,12 +169,12 @@ const __filename = import.meta.filename
 const __dirname = import.meta.dirname
 const require = __cjs_mod__.createRequire(import.meta.url)
 const __ocPluginModules = ${JSON.stringify({
-    "@xall-ai/plugin": "opencode:plugin-v2",
-    "@xall-ai/plugin/promise/plugin": "opencode:plugin-promise-plugin",
-    "@xall-ai/plugin/promise/tool": "opencode:plugin-promise-tool",
-    "@xall-ai/plugin/effect": "opencode:plugin-v2-effect",
-    "@xall-ai/plugin/effect/plugin": "opencode:plugin-v2-effect-plugin",
-    "@xall-ai/plugin/effect/tool": "opencode:plugin-v2-effect-tool",
+    "@aperfold/plugin": "opencode:plugin-v2",
+    "@aperfold/plugin/promise/plugin": "opencode:plugin-promise-plugin",
+    "@aperfold/plugin/promise/tool": "opencode:plugin-promise-tool",
+    "@aperfold/plugin/effect": "opencode:plugin-v2-effect",
+    "@aperfold/plugin/effect/plugin": "opencode:plugin-v2-effect-plugin",
+    "@aperfold/plugin/effect/tool": "opencode:plugin-v2-effect-tool",
   })}
 const __ocPluginSources = ${JSON.stringify({
     "opencode:plugin-v2": promiseModule,
@@ -186,7 +186,7 @@ const __ocPluginSources = ${JSON.stringify({
   })}
 __cjs_mod__.registerHooks({
   resolve(__ocSpecifier, __ocContext, __ocNextResolve) {
-    const __ocUrl = __ocPluginModules[__ocSpecifier]
+    const __ocUrl = __ocPluginModules[__ocSpecifier.replace(/^@xall-ai(?=\\/plugin(?:\\/|$))/, "@aperfold")]
     return __ocUrl ? { url: __ocUrl, shortCircuit: true } : __ocNextResolve(__ocSpecifier, __ocContext)
   },
   load(__ocUrl, __ocContext, __ocNextLoad) {

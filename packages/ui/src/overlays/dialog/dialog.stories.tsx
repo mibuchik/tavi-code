@@ -1,11 +1,11 @@
 import { Overlay, Portal, Root, Trigger } from "@kobalte/core/dialog"
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle, DialogTitleGroup } from "./dialog"
-import { Button } from "@xall-ai/ui/button"
-import { useDialog, useDialogLayer } from "@xall-ai/ui/context/dialog"
-import { Menu } from "@xall-ai/ui/menu"
-import { Select } from "@xall-ai/ui/select"
-import { Toast, showToast } from "@xall-ai/ui/toast"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { Button } from "@aperfold/ui/button"
+import { useDialog, useDialogLayer } from "@aperfold/ui/context/dialog"
+import { Menu } from "@aperfold/ui/menu"
+import { Select } from "@aperfold/ui/select"
+import { Toast, showToast } from "@aperfold/ui/toast"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import { createSignal, onMount, type JSX, type ParentProps } from "solid-js"
 
 const docs = `### Overview

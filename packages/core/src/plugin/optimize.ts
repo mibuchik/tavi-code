@@ -1,8 +1,8 @@
 export * as OptimizePlugin from "./optimize.js"
 
-import { define, type Context } from "@xall-ai/plugin/effect/plugin"
-import type { SessionHooks } from "@xall-ai/plugin/effect/session"
-import { Model } from "@xall-ai/schema/model"
+import { define, type Context } from "@aperfold/plugin/effect/plugin"
+import type { SessionHooks } from "@aperfold/plugin/effect/session"
+import { Model } from "@aperfold/schema/model"
 import { Effect } from "effect"
 import { SessionSystemPrompt } from "../session/system-prompt.js"
 

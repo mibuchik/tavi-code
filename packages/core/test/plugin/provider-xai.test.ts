@@ -1,12 +1,12 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Credential } from "@xall-ai/core/credential"
-import { Integration } from "@xall-ai/core/integration"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { XAIPlugin } from "@xall-ai/core/plugin/provider/xai"
-import { Model } from "@xall-ai/core/model"
-import { Provider } from "@xall-ai/core/provider"
+import { Credential } from "@aperfold/core/credential"
+import { Integration } from "@aperfold/core/integration"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { XAIPlugin } from "@aperfold/core/plugin/provider/xai"
+import { Model } from "@aperfold/core/model"
+import { Provider } from "@aperfold/core/provider"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -75,7 +75,7 @@ describe("XAIPlugin", () => {
       const providerID = Provider.ID.make("xai")
       yield* providers.transform((editor) => {
         editor.update(providerID, (provider) => {
-          provider.package = "@xall-ai/ai/providers/xai"
+          provider.package = "@aperfold/ai/providers/xai"
           provider.activation = "enabled"
         })
         editor.models.update(providerID, Model.ID.make("grok-4.6"), () => {})

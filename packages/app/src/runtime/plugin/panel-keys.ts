@@ -1,4 +1,4 @@
-import type { BuiltinPanel } from "@xall-ai/plugin/gui/builtin"
+import type { BuiltinPanel } from "@aperfold/plugin/gui/builtin"
 
 /** The key the host stores a panel tab under. */
 export function panelKey(plugin: string, id: string) {

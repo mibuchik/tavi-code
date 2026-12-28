@@ -1,11 +1,11 @@
 export * as UsageLimits from "./usage-limits.js"
 
-import { Model } from "@xall-ai/schema/model"
-import { Money } from "@xall-ai/schema/money"
-import { Provider } from "@xall-ai/schema/provider"
-import { UsageLimits } from "@xall-ai/schema/usage-limits"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { httpClient } from "@xall-ai/util/effect/app-node-platform"
+import { Model } from "@aperfold/schema/model"
+import { Money } from "@aperfold/schema/money"
+import { Provider } from "@aperfold/schema/provider"
+import { UsageLimits } from "@aperfold/schema/usage-limits"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { httpClient } from "@aperfold/util/effect/app-node-platform"
 import { Context, Duration, Effect, Layer, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { ConsoleAccess } from "./console-access.js"
@@ -20,11 +20,11 @@ export class UnavailableError extends Schema.TaggedError<UnavailableError>()("Us
 }) {}
 
 export interface Interface {
-  /** The usage limits of the XaLL Code Console workspace this location is signed in to, if it is. */
+  /** The usage limits of the Tavi Code Console workspace this location is signed in to, if it is. */
   readonly get: () => Effect.Effect<Info | undefined, UnavailableError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/UsageLimits") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/UsageLimits") {}
 
 export const layer = Layer.effect(
   Service,
@@ -48,7 +48,7 @@ export const layer = Layer.effect(
       ).pipe(
         Effect.timeoutOrElse({
           duration: Duration.seconds(15),
-          orElse: () => Effect.fail(new UnavailableError({ message: "XaLL Code Console usage limits timed out" })),
+          orElse: () => Effect.fail(new UnavailableError({ message: "Tavi Code Console usage limits timed out" })),
         }),
       )
       return {
@@ -144,7 +144,7 @@ function readBudgets(http: HttpClient.HttpClient, server: string, credential: Cr
       ),
       Effect.scoped,
       Effect.mapError(
-        (error) => new UnavailableError({ message: `XaLL Code Console budgets are unavailable: ${error.message}` }),
+        (error) => new UnavailableError({ message: `Tavi Code Console budgets are unavailable: ${error.message}` }),
       ),
     )
 }
@@ -182,7 +182,7 @@ function readGo(
       ),
       Effect.scoped,
       Effect.mapError(
-        (error) => new UnavailableError({ message: `XaLL Code Go usage is unavailable: ${error.message}` }),
+        (error) => new UnavailableError({ message: `Tavi Code Go usage is unavailable: ${error.message}` }),
       ),
     )
 }

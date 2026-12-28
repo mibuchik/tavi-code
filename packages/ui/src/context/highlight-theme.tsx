@@ -5,7 +5,7 @@ import type { Theme } from "@pierre/highlights"
 // and all punctuation is one muted colour); each group uses the app syntax role with the same meaning.
 // Token names fall back to their parent scope, so `keyword.control` uses `keyword`.
 export const XallTheme = {
-  name: "XaLL Code",
+  name: "Tavi Code",
   appearance: "dark",
   cssVariables: { prefix: "--" },
   style: {

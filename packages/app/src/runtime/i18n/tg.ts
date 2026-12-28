@@ -1,5 +1,5 @@
 export const dict = {
-  "desktop.menu.app": "XaLL Code",
+  "desktop.menu.app": "Tavi Code",
   "desktop.menu.file": "Файл",
   "desktop.menu.edit": "Таҳрир",
   "desktop.menu.view": "Намоиш",
@@ -38,18 +38,18 @@ export const dict = {
   "desktop.menu.nextProject": "Лоиҳаи навбатӣ",
   "desktop.menu.minimize": "Кам кардан",
   "desktop.menu.maximize": "Максимум кардан",
-  "desktop.menu.documentation": "XaLL Code Ҳуҷҷатҳо",
+  "desktop.menu.documentation": "Tavi Code Ҳуҷҷатҳо",
   "desktop.menu.supportForum": "Форуми дастгирӣ",
   "desktop.menu.shareFeedback": "Мубодилаи фикру ақида",
   "desktop.menu.reportBug": "Дар бораи хато хабар диҳед",
-  "desktop.menu.ariaLabel": "XaLL Code меню",
+  "desktop.menu.ariaLabel": "Tavi Code меню",
   "desktop.recovery.action.relaunch": "Аз нав оғоз кунед",
   "desktop.recovery.action.exportLogs": "Содироти гузоришҳо",
   "desktop.recovery.action.keepWaiting": "Интизор бошед",
   "desktop.recovery.action.quit": "Истед",
-  "desktop.recovery.loadFailed": "XaLL Code бор карда натавонист",
-  "desktop.recovery.terminated": "XaLL Code тиреза ба таври ғайричашмдошт қатъ карда шуд",
-  "desktop.recovery.unresponsive": "XaLL Code ҷавоб намедиҳад",
+  "desktop.recovery.loadFailed": "Tavi Code бор карда натавонист",
+  "desktop.recovery.terminated": "Tavi Code тиреза ба таври ғайричашмдошт қатъ карда шуд",
+  "desktop.recovery.unresponsive": "Tavi Code ҷавоб намедиҳад",
   "desktop.recovery.unresponsive.detail":
     "Шумо метавонед барномаро аз нав оғоз кунед, гузоришҳоро кушоед ё интизор шавед.",
   "desktop.recovery.loadFailed.detail": "Тиреза: {{window}}\nURL: {{url}}\nХатогӣ: {{code}} {{description}}",
@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Натоиҷи модел нест",
   "dialog.model.manage": "Моделҳоро идора кунед",
   "dialog.model.manage.description": "Муайян кунед, ки кадом моделҳо дар интихоби модел пайдо мешаванд.",
-  "dialog.model.unpaid.freeModels.title": "Моделҳои ройгон аз ҷониби XaLL Code пешниҳодшуда",
+  "dialog.model.unpaid.freeModels.title": "Моделҳои ройгон аз ҷониби Tavi Code пешниҳодшуда",
   "dialog.model.unpaid.addMore.title": "Моделҳои бештар аз провайдерҳои маъмул илова кунед",
   "dialog.model.unpaid.viewMoreProviders": "Ба 70+ провайдерҳои дигар нигаред",
   "dialog.provider.viewAll": "Провайдерҳои бештарро нишон диҳед",
@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "Мунтазири иҷозат",
   "provider.connect.status.failed": "Иҷозат дода нашуд: {{error}}",
   "provider.connect.apiKey.description":
-    "Барои пайваст кардани ҳисоби худ калиди {{provider}} API-ро ворид кунед ва моделҳои {{provider}}-ро дар XaLL Code истифода баред.",
+    "Барои пайваст кардани ҳисоби худ калиди {{provider}} API-ро ворид кунед ва моделҳои {{provider}}-ро дар Tavi Code истифода баред.",
   "provider.connect.apiKey.label": "{{provider}} API калид",
   "provider.connect.apiKey.placeholder": "API калид",
   "provider.connect.apiKey.required": "API калид лозим аст",
@@ -268,7 +268,7 @@ export const dict = {
   "error.page.action.checkUpdates": "Барои навсозиҳо санҷед",
   "error.page.action.updateTo": "Навсозӣ ба {{version}}",
   "error.page.circular": "[Даврача]",
-  "error.page.report.prefix": "Лутфан дар бораи ин хато ба дастаи XaLL Code хабар диҳед",
+  "error.page.report.prefix": "Лутфан дар бораи ин хато ба дастаи Tavi Code хабар диҳед",
   "error.page.report.discord": "дар Discord",
   "error.page.version": "Версия: {{version}}",
   "error.dev.rootNotFound":
@@ -288,9 +288,9 @@ export const dict = {
   "error.chain.responseBody": "Мақомоти вокуниш:\n{{body}}",
   "error.chain.didYouMean": "Оё шумо дар назар доштед: {{suggestions}}",
   "error.chain.modelNotFound": "Модели ёфт нашуд: {{provider}}/{{model}}",
-  "error.chain.checkConfig": "Номҳои провайдери конфигуратсияи худро (xall.json) санҷед",
+  "error.chain.checkConfig": "Номҳои провайдери конфигуратсияи худро (tavi.json) санҷед",
   "error.chain.mcpFailed":
-    'MCP сервери "{{name}}" ноком шуд. Дар хотир доред, ки XaLL Code тасдиқи MCP-ро ҳанӯз дастгирӣ намекунад.',
+    'MCP сервери "{{name}}" ноком шуд. Дар хотир доред, ки Tavi Code тасдиқи MCP-ро ҳанӯз дастгирӣ намекунад.',
   "error.chain.providerAuthFailed": "Аутентификатсияи провайдер ноком шуд ({{provider}}): {{message}}",
   "error.chain.providerInitFailed": 'Провайдери "{{provider}}" оғоз карда нашуд. Санҷиши эътимоднома ва конфигуратсия.',
   "error.chain.configJsonInvalid": "Файли танзимот дар {{path}} эътибор надорад JSON(C)",
@@ -392,16 +392,16 @@ export const dict = {
   "settings.general.section.notifications": "Огоҳиҳои система",
   "settings.general.section.sounds": "Таъсири садо",
   "settings.general.row.language.title": "Забон",
-  "settings.general.row.language.description": "Забони намоишро барои XaLL Code иваз кунед",
+  "settings.general.row.language.description": "Забони намоишро барои Tavi Code иваз кунед",
   "settings.general.row.shell.title": "Терминал shell",
   "settings.general.row.shell.description": "Shell воситаи терминал ва агент истифода мешавад",
   "settings.general.row.shell.autoDefault": "Авто (Пешфарз)",
   "settings.general.row.shell.terminalOnly": "танҳо терминал",
   "settings.general.row.colorScheme.title": "Схемаи ранг",
   "settings.general.row.colorScheme.description":
-    "Интихоб кунед, ки XaLL Code аз рӯи система, равшанӣ ё мавзӯи торик пайравӣ мекунад",
+    "Интихоб кунед, ки Tavi Code аз рӯи система, равшанӣ ё мавзӯи торик пайравӣ мекунад",
   "settings.general.row.theme.title": "Мавзӯъ",
-  "settings.general.row.theme.description": "Чӣ тавр XaLL Code мавзӯъро танзим кунед.",
+  "settings.general.row.theme.description": "Чӣ тавр Tavi Code мавзӯъро танзим кунед.",
   "settings.general.row.font.title": "Шрифти код",
   "settings.general.row.font.description": "Ҳарферо, ки дар блокҳои код истифода мешавад, танзим кунед",
   "settings.general.row.terminalFont.title": "Шрифти терминал",
@@ -611,7 +611,7 @@ export const dict = {
   "command.project.copyID": "Нусхабардории ID-и лоиҳа",
   "command.session.copyID": "Нусхабардории ID-и сессия",
   "server.row.incompatible":
-    "Ин сервер XaLL Code {{version}}-ро иҷро мекунад, ки бо ин барнома мувофиқ нест. Барои идома онро ба XaLL Code V2 навсозӣ кунед.",
+    "Ин сервер Tavi Code {{version}}-ро иҷро мекунад, ки бо ин барнома мувофиқ нест. Барои идома онро ба Tavi Code V2 навсозӣ кунед.",
   "toast.session.copyID.failed.title": "Нусхабардории ID-и сессия муяссар нашуд",
   "toast.session.copyID.failed.description": "Ҳангоми нусхабардории ID-и сессия хато рӯй дод",
   "toast.project.copyID.failed.title": "Нусхабардории ID-и лоиҳа муяссар нашуд",
@@ -621,7 +621,7 @@ export const dict = {
   "error.page.action.reload": "Аз нав бор кардан",
   "session.error.incompatible": "Ин версияи сервер дастгирӣ намешавад",
   "session.error.incompatible.description":
-    "{{server}} XaLL Code {{version}}-ро иҷро мекунад, ки бо ин барнома мувофиқ нест. Барои идома серверро ба XaLL Code V2 навсозӣ кунед.",
+    "{{server}} Tavi Code {{version}}-ро иҷро мекунад, ки бо ин барнома мувофиқ нест. Барои идома серверро ба Tavi Code V2 навсозӣ кунед.",
   "session.background.moveInline": "Барои ба замина гузаронидани кори иҷрошаванда {{keybind}}-ро пахш кунед",
   "dialog.server.menu.hide": "Аз рӯйхати лоиҳаҳо пинҳон кунед",
   "dialog.server.menu.show": "Дар рӯйхати лоиҳаҳо нишон диҳед",
@@ -675,9 +675,9 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} нафари дигар",
   "settings.about.firstPublished": "Бори аввал дар Миссури, ИМА нашр шудааст",
   "settings.about.firstIllustrated": "Бори аввал дар Лондон, Англия мусаввар шудааст",
-  "settings.about.website": "www.xall.local",
-  "settings.about.description": "XaLL Code, агенти рамзнависии манбаи кушода",
-  "settings.about.trademark": "XaLL Code тамғаи тиҷории бақайдгирифтаи Anomaly Innovations, Inc. мебошад.",
+  "settings.about.website": "aperfold.vercel.app",
+  "settings.about.description": "Tavi Code, агенти рамзнависии манбаи кушода",
+  "settings.about.publisher": "Tavi Code · Aperfold",
   "settings.about.typeset": "Бо Inter ва IBM Plex Mono ҳуруфчинӣ шудааст",
   "settings.about.tagline": "AI бе шумо нармафзори олӣ сохта наметавонад",
   "settings.about.copyright": "© Anomaly Innovations, Inc.",
@@ -730,7 +730,7 @@ export const dict = {
   "server.connect.scan": "Рамзи QR-ро скан кунед",
   "server.connect.scan.description": "Камераро ба рамзи QR, ки opencode pair нишон медиҳад, равона кунед.",
   "server.connect.scan.invalid":
-    "Ин рамзи ҷуфткунии XaLL Code нест. Рамзеро, ки opencode pair нишон медиҳад, скан кунед.",
+    "Ин рамзи ҷуфткунии Tavi Code нест. Рамзеро, ки opencode pair нишон медиҳад, скан кунед.",
   "server.connect.camera": "Камераи ҷуфткунӣ",
   "server.connect.camera.starting": "Кушодани камера…",
   "server.connect.mixedContent":
@@ -771,21 +771,21 @@ export const dict = {
     "Агенти провайдери ҷустуҷӯро интихоб кунед, ки барои ҷустуҷӯ дар веб истифода мебаранд",
   "settings.projects.search.placeholder": "Ҷустуҷӯи лоиҳаҳо",
   "project.settings.name.title": "Номи лоиҳа",
-  "project.settings.name.description": "Номе, ки барои ин лоиҳа дар саросари XaLL Code нишон дода шудааст",
+  "project.settings.name.description": "Номе, ки барои ин лоиҳа дар саросари Tavi Code нишон дода шудааст",
   "project.settings.icon.description":
     "Тавсия дода мешавад: 128×128px. Барои бор кардани тасвир клик кунед ё кашола кунед.",
   "project.settings.color.description":
     "Барои тасвири лоиҳа истифода мешавад, вақте ки ягон тасвири фармоишӣ муқаррар карда нашудааст",
   "project.settings.worktree.startup.description": "Пас аз сохтани дарахти нави корӣ як маротиба иҷро мешавад",
-  "project.settings.worktree.startup.hint.base": "Барои дарахти кории асосӣ $XALL_WORKTREE_BASE-ро истифода баред.",
-  "project.settings.worktree.startup.hint.new": "Барои дарахти нави корӣ $XALL_WORKTREE_PATH-ро истифода баред.",
+  "project.settings.worktree.startup.hint.base": "Барои дарахти кории асосӣ $TAVI_WORKTREE_BASE-ро истифода баред.",
+  "project.settings.worktree.startup.hint.new": "Барои дарахти нави корӣ $TAVI_WORKTREE_PATH-ро истифода баред.",
   "project.settings.extensions.empty.mcps.title": "Ҳанӯз MCP нест",
-  "project.settings.extensions.empty.mcps.description": "MCP-ҳои барои XaLL Code дастрас дар ин ҷо пайдо мешаванд",
+  "project.settings.extensions.empty.mcps.description": "MCP-ҳои барои Tavi Code дастрас дар ин ҷо пайдо мешаванд",
   "project.settings.extensions.empty.plugins.title": "Ҳоло ягон плагинҳо нест",
   "project.settings.extensions.empty.plugins.description":
-    "Васлкунакҳои дастрас барои XaLL Code дар ин ҷо пайдо мешаванд",
+    "Васлкунакҳои дастрас барои Tavi Code дар ин ҷо пайдо мешаванд",
   "project.settings.extensions.empty.skills.title": "Ҳанӯз малака нест",
-  "project.settings.extensions.empty.skills.description": "Малакаҳои дастрас барои XaLL Code дар ин ҷо пайдо мешаванд",
+  "project.settings.extensions.empty.skills.description": "Малакаҳои дастрас барои Tavi Code дар ин ҷо пайдо мешаванд",
   "project.settings.extensions.lsp.configured": "Серверҳои забонҳои танзимшуда",
   "project.settings.extensions.lsp.status.enabled": "Дар конфигуратсия фаъол карда шудааст",
   "project.settings.extensions.lsp.status.disabled": "Дар конфигуратсия ғайрифаъол",
@@ -806,7 +806,7 @@ export const dict = {
   "settings.timeline.collapsed.label": "{{activity}} фурӯ рехт",
   "session.new.workspace.search.empty": "Дарахти мувофиқ нест",
   "settings.workspaces.description": "Дарахтони корро аз назар гузаронед ва истифодаи дискро идора кунед",
-  "settings.workspaces.empty.description": "Дарахтҳои кории дар XaLL Code сохташуда дар ин ҷо пайдо мешаванд",
+  "settings.workspaces.empty.description": "Дарахтҳои кории дар Tavi Code сохташуда дар ин ҷо пайдо мешаванд",
   "settings.workspaces.sessions.filtered.one": "{{count}} сессия",
   "settings.workspaces.sessions.filtered.other": "{{count}} сессия",
   "settings.workspaces.deleteAll.confirm.one": "Ин {{count}} дарахти кории интихобшударо ба таври доимӣ нест мекунад.",
@@ -844,22 +844,22 @@ export const dict = {
   "voice.captions.hide": "Пинҳон кардани субтитрҳо",
   "voice.connecting": "Пайвастшавӣ…",
   "voice.you": "Шумо:",
-  "voice.assistant": "XaLL Code:",
+  "voice.assistant": "Tavi Code:",
   "voice.failure.unavailable": "Барои зангҳои овозӣ дар ин сервер калиди API-и OpenAI лозим аст.",
   "voice.failure.microphone": "Барои занг задан дастрасӣ ба микрофон лозим аст.",
   "voice.failure.dropped": "Занг қатъ шуд.",
   "voice.failure.connection": "Зангро пайваст карда натавонист.",
-  "desktop.microphoneUsage": "XaLL Code микрофони шуморо барои зангҳои овозӣ истифода мебарад.",
+  "desktop.microphoneUsage": "Tavi Code микрофони шуморо барои зангҳои овозӣ истифода мебарад.",
   "desktop.documentsFolderUsage":
-    "XaLL Code файлҳои ҷузвдони Documents-и шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
+    "Tavi Code файлҳои ҷузвдони Documents-и шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
   "desktop.desktopFolderUsage":
-    "XaLL Code файлҳои мизи кории шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
+    "Tavi Code файлҳои мизи кории шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
   "desktop.downloadsFolderUsage":
-    "XaLL Code файлҳои ҷузвдони Downloads-и шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
+    "Tavi Code файлҳои ҷузвдони Downloads-и шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
   "desktop.networkVolumesUsage":
-    "XaLL Code файлҳои дискҳои шабакавиро барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
+    "Tavi Code файлҳои дискҳои шабакавиро барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
   "desktop.removableVolumesUsage":
-    "XaLL Code файлҳои дискҳои ҷудошавандаро барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
+    "Tavi Code файлҳои дискҳои ҷудошавандаро барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
   "desktop.contextMenu.spellcheck": "Санҷиши имло",
   "desktop.contextMenu.spellcheckLanguages": "Забонҳои санҷиши имло",
   "session.location.unavailable": "Ҷойгиршавии сессия дастрас нест",
@@ -872,7 +872,7 @@ export const dict = {
   "session.location.moving": "Сессия гузаронида мешавад…",
   "session.location.moveFailed": "Гузаронидани сессия муяссар нашуд",
   "server.thisComputer": "Ин компютер",
-  "command.provider.connect.description": "Ба XaLL Code Go, XaLL Code Console ё провайдери дигари модел ворид шавед",
+  "command.provider.connect.description": "Ба Tavi Code Go, Tavi Code Console ё провайдери дигари модел ворид шавед",
   "command.config.reload": "Аз нав бор кардани конфигуратсия",
   "command.config.reload.description":
     "Агентҳо, фармонҳо, малакаҳо, серверҳои MCP ва плагинҳоро аз конфигуратсияи худ аз нав бор кунед",
@@ -880,7 +880,7 @@ export const dict = {
   "command.config.reload.done": "Конфигуратсия аз нав бор карда шуд",
   "command.config.reload.failed": "Конфигуратсияро аз нав бор карда натавонист",
   "command.usage.view": "Дидани истифода",
-  "command.usage.view.description": "Лимити XaLL Code Go ва буҷаҳои Console-ро бинед",
+  "command.usage.view.description": "Лимити Tavi Code Go ва буҷаҳои Console-ро бинед",
   "command.session.branch.choose": "Интихоби шохаи асосӣ",
   "session.location.toggle": "Иваз кардани ҷойгиршавии сессия",
   "command.commands.search": "Ҷустуҷӯи фармонҳо",
@@ -901,7 +901,7 @@ export const dict = {
   "palette.group.settings": "Танзимот",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Интегратсияҳо",
-  "dialog.provider.description": "Хизматрасониҳоро пайваст кунед, то XaLL Code онҳоро истифода барад.",
+  "dialog.provider.description": "Хизматрасониҳоро пайваст кунед, то Tavi Code онҳоро истифода барад.",
   "dialog.provider.group.services": "Хизматрасониҳо",
   "dialog.provider.environmentOnly": "Танҳо аз муҳит",
   "dialog.provider.signInRequired": "Воридшавӣ лозим аст →",
@@ -928,11 +928,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Пайвастшавӣ",
   "provider.connect.breadcrumb.label": "Қадамҳои пайвастшавӣ",
   "provider.connect.methods.description": "Тарзи пайваст кардани {{provider}}-ро интихоб кунед.",
-  "provider.connect.opencode.name": "XaLL Code Console",
-  "provider.connect.opencode.freeName": "XaLL Code Free",
+  "provider.connect.opencode.name": "Tavi Code Console",
+  "provider.connect.opencode.freeName": "Tavi Code Free",
   "provider.connect.console.retry": "Аз нав кӯшиш кунед",
   "provider.connect.console.serviceKeyDescription":
-    "Бо калиди API-и ҳисоби хизматрасонӣ аз XaLL Code Console пайваст шавед.",
+    "Бо калиди API-и ҳисоби хизматрасонӣ аз Tavi Code Console пайваст шавед.",
   "provider.connect.console.instructions":
     "Дар браузер идома диҳед. Тасдиқ кунед, ки рамзи дар он ҷо нишондодашуда бо рамзи поён мувофиқ аст.",
   "provider.connect.console.deviceCode": "Рамзи дастгоҳ",
@@ -958,7 +958,7 @@ export const dict = {
   "provider.connect.models.available": "Моделҳои дастрас",
   "provider.connect.chatgptWelcome.title": "ChatGPT пайваст шуд",
   "provider.connect.chatgptWelcome.description":
-    "Дархостҳои мувофиқ дар XaLL Code метавонанд нақшаи ChatGPT-и шуморо истифода баранд.",
+    "Дархостҳои мувофиқ дар Tavi Code метавонанд нақшаи ChatGPT-и шуморо истифода баранд.",
   "provider.connect.chatgptWelcome.usage": "Истифодаро дар танзимоти ChatGPT идора кунед",
   "provider.connect.chatgptWelcome.confirm": "Фаҳмидам",
   "provider.connect.models.list": "Моделҳои дастрас аз {{provider}}",
@@ -968,7 +968,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Пӯшидан",
   "provider.connect.console.refreshFailed":
     "Ҳисоби шумо пайваст аст, аммо моделҳоятонро бор карда натавонистем. Барои навсозии онҳо аз нав кӯшиш кунед.",
-  "provider.connect.console.connected": "XaLL Code пайваст шуд",
+  "provider.connect.console.connected": "Tavi Code пайваст шуд",
   "provider.connect.console.noModels":
     "Ҳисоби шумо пайваст аст, аммо ин фазои кории Console моделҳои дастрас надорад. Танзимоти онро дар Console санҷед ва баъд навсозӣ кунед.",
   "provider.connect.console.modelsLoading":
@@ -977,7 +977,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Браузер кушода мешавад",
   "provider.connect.remote.label": "дар {{server}}",
   "provider.connect.remote.description":
-    "Маълумоти воридшавии XaLL Code-и шумо дар ин сервер нигоҳ дошта мешавад. Моделҳо тавассути ин сервер дастрас хоҳанд буд.",
+    "Маълумоти воридшавии Tavi Code-и шумо дар ин сервер нигоҳ дошта мешавад. Моделҳо тавассути ин сервер дастрас хоҳанд буд.",
   "provider.connect.claudeAgent.description":
     "Нақшаи Claude ё воридшавии дигари Claude Code-ро истифода баред. Аввал Claude Code-ро насб кунед ва ворид шавед.",
   "provider.connect.claudeAgent.install": "Насб кардани Claude Code",
@@ -1011,7 +1011,7 @@ export const dict = {
     "Браузери шуморо кушода натавонистем. Барои кӯшиши дубора «Кушодани браузер»-ро интихоб кунед.",
   "provider.connect.oauth.paste.toggle": "Аз дастгоҳи дигар ворид мешавед?",
   "provider.connect.oauth.paste.description":
-    "Агар браузери шумо ба мошини иҷрокунандаи XaLL Code расида натавонад, URL-еро, ки ба он равона карда шуд, гузоред.",
+    "Агар браузери шумо ба мошини иҷрокунандаи Tavi Code расида натавонад, URL-еро, ки ба он равона карда шуд, гузоред.",
   "provider.connect.oauth.expired": "Мӯҳлати иҷозат гузашт",
   "model.details.input.text": "Матн",
   "model.details.input.image": "Тасвир",
@@ -1048,7 +1048,7 @@ export const dict = {
   "dialog.mcp.signIn": "Ворид шудан",
   "dialog.mcp.signIn.open": "Ворид шудан ба {{name}}",
   "dialog.mcp.signIn.description":
-    "Браузери шумо кушода мешавад, то ба {{name}} ворид шавед. Агар он ба мошини иҷрокунандаи XaLL Code расида натавонад, URL-еро, ки ба он равона карда шуд, дар поён гузоред.",
+    "Браузери шумо кушода мешавад, то ба {{name}} ворид шавед. Агар он ба мошини иҷрокунандаи Tavi Code расида натавонад, URL-еро, ки ба он равона карда шуд, дар поён гузоред.",
   "dialog.mcp.signIn.syncFailed": "Ворид шудед, аммо {{name}}-ро навсозӣ карда натавонист: {{error}}",
   "dialog.mcp.error.details":
     "Сервери MCP: {{name}}\nҲолат: ноком\nКонфигуратсия: mcp.servers.{{name}}\nХатогӣ: {{error}}",
@@ -1090,7 +1090,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Ба {{url}} расида натавонист. Санҷед, ки ин дастгоҳ ба сервер дастрасӣ дорад, баъд аз нав кӯшиш кунед.",
   "server.connect.link.legacy":
-    "Ин рамзи ҷуфткунӣ аз версияи кӯҳнаи XaLL Code аст. XaLL Code-ро дар сервер навсозӣ кунед, баъд opencode pair-ро аз нав иҷро кунед.",
+    "Ин рамзи ҷуфткунӣ аз версияи кӯҳнаи Tavi Code аст. Tavi Code-ро дар сервер навсозӣ кунед, баъд opencode pair-ро аз нав иҷро кунед.",
   "server.connect.camera.native":
     "Ин саҳифа камераро тавассути HTTP истифода бурда наметавонад. Пайванди ҷуфткуниро дар боло гузоред.",
   "dialog.server.signedOut":
@@ -1113,7 +1113,7 @@ export const dict = {
   "home.sessions.load.timeout": "Сервер хеле дер ҷавоб дод",
   "tips.browse.title": "Браузери худро идора кунед",
   "tips.browse.description":
-    "Ба XaLL Code иҷозат диҳед, ки дар браузери шумо бо варақаҳо, воридшавиҳо ва васеъкуниҳоятон кор кунад.",
+    "Ба Tavi Code иҷозат диҳед, ки дар браузери шумо бо варақаҳо, воридшавиҳо ва васеъкуниҳоятон кор кунад.",
   "tips.browse.install": "Насб кардан",
   "tips.hex.title": "Овози худро истифода баред",
   "tips.hex.description":
@@ -1311,7 +1311,7 @@ export const dict = {
     'Гузарандаҳо танҳо интерфейси мизи кории плагинро хомӯш мекунанд. Барои хомӯш кардани қисми сервери он "-<id>"-ро ба plugins дар opencode.json-и глобалии худ илова кунед, ё барои хомӯш кардани қисми TUI "-" ва ID-и плагини TUI-и онро ба plugins дар cli.json илова кунед.',
   "settings.about.copyVersionFailed": "Нусхабардории версия муяссар нашуд",
   "settings.about.notices.title": "Огоҳиномаҳои тарафи сеюм",
-  "settings.about.notices.description": "XaLL Code нармафзори кушодаасоси зеринро дар бар мегирад.",
+  "settings.about.notices.description": "Tavi Code нармафзори кушодаасоси зеринро дар бар мегирад.",
   "settings.about.notices.license": "Матни иҷозатнома",
   "settings.about.notices.fonts.title": "Ҳуруфҳо дар пешнамоишҳои Office",
   "settings.about.notices.fonts.description":
@@ -1353,7 +1353,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Манбаъҳои васеъкуниро бор карда натавонист",
   "settings.extensions.console.temporary":
     "Гузарандаҳо пайвастҳои MCP-ро барои лоиҳаи ҷорӣ муваққатан идора мекунанд, на афзалиятҳои Console-и шуморо. Тағйироти конфигуратсияи сервер метавонад онҳоро аз нав пайваст кунад.",
-  "settings.extensions.console.replaced": "Ҷойи XaLL Code Console-ро мегирад",
+  "settings.extensions.console.replaced": "Ҷойи Tavi Code Console-ро мегирад",
   "settings.extensions.console.connect": "Пайваст кардани {{name}} дар Console",
   "settings.extensions.console.manage": "Идораи {{name}} дар Console",
   "project.settings.autoAccept.description": "Дархостҳои иҷозати ин лоиҳаро бе пурсиш тасдиқ кунед",
@@ -1430,8 +1430,8 @@ export const dict = {
   "lab.noControls": "Ин story идоракунӣ надорад",
   "lab.grid": "Тӯр",
   "usage.title": "Истифода",
-  "usage.section.go": "XaLL Code Go",
-  "usage.section.console": "XaLL Code Console",
+  "usage.section.go": "Tavi Code Go",
+  "usage.section.console": "Tavi Code Console",
   "usage.workspace.fallback": "фазои кории шумо",
   "usage.time": "{{date}} соати {{time}} ({{zone}})",
   "usage.go.rolling": "Лағзанда",
@@ -1494,8 +1494,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Буҷаҳо {{time}} барқарор мешаванд",
   "usage.footer.creditsOnly": "Хароҷот танҳо бо кредитҳои {{workspace}} маҳдуд аст",
   "usage.footer.details": "Дидани тафсилот",
-  "usage.signedOut.title": "Ба XaLL Code Console ворид нашудаед",
-  "usage.signedOut.body": "Барои дидани буҷаҳои фазои корӣ ва истифодаи Go XaLL Code Console-ро пайваст кунед.",
+  "usage.signedOut.title": "Ба Tavi Code Console ворид нашудаед",
+  "usage.signedOut.body": "Барои дидани буҷаҳои фазои корӣ ва истифодаи Go Tavi Code Console-ро пайваст кунед.",
   "usage.error": "Ҳадҳои истифодаро бор карда натавонист.",
   "usage.retry": "Аз нав кӯшиш кунед",
 }

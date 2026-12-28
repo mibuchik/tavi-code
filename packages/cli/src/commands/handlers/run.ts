@@ -1,4 +1,4 @@
-import { Effort } from "@xall-ai/schema/effort"
+import { Effort } from "@aperfold/schema/effort"
 import { Effect, Option } from "effect"
 import { Commands } from "../commands"
 import { Runtime } from "../../framework/runtime"

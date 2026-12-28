@@ -1,2 +1,2 @@
-export * as SessionMessage from "@xall-ai/schema/session-message"
-export * from "@xall-ai/schema/session-message"
+export * as SessionMessage from "@aperfold/schema/session-message"
+export * from "@aperfold/schema/session-message"

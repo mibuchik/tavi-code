@@ -1,8 +1,8 @@
 export * as FileWrite from "./file-write.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import type { FileDiff } from "@xall-ai/schema/file-diff"
-import { Bom } from "@xall-ai/util/bom"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import type { FileDiff } from "@aperfold/schema/file-diff"
+import { Bom } from "@aperfold/util/bom"
 import { Context, Effect, Layer } from "effect"
 import { Environment } from "./environment/index.js"
 import { FileAccess } from "./file-access.js"
@@ -49,7 +49,7 @@ export interface Interface {
   >
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/FileWrite") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/FileWrite") {}
 
 const layer = Layer.effect(
   Service,

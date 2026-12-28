@@ -1,5 +1,5 @@
 {
-  "name": "@xall-ai/session-ui",
+  "name": "@aperfold/session-ui",
   "version": "2.4.1",
   "private": true,
   "type": "module",
@@ -72,10 +72,10 @@
   "dependencies": {
     "@kitlangton/solid-motion": "0.2.2",
     "@kobalte/core": "catalog:",
-    "@xall-ai/client": "workspace:*",
-    "@xall-ai/patchmark": "workspace:*",
-    "@xall-ai/ui": "workspace:*",
-    "@xall-ai/util": "workspace:*",
+    "@aperfold/client": "workspace:*",
+    "@aperfold/patchmark": "workspace:*",
+    "@aperfold/ui": "workspace:*",
+    "@aperfold/util": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@pierre/highlights": "catalog:",
     "@solid-primitives/event-listener": "catalog:",

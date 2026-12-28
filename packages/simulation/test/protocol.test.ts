@@ -66,15 +66,15 @@ test("decodes ui.matches text params", () => {
       jsonrpc: "2.0",
       id: 1,
       method: "ui.matches",
-      params: { text: "XaLL Code [ready].*" },
+      params: { text: "Tavi Code [ready].*" },
     }),
-  ).toMatchObject({ method: "ui.matches", params: { text: "XaLL Code [ready].*" } })
+  ).toMatchObject({ method: "ui.matches", params: { text: "Tavi Code [ready].*" } })
   expect(() =>
     Frontend.decodeRequest({
       jsonrpc: "2.0",
       id: 1,
       method: "ui.matches",
-      params: { pattern: "XaLL Code.*" },
+      params: { pattern: "Tavi Code.*" },
     }),
   ).toThrow()
 })

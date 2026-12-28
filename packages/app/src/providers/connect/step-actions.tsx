@@ -1,5 +1,5 @@
-import { Button } from "@xall-ai/ui/button"
-import { Spinner } from "@xall-ai/ui/spinner"
+import { Button } from "@aperfold/ui/button"
+import { Spinner } from "@aperfold/ui/spinner"
 import type { JSX } from "solid-js"
 
 // Secondary actions first, the main action furthest right.

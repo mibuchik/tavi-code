@@ -16,7 +16,7 @@ export const content = {
     },
     "steer-your-sessions-from-your-phone": {
       text: "Oturumlarınızı telefonunuzdan yönetin.",
-      link: "XaLL Code Mobile ile tanışın",
+      link: "Tavi Code Mobile ile tanışın",
     },
     "a-refreshed-desktop-app": {
       text: "Yenilenmiş masaüstü uygulaması.",
@@ -41,7 +41,7 @@ export const content = {
     },
     sdk: {
       name: "SDK",
-      body: "XaLL Code'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin.",
+      body: "Tavi Code'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin.",
       action: "Dokümanlar",
     },
     mini: {
@@ -52,9 +52,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "XaLL Code | macOS, Windows ve Linux için masaüstü uygulaması",
+      title: "Tavi Code | macOS, Windows ve Linux için masaüstü uygulaması",
       description:
-        "İstediğiniz kadar XaLL Code ajanını paralel çalıştırın, her değişikliği yanlarındaki tarayıcıda görün ve her cihazdan devam edin. macOS, Windows ve Linux için.",
+        "İstediğiniz kadar Tavi Code ajanını paralel çalıştırın, her değişikliği yanlarındaki tarayıcıda görün ve her cihazdan devam edin. macOS, Windows ve Linux için.",
       intro:
         "Birden fazla ajanı aynı anda, her oturumu kendi sekmesinde çalıştırın. Her değişikliği diff olarak inceleyin, istediğiniz satıra yorum yapın ve sonucu yerleşik tarayıcıda kontrol edin. macOS, Windows ve Linux için.",
       showcase: {
@@ -72,16 +72,16 @@ export const content = {
         },
         "extend-it": {
           title: "Genişletin",
-          body: "Araçlarınızı ve hizmetlerinizi bağlayın, ajan her şeyle çalışabilsin. Ya da XaLL Code'un kendisi için kenar çubuğunda kendi arayüzü olan eklentiler yapmasını sağlayın.",
+          body: "Araçlarınızı ve hizmetlerinizi bağlayın, ajan her şeyle çalışabilsin. Ya da Tavi Code'un kendisi için kenar çubuğunda kendi arayüzü olan eklentiler yapmasını sağlayın.",
         },
       },
     },
     mobile: {
-      title: "XaLL Code | Mobile, kodlama oturumlarınız telefonunuzda",
+      title: "Tavi Code | Mobile, kodlama oturumlarınız telefonunuzda",
       description:
-        "XaLL Code oturumlarını telefonunuzdan başlatın ve yönetin. Ajan bilgisayarınızda çalışırken onunla konuşun.",
+        "Tavi Code oturumlarını telefonunuzdan başlatın ve yönetin. Ajan bilgisayarınızda çalışırken onunla konuşun.",
       intro:
-        "Nerede olursanız olun oturumları telefonunuzdan başlatın ve yönetin. Bir oturumu arayıp ajanla konuşun ya da bir oturum açıp kaldığınız yerden devam edin, hepsi kendi bilgisayarınızdaki XaLL Code üzerinde.",
+        "Nerede olursanız olun oturumları telefonunuzdan başlatın ve yönetin. Bir oturumu arayıp ajanla konuşun ya da bir oturum açıp kaldığınız yerden devam edin, hepsi kendi bilgisayarınızdaki Tavi Code üzerinde.",
       features: {
         "notify-when-done": {
           title: "Bitince haber ver",
@@ -105,7 +105,7 @@ export const content = {
         },
         "your-computer": {
           title: "Bilgisayarınız",
-          body: "Kendi makinenizde çalışan XaLL Code'a bağlanır.",
+          body: "Kendi makinenizde çalışan Tavi Code'a bağlanır.",
         },
         "share-sheet": {
           title: "Paylaşım menüsü",
@@ -136,9 +136,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "XaLL Code | Açık kaynaklı kodlama ajanı için terminal arayüzü",
+      title: "Tavi Code | Açık kaynaklı kodlama ajanı için terminal arayüzü",
       description:
-        "XaLL Code için her kabukta, editörde ya da uzak sunucuda çalışan hızlı bir terminal arayüzü. Ne istediğinizi anlatın, her düzenlemeyi diff olarak görün ve komutları onaylayın.",
+        "Tavi Code için her kabukta, editörde ya da uzak sunucuda çalışan hızlı bir terminal arayüzü. Ne istediğinizi anlatın, her düzenlemeyi diff olarak görün ve komutları onaylayın.",
       intro:
         "Her kabukta, editörde ya da uzak sunucuda çalışan hızlı bir terminal arayüzü. Ne istediğinizi sade bir dille anlatın, her düzenlemenin diff olarak gelişini izleyin ve hangi komutların kendiliğinden çalışacağını seçin.",
       features: {
@@ -168,7 +168,7 @@ export const content = {
         },
         "any-server": {
           title: "Her sunucu",
-          body: "--server ile bir XaLL Code sunucusuna URL üzerinden bağlanın.",
+          body: "--server ile bir Tavi Code sunucusuna URL üzerinden bağlanın.",
         },
         "usage-stats": {
           title: "İstatistikler",
@@ -195,15 +195,15 @@ export const content = {
       },
     },
     sdk: {
-      title: "XaLL Code | Betikler, CI işleri ve araçlar için TypeScript SDK",
+      title: "Tavi Code | Betikler, CI işleri ve araçlar için TypeScript SDK",
       description:
-        "XaLL Code'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin. Tipli TypeScript istemcisi oturum oluşturur, prompt gönderir ve her olayı anında aktarır.",
+        "Tavi Code'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin. Tipli TypeScript istemcisi oturum oluşturur, prompt gönderir ve her olayı anında aktarır.",
       intro:
-        "XaLL Code'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin. SDK, XaLL Code'u kendi yapılandırmanız ve modellerinizle sürecinizin içinde çalıştırır. Tipli istemcisi oturum oluşturur, prompt gönderir ve her olayı aktarır.",
+        "Tavi Code'u kendi betiklerinizden, CI işlerinizden ve araçlarınızdan yönetin. SDK, Tavi Code'u kendi yapılandırmanız ve modellerinizle sürecinizin içinde çalıştırır. Tipli istemcisi oturum oluşturur, prompt gönderir ve her olayı aktarır.",
       features: {
         "typescript-client": {
           title: "TypeScript istemcisi",
-          body: "@xall-ai/client ile aynı değerlere sahip tipli istekler ve olaylar.",
+          body: "@aperfold/client ile aynı değerlere sahip tipli istekler ve olaylar.",
         },
         "sessions-from-code": {
           title: "Koddan oturumlar",
@@ -211,15 +211,15 @@ export const content = {
         },
         "any-model": {
           title: "Her model",
-          body: "XaLL Code kurulumunuzdaki modelleri kullanır.",
+          body: "Tavi Code kurulumunuzdaki modelleri kullanır.",
         },
         "npm-or-bun": {
           title: "npm ya da bun",
-          body: "npm i @xall-ai/sdk ya da bun add @xall-ai/sdk ile kurun.",
+          body: "npm i ./packages/sdk ya da bun add ./packages/sdk ile kurun.",
         },
         "in-process-host": {
           title: "Süreç içi host",
-          body: "XaLL Code'u ağ adımı olmadan bellekte çalıştırır.",
+          body: "Tavi Code'u ağ adımı olmadan bellekte çalıştırır.",
         },
         "your-plugins": {
           title: "Eklentileriniz",
@@ -231,13 +231,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "XaLL Code'u Workers üzerinde bir Cloudflare Durable Object içinde çalıştırın.",
+          body: "Tavi Code'u Workers üzerinde bir Cloudflare Durable Object içinde çalıştırın.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "CI'ı koddan düzelt",
-          body: "Kısa bir betik XaLL Code'dan başarısız testleri düzeltmesini ister ve testleri yeniden çalıştırır.",
+          body: "Kısa bir betik Tavi Code'dan başarısız testleri düzeltmesini ister ve testleri yeniden çalıştırır.",
         },
         "follow-every-step": {
           title: "Her adımı izle",
@@ -245,20 +245,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Kendi araçların",
-          body: "XaLL Code'u birkaç satırla botlara, panolara ve iş akışlarına bağlayın.",
+          body: "Tavi Code'u birkaç satırla botlara, panolara ve iş akışlarına bağlayın.",
         },
         "in-your-process": {
           title: "Kendi sürecinizde",
-          body: "XaLL Code'u kendi yapılandırmanız ve modellerinizle sürecinizin içinde çalıştırır.",
+          body: "Tavi Code'u kendi yapılandırmanız ve modellerinizle sürecinizin içinde çalıştırır.",
         },
       },
     },
     mini: {
-      title: "XaLL Code | Mini, ajan için minimal bir terminal arayüzü",
+      title: "Tavi Code | Mini, ajan için minimal bir terminal arayüzü",
       description:
-        "Mini, XaLL Code'u minimal bir terminal arayüzünde çalıştırır. Yanıtlar terminalin kendi kaydırma geçmişine yazılır, altta yalnızca bir prompt ve bir durum satırı kalır.",
+        "Mini, Tavi Code'u minimal bir terminal arayüzünde çalıştırır. Yanıtlar terminalin kendi kaydırma geçmişine yazılır, altta yalnızca bir prompt ve bir durum satırı kalır.",
       intro:
-        "XaLL Code için minimal bir terminal arayüzü. opencode mini'yi çalıştırın, yanıtlar doğrudan terminalinizin kaydırma geçmişine yazılsın. Onları diğer çıktılar gibi kaydırır, arar ve kopyalarsınız. Altta yalnızca prompt ve bir durum satırı kalır.",
+        "Tavi Code için minimal bir terminal arayüzü. opencode mini'yi çalıştırın, yanıtlar doğrudan terminalinizin kaydırma geçmişine yazılsın. Onları diğer çıktılar gibi kaydırır, arar ve kopyalarsınız. Altta yalnızca prompt ve bir durum satırı kalır.",
       features: {
         "your-scrollback": {
           title: "Kaydırma geçmişi",
@@ -281,7 +281,7 @@ export const content = {
           body: "Son oturuma -c ile, herhangi birine -s ile devam edin.",
         },
         "same-opencode": {
-          title: "Aynı XaLL Code",
+          title: "Aynı Tavi Code",
           body: "Diğer uygulamalarla aynı sunucu, ajanlar ve modeller.",
         },
         agents: {
@@ -297,16 +297,16 @@ export const content = {
   },
   extensionCard: {
     name: "Eklentiler",
-    body: "XaLL Code'u VS Code'da ya da ACP ile Zed ve diğer editörlerde kullanın.",
+    body: "Tavi Code'u VS Code'da ya da ACP ile Zed ve diğer editörlerde kullanın.",
     action: "Kur",
   },
   extensions: {
     browse: {
       name: "Browse",
       body: "Ajanlar gerçek tarayıcınızı kullansın.",
-      title: "XaLL Code | Browse, kodlama ajanları için gerçek tarayıcınız",
+      title: "Tavi Code | Browse, kodlama ajanları için gerçek tarayıcınız",
       description:
-        "Browse, XaLL Code'un ve diğer MCP istemcilerinin gerçek tarayıcınızı kullanmasını sağlar. Ajanlar arka plan sekmelerini Playwright ile yönetir, girişleri ve 2FA'yı size bırakır.",
+        "Browse, Tavi Code'un ve diğer MCP istemcilerinin gerçek tarayıcınızı kullanmasını sağlar. Ajanlar arka plan sekmelerini Playwright ile yönetir, girişleri ve 2FA'yı size bırakır.",
       intro:
         "Ajanlarınızın gerçek tarayıcınızı, yani sekmelerinizi, oturum açmış hesaplarınızı ve eklentilerinizi kullanmasını sağlayan bir MCP sunucusu ve bir Chromium eklentisi. Sekmeleri Playwright ile açıp yönetir, ekran görüntüsü alır ve ekranı kaydederler. Bunu yolunuza çıkmayan, gruplanmış arka plan sekmelerinde yaparlar. Sıra size geldiğinde, örneğin bir giriş, 2FA istemi ya da ödeme için, sekmeyi size verirler ve siz Continue'ya tıklayınca devam ederler.",
       features: {
@@ -332,7 +332,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Her MCP istemcisi",
-          body: "XaLL Code, Claude Code, Cursor, Codex, Zed ve çok daha fazlası.",
+          body: "Tavi Code, Claude Code, Cursor, Codex, Zed ve çok daha fazlası.",
         },
         "all-your-logins": {
           title: "Tüm oturum açmalarınız",
@@ -367,10 +367,10 @@ export const content = {
   },
   getStarted: {
     title: "Başlayın",
-    lead: "Başlamanın en kolay yolu XaLL Code'u indirip ücretsiz modelleri kullanmak. Hesap gerekmez. Daha fazlası için kendi aboneliğinizi getirin ya da XaLL Code Go kullanın.",
+    lead: "Başlamanın en kolay yolu Tavi Code'u indirip ücretsiz modelleri kullanmak. Hesap gerekmez. Daha fazlası için kendi aboneliğinizi getirin ya da Tavi Code Go kullanın.",
     phrases: {
       "download-opencode": {
-        text: "XaLL Code'u indirip",
+        text: "Tavi Code'u indirip",
       },
       "free-models": {
         text: "ücretsiz modelleri",
@@ -382,7 +382,7 @@ export const content = {
         text: "zaten sahip olduğunuz bir abonelik",
       },
       "opencode-go": {
-        text: "XaLL Code Go",
+        text: "Tavi Code Go",
       },
     },
     subscriptions: {
@@ -395,10 +395,10 @@ export const content = {
     },
     plans: {
       "opencode-go": {
-        name: "XaLL Code Go",
+        name: "Tavi Code Go",
       },
       "opencode-go-plus": {
-        name: "XaLL Code Go Plus",
+        name: "Tavi Code Go Plus",
       },
     },
     steps: {
@@ -408,20 +408,20 @@ export const content = {
       },
       "use-free-models": {
         title: "Ücretsiz modeller",
-        line: "XaLL Code bir dizi ücretsiz modelle gelir. Hesap gerekmez.",
+        line: "Tavi Code bir dizi ücretsiz modelle gelir. Hesap gerekmez.",
       },
       "add-more-models": {
         title: "Model ekle",
-        line: "Kendi aboneliğinizi getirin ya da aylık 10 $'dan başlayan XaLL Code Go seçkisini kullanın.",
+        line: "Kendi aboneliğinizi getirin ya da aylık 10 $'dan başlayan Tavi Code Go seçkisini kullanın.",
       },
     },
     sentence:
-      "XaLL Code'u indirin, ücretsiz modellerle başlayın, daha fazlasını istediğinizde kendi aboneliğinizi ya da XaLL Code Go'yu kullanın.",
+      "Tavi Code'u indirin, ücretsiz modellerle başlayın, daha fazlasını istediğinizde kendi aboneliğinizi ya da Tavi Code Go'yu kullanın.",
   },
   byos: {
     title: "Kendi aboneliğinizi getirin",
     headline: "Zaten sahip olduğunuz abonelikleri kullanın.",
-    line: "ChatGPT Plus ya da Pro veya GitHub Copilot ile giriş yapın. Ya da bir XaLL Code aboneliği kullanın.",
+    line: "ChatGPT Plus ya da Pro veya GitHub Copilot ile giriş yapın. Ya da bir Tavi Code aboneliği kullanın.",
     yours: {
       label: "Aboneliğiniz",
       items: {
@@ -433,9 +433,9 @@ export const content = {
         },
       },
     },
-    planLinks: ["XaLL Code aboneliği", "XaLL Code Go"],
+    planLinks: ["Tavi Code aboneliği", "Tavi Code Go"],
     ours: {
-      label: "XaLL Code planları",
+      label: "Tavi Code planları",
     },
   },
   brand: {
@@ -447,7 +447,7 @@ export const content = {
     },
     naming: {
       title: "Ad",
-      body: "XaLL Code'u büyük O ve büyük C ile tek kelime olarak yazın. Opencode, Open Code, XaLL Code AI ya da Open-Code yazmayın.",
+      body: "Tavi Code'u büyük O ve büyük C ile tek kelime olarak yazın. Opencode, Open Code, Tavi Code AI ya da Open-Code yazmayın.",
       code: "Küçük harfli `opencode` adını yalnızca kodda ve `opencode-figma` ya da `@acme/opencode-plugin` gibi paket adlarında kullanın.",
     },
     families: {
@@ -471,7 +471,7 @@ export const content = {
       },
       wordmark: {
         title: "Yazı logosu",
-        body: "XaLL Code harf biçimleriyle yazılmış tam ad. Adı tam yazacak yer olan her yerde kullanın.",
+        body: "Tavi Code harf biçimleriyle yazılmış tam ad. Adı tam yazacak yer olan her yerde kullanın.",
         assets: {
           light: {
             name: "Açık",
@@ -676,21 +676,21 @@ export const content = {
     },
     integrations: {
       title: "Entegrasyonlar",
-      body: "XaLL Code ile çalışan eklentiler, sağlayıcılar ve araçlar ile onunla yapılmış projeler bunu belirtebilir. Bir rozet ya da ortaklık logosu kullanın ve projenize sizin olduğu açıkça anlaşılacak bir ad verin.",
+      body: "Tavi Code ile çalışan eklentiler, sağlayıcılar ve araçlar ile onunla yapılmış projeler bunu belirtebilir. Bir rozet ya da ortaklık logosu kullanın ve projenize sizin olduğu açıkça anlaşılacak bir ad verin.",
       badges: {
-        body: "README'nize, dokümanlarınıza ya da sitenize bir rozet koyun ve xall.local'ye bağlayın. Arka planınıza göre açık ya da koyu dosyayı seçin (HTML kendiliğinden geçiş yapar) ve renkleri ya da metni değiştirmeyin.",
+        body: "README'nize, dokümanlarınıza ya da sitenize bir rozet koyun ve aperfold.vercel.app'ye bağlayın. Arka planınıza göre açık ya da koyu dosyayı seçin (HTML kendiliğinden geçiş yapar) ve renkleri ya da metni değiştirmeyin.",
         sizes: "Her stil 20, 32 ve 44px boyutlarında (Shields yalnızca 20px), SVG ve 2× PNG olarak gelir.",
         mono: "Her dosyanın OpenTUI Mono metinli bir sürümü de var. Uzantıdan önce -mono ekleyin, örneğin opencode-works-with-a-light-20-mono.svg, ya da büyük harfli OpenTUI Mono için -mono-caps.",
         groups: {
           "works-with": {
             title: "Uyumlu",
-            alt: "XaLL Code ile uyumlu",
-            body: "XaLL Code ile çalışan eklentiler, sağlayıcılar ve araçlar için.",
+            alt: "Tavi Code ile uyumlu",
+            body: "Tavi Code ile çalışan eklentiler, sağlayıcılar ve araçlar için.",
           },
           "built-with": {
             title: "Yapıldı",
-            alt: "XaLL Code ile yapıldı",
-            body: "XaLL Code ile yapılmış projeler için.",
+            alt: "Tavi Code ile yapıldı",
+            body: "Tavi Code ile yapılmış projeler için.",
           },
         },
         styles: {
@@ -710,7 +710,7 @@ export const content = {
       },
       lockup: {
         title: "Ortak logo",
-        body: "XaLL Code logosunu ve ortak logosunu aralarında bir × ile yan yana koyun. ×'in her iki yanında 3 çizgi boşluk bırakın, ortak logosunu XaLL Code logosu kadar yüksek görünecek şekilde boyutlandırın ve tüm bileşimin çevresinde boş alan bırakın.",
+        body: "Tavi Code logosunu ve ortak logosunu aralarında bir × ile yan yana koyun. ×'in her iki yanında 3 çizgi boşluk bırakın, ortak logosunu Tavi Code logosu kadar yüksek görünecek şekilde boyutlandırın ve tüm bileşimin çevresinde boş alan bırakın.",
         partners: {
           github: {
             name: "GitHub",
@@ -720,12 +720,12 @@ export const content = {
       naming: {
         title: "Projenizi adlandırma",
         body: "Projenin size ait olduğu anlaşılsın diye kendi adınızla başlayın.",
-        rule: "`Linear for XaLL Code` yazın ya da paketi `opencode-linear` olarak adlandırın. `XaLL Code Linear` ya da `Linear by XaLL Code` yazmayın.",
+        rule: "`Linear for Tavi Code` yazın ya da paketi `opencode-linear` olarak adlandırın. `Tavi Code Linear` ya da `Linear by Tavi Code` yazmayın.",
       },
     },
     trademarks: {
       title: "Markalar",
-      body: "XaLL Code ve XaLL Code logosu Anomaly'nin ticari markalarıdır. Bunları Anomaly'nin sizi desteklediğini ya da sponsorluğunu yaptığını ima edecek şekilde, ürün ya da şirket adınızda ya da izinsiz ürünlerde kullanmayın.",
+      body: "Tavi Code ve Tavi Code logosu Anomaly'nin ticari markalarıdır. Bunları Anomaly'nin sizi desteklediğini ya da sponsorluğunu yaptığını ima edecek şekilde, ürün ya da şirket adınızda ya da izinsiz ürünlerde kullanmayın.",
       contact: {
         before: "Sorularınız için e-posta gönderin, ",
         after: ".",
@@ -733,21 +733,21 @@ export const content = {
     },
   },
   press: {
-    title: "XaLL Code | Şirket bilgileri ve marka dosyalarıyla basın kiti",
+    title: "Tavi Code | Şirket bilgileri ve marka dosyalarıyla basın kiti",
     description:
-      "XaLL Code basın kiti. XaLL Code ve onu geliştiren şirket Anomaly hakkında bilgiler, indirilebilir logolar ve yazı logoları, basın soruları için bir iletişim adresi.",
+      "Tavi Code basın kiti. Tavi Code ve onu geliştiren şirket Anomaly hakkında bilgiler, indirilebilir logolar ve yazı logoları, basın soruları için bir iletişim adresi.",
     hero: {
       title: "Basın",
-      body: "XaLL Code ve Anomaly hakkında yazmak için bilgiler, marka dosyaları ve iletişim.",
+      body: "Tavi Code ve Anomaly hakkında yazmak için bilgiler, marka dosyaları ve iletişim.",
     },
     company: {
       title: "Anomaly hakkında",
-      lead: "Anomaly, XaLL Code'u geliştiren şirkettir. Geliştiriciler için açık kaynak araçlar yapar.",
+      lead: "Anomaly, Tavi Code'u geliştiren şirkettir. Geliştiriciler için açık kaynak araçlar yapar.",
       more: "Diğer projeler arasında SST ve OpenTUI var, hepsi [GitHub](github) üzerinde açık kaynak.",
       learnMore: "Daha fazlası için [anoma.ly](site) adresine gidin.",
       projects: {
         opencode: {
-          name: "XaLL Code",
+          name: "Tavi Code",
           body: "Masaüstü, terminal ve mobil uygulamaları ile bir SDK'sı olan açık kaynaklı kodlama ajanı. MIT lisanslı, 220.000'den fazla GitHub yıldızı.",
         },
         sst: {
@@ -756,7 +756,7 @@ export const content = {
         },
         opentui: {
           name: "OpenTUI",
-          body: "Zig ile yazılmış bir çekirdekle TypeScript, React ya da Solid'de terminal arayüzleri için bir kitaplık. XaLL Code onu üretimde kullanır. 13.000'den fazla GitHub yıldızı.",
+          body: "Zig ile yazılmış bir çekirdekle TypeScript, React ya da Solid'de terminal arayüzleri için bir kitaplık. Tavi Code onu üretimde kullanır. 13.000'den fazla GitHub yıldızı.",
         },
         "models-dev": {
           name: "Models.dev",
@@ -773,31 +773,31 @@ export const content = {
       },
     },
     about: {
-      title: "XaLL Code hakkında",
-      body: "XaLL Code ve ürünleri için uzun ve kısa sürümlerde, kopyalanmaya hazır tanıtım metinleri.",
+      title: "Tavi Code hakkında",
+      body: "Tavi Code ve ürünleri için uzun ve kısa sürümlerde, kopyalanmaya hazır tanıtım metinleri.",
       boilerplate: {
-        long: "XaLL Code açık kaynaklı bir kodlama ajanıdır. Masaüstü uygulaması, terminal arayüzü, mobil uygulama ve SDK olarak gelir ve Claude, GPT ve Gemini dahil her sağlayıcının modelleriyle çalışır. XaLL Code MIT lisanslıdır ve Anomaly tarafından geliştirilir. 220.000'den fazla GitHub yıldızı ve 1.000'den fazla katkıcısı vardır, her ay 22 milyondan fazla geliştirici onu kullanır.",
+        long: "Tavi Code açık kaynaklı bir kodlama ajanıdır. Masaüstü uygulaması, terminal arayüzü, mobil uygulama ve SDK olarak gelir ve Claude, GPT ve Gemini dahil her sağlayıcının modelleriyle çalışır. Tavi Code MIT lisanslıdır ve Anomaly tarafından geliştirilir. 220.000'den fazla GitHub yıldızı ve 1.000'den fazla katkıcısı vardır, her ay 22 milyondan fazla geliştirici onu kullanır.",
         short:
-          "XaLL Code, Anomaly'nin masaüstü, terminal ve mobil uygulamaları ile bir SDK'sı olan açık kaynaklı kodlama ajanıdır.",
+          "Tavi Code, Anomaly'nin masaüstü, terminal ve mobil uygulamaları ile bir SDK'sı olan açık kaynaklı kodlama ajanıdır.",
       },
       products: {
         "opencode-console": {
-          name: "XaLL Code Console",
-          long: "XaLL Code Console, geliştiricilerin ve ekiplerin XaLL Code ve diğer kodlama ajanları için AI model erişimi satın alıp yönettiği web uygulamasıdır. Sınır modeller ve açık ağırlıklı modeller için ön ödemeli kredilerden istek başına ücretlendirilen kullandıkça öde çıkarımı ve XaLL Code Go abonelikleri sunar. Ekipler Member, Admin ve Owner rollerine sahip çalışma alanları, çalışma alanı ve kullanıcı başına harcama limitleri, Okta, Microsoft Entra ID ya da Google Workspace ile tek oturum açma ve SCIM elde eder. Console 30'dan fazla sağlayıcıyı destekler, böylece ekipler mevcut sağlayıcı hesaplarını bağlayabilir ve Console'un kendi çıkarımı isteğe bağlıdır. Adresi xall.local/console.",
+          name: "Tavi Code Console",
+          long: "Tavi Code Console, geliştiricilerin ve ekiplerin Tavi Code ve diğer kodlama ajanları için AI model erişimi satın alıp yönettiği web uygulamasıdır. Sınır modeller ve açık ağırlıklı modeller için ön ödemeli kredilerden istek başına ücretlendirilen kullandıkça öde çıkarımı ve Tavi Code Go abonelikleri sunar. Ekipler Member, Admin ve Owner rollerine sahip çalışma alanları, çalışma alanı ve kullanıcı başına harcama limitleri, Okta, Microsoft Entra ID ya da Google Workspace ile tek oturum açma ve SCIM elde eder. Console 30'dan fazla sağlayıcıyı destekler, böylece ekipler mevcut sağlayıcı hesaplarını bağlayabilir ve Console'un kendi çıkarımı isteğe bağlıdır. Adresi /console.",
           short:
-            "XaLL Code Console, Anomaly'nin kullandıkça öde AI model erişimi, XaLL Code Go abonelikleri ve bütçe ile tek oturum açma gibi ekip denetimleri sunan web uygulamasıdır.",
+            "Tavi Code Console, Anomaly'nin kullandıkça öde AI model erişimi, Tavi Code Go abonelikleri ve bütçe ile tek oturum açma gibi ekip denetimleri sunan web uygulamasıdır.",
         },
         "opencode-go": {
-          name: "XaLL Code Go",
-          long: "XaLL Code Go, kodlama modelleri için sabit aylık fiyat isteyen geliştiricilere yönelik bir aboneliktir. Go aylık 10 $, daha yüksek limitli Go Plus aylık 40 $, Go Teams ise üye başına aylık 20 $'dır. Her plan, ajanlı kodlama için test edilmiş seçkin bir model kümesi içerir. Kullanım limitleri her model için aylık dolar tutarlarıdır, aylık limitin %20'si ve %50'si olan kayan 5 saatlik ve haftalık paylarla birlikte. Aboneler kredi yükleyebilir, kullandıkça öde bakiyesine geçebilir ve istedikleri zaman iptal edebilir. Go, XaLL Code ve diğer ajanlarla çalışır. Adresi xall.local/console/go.",
+          name: "Tavi Code Go",
+          long: "Tavi Code Go, kodlama modelleri için sabit aylık fiyat isteyen geliştiricilere yönelik bir aboneliktir. Go aylık 10 $, daha yüksek limitli Go Plus aylık 40 $, Go Teams ise üye başına aylık 20 $'dır. Her plan, ajanlı kodlama için test edilmiş seçkin bir model kümesi içerir. Kullanım limitleri her model için aylık dolar tutarlarıdır, aylık limitin %20'si ve %50'si olan kayan 5 saatlik ve haftalık paylarla birlikte. Aboneler kredi yükleyebilir, kullandıkça öde bakiyesine geçebilir ve istedikleri zaman iptal edebilir. Go, Tavi Code ve diğer ajanlarla çalışır. Adresi /console/go.",
           short:
-            "XaLL Code Go, Anomaly'nin geliştiricilere seçkin kodlama modellerinde aylık kullanım limitleri veren, aylık 10 $'dan başlayan aboneliğidir.",
+            "Tavi Code Go, Anomaly'nin geliştiricilere seçkin kodlama modellerinde aylık kullanım limitleri veren, aylık 10 $'dan başlayan aboneliğidir.",
         },
         "opencode-data": {
-          name: "XaLL Code Data",
-          long: "XaLL Code Data, geliştiricilerin XaLL Code'da hangi AI modellerini kullandığını ve bu dağılımın zamanla nasıl değiştiğini gösteren herkese açık bir panodur. En çok kullanılan modellerin sıralamasını, token kullanımını, oturum ve token maliyetlerini, önbellek oranlarını, pazar payını ve ülkelere göre dağılımı yayımlar. Rakamlar saatte bir toplanır, günler ve haftalar UTC'ye göredir. Kullanıcı ve oturum sayıları yaklaşıktır, maliyetler XaLL Code model kataloğundaki liste fiyatlarını kullanır. Gazeteciler, sayfada gösterilen güncelleme saatiyle birlikte XaLL Code Data (xall.local/data) olarak kaynak gösterebilir.",
+          name: "Tavi Code Data",
+          long: "Tavi Code Data, geliştiricilerin Tavi Code'da hangi AI modellerini kullandığını ve bu dağılımın zamanla nasıl değiştiğini gösteren herkese açık bir panodur. En çok kullanılan modellerin sıralamasını, token kullanımını, oturum ve token maliyetlerini, önbellek oranlarını, pazar payını ve ülkelere göre dağılımı yayımlar. Rakamlar saatte bir toplanır, günler ve haftalar UTC'ye göredir. Kullanıcı ve oturum sayıları yaklaşıktır, maliyetler Tavi Code model kataloğundaki liste fiyatlarını kullanır. Gazeteciler, sayfada gösterilen güncelleme saatiyle birlikte Tavi Code Data (/data) olarak kaynak gösterebilir.",
           short:
-            "XaLL Code Data, xall.local/data adresinde AI modellerini XaLL Code'daki gerçek kullanıma göre sıralayan, token, maliyet ve pazar payını saatlik güncelleyen herkese açık bir panodur.",
+            "Tavi Code Data, /data adresinde AI modellerini Tavi Code'daki gerçek kullanıma göre sıralayan, token, maliyet ve pazar payını saatlik güncelleyen herkese açık bir panodur.",
         },
       },
     },
@@ -828,7 +828,7 @@ export const content = {
         },
         "opencode-1-0": {
           date: "Eki 2025",
-          text: "XaLL Code 1.0",
+          text: "Tavi Code 1.0",
         },
         "desktop-app-ships": {
           date: "Ara 2025",
@@ -840,7 +840,7 @@ export const content = {
         },
         "opencode-2-0": {
           date: "Eyl 2026",
-          text: "XaLL Code 2.0",
+          text: "Tavi Code 2.0",
         },
         "220-000-github-stars": {
           date: "Kas 2026",
@@ -850,7 +850,7 @@ export const content = {
     },
     news: {
       title: "Son sürümler",
-      intro: "XaLL Code sık sık sürüm çıkarır. Yeni özellikler içeren en yeni sürümler bunlar.",
+      intro: "Tavi Code sık sık sürüm çıkarır. Yeni özellikler içeren en yeni sürümler bunlar.",
       changelog: {
         text: "Tüm sürüm notları",
       },
@@ -861,7 +861,7 @@ export const content = {
     media: {
       title: "Medya",
       intro:
-        "Her uygulamanın gerçek üründen kaydedilmiş görselleri ve kısa videoları. XaLL Code hakkında yazarken kullanabilirsiniz.",
+        "Her uygulamanın gerçek üründen kaydedilmiş görselleri ve kısa videoları. Tavi Code hakkında yazarken kullanabilirsiniz.",
       note: "Tüm kayıtlar koyu temayı kullanır. Görseller ve kapaklar en fazla 1920 × 1080, dikeyde 1080 × 1350 boyutunda JPG'lerdir. Videolar sessiz MP4 kliplerdir.",
       products: {
         desktop: {
@@ -1021,13 +1021,13 @@ export const content = {
     brand: {
       title: "Marka",
       before:
-        "XaLL Code logolarını ve yazı logolarını tek bir ZIP dosyasında indirin. Tek tek dosyalar, varyantlar ve kullanım kuralları için ",
+        "Tavi Code logolarını ve yazı logolarını tek bir ZIP dosyasında indirin. Tek tek dosyalar, varyantlar ve kullanım kuralları için ",
       link: {
         text: "Marka",
       },
       after: " sayfasına gidin.",
       usage:
-        "Bu dosyaları XaLL Code hakkında yazmak için kullanabilirsiniz. Onları değiştirmeyin ve XaLL Code'un çalışmanızı desteklediğini ima etmeyin.",
+        "Bu dosyaları Tavi Code hakkında yazmak için kullanabilirsiniz. Onları değiştirmeyin ve Tavi Code'un çalışmanızı desteklediğini ima etmeyin.",
     },
     product: {
       title: "Ürün",
@@ -1038,7 +1038,7 @@ export const content = {
         },
         mobile: {
           name: "Mobile",
-          body: "En yeni XaLL Code uygulaması. Ajanla konuşmak için bir oturumu arayın, ardından değişikliklerini her yerden telefonunuzla inceleyip onaylayın.",
+          body: "En yeni Tavi Code uygulaması. Ajanla konuşmak için bir oturumu arayın, ardından değişikliklerini her yerden telefonunuzla inceleyip onaylayın.",
         },
         terminal: {
           name: "Terminal",
@@ -1059,7 +1059,7 @@ export const content = {
         },
         support: {
           title: "Destek",
-          body: "XaLL Code ile ilgili yardım için bir issue açın ya da topluluğa sorun. Hesap ve faturalama soruları için bize e-posta gönderin.",
+          body: "Tavi Code ile ilgili yardım için bir issue açın ya da topluluğa sorun. Hesap ve faturalama soruları için bize e-posta gönderin.",
           links: {
             "github-issues": {
               text: "GitHub issue'ları",
@@ -1136,7 +1136,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini, XaLL Code CLI ile gelir. Bunlardan biriyle kurun, sonra opencode mini çalıştırın.",
+      lead: "Mini, Tavi Code CLI ile gelir. Bunlardan biriyle kurun, sonra opencode mini çalıştırın.",
       commands: {
         curl: {
           name: "Betik",
@@ -1155,11 +1155,11 @@ export const content = {
     title: "Telefonunuzu bağlayın",
     cardTitle: "Telefonunuzu tek komutla eşleyin",
     intro:
-      "XaLL Code Mobile, bilgisayarınızdaki XaLL Code için bir uzaktan kumandadır. Oturumlarınız orada çalışmaya devam eder, uygulama onları gösterir ve yönlendirmenizi sağlar.",
+      "Tavi Code Mobile, bilgisayarınızdaki Tavi Code için bir uzaktan kumandadır. Oturumlarınız orada çalışmaya devam eder, uygulama onları gösterir ve yönlendirmenizi sağlar.",
     steps: {
       "get-the-app": {
         title: "Uygulamayı edinin",
-        body: "XaLL Code betasını TestFlight üzerinden iPhone'unuza kurun. Android uygulaması çok yakında.",
+        body: "Tavi Code betasını TestFlight üzerinden iPhone'unuza kurun. Android uygulaması çok yakında.",
       },
       "run-this-on-your-computer": {
         title: "Bunu bilgisayarda çalıştırın",

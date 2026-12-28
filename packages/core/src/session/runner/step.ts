@@ -6,10 +6,10 @@ import {
   LLMClient,
   isContextOverflowFailure,
   type ToolCall,
-} from "@xall-ai/ai/effect"
-import type { Agent } from "@xall-ai/schema/agent"
+} from "@aperfold/ai/effect"
+import type { Agent } from "@aperfold/schema/agent"
 import { Cause, Clock, Data, Deferred, Effect, Exit, Fiber, Option, Stream } from "effect"
-import { SessionError } from "@xall-ai/schema/session-error"
+import { SessionError } from "@aperfold/schema/session-error"
 import { Bus } from "../../bus.js"
 import { Permission } from "../../permission.js"
 import { Snapshot } from "../../snapshot.js"

@@ -1,4 +1,4 @@
-import { pluginEnabled, type EnableState, type Installed } from "@xall-ai/plugin/gui/host"
+import { pluginEnabled, type EnableState, type Installed } from "@aperfold/plugin/gui/host"
 
 /** Main's reply to the one installed-list request, while it has not answered or after it failed. */
 export type ListRequest = { readonly status: "loading" } | { readonly status: "failed"; readonly error: string }

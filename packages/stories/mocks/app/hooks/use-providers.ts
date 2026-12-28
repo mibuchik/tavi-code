@@ -22,8 +22,8 @@ const provider = {
 }
 
 const popular = [
-  { id: "opencode-go", name: "XaLL Code Go", models: {} },
-  { id: "opencode", name: "XaLL Code Zen", models: {} },
+  { id: "opencode-go", name: "Tavi Code Go", models: {} },
+  { id: "opencode", name: "Tavi Code Zen", models: {} },
   { id: "openai", name: "OpenAI", models: {} },
   provider,
   { id: "google", name: "Google", models: {} },

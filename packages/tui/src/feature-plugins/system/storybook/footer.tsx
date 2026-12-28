@@ -1,4 +1,4 @@
-import type { Plugin } from "@xall-ai/plugin/tui"
+import type { Plugin } from "@aperfold/plugin/tui"
 import { For, Show } from "solid-js"
 
 export type StoryFooterControl = {

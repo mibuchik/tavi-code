@@ -1,4 +1,4 @@
-import type { SessionMessageAssistant, SessionMessageShell } from "@xall-ai/client/promise"
+import type { SessionMessageAssistant, SessionMessageShell } from "@aperfold/client/promise"
 import { Match } from "effect"
 import { createEffect, createMemo, createSignal, Show } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -20,7 +20,7 @@ import { storyDocument, storyTool } from "../storybook/current-session-scenarios
 import { SessionTimeline } from "./session-timeline"
 
 export default {
-  title: "XaLL Code/Work/Terminal",
+  title: "Tavi Code/Work/Terminal",
   id: "current-session-terminal-work",
   component: SessionTimeline,
   parameters: {

@@ -8,4 +8,4 @@ Instead, report vulnerabilities privately through **GitHub Private Vulnerability
 
 ## Trust Boundary
 
-`xall-code` is a local developer CLI/TUI agent that executes tools and commands with your local user permissions. Run it only in workspaces and against model/API endpoints you trust.
+Tavi Code is a local developer CLI/TUI agent that executes tools and commands with your local user permissions. Run it only in workspaces and against model/API endpoints you trust.

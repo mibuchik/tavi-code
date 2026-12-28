@@ -37,7 +37,7 @@ export default {
   "site.insecure": "Sambungan tidak selamat",
   "site.insecure.description": "Jangan masukkan kata laluan atau maklumat peribadi lain pada halaman ini.",
   "site.local": "Pelayan setempat",
-  "site.local.description": "Alamat setempat dibuka pada mesin yang menjalankan pelayan XaLL Code.",
+  "site.local.description": "Alamat setempat dibuka pada mesin yang menjalankan pelayan Tavi Code.",
   "site.file": "Fail ruang kerja",
   "site.file.description": "Hanya fail dalam ruang kerja sesi ini boleh dibuka di sini.",
   "site.network": "Halaman dimuatkan melalui rangkaian {{server}}.",

@@ -1,5 +1,5 @@
-import type { FileDiffInfo } from "@xall-ai/client/promise"
-import type { TurnDiffState } from "@xall-ai/session-ui/context"
+import type { FileDiffInfo } from "@aperfold/client/promise"
+import type { TurnDiffState } from "@aperfold/session-ui/context"
 
 /**
  * A request's headers are bounded by the server queue (60 s), but a body that stalls after them is not, so each load

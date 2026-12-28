@@ -1,10 +1,10 @@
 export * as Skill from "./skill.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { FSUtil } from "@aperfold/util/fs-util"
 import path from "path"
 import { Context, Effect, Layer, Types } from "effect"
-import { Skill } from "@xall-ai/schema/skill"
+import { Skill } from "@aperfold/schema/skill"
 import { Bus } from "./bus.js"
 import { Permission } from "./permission.js"
 import { State } from "./state.js"
@@ -28,7 +28,7 @@ export type ID = Skill.ID
 export const Name = Skill.Name
 export type Name = Skill.Name
 
-export { Event } from "@xall-ai/schema/skill"
+export { Event } from "@aperfold/schema/skill"
 
 export const available = (skills: ReadonlyArray<Info>, permissions: Permission.Ruleset) =>
   skills.filter((skill) => Permission.evaluate("skill", skill.id, permissions).effect !== "deny")
@@ -112,7 +112,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly list: () => Effect.Effect<Info[]>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Skill") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Skill") {}
 
 const layer = Layer.effect(
   Service,

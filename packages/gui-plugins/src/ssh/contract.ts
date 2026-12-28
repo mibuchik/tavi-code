@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { Ipc } from "@xall-ai/plugin/gui"
+import { Ipc } from "@aperfold/plugin/gui"
 
 export const SshConfig = Schema.Struct({ id: Schema.String, target: Schema.String, name: Schema.String })
 

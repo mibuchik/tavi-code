@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { createEffect, For, on, onMount, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
-import { TextShimmer } from "@xall-ai/ui/text-shimmer"
+import { TextShimmer } from "@aperfold/ui/text-shimmer"
 import { TextReveal } from "./text-reveal"
 
 export default {

@@ -1,4 +1,4 @@
-import type { SessionMessageAssistantTool, SessionMessageInfo } from "@xall-ai/client/promise"
+import type { SessionMessageAssistantTool, SessionMessageInfo } from "@aperfold/client/promise"
 import { Option, Schema } from "effect"
 import { currentToolInput, currentToolMetadata } from "../message/current-tool-state"
 import { toolRule } from "./rules"

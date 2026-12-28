@@ -1,4 +1,4 @@
-import { useDialog, useDialogLayer } from "@xall-ai/ui/context/dialog"
+import { useDialog, useDialogLayer } from "@aperfold/ui/context/dialog"
 import { createSignal, onCleanup, startTransition, untrack } from "solid-js"
 import { useGlobal } from "@/runtime/server/runtime"
 import { useLanguage } from "@/runtime/i18n/language"

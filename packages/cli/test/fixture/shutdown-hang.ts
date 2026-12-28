@@ -1,6 +1,6 @@
 import { NodeRuntime } from "@effect/platform-node"
-import { CrossSpawnSpawner } from "@xall-ai/util/cross-spawn-spawner"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { CrossSpawnSpawner } from "@aperfold/util/cross-spawn-spawner"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
 import { Context, Effect, Layer } from "effect"
 import { ChildProcess } from "effect/process"
 import { ShutdownDeadline } from "../../src/shutdown-deadline"

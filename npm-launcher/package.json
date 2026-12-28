@@ -1,12 +1,13 @@
 {
   "name": "xall-code",
   "version": "2.4.1",
-  "description": "XaLL Code — local-first terminal coding agent CLI & TUI for XaLL AI models (Linux x64 & Windows x64)",
+  "description": "Tavi Code — local-first terminal coding agent CLI & TUI for Aperfold models (Linux x64 & Windows x64)",
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "bin": {
-    "xall": "bin/xall.mjs",
-    "xall-code": "bin/xall.mjs"
+    "tavi": "bin/tavi.mjs",
+    "xall": "bin/tavi.mjs",
+    "xall-code": "bin/tavi.mjs"
   },
   "files": [
     "bin/",
@@ -18,8 +19,8 @@
     "node": ">=20.0.0"
   },
   "keywords": [
-    "xall",
-    "xall-ai",
+    "tavi",
+    "aperfold",
     "coding-agent",
     "cli",
     "tui",
@@ -29,11 +30,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mibuchik/xall-code.git",
+    "url": "git+https://github.com/mibuchik/tavi-code.git",
     "directory": "npm-launcher"
   },
-  "homepage": "https://github.com/mibuchik/xall-code#readme",
+  "homepage": "https://github.com/mibuchik/tavi-code#readme",
   "bugs": {
-    "url": "https://github.com/mibuchik/xall-code/issues"
+    "url": "https://github.com/mibuchik/tavi-code/issues"
   }
 }

@@ -1,10 +1,10 @@
 /** @jsxImportSource @opentui/solid */
 import { expect, test } from "bun:test"
-import { Effort } from "@xall-ai/schema/effort"
+import { Effort } from "@aperfold/schema/effort"
 import { DialogVariant } from "../../src/component/dialog-variant"
 import { model, renderLocal } from "../fixture/local"
 
-test("DialogVariant renders all 7 XaLL effort profiles with metadata when a model exposes them", async () => {
+test("DialogVariant renders all 7 Tavi effort profiles with metadata when a model exposes them", async () => {
   await using ctx = await renderLocal({
     models: [model("xallmi-lem:latest", [...Effort.EFFORT_ORDER])],
   })

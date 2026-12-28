@@ -1,9 +1,9 @@
-import type { XallClient } from "@xall-ai/client/effect"
-import { AbsolutePath } from "@xall-ai/schema/schema"
-import { Session } from "@xall-ai/schema/session"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import type { XallClient } from "@aperfold/client/effect"
+import { AbsolutePath } from "@aperfold/schema/schema"
+import { Session } from "@aperfold/schema/session"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { DateTime, Effect, Ref, Schema } from "effect"
-import { withTimestampedFallback } from "@xall-ai/util/session-title-fallback"
+import { withTimestampedFallback } from "@aperfold/util/session-title-fallback"
 import type {
   AuthenticateRequest,
   AuthenticateResponse,
@@ -120,14 +120,14 @@ export function make(input: {
     initialize: Effect.fnUntraced(function* (params) {
       yield* Ref.set(input.capabilities, ACPCapabilities.parse(params.clientCapabilities))
       const authMethod: AuthMethod = {
-        description: "Run `xall auth login` in the terminal",
-        name: "Login with XaLL Code",
+        description: "Run `tavi auth login` in the terminal",
+        name: "Login with Tavi Code",
         id: AuthMethodID,
         ...(params.clientCapabilities?.auth?.terminal ? { type: "terminal" as const, args: ["--login"] } : {}),
       }
       if (params.clientCapabilities?._meta?.["terminal-auth"] === true) {
         authMethod._meta = {
-          "terminal-auth": { command: "xall", args: ["auth", "login"], label: "XaLL Code Login" },
+          "terminal-auth": { command: "tavi", args: ["auth", "login"], label: "Tavi Code Login" },
         }
       }
       return {
@@ -141,7 +141,7 @@ export function make(input: {
         },
         authMethods: [authMethod],
         _meta: { steering: { supported: true } },
-        agentInfo: { name: "XaLL Code", version: XALL_VERSION },
+        agentInfo: { name: "Tavi Code", version: XALL_VERSION },
       }
     }),
     authenticate: Effect.fnUntraced(function* (params) {

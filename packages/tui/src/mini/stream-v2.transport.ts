@@ -8,10 +8,10 @@ import type {
   SessionMessageInfo,
   SessionMessageUser,
   SessionInboxInfo,
-} from "@xall-ai/client/promise"
-import { ClientError } from "@xall-ai/client/promise"
-import { Event } from "@xall-ai/schema/event"
-import { SessionMessage } from "@xall-ai/schema/session-message"
+} from "@aperfold/client/promise"
+import { ClientError } from "@aperfold/client/promise"
+import { Event } from "@aperfold/schema/event"
+import { SessionMessage } from "@aperfold/schema/session-message"
 import { blockerStatus, pickBlockerView } from "./session-data"
 import { writeSessionOutput } from "./stream"
 import { createFragmentReconciler, fragmentRef, type FragmentReconciler } from "./stream-v2.fragment"

@@ -1,5 +1,5 @@
-import { encodeFilePath } from "@xall-ai/util/path"
-import type { Files } from "@xall-ai/plugin/gui"
+import { encodeFilePath } from "@aperfold/util/path"
+import type { Files } from "@aperfold/plugin/gui"
 
 /** The file:// URL of a workspace-relative path. */
 export function workspaceFileURL(files: Files, path: string) {

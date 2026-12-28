@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { timelinePresets } from "@xall-ai/session-ui/timeline/detail"
+import { timelinePresets } from "@aperfold/session-ui/timeline/detail"
 import { setupTimeline } from "../utils/timeline"
 
 for (const { width, ...profile } of [

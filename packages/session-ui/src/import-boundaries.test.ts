@@ -14,9 +14,9 @@ describe("Session UI package boundaries", () => {
     const pkg = await Bun.file(new URL("../package.json", import.meta.url)).json()
     const dependencies = pkg.dependencies as Record<string, string>
 
-    expect(dependencies["@xall-ai/core"]).toBeUndefined()
-    expect(dependencies["@xall-ai/sdk"]).toBeUndefined()
-    expect(dependencies["@xall-ai/server"]).toBeUndefined()
+    expect(dependencies["@aperfold/core"]).toBeUndefined()
+    expect(dependencies["@aperfold/sdk"]).toBeUndefined()
+    expect(dependencies["@aperfold/server"]).toBeUndefined()
   })
 
   test("does not contain old Session message boundaries", async () => {

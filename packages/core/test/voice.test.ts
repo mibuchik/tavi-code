@@ -1,8 +1,8 @@
 import { expect } from "bun:test"
-import { RequestExecutor } from "@xall-ai/ai/route"
-import { Credential } from "@xall-ai/core/credential"
-import { Integration } from "@xall-ai/core/integration"
-import { Voice } from "@xall-ai/core/voice"
+import { RequestExecutor } from "@aperfold/ai/route"
+import { Credential } from "@aperfold/core/credential"
+import { Integration } from "@aperfold/core/integration"
+import { Voice } from "@aperfold/core/voice"
 import { Effect, Layer } from "effect"
 import { HttpClient, type HttpClientRequest, HttpClientResponse } from "effect/http"
 import { TestClock } from "effect/testing"
@@ -25,7 +25,7 @@ const keys: Record<string, string> = {
   XALL_API_KEY: "opencode-env-key",
 }
 
-// A ChatGPT sign-in can't start voice sessions, so resolving one fails the test; an XaLL Code Console sign-in can.
+// A ChatGPT sign-in can't start voice sessions, so resolving one fails the test; an Tavi Code Console sign-in can.
 const resolveCredential: Integration.Interface["connection"]["resolve"] = (connection) => {
   if (connection.type === "env") return Effect.succeed(Credential.Key.make({ type: "key", key: keys[connection.name] }))
   if (connection.id === "chatgpt") return Effect.die("a ChatGPT sign-in was resolved")
@@ -153,7 +153,7 @@ it.effect("uses the first key or env connection Integration lists and never a Ch
 )
 
 it.effect(
-  "starts GPT-Live on XaLL Code's hosted endpoint with an XaLL Code Console connection only without an OpenAI key",
+  "starts GPT-Live on Tavi Code's hosted endpoint with an Tavi Code Console connection only without an OpenAI key",
   () =>
     Effect.gen(function* () {
       const requests: HttpClientRequest.HttpClientRequest[] = []

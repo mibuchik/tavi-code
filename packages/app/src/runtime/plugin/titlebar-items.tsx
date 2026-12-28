@@ -1,7 +1,7 @@
 import { createMemo, For, Show } from "solid-js"
-import { syncSpinPhase } from "@xall-ai/ui/hooks"
-import { Icon } from "@xall-ai/ui/icon"
-import { TitlebarItem } from "@xall-ai/plugin/gui"
+import { syncSpinPhase } from "@aperfold/ui/hooks"
+import { Icon } from "@aperfold/ui/icon"
+import { TitlebarItem } from "@aperfold/plugin/gui"
 import { usePluginHost } from "./host"
 import "./titlebar-items.css"
 

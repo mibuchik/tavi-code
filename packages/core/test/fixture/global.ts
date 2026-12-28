@@ -1,5 +1,5 @@
 import path from "path"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { Effect, Layer } from "effect"
 import { tmpdir } from "./tmpdir"
 

@@ -1,7 +1,7 @@
 export * as ToolInputRepairPlugin from "./tool-input-repair.js"
 
-import { ToolFailure } from "@xall-ai/ai/effect"
-import { define } from "@xall-ai/plugin/effect/plugin"
+import { ToolFailure } from "@aperfold/ai/effect"
+import { define } from "@aperfold/plugin/effect/plugin"
 import { Effect, JsonSchema, Option, Predicate, Schema } from "effect"
 import { definition, normalizeContent } from "../tool/runtime.js"
 

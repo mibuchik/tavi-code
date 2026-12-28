@@ -1,10 +1,10 @@
 export * as FileMutation from "./file-mutation.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, Effect, Layer } from "effect"
 import { KeyedMutex } from "./effect/keyed-mutex.js"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Bom } from "@xall-ai/util/bom"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Bom } from "@aperfold/util/bom"
 import { Environment } from "./environment/index.js"
 import type { Files } from "./environment/index.js"
 import type { FileAccess } from "./file-access.js"
@@ -44,7 +44,7 @@ export interface Interface {
   ) => Effect.Effect<TextWriteResult, Environment.WrongKind | Environment.Failed>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/FileMutation") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/FileMutation") {}
 
 export const readText = Effect.fn("FileMutation.readText")(function* (files: Files, target: string) {
   return Bom.decodeBytes((yield* files.read(target)).bytes)
@@ -69,7 +69,7 @@ export const syncTextBom = Effect.fn("FileMutation.syncTextBom")(function* (
 const transactionLocks = KeyedMutex.makeUnsafe<string>()
 
 /**
- * Mutation locking is process-local and serializes cooperating XaLL Code
+ * Mutation locking is process-local and serializes cooperating Tavi Code
  * changes; external writes can still race.
  */
 const layer = Layer.effect(

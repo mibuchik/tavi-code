@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js"
 import { render } from "solid-js/web"
-import { TextShimmer } from "@xall-ai/ui/text-shimmer"
-import { Typewriter } from "@xall-ai/ui/typewriter"
+import { TextShimmer } from "@aperfold/ui/text-shimmer"
+import { Typewriter } from "@aperfold/ui/typewriter"
 
 export function mountTextLifecycle() {
   const host = document.createElement("div")

@@ -1,4 +1,4 @@
-import { Skill } from "@xall-ai/core/skill"
+import { Skill } from "@aperfold/core/skill"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
 import { response } from "../location"

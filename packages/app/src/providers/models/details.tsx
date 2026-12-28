@@ -1,6 +1,6 @@
 import { For, Show } from "solid-js"
-import { Icon } from "@xall-ai/ui/icon"
-import type { IconName } from "@xall-ai/ui/icons/catalog"
+import { Icon } from "@aperfold/ui/icon"
+import type { IconName } from "@aperfold/ui/icons/catalog"
 import { useLanguage } from "@/runtime/i18n/language"
 import type { ModelUsageLabel } from "@/usage/model"
 import type { ModelSelection } from "./selection"

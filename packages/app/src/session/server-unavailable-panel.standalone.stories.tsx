@@ -1,4 +1,4 @@
-import { Button } from "@xall-ai/ui/button"
+import { Button } from "@aperfold/ui/button"
 import { createSignal, Show } from "solid-js"
 import { DialogStoryRuntime, STORY_LOCKED_SERVER, STORY_SERVER } from "@/components-lab/dialog-story-runtime"
 import { ServerProvider } from "@/runtime/server/current"
@@ -64,7 +64,7 @@ function PanelStory(props: Args) {
 }
 
 export default {
-  title: "XaLL Code/Session/Server unavailable",
+  title: "Tavi Code/Session/Server unavailable",
   id: "session-server-unavailable",
   args: { reason: "unreachable", closable: true } satisfies Args,
   argTypes: { reason: { options: reasons } },

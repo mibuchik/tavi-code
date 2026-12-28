@@ -1,18 +1,18 @@
 import { describe, expect } from "bun:test"
-import { ai, LanguageModel, Message } from "@xall-ai/ai/effect"
-import { OpenAIChat } from "@xall-ai/ai/protocols"
-import { compileRequest } from "@xall-ai/ai/testing"
+import { ai, LanguageModel, Message } from "@aperfold/ai/effect"
+import { OpenAIChat } from "@aperfold/ai/protocols"
+import { compileRequest } from "@aperfold/ai/testing"
 import { ConfigProvider, Effect, Layer } from "effect"
 import { Headers } from "effect/http"
-import { AISDKNative } from "@xall-ai/core/aisdk-native"
-import { Credential } from "@xall-ai/core/credential"
-import { Integration } from "@xall-ai/core/integration"
-import { Compatibility, ID, Info, Model, VariantID } from "@xall-ai/core/model"
-import { Provider } from "@xall-ai/core/provider"
-import { Variant } from "@xall-ai/core/variant"
-import { ModelResolver } from "@xall-ai/core/model-resolver"
-import { AISDK } from "@xall-ai/core/aisdk"
-import { Npm } from "@xall-ai/util/npm"
+import { AISDKNative } from "@aperfold/core/aisdk-native"
+import { Credential } from "@aperfold/core/credential"
+import { Integration } from "@aperfold/core/integration"
+import { Compatibility, ID, Info, Model, VariantID } from "@aperfold/core/model"
+import { Provider } from "@aperfold/core/provider"
+import { Variant } from "@aperfold/core/variant"
+import { ModelResolver } from "@aperfold/core/model-resolver"
+import { AISDK } from "@aperfold/core/aisdk"
+import { Npm } from "@aperfold/util/npm"
 import { withEnv } from "./fixture/env"
 import { it } from "./lib/effect"
 
@@ -336,13 +336,13 @@ describe("ModelResolver", () => {
         settings: { baseURL: "https://mistral.example.com/v1" },
         headers: { "cf-access-token": "access-token" },
       }),
-      model("@xall-ai/ai/providers/mistral", {
+      model("@aperfold/ai/providers/mistral", {
         providerID: Provider.ID.make("gateway"),
         settings: { baseURL: "https://native-mistral.example.com/v1" },
         headers: { "cf-access-token": "access-token" },
       }),
       ...["baseten", "cloudflare-ai-gateway", "cloudflare-workers-ai", "deepseek", "fireworks"].map((name) =>
-        model(`@xall-ai/ai/providers/${name}`, {
+        model(`@aperfold/ai/providers/${name}`, {
           providerID: Provider.ID.make("gateway"),
           settings: { baseURL: `https://${name}.example.com/v1` },
           headers: { "cf-access-token": "access-token" },
@@ -584,7 +584,7 @@ describe("ModelResolver", () => {
 
   it.effect("sends xAI Responses effort variants with reasoning summaries", () =>
     Effect.gen(function* () {
-      const base = model("@xall-ai/ai/providers/xai", { providerID: Provider.ID.make("xai"), modelID: "grok-4.6" })
+      const base = model("@aperfold/ai/providers/xai", { providerID: Provider.ID.make("xai"), modelID: "grok-4.6" })
       const catalog = Info.make({
         ...base,
         variants: Variant.resolve(base, [{ type: "effort", values: ["low", "high"] }]),
@@ -829,7 +829,7 @@ describe("ModelResolver", () => {
   it.effect("applies plugin-projected OpenAI endpoint and headers", () =>
     Effect.gen(function* () {
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@xall-ai/ai/providers/openai", {
+        model("@aperfold/ai/providers/openai", {
           settings: { baseURL: "https://chatgpt.com/backend-api/codex" },
           headers: { "chatgpt-account-id": "acct_123" },
           body: {},
@@ -879,7 +879,7 @@ describe("ModelResolver", () => {
   it.effect("does not route native OpenAI-compatible packages to the codex backend", () =>
     Effect.gen(function* () {
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@xall-ai/ai/providers/openai-compatible", {
+        model("@aperfold/ai/providers/openai-compatible", {
           settings: { baseURL: "https://compatible.example/v1" },
         }),
         Credential.OAuth.make({
@@ -952,7 +952,7 @@ describe("ModelResolver", () => {
         }),
       )
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@xall-ai/ai/providers/custom", {
+        model("@aperfold/ai/providers/custom", {
           settings: { region: "test" },
           headers: { "x-package": "header" },
           body: { custom: true },
@@ -960,7 +960,7 @@ describe("ModelResolver", () => {
         undefined,
         {
           loadPackage: (specifier) => {
-            expect(specifier).toBe("@xall-ai/ai/providers/custom")
+            expect(specifier).toBe("@aperfold/ai/providers/custom")
             return Effect.succeed({
               model: (modelID, settings) => {
                 expect(modelID).toBe("api-test-model")
@@ -996,14 +996,14 @@ describe("ModelResolver", () => {
         metadata: { server: "https://console.example", orgID: "org_123", orgName: "Acme" },
       })
       const packages = [
-        ["@xall-ai/ai/providers/google-vertex", "accessToken"],
-        ["@xall-ai/ai/providers/google-vertex/gemini", "accessToken"],
-        ["@xall-ai/ai/providers/google-vertex/interactions", "accessToken"],
-        ["@xall-ai/ai/providers/google-vertex/chat", "accessToken"],
-        ["@xall-ai/ai/providers/google-vertex/responses", "accessToken"],
-        ["@xall-ai/ai/providers/google-vertex/messages", "accessToken"],
-        ["@xall-ai/ai/providers/anthropic", "authToken"],
-        ["@xall-ai/ai/providers/anthropic-compatible", "authToken"],
+        ["@aperfold/ai/providers/google-vertex", "accessToken"],
+        ["@aperfold/ai/providers/google-vertex/gemini", "accessToken"],
+        ["@aperfold/ai/providers/google-vertex/interactions", "accessToken"],
+        ["@aperfold/ai/providers/google-vertex/chat", "accessToken"],
+        ["@aperfold/ai/providers/google-vertex/responses", "accessToken"],
+        ["@aperfold/ai/providers/google-vertex/messages", "accessToken"],
+        ["@aperfold/ai/providers/anthropic", "authToken"],
+        ["@aperfold/ai/providers/anthropic-compatible", "authToken"],
       ] as const
 
       yield* Effect.forEach(packages, ([specifier, key]) =>
@@ -1030,7 +1030,7 @@ describe("ModelResolver", () => {
       const packages = [
         [
           "@ai-sdk/openai",
-          "@xall-ai/ai/providers/openai",
+          "@aperfold/ai/providers/openai",
           {
             reasoningEffort: "xhigh",
             reasoningSummary: "auto",
@@ -1044,55 +1044,55 @@ describe("ModelResolver", () => {
         ],
         [
           "@ai-sdk/anthropic",
-          "@xall-ai/ai/providers/anthropic",
+          "@aperfold/ai/providers/anthropic",
           { thinking: { type: "adaptive", display: "summarized" }, effort: "high" },
           { thinking: { type: "adaptive", display: "summarized" }, effort: "high" },
         ],
         [
           "@ai-sdk/cerebras",
-          "@xall-ai/ai/providers/cerebras",
+          "@aperfold/ai/providers/cerebras",
           { reasoningEffort: "high" },
           { reasoningEffort: "high" },
         ],
         [
           "@ai-sdk/deepinfra",
-          "@xall-ai/ai/providers/deepinfra",
+          "@aperfold/ai/providers/deepinfra",
           { reasoningEffort: "none" },
           { reasoningEffort: "none" },
         ],
         [
           "@ai-sdk/openai-compatible",
-          "@xall-ai/ai/providers/openai-compatible",
+          "@aperfold/ai/providers/openai-compatible",
           { reasoningEffort: "high" },
           { reasoningEffort: "high" },
         ],
         [
           "@ai-sdk/google",
-          "@xall-ai/ai/providers/google",
+          "@aperfold/ai/providers/google",
           { thinkingConfig: { thinkingLevel: "high" } },
           { thinkingConfig: { thinkingLevel: "high" } },
         ],
         [
           "@ai-sdk/google-vertex",
-          "@xall-ai/ai/providers/google-vertex",
+          "@aperfold/ai/providers/google-vertex",
           { thinkingConfig: { thinkingLevel: "high" } },
           { thinkingConfig: { thinkingLevel: "high" } },
         ],
         [
           "@openrouter/ai-sdk-provider",
-          "@xall-ai/ai/providers/openrouter",
+          "@aperfold/ai/providers/openrouter",
           { reasoning: { effort: "high" } },
           { reasoning: { effort: "high" } },
         ],
         [
           "@ai-sdk/groq",
-          "@xall-ai/ai/providers/groq",
+          "@aperfold/ai/providers/groq",
           { reasoningEffort: "high", parallelToolCalls: false },
           { reasoningEffort: "high", parallelToolCalls: false },
         ],
         [
           "@ai-sdk/mistral",
-          "@xall-ai/ai/providers/mistral",
+          "@aperfold/ai/providers/mistral",
           {
             safePrompt: true,
             documentImageLimit: 4,
@@ -1110,11 +1110,11 @@ describe("ModelResolver", () => {
         ],
         [
           "@ai-sdk/togetherai",
-          "@xall-ai/ai/providers/togetherai",
+          "@aperfold/ai/providers/togetherai",
           { reasoningEffort: "high" },
           { reasoningEffort: "high" },
         ],
-        ["@ai-sdk/xai", "@xall-ai/ai/providers/xai", { reasoningEffort: "high" }, { reasoningEffort: "high" }],
+        ["@ai-sdk/xai", "@aperfold/ai/providers/xai", { reasoningEffort: "high" }, { reasoningEffort: "high" }],
       ] as const
 
       yield* Effect.forEach(packages, ([catalogPackage, nativePackage, sourceOptions, providerOptions]) =>
@@ -1153,25 +1153,25 @@ describe("ModelResolver", () => {
   it.effect("never loads the AI SDK for packages with native implementations", () =>
     Effect.gen(function* () {
       const packages = [
-        ["@ai-sdk/alibaba", "@xall-ai/ai/providers/alibaba/chat", "api-model"],
-        ["@ai-sdk/anthropic", "@xall-ai/ai/providers/anthropic", "api-model"],
-        ["@ai-sdk/amazon-bedrock", "@xall-ai/ai/providers/amazon-bedrock", "api-model"],
-        ["@ai-sdk/amazon-bedrock/mantle", "@xall-ai/ai/providers/amazon-bedrock/mantle/chat", "openai.gpt-oss-120b"],
-        ["@ai-sdk/azure", "@xall-ai/ai/providers/azure/responses", "api-model"],
-        ["@ai-sdk/cerebras", "@xall-ai/ai/providers/cerebras", "api-model"],
-        ["@ai-sdk/deepinfra", "@xall-ai/ai/providers/deepinfra", "api-model"],
-        ["@ai-sdk/google", "@xall-ai/ai/providers/google", "api-model"],
-        ["@ai-sdk/google-vertex", "@xall-ai/ai/providers/google-vertex", "api-model"],
-        ["@ai-sdk/google-vertex/anthropic", "@xall-ai/ai/providers/google-vertex/messages", "claude-sonnet-4-6"],
-        ["@ai-sdk/groq", "@xall-ai/ai/providers/groq", "api-model"],
-        ["@ai-sdk/mistral", "@xall-ai/ai/providers/mistral", "api-model"],
-        ["@ai-sdk/openai", "@xall-ai/ai/providers/openai", "api-model"],
-        ["@ai-sdk/openai-compatible", "@xall-ai/ai/providers/openai-compatible", "api-model"],
-        ["@openrouter/ai-sdk-provider", "@xall-ai/ai/providers/openrouter", "api-model"],
-        ["@ai-sdk/togetherai", "@xall-ai/ai/providers/togetherai", "api-model"],
-        ["@ai-sdk/gateway", "@xall-ai/ai/providers/vercel-ai-gateway", "openai/gpt-5.4"],
-        ["@ai-sdk/xai", "@xall-ai/ai/providers/xai", "api-model"],
-        ["ai-gateway-provider", "@xall-ai/ai/providers/cloudflare-ai-gateway", "xai/grok-4.6"],
+        ["@ai-sdk/alibaba", "@aperfold/ai/providers/alibaba/chat", "api-model"],
+        ["@ai-sdk/anthropic", "@aperfold/ai/providers/anthropic", "api-model"],
+        ["@ai-sdk/amazon-bedrock", "@aperfold/ai/providers/amazon-bedrock", "api-model"],
+        ["@ai-sdk/amazon-bedrock/mantle", "@aperfold/ai/providers/amazon-bedrock/mantle/chat", "openai.gpt-oss-120b"],
+        ["@ai-sdk/azure", "@aperfold/ai/providers/azure/responses", "api-model"],
+        ["@ai-sdk/cerebras", "@aperfold/ai/providers/cerebras", "api-model"],
+        ["@ai-sdk/deepinfra", "@aperfold/ai/providers/deepinfra", "api-model"],
+        ["@ai-sdk/google", "@aperfold/ai/providers/google", "api-model"],
+        ["@ai-sdk/google-vertex", "@aperfold/ai/providers/google-vertex", "api-model"],
+        ["@ai-sdk/google-vertex/anthropic", "@aperfold/ai/providers/google-vertex/messages", "claude-sonnet-4-6"],
+        ["@ai-sdk/groq", "@aperfold/ai/providers/groq", "api-model"],
+        ["@ai-sdk/mistral", "@aperfold/ai/providers/mistral", "api-model"],
+        ["@ai-sdk/openai", "@aperfold/ai/providers/openai", "api-model"],
+        ["@ai-sdk/openai-compatible", "@aperfold/ai/providers/openai-compatible", "api-model"],
+        ["@openrouter/ai-sdk-provider", "@aperfold/ai/providers/openrouter", "api-model"],
+        ["@ai-sdk/togetherai", "@aperfold/ai/providers/togetherai", "api-model"],
+        ["@ai-sdk/gateway", "@aperfold/ai/providers/vercel-ai-gateway", "openai/gpt-5.4"],
+        ["@ai-sdk/xai", "@aperfold/ai/providers/xai", "api-model"],
+        ["ai-gateway-provider", "@aperfold/ai/providers/cloudflare-ai-gateway", "xai/grok-4.6"],
       ] as const
 
       yield* Effect.forEach(packages, ([catalogPackage, nativePackage, modelID]) =>
@@ -1219,7 +1219,7 @@ describe("ModelResolver", () => {
         credential,
         {
           loadPackage: (specifier) => {
-            expect(specifier).toBe("@xall-ai/ai/providers/google-vertex/messages")
+            expect(specifier).toBe("@aperfold/ai/providers/google-vertex/messages")
             return Effect.succeed({
               model: (modelID, settings) => {
                 expect(modelID).toBe("claude-sonnet-4-6")
@@ -1246,7 +1246,7 @@ describe("ModelResolver", () => {
     ModelResolver.fromCatalogModel(
       model(Provider.aisdk("@openrouter/ai-sdk-provider"), {
         settings: {
-          appName: "XaLL Code",
+          appName: "Tavi Code",
           appUrl: "https://xall.local",
           extraBody: { transforms: ["middle-out"], provider: { sort: "price" } },
         },
@@ -1350,7 +1350,7 @@ describe("ModelResolver", () => {
         }),
       )
       const workers = yield* ModelResolver.fromCatalogModel(
-        model("@xall-ai/ai/providers/cloudflare-workers-ai", {
+        model("@aperfold/ai/providers/cloudflare-workers-ai", {
           modelID: "@cf/meta/llama-3.1-8b-instruct",
           settings: { accountId: "account" },
         }),
@@ -1537,7 +1537,7 @@ describe("ModelResolver", () => {
         _tag: "SessionRunnerModel.ModelConfigurationError",
         providerID: "azure",
         modelID: "test-model",
-        package: "@xall-ai/ai/providers/azure/responses",
+        package: "@aperfold/ai/providers/azure/responses",
         detail: "Azure requires resourceName or baseURL",
       })
       expect(failure.message).toBe("Cannot initialize azure/test-model: Azure requires resourceName or baseURL")
@@ -1546,7 +1546,7 @@ describe("ModelResolver", () => {
 
   it.effect("distinguishes unexpected constructor failures from configuration errors", () =>
     Effect.gen(function* () {
-      const failure = yield* ModelResolver.fromCatalogModel(model("@xall-ai/ai/providers/custom"), undefined, {
+      const failure = yield* ModelResolver.fromCatalogModel(model("@aperfold/ai/providers/custom"), undefined, {
         loadPackage: () =>
           Effect.succeed({
             model: () => {
@@ -1565,7 +1565,7 @@ describe("ModelResolver", () => {
 
   it.effect("reports package load and AISDK initialization failures with their causes", () =>
     Effect.gen(function* () {
-      const load = yield* ModelResolver.fromCatalogModel(model("@xall-ai/ai/providers/custom"), undefined, {
+      const load = yield* ModelResolver.fromCatalogModel(model("@aperfold/ai/providers/custom"), undefined, {
         loadPackage: (specifier) =>
           Effect.fail(
             new Provider.LoadError({ package: specifier, cause: new Error(`Provider package ${specifier} is broken`) }),
@@ -1574,7 +1574,7 @@ describe("ModelResolver", () => {
       expect(load).toMatchObject({
         _tag: "SessionRunnerModel.ModelInitializationError",
         phase: "load",
-        detail: "Provider package @xall-ai/ai/providers/custom is broken",
+        detail: "Provider package @aperfold/ai/providers/custom is broken",
       })
 
       const init = yield* ModelResolver.fromCatalogModel(model(Provider.aisdk("@ai-sdk/perplexity")), undefined, {
@@ -1618,7 +1618,7 @@ describe("ModelResolver", () => {
   it.effect("reports whether a catalog model declares a provider package", () =>
     Effect.sync(() => {
       expect(ModelResolver.hasPackage(model(Provider.aisdk("@ai-sdk/openai")))).toBe(true)
-      expect(ModelResolver.hasPackage(model("@xall-ai/ai/providers/custom"))).toBe(true)
+      expect(ModelResolver.hasPackage(model("@aperfold/ai/providers/custom"))).toBe(true)
       expect(ModelResolver.hasPackage(model(undefined))).toBe(false)
     }),
   )

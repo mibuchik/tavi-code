@@ -1,4 +1,4 @@
-import type { XallClient } from "@xall-ai/client"
+import type { XallClient } from "@aperfold/client"
 import { Effect, Schedule } from "effect"
 
 // Catalog reads return whatever is loaded, and a cold Location lists no plugins until its first activation.

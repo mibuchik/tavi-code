@@ -1,6 +1,6 @@
-import type { RpcApi } from "@xall-ai/client/effect/api"
-export type { RpcClient } from "@xall-ai/client/effect/api"
-import type { Rpc } from "@xall-ai/schema/rpc"
+import type { RpcApi } from "@aperfold/client/effect/api"
+export type { RpcClient } from "@aperfold/client/effect/api"
+import type { Rpc } from "@aperfold/schema/rpc"
 import type { Effect, Scope } from "effect"
 import type { Registration } from "./registration.js"
 

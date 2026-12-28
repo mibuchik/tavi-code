@@ -3,9 +3,9 @@ import { testRender } from "@opentui/solid"
 import { expect, test } from "bun:test"
 import { RGBA } from "@opentui/core"
 import { createTuiResolvedConfig } from "../../fixture/tui-runtime"
-import { getXallTheme } from "../../../src/theme"
+import { getTaviTheme } from "../../../src/theme"
 import opencodeSource from "../../../src/theme/assets/opencode.json" with { type: "json" }
-import type { ThemeV1Json } from "@xall-ai/theme/tui/v1"
+import type { ThemeV1Json } from "@aperfold/theme/tui/v1"
 import { ConfigProvider } from "../../../src/config"
 import { ThemeContextProvider, ThemeProvider, type ThemeError, useTheme, useThemes } from "../../../src/context/theme"
 
@@ -29,8 +29,8 @@ test("uses an available mode while retaining the pinned preference", async () =>
   darkOnly.theme.background = "#111111"
   darkOnly.theme.text = "#eeeeee"
   const native = {
-    base: { ...getXallTheme().base, text: { ...getXallTheme().base.text, base: "#abcdef" } },
-    dark: { hue: getXallTheme().dark.hue },
+    base: { ...getTaviTheme().base, text: { ...getTaviTheme().base.text, base: "#abcdef" } },
+    dark: { hue: getTaviTheme().dark.hue },
   } as const
   let themes: ReturnType<typeof useThemes> | undefined
 
@@ -89,11 +89,11 @@ test.each([
   [
     "token reference",
     {
-      base: { ...getXallTheme().base, text: { ...getXallTheme().base.text, base: "$missing" } },
-      light: getXallTheme().light,
+      base: { ...getTaviTheme().base, text: { ...getTaviTheme().base.text, base: "$missing" } },
+      light: getTaviTheme().light,
     },
   ],
-] as const)("falls back to XaLL Code when configured V2 theme %s is invalid", async (_label, source) => {
+] as const)("falls back to Tavi Code when configured V2 theme %s is invalid", async (_label, source) => {
   let themes: ReturnType<typeof useThemes> | undefined
   let failure: ThemeError | undefined
   let unsubscribe: (() => void) | undefined

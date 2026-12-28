@@ -1,4 +1,4 @@
-import { Plugin } from "@xall-ai/plugin/tui"
+import { Plugin } from "@aperfold/plugin/tui"
 import { createMemo, createSignal, Match, Show, Switch } from "solid-js"
 import { contextUsage, formatContextUsage } from "../../util/session"
 import { useTerminalDimensions } from "@opentui/solid"

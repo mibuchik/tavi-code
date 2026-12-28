@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { host } from "@xall-ai/cli/vite-host"
+import { host } from "@aperfold/cli/vite-host"
 import { configureErrorOverlay } from "./refresh"
 
 if (import.meta.hot) {

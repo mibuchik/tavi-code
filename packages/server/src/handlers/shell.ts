@@ -1,8 +1,8 @@
-import { Shell } from "@xall-ai/core/shell"
-import { Location } from "@xall-ai/core/location"
+import { Shell } from "@aperfold/core/shell"
+import { Location } from "@aperfold/core/location"
 import { Effect } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
-import { ShellNotFoundError } from "@xall-ai/protocol/errors"
+import { ShellNotFoundError } from "@aperfold/protocol/errors"
 import { Api } from "../api"
 import { response } from "../location"
 

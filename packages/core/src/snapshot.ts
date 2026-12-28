@@ -1,16 +1,16 @@
 export * as Snapshot from "./snapshot.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import path from "path"
 import { Clock, Context, Effect, Fiber, Layer, Schema, Scope } from "effect"
-import { FileDiff } from "@xall-ai/schema/file-diff"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { FileDiff } from "@aperfold/schema/file-diff"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Git } from "./git.js"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { Location } from "./location.js"
 import { AbsolutePath, RelativePath } from "./schema.js"
-import { ID } from "@xall-ai/schema/snapshot"
-import { Hash } from "@xall-ai/util/hash"
+import { ID } from "@aperfold/schema/snapshot"
+import { Hash } from "@aperfold/util/hash"
 import { State } from "./state.js"
 
 export { ID }
@@ -67,7 +67,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly restore: (input: RestoreInput) => Effect.Effect<void, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Snapshot") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Snapshot") {}
 
 const layer = Layer.effect(
   Service,

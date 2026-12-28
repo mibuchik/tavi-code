@@ -1,5 +1,5 @@
-import { artifactKind, artifactMime, type ArtifactKind } from "@xall-ai/util/artifact"
-import type { FileContent } from "@xall-ai/plugin/gui"
+import { artifactKind, artifactMime, type ArtifactKind } from "@aperfold/util/artifact"
+import type { FileContent } from "@aperfold/plugin/gui"
 
 /** Kinds whose raw bytes are kept so media elements and binary viewers can read them without a text round trip. */
 const binaryKinds = new Set<ArtifactKind>([

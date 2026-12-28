@@ -1,4 +1,4 @@
-import { getDirectory, getFilename } from "@xall-ai/util/path"
+import { getDirectory, getFilename } from "@aperfold/util/path"
 import {
   createComputed,
   createEffect,
@@ -22,12 +22,12 @@ import {
   type LineCommentEditorConfig,
   type LineCommentEditorEffect,
   type LineCommentEditorEvent,
-} from "@xall-ai/ui/line-comment/machine"
-import { Button } from "@xall-ai/ui/button"
-import { FileIcon } from "@xall-ai/ui/file-icon"
-import { Icon } from "@xall-ai/ui/icon"
+} from "@aperfold/ui/line-comment/machine"
+import { Button } from "@aperfold/ui/button"
+import { FileIcon } from "@aperfold/ui/file-icon"
+import { Icon } from "@aperfold/ui/icon"
 import { installLineCommentStyles } from "./line-comment-styles"
-import { useI18n } from "@xall-ai/ui/context/i18n"
+import { useI18n } from "@aperfold/ui/context/i18n"
 
 installLineCommentStyles()
 

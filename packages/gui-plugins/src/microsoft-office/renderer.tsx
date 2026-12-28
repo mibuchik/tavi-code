@@ -1,8 +1,8 @@
 import { lazy, Suspense, type Component } from "solid-js"
-import { Loader } from "@xall-ai/ui/loader"
-import type { ArtifactKind } from "@xall-ai/util/artifact"
-import { FileViewer, type FileViewerProps } from "@xall-ai/plugin/gui/file"
-import { bindPlugin, type Plugin } from "@xall-ai/plugin/gui"
+import { Loader } from "@aperfold/ui/loader"
+import type { ArtifactKind } from "@aperfold/util/artifact"
+import { FileViewer, type FileViewerProps } from "@aperfold/plugin/gui/file"
+import { bindPlugin, type Plugin } from "@aperfold/plugin/gui"
 import type MicrosoftOffice from "./index"
 
 /** Every Office Open XML file is a zip archive. */

@@ -30,9 +30,9 @@ import {
   type VersionNegotiationOptions,
 } from "@modelcontextprotocol/client"
 import { Cause, Clock, Duration, Effect, Exit, PlatformError, Queue, Schedule, Schema, Stream } from "effect"
-import { ConfigMCP } from "@xall-ai/schema/config/mcp"
-import type { Session } from "@xall-ai/schema/session"
-import { isRecord } from "@xall-ai/util/record"
+import { ConfigMCP } from "@aperfold/schema/config/mcp"
+import type { Session } from "@aperfold/schema/session"
+import { isRecord } from "@aperfold/util/record"
 import { McpStdio } from "./stdio.js"
 import { EventStreamRejectedError, EventStreamTerminatedError } from "./event-errors.js"
 
@@ -353,7 +353,7 @@ export const connect = Effect.fnUntraced(function* (options: ConnectOptions) {
     const context = yield* Effect.context()
     const runFork = Effect.runForkWith(context)
     const runPromise = Effect.runPromiseWith(context)
-    const client = new Client(options.clientInfo ?? { name: "xall", version: "unknown" }, {
+    const client = new Client(options.clientInfo ?? { name: "tavi", version: "unknown" }, {
       capabilities: {
         ...(elicitation ? { elicitation: { form: {}, url: {} } } : {}),
         // Legacy era only: roots are deprecated as of 2026-07-28 and modern servers cannot request them.
@@ -469,7 +469,7 @@ export const connect = Effect.fnUntraced(function* (options: ConnectOptions) {
         args,
         cwd: McpStdio.resolveCwd(options.directory, config.cwd),
         environment: {
-          ...(command === "xall" ? { BUN_BE_BUN: "1" } : {}),
+          ...(command === "tavi" || command === "xall" ? { BUN_BE_BUN: "1" } : {}),
           ...config.environment,
         },
       })

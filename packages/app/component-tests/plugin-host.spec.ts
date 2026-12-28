@@ -1,5 +1,5 @@
 import type { Component, Owner } from "solid-js"
-import type { PluginInfo } from "@xall-ai/client/promise"
+import type { PluginInfo } from "@aperfold/client/promise"
 import type {
   CodeBlockProps,
   Context,
@@ -9,9 +9,9 @@ import type {
   Live,
   SessionRef,
   SessionScreen,
-} from "@xall-ai/plugin/gui"
-import type { BuiltinPanelTab } from "@xall-ai/plugin/gui/builtin"
-import type { Bridge, BridgeMessage, EnableState, Installed } from "@xall-ai/plugin/gui/host"
+} from "@aperfold/plugin/gui"
+import type { BuiltinPanelTab } from "@aperfold/plugin/gui/builtin"
+import type { Bridge, BridgeMessage, EnableState, Installed } from "@aperfold/plugin/gui/host"
 import type { JSHandle } from "@playwright/test"
 import type { mountCodeBlocks, mountThemes } from "./plugin-host.fixture"
 import { expect, sourceURL, story } from "../../stories/playwright/story"

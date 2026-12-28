@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "@solidjs/router"
 import { batch, createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
-import { createSimpleContext } from "@xall-ai/ui/context"
+import { createSimpleContext } from "@aperfold/ui/context"
 import { useLayout, type LayoutRoute } from "@/shell/state/layout"
 import { useTabs } from "@/shell/tabs/tabs"
 import { useServers } from "@/runtime/server/registry"

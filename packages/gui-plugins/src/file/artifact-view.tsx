@@ -13,19 +13,19 @@ import {
 import { createStore } from "solid-js/store"
 import { Dynamic } from "solid-js/web"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
-import { PreviewControls } from "@xall-ai/ui/preview-controls"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { FileIcon } from "@xall-ai/ui/file-icon"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { ImagePreview } from "@xall-ai/ui/image-preview"
-import { Loader } from "@xall-ai/ui/loader"
-import { showToast } from "@xall-ai/ui/toast"
-import { Markdown } from "@xall-ai/session-ui/markdown"
-import { MarkdownProvider, useMarkdown } from "@xall-ai/session-ui/context/markdown"
-import { artifactKind } from "@xall-ai/util/artifact"
-import { getDirectory, getFilename } from "@xall-ai/util/path"
-import { createKeyed, usePlugin, type FileContent, type MountedSession, type SessionScreen } from "@xall-ai/plugin/gui"
+import { PreviewControls } from "@aperfold/ui/preview-controls"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { FileIcon } from "@aperfold/ui/file-icon"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { ImagePreview } from "@aperfold/ui/image-preview"
+import { Loader } from "@aperfold/ui/loader"
+import { showToast } from "@aperfold/ui/toast"
+import { Markdown } from "@aperfold/session-ui/markdown"
+import { MarkdownProvider, useMarkdown } from "@aperfold/session-ui/context/markdown"
+import { artifactKind } from "@aperfold/util/artifact"
+import { getDirectory, getFilename } from "@aperfold/util/path"
+import { createKeyed, usePlugin, type FileContent, type MountedSession, type SessionScreen } from "@aperfold/plugin/gui"
 import {
   blobUrlFromContent,
   bytesFromContent,
@@ -35,8 +35,8 @@ import {
   splitFrontmatter,
   type FrontmatterProperty,
 } from "./artifact"
-import { FileViewer } from "@xall-ai/plugin/gui/file"
-import { uuid } from "@xall-ai/util/uuid"
+import { FileViewer } from "@aperfold/plugin/gui/file"
+import { uuid } from "@aperfold/util/uuid"
 import { ArtifactToolbar } from "./artifact-toolbar"
 import { findableHtml } from "./find"
 import {

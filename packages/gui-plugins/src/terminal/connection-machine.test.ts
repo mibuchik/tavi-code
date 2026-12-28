@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { persistentPtyFrame } from "@xall-ai/client/solid"
+import { persistentPtyFrame } from "@aperfold/client/solid"
 import {
   createConnectionState,
   transitionConnection,

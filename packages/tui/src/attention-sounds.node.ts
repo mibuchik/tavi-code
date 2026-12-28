@@ -3,7 +3,7 @@ import path from "node:path"
 
 const require = createRequire(import.meta.url)
 const resolve = (name: string) => {
-  const key = `@xall-ai/ui/audio/${name}`
+  const key = `@aperfold/ui/audio/${name}`
   return process.env.XALL_NODE_ASSETS_DIR
     ? path.join(process.env.XALL_NODE_ASSETS_DIR, key)
     : require.resolve(key)

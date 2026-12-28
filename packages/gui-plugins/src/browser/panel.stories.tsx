@@ -1,6 +1,6 @@
-import { Button } from "@xall-ai/ui/button"
+import { Button } from "@aperfold/ui/button"
 import { createSignal, For, Show } from "solid-js"
-import { usePlugin } from "@xall-ai/plugin/gui"
+import { usePlugin } from "@aperfold/plugin/gui"
 import { browserPaneFixture, type BrowserScenario } from "./panel.fixture"
 import barStyles from "./bar.css?inline"
 import commentStyles from "./comment.css?inline"

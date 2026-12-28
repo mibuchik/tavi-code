@@ -1,4 +1,4 @@
-import { mediaHashFromUri } from "@xall-ai/client"
+import { mediaHashFromUri } from "@aperfold/client"
 import { createEffect, createSignal, on, onCleanup, useContext, type Accessor } from "solid-js"
 import { ClientContext } from "../context/client"
 

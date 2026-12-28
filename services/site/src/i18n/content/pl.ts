@@ -16,7 +16,7 @@ export const content = {
     },
     "steer-your-sessions-from-your-phone": {
       text: "Steruj sesjami z telefonu.",
-      link: "Poznaj XaLL Code Mobile",
+      link: "Poznaj Tavi Code Mobile",
     },
     "a-refreshed-desktop-app": {
       text: "Odświeżona aplikacja desktopowa.",
@@ -41,7 +41,7 @@ export const content = {
     },
     sdk: {
       name: "SDK",
-      body: "Steruj XaLL Code z własnych skryptów, zadań CI i narzędzi.",
+      body: "Steruj Tavi Code z własnych skryptów, zadań CI i narzędzi.",
       action: "Czytaj docs",
     },
     mini: {
@@ -52,9 +52,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "XaLL Code | Aplikacja desktopowa na macOS, Windows i Linux",
+      title: "Tavi Code | Aplikacja desktopowa na macOS, Windows i Linux",
       description:
-        "Uruchamiaj równolegle tylu agentów XaLL Code, ilu chcesz, oglądaj każdą zmianę w przeglądarce obok i kontynuuj na dowolnym urządzeniu. Na macOS, Windows i Linux.",
+        "Uruchamiaj równolegle tylu agentów Tavi Code, ilu chcesz, oglądaj każdą zmianę w przeglądarce obok i kontynuuj na dowolnym urządzeniu. Na macOS, Windows i Linux.",
       intro:
         "Uruchamiaj kilku agentów naraz, każdą sesję w osobnej karcie. Przeglądaj każdą zmianę jako diff, komentuj dowolną linię i sprawdzaj wynik we wbudowanej przeglądarce. Na macOS, Windows i Linux.",
       showcase: {
@@ -72,16 +72,16 @@ export const content = {
         },
         "extend-it": {
           title: "Rozszerzaj",
-          body: "Podłącz swoje narzędzia i usługi, aby agent mógł pracować ze wszystkim. Albo pozwól XaLL Code zbudować wtyczki dla samego siebie, z własnym interfejsem w panelu bocznym.",
+          body: "Podłącz swoje narzędzia i usługi, aby agent mógł pracować ze wszystkim. Albo pozwól Tavi Code zbudować wtyczki dla samego siebie, z własnym interfejsem w panelu bocznym.",
         },
       },
     },
     mobile: {
-      title: "XaLL Code | Mobile, Twoje sesje programowania na telefonie",
+      title: "Tavi Code | Mobile, Twoje sesje programowania na telefonie",
       description:
-        "Uruchamiaj i prowadź sesje XaLL Code z telefonu. Rozmawiaj z agentem, gdy działa na Twoim komputerze.",
+        "Uruchamiaj i prowadź sesje Tavi Code z telefonu. Rozmawiaj z agentem, gdy działa na Twoim komputerze.",
       intro:
-        "Uruchamiaj i prowadź sesje z telefonu, gdziekolwiek jesteś. Zadzwoń do sesji i rozmawiaj z agentem albo otwórz sesję i kontynuuj od miejsca, w którym skończyłeś, wszystko z XaLL Code na Twoim komputerze.",
+        "Uruchamiaj i prowadź sesje z telefonu, gdziekolwiek jesteś. Zadzwoń do sesji i rozmawiaj z agentem albo otwórz sesję i kontynuuj od miejsca, w którym skończyłeś, wszystko z Tavi Code na Twoim komputerze.",
       features: {
         "notify-when-done": {
           title: "Powiadomienia",
@@ -105,7 +105,7 @@ export const content = {
         },
         "your-computer": {
           title: "Twój komputer",
-          body: "Łączy się z XaLL Code działającym na Twojej maszynie.",
+          body: "Łączy się z Tavi Code działającym na Twojej maszynie.",
         },
         "share-sheet": {
           title: "Udostępnianie",
@@ -136,9 +136,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "XaLL Code | Interfejs terminalowy agenta open source",
+      title: "Tavi Code | Interfejs terminalowy agenta open source",
       description:
-        "Szybki interfejs terminalowy XaLL Code, który działa w każdej powłoce, edytorze i na zdalnym serwerze. Opisz, czego chcesz, oglądaj każdą edycję jako diff i zatwierdzaj polecenia.",
+        "Szybki interfejs terminalowy Tavi Code, który działa w każdej powłoce, edytorze i na zdalnym serwerze. Opisz, czego chcesz, oglądaj każdą edycję jako diff i zatwierdzaj polecenia.",
       intro:
         "Szybki interfejs terminalowy, który działa w każdej powłoce, edytorze i na zdalnym serwerze. Opisz zwykłymi słowami, czego chcesz, patrz, jak każda edycja pojawia się jako diff, i wybierz, które polecenia uruchamiają się same.",
       features: {
@@ -168,7 +168,7 @@ export const content = {
         },
         "any-server": {
           title: "Każdy serwer",
-          body: "Połącz się z serwerem XaLL Code przez URL z --server.",
+          body: "Połącz się z serwerem Tavi Code przez URL z --server.",
         },
         "usage-stats": {
           title: "Statystyki",
@@ -195,15 +195,15 @@ export const content = {
       },
     },
     sdk: {
-      title: "XaLL Code | SDK TypeScript dla skryptów, zadań CI i narzędzi",
+      title: "Tavi Code | SDK TypeScript dla skryptów, zadań CI i narzędzi",
       description:
-        "Steruj XaLL Code z własnych skryptów, zadań CI i narzędzi. Typowany klient TypeScript tworzy sesje, wysyła prompty i strumieniuje każde zdarzenie na bieżąco.",
+        "Steruj Tavi Code z własnych skryptów, zadań CI i narzędzi. Typowany klient TypeScript tworzy sesje, wysyła prompty i strumieniuje każde zdarzenie na bieżąco.",
       intro:
-        "Steruj XaLL Code z własnych skryptów, zadań CI i narzędzi. SDK uruchamia XaLL Code w Twoim procesie, z Twoją konfiguracją i modelami, a typowany klient tworzy sesje, wysyła prompty i strumieniuje każde zdarzenie.",
+        "Steruj Tavi Code z własnych skryptów, zadań CI i narzędzi. SDK uruchamia Tavi Code w Twoim procesie, z Twoją konfiguracją i modelami, a typowany klient tworzy sesje, wysyła prompty i strumieniuje każde zdarzenie.",
       features: {
         "typescript-client": {
           title: "Klient TypeScript",
-          body: "Typowane żądania i zdarzenia, z tymi samymi wartościami co @xall-ai/client.",
+          body: "Typowane żądania i zdarzenia, z tymi samymi wartościami co @aperfold/client.",
         },
         "sessions-from-code": {
           title: "Sesje z kodu",
@@ -211,15 +211,15 @@ export const content = {
         },
         "any-model": {
           title: "Każdy model",
-          body: "Używa modeli skonfigurowanych w Twoim XaLL Code.",
+          body: "Używa modeli skonfigurowanych w Twoim Tavi Code.",
         },
         "npm-or-bun": {
           title: "npm lub bun",
-          body: "Zainstaluj przez npm i @xall-ai/sdk lub bun add @xall-ai/sdk.",
+          body: "Zainstaluj przez npm i ./packages/sdk lub bun add ./packages/sdk.",
         },
         "in-process-host": {
           title: "Host w procesie",
-          body: "Uruchamia XaLL Code w pamięci, bez ruchu sieciowego.",
+          body: "Uruchamia Tavi Code w pamięci, bez ruchu sieciowego.",
         },
         "your-plugins": {
           title: "Twoje pluginy",
@@ -231,13 +231,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Uruchamiaj XaLL Code w Durable Object Cloudflare na Workers.",
+          body: "Uruchamiaj Tavi Code w Durable Object Cloudflare na Workers.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "Napraw CI z kodu",
-          body: "Skrypt prosi XaLL Code o naprawę nieudanych testów i uruchamia je ponownie.",
+          body: "Skrypt prosi Tavi Code o naprawę nieudanych testów i uruchamia je ponownie.",
         },
         "follow-every-step": {
           title: "Śledź każdy krok",
@@ -245,20 +245,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Własne narzędzia",
-          body: "Podłącz XaLL Code do botów, dashboardów i workflowów w kilku linijkach.",
+          body: "Podłącz Tavi Code do botów, dashboardów i workflowów w kilku linijkach.",
         },
         "in-your-process": {
           title: "W Twoim procesie",
-          body: "Uruchamia XaLL Code w Twoim procesie, z Twoją konfiguracją i modelami.",
+          body: "Uruchamia Tavi Code w Twoim procesie, z Twoją konfiguracją i modelami.",
         },
       },
     },
     mini: {
-      title: "XaLL Code | Mini, minimalny interfejs terminalowy dla agenta",
+      title: "Tavi Code | Mini, minimalny interfejs terminalowy dla agenta",
       description:
-        "Mini uruchamia XaLL Code w minimalnym interfejsie terminalowym. Odpowiedzi trafiają do historii terminala, a na dole zostają tylko prompt i linia statusu.",
+        "Mini uruchamia Tavi Code w minimalnym interfejsie terminalowym. Odpowiedzi trafiają do historii terminala, a na dole zostają tylko prompt i linia statusu.",
       intro:
-        "Minimalny interfejs terminalowy dla XaLL Code. Uruchom opencode mini, a odpowiedzi trafią prosto do historii Twojego terminala, więc przewijasz, wyszukujesz i kopiujesz je jak każde inne wyjście. Na dole zostają tylko prompt i linia statusu.",
+        "Minimalny interfejs terminalowy dla Tavi Code. Uruchom opencode mini, a odpowiedzi trafią prosto do historii Twojego terminala, więc przewijasz, wyszukujesz i kopiujesz je jak każde inne wyjście. Na dole zostają tylko prompt i linia statusu.",
       features: {
         "your-scrollback": {
           title: "Twoja historia",
@@ -281,7 +281,7 @@ export const content = {
           body: "Kontynuuj ostatnią sesję z -c albo dowolną z -s.",
         },
         "same-opencode": {
-          title: "Ten sam XaLL Code",
+          title: "Ten sam Tavi Code",
           body: "Ten sam serwer, agenci i modele co w innych aplikacjach.",
         },
         agents: {
@@ -297,16 +297,16 @@ export const content = {
   },
   extensionCard: {
     name: "Rozszerzenia",
-    body: "Używaj XaLL Code w VS Code albo w Zedzie i innych edytorach przez ACP.",
+    body: "Używaj Tavi Code w VS Code albo w Zedzie i innych edytorach przez ACP.",
     action: "Instaluj",
   },
   extensions: {
     browse: {
       name: "Browse",
       body: "Pozwól agentom korzystać z Twojej przeglądarki.",
-      title: "XaLL Code | Browse, Twoja prawdziwa przeglądarka dla agentów",
+      title: "Tavi Code | Browse, Twoja prawdziwa przeglądarka dla agentów",
       description:
-        "Browse pozwala XaLL Code i innym klientom MCP korzystać z Twojej prawdziwej przeglądarki. Agenci sterują kartami w tle przez Playwright i oddają Ci logowanie i 2FA.",
+        "Browse pozwala Tavi Code i innym klientom MCP korzystać z Twojej prawdziwej przeglądarki. Agenci sterują kartami w tle przez Playwright i oddają Ci logowanie i 2FA.",
       intro:
         "Serwer MCP i rozszerzenie Chromium, dzięki którym agenci korzystają z Twojej prawdziwej przeglądarki, z Twoimi kartami, logowaniami i rozszerzeniami. Otwierają karty i sterują nimi przez Playwright, robią zrzuty ekranu i nagrywają ekran w kartach w tle, zgrupowanych tak, by Ci nie przeszkadzały. Gdy przychodzi Twoja kolej, przy logowaniu, kodzie 2FA czy płatności, oddają Ci kartę i działają dalej, gdy klikniesz Continue.",
       features: {
@@ -332,7 +332,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Każdy klient MCP",
-          body: "XaLL Code, Claude Code, Cursor, Codex, Zed i wiele innych.",
+          body: "Tavi Code, Claude Code, Cursor, Codex, Zed i wiele innych.",
         },
         "all-your-logins": {
           title: "Wszystkie twoje logowania",
@@ -367,10 +367,10 @@ export const content = {
   },
   getStarted: {
     title: "Zacznij",
-    lead: "Najprościej zacząć, gdy pobierzesz XaLL Code i użyjesz darmowych modeli. Konto nie jest potrzebne. Jeśli chcesz więcej, użyj własnej subskrypcji albo XaLL Code Go.",
+    lead: "Najprościej zacząć, gdy pobierzesz Tavi Code i użyjesz darmowych modeli. Konto nie jest potrzebne. Jeśli chcesz więcej, użyj własnej subskrypcji albo Tavi Code Go.",
     phrases: {
       "download-opencode": {
-        text: "pobierzesz XaLL Code",
+        text: "pobierzesz Tavi Code",
       },
       "free-models": {
         text: "darmowych modeli",
@@ -382,7 +382,7 @@ export const content = {
         text: "subskrypcji, którą już masz",
       },
       "opencode-go": {
-        text: "XaLL Code Go",
+        text: "Tavi Code Go",
       },
     },
     subscriptions: {
@@ -395,10 +395,10 @@ export const content = {
     },
     plans: {
       "opencode-go": {
-        name: "XaLL Code Go",
+        name: "Tavi Code Go",
       },
       "opencode-go-plus": {
-        name: "XaLL Code Go Plus",
+        name: "Tavi Code Go Plus",
       },
     },
     steps: {
@@ -408,20 +408,20 @@ export const content = {
       },
       "use-free-models": {
         title: "Darmowe modele",
-        line: "XaLL Code ma zestaw darmowych modeli. Konto nie jest potrzebne.",
+        line: "Tavi Code ma zestaw darmowych modeli. Konto nie jest potrzebne.",
       },
       "add-more-models": {
         title: "Więcej modeli",
-        line: "Użyj własnej subskrypcji albo wybranych modeli XaLL Code Go od 10 $ miesięcznie.",
+        line: "Użyj własnej subskrypcji albo wybranych modeli Tavi Code Go od 10 $ miesięcznie.",
       },
     },
     sentence:
-      "Pobierz XaLL Code, zacznij od darmowych modeli, a gdy zechcesz więcej, użyj własnej subskrypcji lub XaLL Code Go.",
+      "Pobierz Tavi Code, zacznij od darmowych modeli, a gdy zechcesz więcej, użyj własnej subskrypcji lub Tavi Code Go.",
   },
   byos: {
     title: "Własne subskrypcje",
     headline: "Używaj subskrypcji, które już masz.",
-    line: "Zaloguj się przez ChatGPT Plus lub Pro albo GitHub Copilot. Możesz też wybrać subskrypcję XaLL Code.",
+    line: "Zaloguj się przez ChatGPT Plus lub Pro albo GitHub Copilot. Możesz też wybrać subskrypcję Tavi Code.",
     yours: {
       label: "Twoja subskrypcja",
       items: {
@@ -433,9 +433,9 @@ export const content = {
         },
       },
     },
-    planLinks: ["subskrypcję XaLL Code", "XaLL Code Go"],
+    planLinks: ["subskrypcję Tavi Code", "Tavi Code Go"],
     ours: {
-      label: "Plany XaLL Code",
+      label: "Plany Tavi Code",
     },
   },
   brand: {
@@ -447,7 +447,7 @@ export const content = {
     },
     naming: {
       title: "Nazwa",
-      body: "Pisz XaLL Code jako jedno słowo, z wielkim O i wielkim C. Nie pisz Opencode, Open Code, XaLL Code AI ani Open-Code.",
+      body: "Pisz Tavi Code jako jedno słowo, z wielkim O i wielkim C. Nie pisz Opencode, Open Code, Tavi Code AI ani Open-Code.",
       code: "Małych liter `opencode` używaj tylko w kodzie i nazwach pakietów, takich jak `opencode-figma` czy `@acme/opencode-plugin`.",
     },
     families: {
@@ -471,7 +471,7 @@ export const content = {
       },
       wordmark: {
         title: "Logotyp",
-        body: "Pełna nazwa zapisana literami XaLL Code. Używaj go wszędzie, gdzie jest miejsce na całą nazwę.",
+        body: "Pełna nazwa zapisana literami Tavi Code. Używaj go wszędzie, gdzie jest miejsce na całą nazwę.",
         assets: {
           light: {
             name: "Jasny",
@@ -676,21 +676,21 @@ export const content = {
     },
     integrations: {
       title: "Integracje",
-      body: "Pluginy, dostawcy i narzędzia, które działają z XaLL Code, oraz projekty z jego użyciem mogą o tym mówić. Użyj odznaki albo lockupu partnerskiego i nazwij projekt tak, aby było jasne, że jest Twój.",
+      body: "Pluginy, dostawcy i narzędzia, które działają z Tavi Code, oraz projekty z jego użyciem mogą o tym mówić. Użyj odznaki albo lockupu partnerskiego i nazwij projekt tak, aby było jasne, że jest Twój.",
       badges: {
-        body: "Umieść odznakę w README, dokumentacji lub na stronie i podlinkuj ją do xall.local. Wybierz plik jasny lub ciemny pod swoje tło (HTML przełącza się sam) i nie zmieniaj kolorów ani tekstu.",
+        body: "Umieść odznakę w README, dokumentacji lub na stronie i podlinkuj ją do aperfold.vercel.app. Wybierz plik jasny lub ciemny pod swoje tło (HTML przełącza się sam) i nie zmieniaj kolorów ani tekstu.",
         sizes: "Każdy styl jest w rozmiarach 20, 32 i 44px (Shields tylko 20px), jako SVG i PNG w 2×.",
         mono: "Każdy plik ma też wersję z tekstem OpenTUI Mono. Dodaj -mono przed rozszerzeniem, jak w opencode-works-with-a-light-20-mono.svg, albo -mono-caps dla OpenTUI Mono wielkimi literami.",
         groups: {
           "works-with": {
             title: "Działa z",
-            alt: "Działa z XaLL Code",
-            body: "Dla pluginów, dostawców i narzędzi, które działają z XaLL Code.",
+            alt: "Działa z Tavi Code",
+            body: "Dla pluginów, dostawców i narzędzi, które działają z Tavi Code.",
           },
           "built-with": {
             title: "Zbudowane z",
-            alt: "Zbudowane z XaLL Code",
-            body: "Dla projektów stworzonych z XaLL Code.",
+            alt: "Zbudowane z Tavi Code",
+            body: "Dla projektów stworzonych z Tavi Code.",
           },
         },
         styles: {
@@ -710,7 +710,7 @@ export const content = {
       },
       lockup: {
         title: "Lockup partnerski",
-        body: "Ustaw logo XaLL Code i logo partnera obok siebie, z × pomiędzy. Zostaw 3 kreski odstępu po obu stronach ×, dobierz rozmiar logo partnera tak, by wyglądało na tak wysokie jak logo XaLL Code, i zachowaj wolną przestrzeń wokół całości.",
+        body: "Ustaw logo Tavi Code i logo partnera obok siebie, z × pomiędzy. Zostaw 3 kreski odstępu po obu stronach ×, dobierz rozmiar logo partnera tak, by wyglądało na tak wysokie jak logo Tavi Code, i zachowaj wolną przestrzeń wokół całości.",
         partners: {
           github: {
             name: "GitHub",
@@ -720,12 +720,12 @@ export const content = {
       naming: {
         title: "Nazwa projektu",
         body: "Zacznij od własnej nazwy, aby było jasne, że projekt jest Twój.",
-        rule: "Pisz `Linear for XaLL Code` albo nazwij pakiet `opencode-linear`. Nie pisz `XaLL Code Linear` ani `Linear by XaLL Code`.",
+        rule: "Pisz `Linear for Tavi Code` albo nazwij pakiet `opencode-linear`. Nie pisz `Tavi Code Linear` ani `Linear by Tavi Code`.",
       },
     },
     trademarks: {
       title: "Znaki towarowe",
-      body: "XaLL Code i logo XaLL Code są znakami towarowymi Anomaly. Nie używaj ich, aby sugerować, że Anomaly Cię popiera lub sponsoruje, w nazwie produktu czy firmy ani na gadżetach bez zgody.",
+      body: "Tavi Code i logo Tavi Code są znakami towarowymi Anomaly. Nie używaj ich, aby sugerować, że Anomaly Cię popiera lub sponsoruje, w nazwie produktu czy firmy ani na gadżetach bez zgody.",
       contact: {
         before: "W razie pytań napisz na ",
         after: ".",
@@ -733,21 +733,21 @@ export const content = {
     },
   },
   press: {
-    title: "XaLL Code | Materiały prasowe, fakty o firmie i zasoby marki",
+    title: "Tavi Code | Materiały prasowe, fakty o firmie i zasoby marki",
     description:
-      "Materiały prasowe XaLL Code, z faktami o XaLL Code i Anomaly, firmie, która za nim stoi, oraz logo i logotypami do pobrania i kontaktem dla prasy.",
+      "Materiały prasowe Tavi Code, z faktami o Tavi Code i Anomaly, firmie, która za nim stoi, oraz logo i logotypami do pobrania i kontaktem dla prasy.",
     hero: {
       title: "Prasa",
-      body: "Fakty, zasoby marki i kontakty dla piszących o XaLL Code i Anomaly.",
+      body: "Fakty, zasoby marki i kontakty dla piszących o Tavi Code i Anomaly.",
     },
     company: {
       title: "O Anomaly",
-      lead: "Anomaly to firma, która stoi za XaLL Code. Tworzy narzędzia open source dla programistów.",
+      lead: "Anomaly to firma, która stoi za Tavi Code. Tworzy narzędzia open source dla programistów.",
       more: "Inne projekty to między innymi SST i OpenTUI, wszystkie open source na [GitHubie](github).",
       learnMore: "Więcej informacji znajdziesz na [anoma.ly](site).",
       projects: {
         opencode: {
-          name: "XaLL Code",
+          name: "Tavi Code",
           body: "Open source'owy agent do programowania, z aplikacjami na desktop, terminal i telefon oraz SDK. Licencja MIT, ponad 220 000 gwiazdek na GitHubie.",
         },
         sst: {
@@ -756,7 +756,7 @@ export const content = {
         },
         opentui: {
           name: "OpenTUI",
-          body: "Biblioteka do interfejsów terminalowych w TypeScript, React lub Solid, z rdzeniem w Zig. XaLL Code używa jej produkcyjnie. Ponad 13 000 gwiazdek na GitHubie.",
+          body: "Biblioteka do interfejsów terminalowych w TypeScript, React lub Solid, z rdzeniem w Zig. Tavi Code używa jej produkcyjnie. Ponad 13 000 gwiazdek na GitHubie.",
         },
         "models-dev": {
           name: "Models.dev",
@@ -773,31 +773,31 @@ export const content = {
       },
     },
     about: {
-      title: "O XaLL Code",
-      body: "Opisy XaLL Code i jego produktów w wersji długiej i krótkiej, gotowe do skopiowania.",
+      title: "O Tavi Code",
+      body: "Opisy Tavi Code i jego produktów w wersji długiej i krótkiej, gotowe do skopiowania.",
       boilerplate: {
-        long: "XaLL Code to open source'owy agent do programowania. Jest dostępny jako aplikacja desktopowa, interfejs terminalowy, aplikacja mobilna i SDK, i działa z modelami dowolnego dostawcy, w tym Claude, GPT i Gemini. XaLL Code ma licencję MIT i jest tworzony przez Anomaly. Ma ponad 220 000 gwiazdek na GitHubie i ponad 1000 współtwórców, a co miesiąc korzysta z niego ponad 22 miliony programistów.",
+        long: "Tavi Code to open source'owy agent do programowania. Jest dostępny jako aplikacja desktopowa, interfejs terminalowy, aplikacja mobilna i SDK, i działa z modelami dowolnego dostawcy, w tym Claude, GPT i Gemini. Tavi Code ma licencję MIT i jest tworzony przez Anomaly. Ma ponad 220 000 gwiazdek na GitHubie i ponad 1000 współtwórców, a co miesiąc korzysta z niego ponad 22 miliony programistów.",
         short:
-          "XaLL Code to open source'owy agent do programowania od Anomaly, z aplikacjami na desktop, terminal i telefon oraz SDK.",
+          "Tavi Code to open source'owy agent do programowania od Anomaly, z aplikacjami na desktop, terminal i telefon oraz SDK.",
       },
       products: {
         "opencode-console": {
-          name: "XaLL Code Console",
-          long: "XaLL Code Console to aplikacja webowa, w której programiści i zespoły kupują dostęp do modeli AI dla XaLL Code i innych agentów do programowania oraz nim zarządzają. Oferuje inferencję pay-as-you-go dla modeli frontier i open-weight, rozliczaną za żądanie z przedpłaconych kredytów, oraz subskrypcje XaLL Code Go. Zespoły dostają przestrzenie robocze z rolami Member, Admin i Owner, limity wydatków dla przestrzeni i użytkowników, logowanie jednokrotne przez Okta, Microsoft Entra ID lub Google Workspace oraz SCIM. Console obsługuje ponad 30 dostawców, więc zespoły mogą podłączyć konta, które już mają, a własna inferencja jest opcjonalna. Działa pod adresem xall.local/console.",
+          name: "Tavi Code Console",
+          long: "Tavi Code Console to aplikacja webowa, w której programiści i zespoły kupują dostęp do modeli AI dla Tavi Code i innych agentów do programowania oraz nim zarządzają. Oferuje inferencję pay-as-you-go dla modeli frontier i open-weight, rozliczaną za żądanie z przedpłaconych kredytów, oraz subskrypcje Tavi Code Go. Zespoły dostają przestrzenie robocze z rolami Member, Admin i Owner, limity wydatków dla przestrzeni i użytkowników, logowanie jednokrotne przez Okta, Microsoft Entra ID lub Google Workspace oraz SCIM. Console obsługuje ponad 30 dostawców, więc zespoły mogą podłączyć konta, które już mają, a własna inferencja jest opcjonalna. Działa pod adresem /console.",
           short:
-            "XaLL Code Console to aplikacja webowa Anomaly do dostępu do modeli AI w modelu pay-as-you-go, subskrypcji XaLL Code Go i kontroli zespołowych, takich jak budżety i logowanie jednokrotne.",
+            "Tavi Code Console to aplikacja webowa Anomaly do dostępu do modeli AI w modelu pay-as-you-go, subskrypcji Tavi Code Go i kontroli zespołowych, takich jak budżety i logowanie jednokrotne.",
         },
         "opencode-go": {
-          name: "XaLL Code Go",
-          long: "XaLL Code Go to subskrypcja dla programistów, którzy chcą stałej miesięcznej ceny za modele do programowania. Go kosztuje 10 $ miesięcznie, Go Plus 40 $ miesięcznie z wyższymi limitami, a Go Teams 20 $ miesięcznie za członka. Każdy plan obejmuje wybrany zestaw modeli przetestowanych pod kątem programowania z agentami. Limity użycia to miesięczne kwoty w dolarach dla każdego modelu, z kroczącymi limitami 5-godzinnymi i tygodniowymi wynoszącymi 20% i 50% limitu miesięcznego. Subskrybenci mogą doładować kredyty, przejść na saldo pay-as-you-go i zrezygnować w każdej chwili. Go działa z XaLL Code i innymi agentami. Działa pod adresem xall.local/console/go.",
+          name: "Tavi Code Go",
+          long: "Tavi Code Go to subskrypcja dla programistów, którzy chcą stałej miesięcznej ceny za modele do programowania. Go kosztuje 10 $ miesięcznie, Go Plus 40 $ miesięcznie z wyższymi limitami, a Go Teams 20 $ miesięcznie za członka. Każdy plan obejmuje wybrany zestaw modeli przetestowanych pod kątem programowania z agentami. Limity użycia to miesięczne kwoty w dolarach dla każdego modelu, z kroczącymi limitami 5-godzinnymi i tygodniowymi wynoszącymi 20% i 50% limitu miesięcznego. Subskrybenci mogą doładować kredyty, przejść na saldo pay-as-you-go i zrezygnować w każdej chwili. Go działa z Tavi Code i innymi agentami. Działa pod adresem /console/go.",
           short:
-            "XaLL Code Go to miesięczna subskrypcja od Anomaly, która daje programistom miesięczne limity użycia wybranego zestawu modeli do programowania, od 10 $ miesięcznie.",
+            "Tavi Code Go to miesięczna subskrypcja od Anomaly, która daje programistom miesięczne limity użycia wybranego zestawu modeli do programowania, od 10 $ miesięcznie.",
         },
         "opencode-data": {
-          name: "XaLL Code Data",
-          long: "XaLL Code Data to publiczny dashboard, który pokazuje, jakich modeli AI programiści używają w XaLL Code i jak ta struktura zmienia się w czasie. Publikuje ranking najpopularniejszych modeli, zużycie tokenów, koszty sesji i tokenów, współczynniki cache, udziały w rynku i podział na kraje. Dane są agregowane co godzinę, z dniami i tygodniami w UTC. Liczby użytkowników i sesji są przybliżone, a koszty opierają się na cenach katalogowych z katalogu modeli XaLL Code. Dziennikarze mogą cytować go jako XaLL Code Data (xall.local/data) z godziną aktualizacji podaną na stronie.",
+          name: "Tavi Code Data",
+          long: "Tavi Code Data to publiczny dashboard, który pokazuje, jakich modeli AI programiści używają w Tavi Code i jak ta struktura zmienia się w czasie. Publikuje ranking najpopularniejszych modeli, zużycie tokenów, koszty sesji i tokenów, współczynniki cache, udziały w rynku i podział na kraje. Dane są agregowane co godzinę, z dniami i tygodniami w UTC. Liczby użytkowników i sesji są przybliżone, a koszty opierają się na cenach katalogowych z katalogu modeli Tavi Code. Dziennikarze mogą cytować go jako Tavi Code Data (/data) z godziną aktualizacji podaną na stronie.",
           short:
-            "XaLL Code Data to publiczny dashboard pod adresem xall.local/data, który szereguje modele AI według rzeczywistego użycia w XaLL Code, z tokenami, kosztami i udziałami w rynku aktualizowanymi co godzinę.",
+            "Tavi Code Data to publiczny dashboard pod adresem /data, który szereguje modele AI według rzeczywistego użycia w Tavi Code, z tokenami, kosztami i udziałami w rynku aktualizowanymi co godzinę.",
         },
       },
     },
@@ -828,7 +828,7 @@ export const content = {
         },
         "opencode-1-0": {
           date: "Paź 2025",
-          text: "XaLL Code 1.0",
+          text: "Tavi Code 1.0",
         },
         "desktop-app-ships": {
           date: "Gru 2025",
@@ -840,7 +840,7 @@ export const content = {
         },
         "opencode-2-0": {
           date: "Wrz 2026",
-          text: "XaLL Code 2.0",
+          text: "Tavi Code 2.0",
         },
         "220-000-github-stars": {
           date: "Lis 2026",
@@ -850,7 +850,7 @@ export const content = {
     },
     news: {
       title: "Najnowsze wydania",
-      intro: "XaLL Code wydaje nowe wersje często. Oto najnowsze wydania z nowymi funkcjami.",
+      intro: "Tavi Code wydaje nowe wersje często. Oto najnowsze wydania z nowymi funkcjami.",
       changelog: {
         text: "Dziennik zmian",
       },
@@ -861,7 +861,7 @@ export const content = {
     media: {
       title: "Media",
       intro:
-        "Zrzuty i krótkie filmy każdej aplikacji, nagrane z prawdziwego produktu. Możesz ich używać, pisząc o XaLL Code.",
+        "Zrzuty i krótkie filmy każdej aplikacji, nagrane z prawdziwego produktu. Możesz ich używać, pisząc o Tavi Code.",
       note: "Wszystkie nagrania używają ciemnego motywu. Zrzuty i okładki to pliki JPG do 1920 × 1080 lub 1080 × 1350 w pionie. Filmy to klipy MP4 bez dźwięku.",
       products: {
         desktop: {
@@ -1021,13 +1021,13 @@ export const content = {
     brand: {
       title: "Marka",
       before:
-        "Pobierz logo i logotypy XaLL Code w jednym pliku ZIP. Pojedyncze pliki, warianty i zasady użycia znajdziesz na ",
+        "Pobierz logo i logotypy Tavi Code w jednym pliku ZIP. Pojedyncze pliki, warianty i zasady użycia znajdziesz na ",
       link: {
         text: "stronie marki",
       },
       after: ".",
       usage:
-        "Możesz używać tych plików, pisząc o XaLL Code. Nie zmieniaj ich i nie sugeruj, że XaLL Code popiera Twoją pracę.",
+        "Możesz używać tych plików, pisząc o Tavi Code. Nie zmieniaj ich i nie sugeruj, że Tavi Code popiera Twoją pracę.",
     },
     product: {
       title: "Produkt",
@@ -1038,7 +1038,7 @@ export const content = {
         },
         mobile: {
           name: "Mobile",
-          body: "Najnowsza aplikacja XaLL Code. Zadzwoń do sesji, aby porozmawiać z agentem, a potem przeglądaj i zatwierdzaj jego zmiany z telefonu, gdziekolwiek jesteś.",
+          body: "Najnowsza aplikacja Tavi Code. Zadzwoń do sesji, aby porozmawiać z agentem, a potem przeglądaj i zatwierdzaj jego zmiany z telefonu, gdziekolwiek jesteś.",
         },
         terminal: {
           name: "Terminal",
@@ -1059,7 +1059,7 @@ export const content = {
         },
         support: {
           title: "Wsparcie",
-          body: "Jeśli potrzebujesz pomocy z XaLL Code, zgłoś issue lub zapytaj społeczność. W sprawach konta i płatności napisz do nas.",
+          body: "Jeśli potrzebujesz pomocy z Tavi Code, zgłoś issue lub zapytaj społeczność. W sprawach konta i płatności napisz do nas.",
           links: {
             "github-issues": {
               text: "Zgłoszenia GitHub",
@@ -1136,7 +1136,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini jest częścią XaLL Code CLI. Zainstaluj go dowolnym z tych sposobów, a potem uruchom opencode mini.",
+      lead: "Mini jest częścią Tavi Code CLI. Zainstaluj go dowolnym z tych sposobów, a potem uruchom opencode mini.",
       commands: {
         curl: {
           name: "Skrypt",
@@ -1155,11 +1155,11 @@ export const content = {
     title: "Połącz telefon",
     cardTitle: "Sparuj telefon jednym poleceniem",
     intro:
-      "XaLL Code Mobile to pilot do XaLL Code na Twoim komputerze. Sesje działają dalej na komputerze, a aplikacja je pokazuje i pozwala nimi sterować.",
+      "Tavi Code Mobile to pilot do Tavi Code na Twoim komputerze. Sesje działają dalej na komputerze, a aplikacja je pokazuje i pozwala nimi sterować.",
     steps: {
       "get-the-app": {
         title: "Pobierz aplikację",
-        body: "Zainstaluj betę XaLL Code na iPhonie z TestFlight. Aplikacja na Androida pojawi się wkrótce.",
+        body: "Zainstaluj betę Tavi Code na iPhonie z TestFlight. Aplikacja na Androida pojawi się wkrótce.",
       },
       "run-this-on-your-computer": {
         title: "Uruchom to na komputerze",

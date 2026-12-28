@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 
-import { Script } from "@xall-ai/script"
+import { Script } from "@aperfold/script"
 import { $ } from "bun"
 import { rm } from "node:fs/promises"
 import path from "node:path"

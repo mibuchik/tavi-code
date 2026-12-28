@@ -1,4 +1,4 @@
-import type { SessionInfo } from "@xall-ai/client/promise"
+import type { SessionInfo } from "@aperfold/client/promise"
 
 /**
  * Lookups of sessions the transcript references but this window has not loaded. Each ID is looked up once per

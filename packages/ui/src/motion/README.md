@@ -2,8 +2,8 @@
 
 Springs, a shared frame loop and DOM animation controllers for the UI packages.
 
-- `@xall-ai/ui/motion`: physics and DOM controllers. No Solid imports.
-- `@xall-ai/ui/motion/solid`: Solid primitives (`springStyle`, `slidingHighlight`, `widthMorph`, `numberTween`).
+- `@aperfold/ui/motion`: physics and DOM controllers. No Solid imports.
+- `@aperfold/ui/motion/solid`: Solid primitives (`springStyle`, `slidingHighlight`, `widthMorph`, `numberTween`).
 
 ## Provenance
 

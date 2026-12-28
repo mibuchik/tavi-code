@@ -1,15 +1,15 @@
 import { describe, expect, test } from "bun:test"
-import { Message, Media } from "@xall-ai/ai/effect"
-import { Model } from "@xall-ai/core/model"
-import { Provider } from "@xall-ai/core/provider"
-import { SessionMessage } from "@xall-ai/core/session/message"
-import { AgentAttachment, Base64, FileAttachment, SkillAttachment } from "@xall-ai/schema/prompt"
-import { Skill } from "@xall-ai/schema/skill"
-import { toLLMMessages } from "@xall-ai/core/session/runner/to-llm-message"
-import { Agent } from "@xall-ai/core/agent"
-import { Shell } from "@xall-ai/schema/shell"
-import { Location } from "@xall-ai/schema/location"
-import { AbsolutePath } from "@xall-ai/schema/schema"
+import { Message, Media } from "@aperfold/ai/effect"
+import { Model } from "@aperfold/core/model"
+import { Provider } from "@aperfold/core/provider"
+import { SessionMessage } from "@aperfold/core/session/message"
+import { AgentAttachment, Base64, FileAttachment, SkillAttachment } from "@aperfold/schema/prompt"
+import { Skill } from "@aperfold/schema/skill"
+import { toLLMMessages } from "@aperfold/core/session/runner/to-llm-message"
+import { Agent } from "@aperfold/core/agent"
+import { Shell } from "@aperfold/schema/shell"
+import { Location } from "@aperfold/schema/location"
+import { AbsolutePath } from "@aperfold/schema/schema"
 import { DateTime } from "effect"
 import path from "path"
 import { pathToFileURL } from "url"
@@ -897,7 +897,7 @@ Earlier work
     ])
   })
 
-  test("replays flat state under an XaLL Code hosted model's route key", () => {
+  test("replays flat state under an Tavi Code hosted model's route key", () => {
     const opencode = Model.Ref.make({ id: Model.ID.make("claude-fable-5"), providerID: Provider.ID.opencode })
     const messages = toLLMMessages(
       [

@@ -1,5 +1,5 @@
-import type { SessionMessageAssistantTool, SessionMessageInfo } from "@xall-ai/client/promise"
-import type { SessionDocument } from "@xall-ai/session-ui/document"
+import type { SessionMessageAssistantTool, SessionMessageInfo } from "@aperfold/client/promise"
+import type { SessionDocument } from "@aperfold/session-ui/document"
 import {
   CURRENT_SESSION_ID,
   STORY_MODEL,
@@ -7,8 +7,8 @@ import {
   editThenTestDocument,
   largeCompletedDocument,
   subagentReport,
-} from "@xall-ai/session-ui/storybook"
-import { timelinePresets } from "@xall-ai/session-ui/timeline/detail"
+} from "@aperfold/session-ui/storybook"
+import { timelinePresets } from "@aperfold/session-ui/timeline/detail"
 import { createEffect, createMemo, createSignal, on, onCleanup, onMount } from "solid-js"
 import { SessionPreview } from "@/session/story-model"
 import type { SessionActivityItem } from "./activity-chips"
@@ -245,7 +245,7 @@ function LiveActivity(props: PreviewArgs) {
 }
 
 export default {
-  title: "XaLL Code/Session/Activity chips",
+  title: "Tavi Code/Session/Activity chips",
   id: "session-activity-chips",
   render: (args: PreviewArgs) => <Preview {...args} />,
   args: { stage: 0, subagents: 0, shells: 0 },

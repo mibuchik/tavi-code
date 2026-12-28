@@ -1,8 +1,8 @@
 import { createMemo, createSignal, Index, onCleanup, onMount, Show, untrack, type JSX } from "solid-js"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
-import { createKeyed } from "@xall-ai/plugin/gui"
-import { PreviewControls } from "@xall-ai/ui/preview-controls"
-import { DocumentSurface } from "@xall-ai/ui/document-surface"
+import { createKeyed } from "@aperfold/plugin/gui"
+import { PreviewControls } from "@aperfold/ui/preview-controls"
+import { DocumentSurface } from "@aperfold/ui/document-surface"
 import {
   INITIAL_OFFICE_PAGES_STATE,
   pageFit,

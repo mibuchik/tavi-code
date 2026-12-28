@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { Message, ToolMessage, ToolResultPart, Media, UserMessage } from "@xall-ai/ai/effect"
-import { boundImages, unsupportedParts } from "@xall-ai/core/session/model-request"
+import { Message, ToolMessage, ToolResultPart, Media, UserMessage } from "@aperfold/ai/effect"
+import { boundImages, unsupportedParts } from "@aperfold/core/session/model-request"
 
 const capabilities = (input: string[]) => ({ tools: true, input, output: ["text"] })
 

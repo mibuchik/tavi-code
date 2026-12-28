@@ -115,7 +115,7 @@ export function ProductPage(props: { slug: PageSlug }) {
       <Meta name="description" content={detail().description} />
       <JsonLd
         data={softwareData({
-          name: product().name.startsWith("XaLL Code") ? product().name : `XaLL Code ${product().name}`,
+          name: product().name.startsWith("Tavi Code") ? product().name : `Tavi Code ${product().name}`,
           description: detail().description,
           path: language.route(`/${props.slug}`),
           image: shareImage().src,

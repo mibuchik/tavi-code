@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { ClientError, Xall } from "@xall-ai/client/promise"
+import { ClientError, Xall } from "@aperfold/client/promise"
 import { createMiniConnection } from "../../src/mini"
 
 const endpoint = { url: process.argv[2]! }

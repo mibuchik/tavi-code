@@ -245,7 +245,7 @@
   },
   "opencode-go": {
     "id": "opencode-go",
-    "name": "XaLL Code Go",
+    "name": "Tavi Code Go",
     "env": ["XALL_API_KEY"],
     "models": {
       "minimax-m3": {

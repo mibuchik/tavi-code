@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "version": "2.4.1",
-  "name": "@xall-ai/http-recorder",
+  "name": "@aperfold/http-recorder",
   "description": "Record and replay Effect HTTP and WebSocket traffic with deterministic cassettes",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/mibuchik/tavi-code.git",
     "directory": "packages/http-recorder"
   },
   "homepage": "https://github.com/anomalyco/opencode/tree/dev/packages/http-recorder",

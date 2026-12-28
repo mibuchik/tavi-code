@@ -3,12 +3,12 @@ export * as SkillDiscovery from "./discovery.js"
 import path from "path"
 import { Context, Effect, Layer, Schedule, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Global } from "@xall-ai/util/global"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { httpClient } from "@xall-ai/util/effect/app-node-platform"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Global } from "@aperfold/util/global"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { httpClient } from "@aperfold/util/effect/app-node-platform"
 import { AbsolutePath } from "../schema.js"
-import { Hash } from "@xall-ai/util/hash"
+import { Hash } from "@aperfold/util/hash"
 
 const skillConcurrency = 4
 const fileConcurrency = 8
@@ -59,7 +59,7 @@ export interface Interface {
   readonly pull: (url: string) => Effect.Effect<AbsolutePath[]>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/SkillDiscovery") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/SkillDiscovery") {}
 
 const layer = Layer.effect(
   Service,

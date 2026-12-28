@@ -1,6 +1,6 @@
 import { Popover } from "@kobalte/core/popover"
-import { Badge } from "@xall-ai/ui/badge"
-import { MenuScroll } from "@xall-ai/ui/menu-scroll"
+import { Badge } from "@aperfold/ui/badge"
+import { MenuScroll } from "@aperfold/ui/menu-scroll"
 import { createEffect, createMemo, For, Match, on, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/runtime/i18n/language"

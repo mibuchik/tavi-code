@@ -1,25 +1,25 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "xall-code",
-  "description": "XaLL Code — local-first AI coding assistant CLI & TUI",
+  "name": "tavi-code",
+  "description": "Tavi Code — local-first AI coding assistant CLI & TUI",
   "version": "2.4.1",
   "license": "AGPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mibuchik/xall-code.git"
+    "url": "git+https://github.com/mibuchik/tavi-code.git"
   },
-  "homepage": "https://github.com/mibuchik/xall-code#readme",
+  "homepage": "https://github.com/mibuchik/tavi-code#readme",
   "bugs": {
-    "url": "https://github.com/mibuchik/xall-code/issues"
+    "url": "https://github.com/mibuchik/tavi-code/issues"
   },
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "bun run --cwd packages/cli src/index.ts",
-    "dev:live": "sh -c 'XALL_TUI_CHANNEL=dev XALL_PASSWORD=\"$(xall service get password)\" exec bun run dev \"$@\" --server \"$(xall service status)\"' --",
+    "dev:live": "sh -c 'TAVI_TUI_CHANNEL=dev TAVI_PASSWORD=\"$(tavi service get password)\" exec bun run dev \"$@\" --server \"$(tavi service status)\"' --",
     "dev:vite": "bun run --cwd packages/cli --conditions=browser dev/vite.ts",
-    "dev:vite:live": "sh -c 'XALL_TUI_CHANNEL=dev XALL_PASSWORD=\"$(xall service get password)\" exec bun run dev:vite \"$@\" --server \"$(xall service status)\"' --",
+    "dev:vite:live": "sh -c 'TAVI_TUI_CHANNEL=dev TAVI_PASSWORD=\"$(tavi service get password)\" exec bun run dev:vite \"$@\" --server \"$(tavi service status)\"' --",
     "dev:desktop": "bun --cwd packages/desktop dev",
     "dev:web": "bun --cwd packages/app dev",
     "dev:site": "bun run --cwd services/site dev",
@@ -118,7 +118,7 @@
   "devDependencies": {
     "@ast-grep/cli": "0.44.0",
     "@hona/strobe": "catalog:",
-    "@xall-ai/client": "workspace:*",
+    "@aperfold/client": "workspace:*",
     "@oxlint/plugins": "1.60.0",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
@@ -133,8 +133,8 @@
     "turbo": "2.10.2"
   },
   "dependencies": {
-    "@xall-ai/plugin": "workspace:*",
-    "@xall-ai/script": "workspace:*",
+    "@aperfold/plugin": "workspace:*",
+    "@aperfold/script": "workspace:*",
     "typescript": "catalog:"
   },
   "prettier": {

@@ -1,4 +1,4 @@
-import { base64Encode } from "@xall-ai/util/encode"
+import { base64Encode } from "@aperfold/util/encode"
 import type { Page } from "@playwright/test"
 import { sessionHref } from "../../e2e/utils/app"
 import { mockXallServer } from "../../e2e/utils/mock-server"

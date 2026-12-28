@@ -1,4 +1,4 @@
-import type { ConnectionInfo, IntegrationInfo } from "@xall-ai/client/promise"
+import type { ConnectionInfo, IntegrationInfo } from "@aperfold/client/promise"
 
 export type ProviderAccount = Extract<ConnectionInfo, { type: "credential" }>
 

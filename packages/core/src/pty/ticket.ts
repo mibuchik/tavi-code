@@ -1,10 +1,10 @@
 export * as PtyTicket from "./ticket.js"
 
-import type { Workspace } from "@xall-ai/schema/workspace"
-import { PtyTicket } from "@xall-ai/schema/pty-ticket"
-import type { Pty } from "@xall-ai/schema/pty"
+import type { Workspace } from "@aperfold/schema/workspace"
+import { PtyTicket } from "@aperfold/schema/pty-ticket"
+import type { Pty } from "@aperfold/schema/pty"
 import { Cache, Context, Duration, Effect, Layer } from "effect"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 
 const DEFAULT_TTL = Duration.seconds(60)
 const CAPACITY = 10_000
@@ -32,7 +32,7 @@ export interface Interface {
   consume(input: Scope & { readonly ticket: string }): Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/PtyTicket") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/PtyTicket") {}
 
 function stored(scope: Scope): Stored {
   return {

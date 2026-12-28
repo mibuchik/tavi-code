@@ -1,14 +1,14 @@
 import { expect } from "bun:test"
 import { Effect } from "effect"
-import { Agent } from "@xall-ai/core/agent"
-import { Model } from "@xall-ai/core/model"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHooks } from "@xall-ai/core/plugin/hooks"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { VerbosityPlugin } from "@xall-ai/core/plugin/verbosity"
-import { Provider } from "@xall-ai/core/provider"
-import { Session } from "@xall-ai/core/session"
-import type { SessionHooks } from "@xall-ai/plugin/effect/session"
+import { Agent } from "@aperfold/core/agent"
+import { Model } from "@aperfold/core/model"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHooks } from "@aperfold/core/plugin/hooks"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { VerbosityPlugin } from "@aperfold/core/plugin/verbosity"
+import { Provider } from "@aperfold/core/provider"
+import { Session } from "@aperfold/core/session"
+import type { SessionHooks } from "@aperfold/plugin/effect/session"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -36,7 +36,7 @@ it.effect("sets known OpenAI Responses defaults without overriding configured or
     const hooks = yield* PluginHooks.Service
     yield* providers.transform((editor) => {
       editor.add({
-        info: { ...Provider.Info.empty(Provider.ID.make("openai")), package: "@xall-ai/ai/providers/openai" },
+        info: { ...Provider.Info.empty(Provider.ID.make("openai")), package: "@aperfold/ai/providers/openai" },
         models: [
           { ...Model.Info.default(Provider.ID.make("openai"), Model.ID.make("gpt-5.5")) },
           { ...Model.Info.default(Provider.ID.make("openai"), Model.ID.make("gpt-5.6-luna-fast")) },
@@ -55,50 +55,50 @@ it.effect("sets known OpenAI Responses defaults without overriding configured or
           {
             ...Model.Info.default(Provider.ID.make("openai"), Model.ID.make("chat")),
             modelID: Model.ID.make("gpt-5.5"),
-            package: "@xall-ai/ai/providers/openai/chat",
+            package: "@aperfold/ai/providers/openai/chat",
           },
         ],
       })
       editor.add({
         info: {
           ...Provider.Info.empty(Provider.ID.make("opencode")),
-          package: "@xall-ai/ai/providers/openai-compatible",
+          package: "@aperfold/ai/providers/openai-compatible",
         },
         models: [
           {
             ...Model.Info.default(Provider.ID.make("opencode"), Model.ID.make("astra-alias")),
             modelID: Model.ID.make("gpt-6-astra"),
-            package: "@xall-ai/ai/providers/openai/responses",
+            package: "@aperfold/ai/providers/openai/responses",
           },
           {
             ...Model.Info.default(Provider.ID.make("opencode"), Model.ID.make("no-default")),
             modelID: Model.ID.make("gpt-6-astra"),
-            package: "@xall-ai/ai/providers/openai/responses",
+            package: "@aperfold/ai/providers/openai/responses",
             settings: { textVerbosity: null },
           },
         ],
       })
       editor.add({
-        info: { ...Provider.Info.empty(Provider.ID.make("openrouter")), package: "@xall-ai/ai/providers/openrouter" },
+        info: { ...Provider.Info.empty(Provider.ID.make("openrouter")), package: "@aperfold/ai/providers/openrouter" },
         models: [Model.Info.default(Provider.ID.make("openrouter"), Model.ID.make("gpt-5.5"))],
       })
       editor.add({
         info: {
           ...Provider.Info.empty(Provider.ID.make("configured")),
-          package: "@xall-ai/ai/providers/openai",
+          package: "@aperfold/ai/providers/openai",
           settings: { textVerbosity: "medium" },
         },
         models: [Model.Info.default(Provider.ID.make("configured"), Model.ID.make("gpt-5.5"))],
       })
       for (const [providerID, packageName, modelID] of [
-        ["azure", "@xall-ai/ai/providers/azure/responses", "gpt-5.5"],
-        ["bedrock-mantle", "@xall-ai/ai/providers/amazon-bedrock/mantle/responses", "openai.gpt-6-sol"],
-        ["cloudflare", "@xall-ai/ai/providers/cloudflare-ai-gateway", "openai/gpt-5.6-sol"],
-        ["vercel", "@xall-ai/ai/providers/vercel-ai-gateway", "openai/gpt-6-astra-fast"],
-        ["azure-chat", "@xall-ai/ai/providers/azure/chat", "gpt-5.5"],
-        ["bedrock-converse", "@xall-ai/ai/providers/amazon-bedrock", "global.openai.gpt-6-sol"],
-        ["cloudflare-chat", "@xall-ai/ai/providers/cloudflare-ai-gateway", "workers-ai/gpt-5.5"],
-        ["vercel-other", "@xall-ai/ai/providers/vercel-ai-gateway", "anthropic/gpt-5.5"],
+        ["azure", "@aperfold/ai/providers/azure/responses", "gpt-5.5"],
+        ["bedrock-mantle", "@aperfold/ai/providers/amazon-bedrock/mantle/responses", "openai.gpt-6-sol"],
+        ["cloudflare", "@aperfold/ai/providers/cloudflare-ai-gateway", "openai/gpt-5.6-sol"],
+        ["vercel", "@aperfold/ai/providers/vercel-ai-gateway", "openai/gpt-6-astra-fast"],
+        ["azure-chat", "@aperfold/ai/providers/azure/chat", "gpt-5.5"],
+        ["bedrock-converse", "@aperfold/ai/providers/amazon-bedrock", "global.openai.gpt-6-sol"],
+        ["cloudflare-chat", "@aperfold/ai/providers/cloudflare-ai-gateway", "workers-ai/gpt-5.5"],
+        ["vercel-other", "@aperfold/ai/providers/vercel-ai-gateway", "anthropic/gpt-5.5"],
       ] as const) {
         editor.add({
           info: { ...Provider.Info.empty(Provider.ID.make(providerID)), package: packageName },

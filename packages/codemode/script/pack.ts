@@ -4,7 +4,7 @@ import { $ } from "bun"
 import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { pack } from "@xall-ai/script/pack"
+import { pack } from "@aperfold/script/pack"
 
 const tarball = await pack(path.resolve(import.meta.dir, ".."))
 
@@ -13,11 +13,11 @@ const consumer = await mkdtemp(path.join(tmpdir(), "opencode-codemode-"))
 try {
   await Bun.write(
     path.join(consumer, "package.json"),
-    JSON.stringify({ private: true, type: "module", dependencies: { "@xall-ai/codemode": `file:${tarball}` } }),
+    JSON.stringify({ private: true, type: "module", dependencies: { "@aperfold/codemode": `file:${tarball}` } }),
   )
   await $`npm install --ignore-scripts --no-audit --no-fund`.cwd(consumer)
-  await $`node --input-type=module -e ${'await import("@xall-ai/codemode")'}`.cwd(consumer)
-  await $`bun --conditions=workerd -e ${'await import("@xall-ai/codemode")'}`.cwd(consumer)
+  await $`node --input-type=module -e ${'await import("@aperfold/codemode")'}`.cwd(consumer)
+  await $`bun --conditions=workerd -e ${'await import("@aperfold/codemode")'}`.cwd(consumer)
 } finally {
   await rm(consumer, { recursive: true, force: true })
 }

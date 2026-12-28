@@ -1,8 +1,8 @@
 import { NodeServices } from "@effect/platform-node"
-import { EffectFlock } from "@xall-ai/util/effect-flock"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Global } from "@xall-ai/util/global"
-import { AppProcess } from "@xall-ai/util/process"
+import { EffectFlock } from "@aperfold/util/effect-flock"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Global } from "@aperfold/util/global"
+import { AppProcess } from "@aperfold/util/process"
 import { expect, spyOn, test } from "bun:test"
 import { Effect, FileSystem, Layer, PlatformError, Stream } from "effect"
 import { ChildProcessSpawner } from "effect/process"
@@ -22,7 +22,7 @@ function fixture(
   }) => Partial<AppProcess.RunResult> & {
     error?: AppProcess.AppProcessError
   } = () => ({}),
-  name = "@xall-ai/cli",
+  name = "@aperfold/cli",
   failCleanup = false,
   releasePackage = name,
   formula?: string,
@@ -155,9 +155,9 @@ function fixture(
 const windows = process.platform === "win32" ? it.live : it.live.skip
 const unix = process.platform === "win32" ? it.live.skip : it.live
 
-const DISABLED_TITLE = "Self-update is disabled in XaLL Code"
+const DISABLED_TITLE = "Self-update is disabled in Tavi Code"
 
-// XaLL Code is rebuilt from source, so neither update checks nor upgrades may reach a network or run an installer.
+// Tavi Code is rebuilt from source, so neither update checks nor upgrades may reach a network or run an installer.
 it.live("upgrades are disabled for every install method without running commands or contacting the network", () =>
   Effect.gen(function* () {
     const test = yield* fixture()
@@ -167,7 +167,7 @@ it.live("upgrades are disabled for every install method without running commands
         expect(error).toBeInstanceOf(Updater.UpgradeError)
         if (!(error instanceof Updater.UpgradeError)) return
         expect(error.title).toBe(DISABLED_TITLE)
-        expect(error.message).toBe("XaLL Code builds locally from source and does not run external installers.")
+        expect(error.message).toBe("Tavi Code builds locally from source and does not run external installers.")
         expect(error.command).toBeUndefined()
       }),
     )
@@ -186,7 +186,7 @@ it.live("update checks are disabled for every install method without running com
         expect(error).toBeInstanceOf(Updater.UpgradeError)
         if (!(error instanceof Updater.UpgradeError)) return
         expect(error.title).toBe(DISABLED_TITLE)
-        expect(error.message).toBe("XaLL Code builds locally from source and does not contact external update servers.")
+        expect(error.message).toBe("Tavi Code builds locally from source and does not contact external update servers.")
       }),
     )
     expect(test.commands).toEqual([])
@@ -216,9 +216,9 @@ it.live("invalid version targets never execute a command or create a cache", () 
 const installed = (directory: string[], npm = false) =>
   fixture(
     () => ({}),
-    "@xall-ai/cli",
+    "@aperfold/cli",
     false,
-    "@xall-ai/cli",
+    "@aperfold/cli",
     undefined,
     (root) =>
       Effect.gen(function* () {
@@ -227,7 +227,7 @@ const installed = (directory: string[], npm = false) =>
         yield* fs.makeDirectory(pkg, { recursive: true })
         yield* fs.writeFileString(
           path.join(pkg, "package.json"),
-          JSON.stringify({ name: "@xall-ai/cli", version: "2.2.7", bin: { xall: "bin/xall" } }),
+          JSON.stringify({ name: "@aperfold/cli", version: "2.2.7", bin: { xall: "bin/xall" } }),
         )
         if (npm) {
           yield* fs.makeDirectory(path.join(root, "bin"), { recursive: true })
@@ -236,7 +236,7 @@ const installed = (directory: string[], npm = false) =>
         return path.join(pkg, "bin", "xall")
       }),
   )
-const npmGlobal = ["lib", "node_modules", "@xall-ai", "cli"]
+const npmGlobal = ["lib", "node_modules", "@aperfold", "cli"]
 
 // Version managers such as fnm give each Node install its own prefix, while the npm on PATH may belong to another one.
 unix("npm detection and removal run from the prefix that owns the running binary with that prefix's node first on PATH", () =>
@@ -247,7 +247,7 @@ unix("npm detection and removal run from the prefix that owns the running binary
     const removal = test.updater.removal("npm")
     if (!removal) return yield* Effect.die("Expected npm removal command")
     yield* removal.run
-    expect(test.commands[0]).toEqual([npm, "list", "-g", "--depth=0", "--prefix", test.prefix, "@xall-ai/cli"])
+    expect(test.commands[0]).toEqual([npm, "list", "-g", "--depth=0", "--prefix", test.prefix, "@aperfold/cli"])
     expect(test.commands.slice(5).map((command) => command.slice(0, 5))).toEqual([
       [npm, "uninstall", "--global", "--prefix", test.prefix],
     ])
@@ -258,19 +258,19 @@ unix("npm detection and removal run from the prefix that owns the running binary
 
 unix("npm only derives a prefix when the running package is that prefix's global package", () =>
   Effect.gen(function* () {
-    const test = yield* installed(["lib", "node_modules", "wrapper", "node_modules", "@xall-ai", "cli"], true)
+    const test = yield* installed(["lib", "node_modules", "wrapper", "node_modules", "@aperfold", "cli"], true)
     yield* test.updater.method()
-    expect(test.commands[0]).toEqual(["npm", "list", "-g", "--depth=0", "@xall-ai/cli"])
+    expect(test.commands[0]).toEqual(["npm", "list", "-g", "--depth=0", "@aperfold/cli"])
     expect(test.paths[0]).toBeUndefined()
   }),
 )
 
 const managers = [
-  { name: "Volta", label: "~/.volta", directory: [".volta", "tools", "image", "packages", "@xall-ai", "cli", ...npmGlobal] },
+  { name: "Volta", label: "~/.volta", directory: [".volta", "tools", "image", "packages", "@aperfold", "cli", ...npmGlobal] },
   {
     name: "Volta",
     label: "custom VOLTA_HOME",
-    directory: ["volta-home", "tools", "image", "packages", "@xall-ai", "cli", ...npmGlobal],
+    directory: ["volta-home", "tools", "image", "packages", "@aperfold", "cli", ...npmGlobal],
   },
   { name: "mise", label: "mise npm backend", directory: ["mise", "installs", "npm-xall-ai-cli", "2.2.7", ...npmGlobal] },
 ] as const
@@ -308,9 +308,9 @@ it.live("vp removes the package from its managed global store", () =>
     const test = yield* fixture()
     const removal = test.updater.removal("vp")
     if (!removal) return yield* Effect.die("Expected vp removal command")
-    expect(removal.command).toEqual(["vp", "uninstall", "-g", "@xall-ai/cli"])
+    expect(removal.command).toEqual(["vp", "uninstall", "-g", "@aperfold/cli"])
     yield* removal.run
-    expect(test.commands).toEqual([["vp", "uninstall", "-g", "@xall-ai/cli"]])
+    expect(test.commands).toEqual([["vp", "uninstall", "-g", "@aperfold/cli"]])
   }),
 )
 ;(["npm", "pnpm", "bun", "yarn", "vp", undefined] as const).forEach((method) => {
@@ -320,8 +320,8 @@ it.live("vp removes the package from its managed global store", () =>
         stdout: Buffer.from(
           command.command === method
             ? method === "vp"
-              ? JSON.stringify([{ name: "@xall-ai/cli", version: "2.3.4" }])
-              : "@xall-ai/cli@2.3.4"
+              ? JSON.stringify([{ name: "@aperfold/cli", version: "2.3.4" }])
+              : "@aperfold/cli@2.3.4"
             : command.command === "vp"
               ? "[]"
               : "unrelated-cli@1.0.0",
@@ -329,11 +329,11 @@ it.live("vp removes the package from its managed global store", () =>
       }))
       expect(yield* test.updater.method()).toBe(method)
       expect(test.commands).toEqual([
-        ["npm", "list", "-g", "--depth=0", ...test.prefixArgs, "@xall-ai/cli"],
-        ["pnpm", "list", "-g", "--depth=0", "@xall-ai/cli"],
+        ["npm", "list", "-g", "--depth=0", ...test.prefixArgs, "@aperfold/cli"],
+        ["pnpm", "list", "-g", "--depth=0", "@aperfold/cli"],
         ["bun", "pm", "ls", "-g"],
         ["yarn", "global", "list"],
-        ["vp", "list", "-g", "--json", "@xall-ai/cli"],
+        ["vp", "list", "-g", "--json", "@aperfold/cli"],
       ])
     }),
   )
@@ -343,7 +343,7 @@ it.live("method detection tolerates unavailable package managers", () =>
   Effect.gen(function* () {
     const test = yield* fixture((command) =>
       command.command === "yarn"
-        ? { stdout: Buffer.from("@xall-ai/cli@2.3.4") }
+        ? { stdout: Buffer.from("@aperfold/cli@2.3.4") }
         : { error: new AppProcess.AppProcessError({ command: command.command }) },
     )
     expect(yield* test.updater.method()).toBe("yarn")
@@ -354,7 +354,7 @@ it.live("method detection tolerates unavailable package managers", () =>
 it.live("vp detection ignores no-match output that repeats the package name", () =>
   Effect.gen(function* () {
     const test = yield* fixture((command) => ({
-      stdout: Buffer.from(command.command === "vp" ? "No global packages matching '@xall-ai/cli'." : ""),
+      stdout: Buffer.from(command.command === "vp" ? "No global packages matching '@aperfold/cli'." : ""),
     }))
     expect(yield* test.updater.method()).toBeUndefined()
   }),
@@ -362,7 +362,7 @@ it.live("vp detection ignores no-match output that repeats the package name", ()
 
 it.live("Homebrew installs are detected but never checked or upgraded remotely", () =>
   Effect.gen(function* () {
-    const test = yield* fixture(() => ({}), "@xall-ai/cli", false, "@xall-ai/cli", "xall")
+    const test = yield* fixture(() => ({}), "@aperfold/cli", false, "@aperfold/cli", "xall")
     expect(yield* test.updater.method()).toBe("brew")
     expect(yield* test.updater.latest().pipe(Effect.flip)).toBeInstanceOf(Updater.UpgradeError)
     expect(yield* test.updater.upgrade("brew", "2.3.4").pipe(Effect.flip)).toBeInstanceOf(Updater.UpgradeError)
@@ -374,9 +374,9 @@ it.live("Homebrew installs are detected but never checked or upgraded remotely",
 const winget = () =>
   fixture(
     () => ({}),
-    "@xall-ai/cli",
+    "@aperfold/cli",
     false,
-    "@xall-ai/cli",
+    "@aperfold/cli",
     undefined,
     (root) =>
       Effect.succeed(
@@ -434,7 +434,7 @@ windows("windows keeps the uninstall link in the temporary directory, not the re
     const removal = test.updater.removal("bun")
     if (!removal) return yield* Effect.die("Expected bun removal command")
     yield* removal.run
-    expect(test.commands).toEqual([["bun", "remove", "--global", "@xall-ai/cli"]])
+    expect(test.commands).toEqual([["bun", "remove", "--global", "@aperfold/cli"]])
     expect(links(test.global.cache)).toEqual([])
     expect(links(test.global.tmp)).toEqual([])
   }),
@@ -444,9 +444,9 @@ unix("curl method detection resolves symlinked home directories", () =>
   Effect.gen(function* () {
     const test = yield* fixture(
       () => ({}),
-      "@xall-ai/cli",
+      "@aperfold/cli",
       false,
-      "@xall-ai/cli",
+      "@aperfold/cli",
       undefined,
       (root, home) =>
         Effect.gen(function* () {
@@ -474,7 +474,7 @@ unix("other platforms never link the running binary", () =>
     const removal = test.updater.removal("bun")
     if (!removal) return yield* Effect.die("Expected bun removal command")
     yield* removal.run
-    expect(test.commands).toEqual([["bun", "remove", "--global", "@xall-ai/cli"]])
+    expect(test.commands).toEqual([["bun", "remove", "--global", "@aperfold/cli"]])
     expect(yield* test.fs.readFileString(test.executable)).toBe("binary")
   }),
 )
@@ -508,18 +508,18 @@ if (typeof XALL_CLI_NAME === "string" && XALL_CLI_NAME === "xall-node") {
     Effect.gen(function* () {
       const test = yield* fixture(
         (command) => ({
-          stdout: Buffer.from(command.command === "npm" ? "@xall-ai/cli-node@2.3.4" : ""),
+          stdout: Buffer.from(command.command === "npm" ? "@aperfold/cli-node@2.3.4" : ""),
         }),
-        "@xall-ai/cli-node",
+        "@aperfold/cli-node",
       )
       expect(yield* test.updater.method()).toBe("npm")
       expect(yield* test.updater.upgrade("npm", "v2.3.4").pipe(Effect.flip)).toBeInstanceOf(Updater.UpgradeError)
       expect(test.commands).toEqual([
-        ["npm", "list", "-g", "--depth=0", ...test.prefixArgs, "@xall-ai/cli-node"],
-        ["pnpm", "list", "-g", "--depth=0", "@xall-ai/cli-node"],
+        ["npm", "list", "-g", "--depth=0", ...test.prefixArgs, "@aperfold/cli-node"],
+        ["pnpm", "list", "-g", "--depth=0", "@aperfold/cli-node"],
         ["bun", "pm", "ls", "-g"],
         ["yarn", "global", "list"],
-        ["vp", "list", "-g", "--json", "@xall-ai/cli-node"],
+        ["vp", "list", "-g", "--json", "@aperfold/cli-node"],
       ])
     }),
   )

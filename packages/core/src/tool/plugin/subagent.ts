@@ -1,8 +1,8 @@
 export * as SubagentTool from "./subagent.js"
 
-import { ToolFailure } from "@xall-ai/ai/effect"
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import type { SessionHooks } from "@xall-ai/plugin/effect/session"
+import { ToolFailure } from "@aperfold/ai/effect"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import type { SessionHooks } from "@aperfold/plugin/effect/session"
 import { Effect, Predicate, Schema } from "effect"
 import { Agent } from "../../agent.js"
 import { Config } from "../../config.js"

@@ -1,5 +1,5 @@
-import type { SessionInfo, SessionMessageInfo } from "@xall-ai/client/promise"
-import { SessionMessage } from "@xall-ai/schema/session-message"
+import type { SessionInfo, SessionMessageInfo } from "@aperfold/client/promise"
+import { SessionMessage } from "@aperfold/schema/session-message"
 import type { ServerCtx } from "@/runtime/server/runtime"
 import { decodeArguments, type ToolCall } from "./protocol"
 import { ReplyWatch } from "./replies"

@@ -1,12 +1,12 @@
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { Icon } from "@xall-ai/ui/icon"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { Icon } from "@aperfold/ui/icon"
 import {
   frameLoop,
   observeReducedMotion,
   prefersReducedMotion,
   Spring,
   type DurationOptions,
-} from "@xall-ai/ui/motion"
+} from "@aperfold/ui/motion"
 import { createEffect, createMemo, createSignal, For, Match, onCleanup, Show, Switch } from "solid-js"
 import { sourcesExpand, type SiteIconMode } from "./experiment"
 import {

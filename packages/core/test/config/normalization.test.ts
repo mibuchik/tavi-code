@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { Arbitrary, Duration, Effect, Schema } from "effect"
-import { ConfigNormalize } from "@xall-ai/core/config/normalize"
-import { Info } from "@xall-ai/schema/config"
+import { ConfigNormalize } from "@aperfold/core/config/normalize"
+import { Info } from "@aperfold/schema/config"
 
 const options = { errors: "all", onExcessProperty: "ignore" } as const
 

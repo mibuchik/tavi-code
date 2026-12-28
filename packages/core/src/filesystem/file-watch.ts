@@ -1,9 +1,9 @@
 export * as FileWatch from "./file-watch.js"
 
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { FileSystem } from "@xall-ai/schema/filesystem"
-import type { Location } from "@xall-ai/schema/location"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { FileSystem } from "@aperfold/schema/filesystem"
+import type { Location } from "@aperfold/schema/location"
 import {
   Cause,
   Clock,
@@ -43,7 +43,7 @@ export interface Interface {
   readonly unwatch: (input: Input) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/FileWatch") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/FileWatch") {}
 
 export const Options = Schema.Struct({
   enabled: Schema.optional(Schema.Boolean),

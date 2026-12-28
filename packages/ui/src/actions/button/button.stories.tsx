@@ -1,5 +1,5 @@
 import { For } from "solid-js"
-import { iconNames } from "@xall-ai/ui/icons/catalog"
+import { iconNames } from "@aperfold/ui/icons/catalog"
 import { Button, type ButtonProps } from "./button"
 
 type Args = Pick<ButtonProps, "variant" | "size" | "disabled"> & {

@@ -1,24 +1,24 @@
-# @xall-ai/sdk
+# @aperfold/sdk
 
-In-process XaLL Code host for Promise and Effect applications. The SDK executes Server's assembled HTTP router in memory, opening no listener and adding no network hop.
+In-process Tavi host for Promise and Effect applications. The SDK executes Server's assembled HTTP router in memory, opening no listener and adding no network hop.
 
 ```ts
-import { XaLL Code } from "@xall-ai/sdk"
+import { Tavi } from "@aperfold/sdk"
 
-await using opencode = await XaLL Code.create()
-const session = await opencode.sessions.create({
+await using tavi = await Tavi.create()
+const session = await tavi.sessions.create({
   location: { directory: "/workspace" },
 })
 ```
 
-Pass imported Promise plugins in `plugins`, or register one later with `await opencode.plugin(plugin)`.
+Pass imported Promise plugins in `plugins`, or register one later with `await tavi.plugin(plugin)`.
 
-The Promise API uses the same values, errors, request options, and `AsyncIterable` streams as `@xall-ai/client`.
+The Promise API uses the same values, errors, request options, and `AsyncIterable` streams as `@aperfold/client`.
 
 Embedded hosts are silent by default. Set `log` to receive structured log entries:
 
 ```ts
-await using opencode = await XaLL Code.create({
+await using tavi = await Tavi.create({
   log: {
     level: "warn",
     emit: (entry) => console.error(entry.message, entry.attributes, entry.cause),
@@ -33,11 +33,11 @@ await using opencode = await XaLL Code.create({
 Use `instances` when Sessions in the same directory need different application plugins. The application selects a stable key from Session metadata; the SDK constructs and caches an instance for that key and the Session's current Location.
 
 ```ts
-import { XaLL Code } from "@xall-ai/sdk"
+import { Tavi } from "@aperfold/sdk"
 import { threads } from "./threads"
 import { slackPlugin } from "./slack-plugin"
 
-await using opencode = await XaLL Code.create({
+await using tavi = await Tavi.create({
   database: { path: "./sessions.db" },
   instances: {
     key(session) {
@@ -51,11 +51,11 @@ await using opencode = await XaLL Code.create({
   },
 })
 
-const session = await opencode.sessions.create({
+const session = await tavi.sessions.create({
   location: { directory: "/workspace" },
   metadata: { threadID: "thread-42" },
 })
-await opencode.sessions.prompt({ sessionID: session.id, text: "Review the changes" })
+await tavi.sessions.prompt({ sessionID: session.id, text: "Review the changes" })
 ```
 
 `threads` and `slackPlugin` are application-owned modules. `key` is synchronous and should only select identity, not initialize plugins. `configure` returns plugin definitions; their setup receives the selected instance's `ctx.location`.
@@ -69,7 +69,7 @@ await opencode.sessions.prompt({ sessionID: session.id, text: "Review the change
 
 ### Restart and Lifetime
 
-The selector is installed before automatic recovery starts. Its callbacks must be able to load application data without depending on the returned `opencode` handle or a later registration call. Functions are reconstructed, not serialized.
+The selector is installed before automatic recovery starts. Its callbacks must be able to load application data without depending on the returned `tavi` handle or a later registration call. Functions are reconstructed, not serialized.
 
 Use a persistent `database.path` to recover Sessions after restart; the default database is in memory. Workerd uses its injected Durable Object storage. After restart, the next capability-dependent operation or recovery drain rebuilds the selected instance from saved Session metadata and application data.
 
@@ -80,15 +80,15 @@ Promise plugin resources should be acquired in `setup` and released by its clean
 Use the Workerd entrypoint inside a Cloudflare Durable Object. Hold one host for the lifetime of the object instance rather than creating one per request.
 
 ```ts
-import { XaLL CodeWorkerd } from "@xall-ai/sdk/workerd"
+import { TaviWorkerd } from "@aperfold/sdk/workerd"
 import myPlugin from "./my-plugin"
 
-export class XaLL CodeDO {
-  private readonly opencode: Promise<XaLL CodeWorkerd.Interface>
+export class TaviDO {
+  private readonly tavi: Promise<TaviWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
-    this.opencode = state.blockConcurrencyWhile(() =>
-      XaLL CodeWorkerd.create({
+    this.tavi = state.blockConcurrencyWhile(() =>
+      TaviWorkerd.create({
         storage: state.storage,
         config: { default_agent: "build" },
         plugins: [myPlugin],
@@ -97,8 +97,8 @@ export class XaLL CodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
-    return Response.json(await opencode.server.info())
+    const tavi = await this.tavi
+    return Response.json(await tavi.server.info())
   }
 }
 ```
@@ -107,27 +107,27 @@ export class XaLL CodeDO {
 
 ## Effect
 
-The Effect-native API remains available from `@xall-ai/sdk/effect`:
+The Effect-native API remains available from `@aperfold/sdk/effect`:
 
 ```ts
-import { XaLL Code } from "@xall-ai/sdk/effect"
+import { Tavi } from "@aperfold/sdk/effect"
 
-const opencode = yield * XaLL Code.create()
-const session = yield * opencode.sessions.get({ sessionID })
+const tavi = yield * Tavi.create()
+const session = yield * tavi.sessions.get({ sessionID })
 ```
 
-The Effect Workerd entrypoint is `@xall-ai/sdk/workerd/effect`.
+The Effect Workerd entrypoint is `@aperfold/sdk/workerd/effect`.
 
-Effect configuration uses the same keys and lifetime rules, with canonical `Session.Info` values and an Effect-returning factory. `configure` may require services; `XaLL Code.create` and `XaLL Code.layer` carry those requirements, so the application satisfies them where it builds the SDK, as with any other Effect callback:
+Effect configuration uses the same keys and lifetime rules, with canonical `Session.Info` values and an Effect-returning factory. `configure` may require services; `Tavi.create` and `Tavi.layer` carry those requirements, so the application satisfies them where it builds the SDK, as with any other Effect callback:
 
 ```ts
-import { XaLL Code } from "@xall-ai/sdk/effect"
+import { Tavi } from "@aperfold/sdk/effect"
 import { Effect, Layer, Schema } from "effect"
 import { Threads } from "./threads-effect"
 import { slackPlugin } from "./slack-plugin-effect"
 
 const threadMetadata = Schema.decodeUnknownSync(Schema.Struct({ threadID: Schema.String }))
-const opencode = XaLL Code.layer({
+const tavi = Tavi.layer({
   database: { path: "./sessions.db" },
   instances: {
     key: (session) => threadMetadata(session.metadata).threadID,
@@ -140,4 +140,4 @@ const opencode = XaLL Code.layer({
 }).pipe(Layer.provide(Threads.layer))
 ```
 
-Resources acquired in `configure` still belong to the instance, not to the Scope the SDK was built in. Both Workerd entrypoints also accept `instances`. The public `XaLL Code.InstanceOptions` and `XaLL Code.InstanceConfiguration` types describe the corresponding Promise or Effect callbacks.
+Resources acquired in `configure` still belong to the instance, not to the Scope the SDK was built in. Both Workerd entrypoints also accept `instances`. The public `Tavi.InstanceOptions` and `Tavi.InstanceConfiguration` types describe the corresponding Promise or Effect callbacks.

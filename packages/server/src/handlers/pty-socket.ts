@@ -1,4 +1,4 @@
-import { LocationLifecycle } from "@xall-ai/core/location-lifecycle"
+import { LocationLifecycle } from "@aperfold/core/location-lifecycle"
 import { Effect, Queue } from "effect"
 import { Socket } from "effect/socket"
 

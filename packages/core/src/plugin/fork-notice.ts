@@ -1,7 +1,7 @@
 export * as ForkNoticePlugin from "./fork-notice.js"
 
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { SessionMessage } from "@xall-ai/schema/session-message"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { SessionMessage } from "@aperfold/schema/session-message"
 import { Effect } from "effect"
 
 const notice = `<fork-notice>

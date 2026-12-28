@@ -17,8 +17,8 @@ import {
 import { createStore } from "solid-js/store"
 import { createMediaQuery } from "@solid-primitives/media"
 import { useData } from "../context"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { useI18n } from "@xall-ai/ui/context/i18n"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { useI18n } from "@aperfold/ui/context/i18n"
 import { Markdown } from "../components/markdown"
 import { linkSegments } from "../components/link-segments"
 import { LinkedText } from "../components/linked-text"
@@ -31,23 +31,23 @@ import { useMarkdown } from "../context/markdown"
 import { useSources } from "../context/sources"
 import { SourcesChip } from "../sources/sources-chip"
 import type { TurnSources } from "../sources/sources"
-import { ImagePreview } from "@xall-ai/ui/image-preview"
-import { getFilename } from "@xall-ai/util/path"
+import { ImagePreview } from "@aperfold/ui/image-preview"
+import { getFilename } from "@aperfold/util/path"
 import { AttachmentCard } from "./attachment-card"
 import { CommentCard, commentCardTarget, quoteTooltip } from "./comment-card"
 import { TimelineSeparator } from "../components/timeline-separator"
-import { Tooltip } from "@xall-ai/ui/tooltip"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Menu } from "@xall-ai/ui/menu"
-import { Icon } from "@xall-ai/ui/icon"
-import { Button } from "@xall-ai/ui/button"
-import { TextReveal } from "@xall-ai/ui/text-reveal"
-import { TextShimmer } from "@xall-ai/ui/text-shimmer"
+import { Tooltip } from "@aperfold/ui/tooltip"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Menu } from "@aperfold/ui/menu"
+import { Icon } from "@aperfold/ui/icon"
+import { Button } from "@aperfold/ui/button"
+import { TextReveal } from "@aperfold/ui/text-reveal"
+import { TextShimmer } from "@aperfold/ui/text-shimmer"
 import { BasicTool } from "../components/basic-tool"
 import { createDisclosure } from "../components/disclosure"
 import { reasoningHeading } from "../timeline/projection"
-import { Card } from "@xall-ai/ui/card"
-import { springStyle } from "@xall-ai/ui/motion/solid"
+import { Card } from "@aperfold/ui/card"
+import { springStyle } from "@aperfold/ui/motion/solid"
 import { userRunSpring, type UserRun } from "../timeline/user-runs"
 import type {
   PromptAgentAttachment,
@@ -56,7 +56,7 @@ import type {
   SessionMessageAssistantReasoning,
   SessionMessageCompaction,
   SessionMessageUser,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import type { SessionUserActions, SessionUserAttachmentReference, SessionUserComment } from "../actions"
 import { agentLabel } from "./agent-label"
 import { isInterruptedError } from "../timeline/turn-phase-machine"
@@ -736,7 +736,7 @@ export function CurrentUserMessageDisplay(props: {
   )
 }
 
-// The XaLL Code iOS app's fold (UserBubbleFold): a message past 12 lines shows its first 8, so a fold always hides at
+// The Tavi Code iOS app's fold (UserBubbleFold): a message past 12 lines shows its first 8, so a fold always hides at
 // least 5 lines and a message just past the limit never folds away a line or two.
 const USER_MESSAGE_FOLD = { over: 12, show: 8 }
 

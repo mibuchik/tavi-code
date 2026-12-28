@@ -1,15 +1,16 @@
+import { configNames, projectDirectories } from "@aperfold/util/config-names"
 export * as ConfigDiscovery from "./discovery.js"
 
 import os from "os"
 import path from "path"
 import { Effect } from "effect"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Global } from "@xall-ai/util/global"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Global } from "@aperfold/util/global"
 import { Location } from "../location.js"
 import { AbsolutePath } from "../schema.js"
 import type { Options } from "../config.js"
 
-export const names = ["xall.json", "xall.jsonc"]
+export const names = configNames
 
 /** Eligible sources in priority order, including paths that may appear later. */
 export interface Sources {
@@ -39,7 +40,7 @@ export function preferencePaths(user: string) {
   ]
 }
 
-// Keys macOS and MDM profiles inject into managed preferences that are not XaLL Code config.
+// Keys macOS and MDM profiles inject into managed preferences that are not Tavi Code config.
 const preferenceMetadata = new Set([
   "PayloadDisplayName",
   "PayloadIdentifier",
@@ -79,7 +80,7 @@ export const discover = Effect.fn("ConfigDiscovery.discover")(function* (options
     globalRoots.slice(0, configDirectories.length).includes(current) || options?.project === false
       ? []
       : yield* fs.up({ targets: ["."], start: location.directory }).pipe(Effect.orDie)
-  const candidates = [".claude", ".agents", ".xall", ...names.toReversed()]
+  const candidates = [".claude", ".agents", ...projectDirectories.toReversed(), ...names.toReversed()]
   const discovered = yield* Effect.forEach(
     directories,
     (directory) =>
@@ -140,9 +141,9 @@ export const discover = Effect.fn("ConfigDiscovery.discover")(function* (options
     preferences,
     global: globalEnabled ? globalDirectory : undefined,
     explicit: options?.file ? AbsolutePath.make(path.resolve(options.file)) : undefined,
-    direct: visible.filter((item) => ![".agents", ".claude", ".xall"].includes(path.basename(item))).toReversed(),
+    direct: visible.filter((item) => ![".agents", ".claude", ...projectDirectories].includes(path.basename(item))).toReversed(),
     project: yield* Effect.forEach(
-      visibleEntries.filter((entry) => path.basename(entry.item) === ".xall").toReversed(),
+      visibleEntries.filter((entry) => projectDirectories.includes(path.basename(entry.item))).toReversed(),
       (entry) =>
         entry.missing
           ? Effect.succeed({ path: entry.item, present: false })

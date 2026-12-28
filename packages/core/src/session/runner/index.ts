@@ -1,7 +1,7 @@
 export * as SessionRunner from "./index.js"
 
 import type { FileSystem } from "../../filesystem.js"
-import type { AIError } from "@xall-ai/ai/effect"
+import type { AIError } from "@aperfold/ai/effect"
 import { Context, Data, Effect } from "effect"
 import { SessionSchema } from "../schema.js"
 import type { Promotable } from "../inbox.js"
@@ -43,4 +43,4 @@ export interface Interface {
   }) => Effect.Effect<DrainResult, RunError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/SessionRunner") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/SessionRunner") {}

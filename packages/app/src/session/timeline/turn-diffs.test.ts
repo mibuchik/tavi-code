@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, jest, test } from "bun:test"
-import type { FileDiffInfo } from "@xall-ai/client/promise"
+import type { FileDiffInfo } from "@aperfold/client/promise"
 import { createRoot } from "solid-js"
 import {
   createTurnDiffCacheState,

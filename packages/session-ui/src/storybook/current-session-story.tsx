@@ -4,8 +4,8 @@ import { DataProvider, type ReadMediaUrlFn, type TurnDiffSource } from "../conte
 import type { SessionUserActions } from "../message/current-message"
 import type { SessionUserPresentation } from "../timeline/session-timeline"
 import { SessionTimeline } from "../timeline/session-timeline"
-import { FileComponentProvider } from "@xall-ai/ui/context/file"
-import { Button } from "@xall-ai/ui/button"
+import { FileComponentProvider } from "@aperfold/ui/context/file"
+import { Button } from "@aperfold/ui/button"
 import { Show, createMemo, createSignal, type JSX } from "solid-js"
 import { CURRENT_SESSION_ID, STORY_TIME } from "./current-session-fixtures"
 

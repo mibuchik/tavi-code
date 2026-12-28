@@ -1,12 +1,14 @@
 export * as McpConnection from "./connection.js"
 
 import type { AuthProvider } from "@modelcontextprotocol/client"
-import type { Mcp } from "@xall-ai/schema/mcp"
+import type { Mcp } from "@aperfold/schema/mcp"
+import { serverOwner } from "@aperfold/util/marketplace/review"
 import { Cause, Effect, Exit, Scope } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { Environment } from "../environment/index.js"
 import { KeyedMutex } from "../effect/keyed-mutex.js"
 import type { McpClient } from "./client.js"
+import { matchesApproval } from "./marketplace.js"
 
 export type Failure = Extract<Mcp.Status, { readonly status: "failed" | "needs_auth" }>
 
@@ -43,6 +45,7 @@ export interface Events {
 
 export interface Input {
   readonly name: string
+  readonly workspace?: boolean
   readonly config: Mcp.ServerConfig
   readonly directory: string
   /**
@@ -164,6 +167,12 @@ export function make(input: Input): Connection {
   const start: Effect.Effect<void> = Effect.suspend(() =>
     Effect.gen(function* () {
       yield* input.events.connecting
+      const plugin = serverOwner(input.name)
+      if (plugin && (input.workspace || !matchesApproval(input.name, input.config)))
+        return yield* input.events.failed(
+          { status: "failed", error: "Plugin MCP configuration changed. Review the server in /marketplace." },
+          false,
+        )
       // Checked before the OAuth provider is built, which parses the URL too.
       if (input.config.type === "remote" && !URL.canParse(input.config.url))
         return yield* input.events.failed(
@@ -185,7 +194,7 @@ export function make(input: Input): Connection {
         authProvider,
         elicitation: input.elicitation,
         clientInfo: input.clientInfo,
-        roots: !input.shared,
+        roots: !input.shared && !plugin,
         events: input.mcpEvents,
       }).pipe(
         Effect.flatMap(

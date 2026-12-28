@@ -1,5 +1,5 @@
-import type { Plugin } from "@xall-ai/plugin/tui"
-import type { SessionMessageAssistant, SessionMessageAssistantText } from "@xall-ai/client"
+import type { Plugin } from "@aperfold/plugin/tui"
+import type { SessionMessageAssistant, SessionMessageAssistantText } from "@aperfold/client"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createSignal } from "solid-js"
 import { useConfig } from "../../../config"

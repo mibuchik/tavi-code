@@ -1,5 +1,5 @@
-import { builtinCatalog } from "@xall-ai/plugin/gui/builtin"
-import { Plugin, Store } from "@xall-ai/plugin/gui"
+import { builtinCatalog } from "@aperfold/plugin/gui/builtin"
+import { Plugin, Store } from "@aperfold/plugin/gui"
 import { OpenAppPreferences } from "./apps"
 import en from "./i18n/en"
 

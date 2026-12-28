@@ -7,7 +7,7 @@ import type {
   LanguageModelV3ToolResultPart,
 } from "@ai-sdk/provider"
 import type { CallToolResult } from "@modelcontextprotocol/server"
-import { Provider } from "@xall-ai/schema/provider"
+import { Provider } from "@aperfold/schema/provider"
 import { ConvertToClaudeMessage } from "../language-model/convert-to-claude-message.js"
 import { Fingerprint } from "../sync/fingerprint.js"
 
@@ -96,7 +96,7 @@ export function collect(prompt: LanguageModelV3Prompt, start: number) {
         }
       }
     }
-    // XaLL Code puts the group's media in a following user message; attach it to the group's last result.
+    // Tavi Code puts the group's media in a following user message; attach it to the group's last result.
     for (let i = 0; i < tools.length; i++) {
       const tool = tools[i]!
       const flags = tool.providerOptions?.[Provider.ID.claudeAgent]

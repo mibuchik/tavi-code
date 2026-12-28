@@ -1,4 +1,4 @@
-import { Plugin, Worktree } from "@xall-ai/plugin"
+import { Plugin, Worktree } from "@aperfold/plugin"
 
 export default Plugin.define({
   id: "test.worktree",

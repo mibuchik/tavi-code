@@ -1,15 +1,15 @@
 export * as Voice from "./voice.js"
 
-import { type AIError } from "@xall-ai/ai/effect"
+import { type AIError } from "@aperfold/ai/effect"
 import {
   Realtime,
   type RealtimeSession,
   type RealtimeTransport,
   type RealtimeTransportInput,
   type RealtimeTransportType,
-} from "@xall-ai/ai/experimental"
-import { RequestExecutor } from "@xall-ai/ai/route"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+} from "@aperfold/ai/experimental"
+import { RequestExecutor } from "@aperfold/ai/route"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, Effect, Layer, Redacted, Schema } from "effect"
 import { Credential } from "./credential.js"
 import { requestExecutor } from "./effect/app-node-platform.js"
@@ -49,7 +49,7 @@ export interface Interface {
   readonly session: (input: SessionInput) => Effect.Effect<RealtimeTransport, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Voice") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Voice") {}
 
 export const layer = Layer.effect(
   Service,
@@ -66,7 +66,7 @@ export const layer = Layer.effect(
         )
 
     // Where an engine's sessions start: its provider with the server's key or, for GPT-Live without an OpenAI key,
-    // XaLL Code's hosted GPT-Live with the server's XaLL Code Console connection, whose sign-in works as well as a key.
+    // Tavi Code's hosted GPT-Live with the server's Tavi Code Console connection, whose sign-in works as well as a key.
     const source = Effect.fnUntraced(function* (engine: (typeof Realtime.engines)[number]) {
       const connection = yield* findConnection(engine.provider)
       if (connection) return { provider: engine.provider, connection }
@@ -133,12 +133,12 @@ export const node = makeLocationNode({
   deps: [Integration.node, requestExecutor],
 })
 
-/** XaLL Code hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
+/** Tavi Code hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
 const openCodeLive = { provider: "opencode", baseURL: "https://xall.local/inference/openai/v1" } as const
 
 /**
- * What a credential starts a session with: a provider's API key on its own API, or an XaLL Code Console API key or
- * account sign-in on XaLL Code's hosted GPT-Live, for the workspace the sign-in chose.
+ * What a credential starts a session with: a provider's API key on its own API, or a Tavi Code Console API key or
+ * account sign-in on Tavi Code's hosted GPT-Live, for the workspace the sign-in chose.
  */
 const sessionAccess = (provider: string, credential: Credential.Value) => {
   if (provider !== openCodeLive.provider)
@@ -153,7 +153,7 @@ const sessionAccess = (provider: string, credential: Credential.Value) => {
 }
 
 const missingLiveKeyMessage =
-  "GPT-Live needs an OpenAI API key (a stored key or OPENAI_API_KEY) or an XaLL Code Console connection on the server. ChatGPT sign-in can't start voice sessions."
+  "GPT-Live needs an OpenAI API key (a stored key or OPENAI_API_KEY) or a Tavi Code Console connection on the server. ChatGPT sign-in can't start voice sessions."
 
 const missingKeyMessage = {
   openai:

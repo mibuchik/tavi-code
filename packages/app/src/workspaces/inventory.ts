@@ -1,9 +1,9 @@
 import type { QueryClient } from "@tanstack/solid-query"
-import type { WorktreeDirectory } from "@xall-ai/client/promise"
+import type { WorktreeDirectory } from "@aperfold/client/promise"
 import type { ServerApi } from "@/runtime/server/api"
 import type { ServerScope } from "@/runtime/server/scope"
 import type { Project } from "@/runtime/server/types"
-import { sameDirectory } from "@xall-ai/util/path"
+import { sameDirectory } from "@aperfold/util/path"
 
 export function worktreeInventoryKey(scope: ServerScope, projectID: string) {
   return [scope, "worktree", projectID] as const

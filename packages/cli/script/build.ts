@@ -4,12 +4,12 @@ import { $ } from "bun"
 import { createHash } from "node:crypto"
 import { mkdir, rm } from "fs/promises"
 import path from "path"
-import { Script } from "@xall-ai/script"
-import { embed } from "@xall-ai/script/highlights"
+import { Script } from "@aperfold/script"
+import { embed } from "@aperfold/script/highlights"
 import { createSolidTransformPlugin } from "@opentui/solid/bun-plugin"
 import type { BunPlugin } from "bun"
 import pkg from "../package.json"
-import { discoverPluginRuntimeSpecifiers, pluginRuntimeLoaderCode } from "@xall-ai/plugin/runtime-modules"
+import { discoverPluginRuntimeSpecifiers, pluginRuntimeLoaderCode } from "@aperfold/plugin/runtime-modules"
 import { buildAppArchive } from "./app-assets"
 import { verifyArtifact, verifySimulationGraph } from "./verify-artifact"
 import { resolveOpencodePty } from "./opencode-pty"
@@ -17,7 +17,7 @@ import { NativeArch } from "../../../script/native-arch"
 import { bundledModelsSnapshot, modelsSnapshotPlugin } from "../../core/script/models-snapshot"
 
 const dir = path.resolve(import.meta.dirname, "..")
-const binary = "xall"
+const binary = "tavi"
 const outdir = path.resolve(
   dir,
   process.argv.find((arg) => arg.startsWith("--outdir="))?.slice("--outdir=".length) ?? "dist",
@@ -75,13 +75,13 @@ if (!skipInstall)
 const appArchive = path.join(dir, ".cache", "bun-app-archive.bin")
 await Bun.write(appArchive, await buildAppArchive(Script.channel, Script.version, { skipBuild: skipWebUi }))
 const appAssetsPlugin: BunPlugin = {
-  name: "xall-app-assets",
+  name: "tavi-app-assets",
   setup(build) {
-    build.onResolve({ filter: /^virtual:xall-app-assets$/ }, () => ({
-      path: "xall-app-assets",
-      namespace: "xall",
+    build.onResolve({ filter: /^virtual:tavi-app-assets$/ }, () => ({
+      path: "tavi-app-assets",
+      namespace: "tavi",
     }))
-    build.onLoad({ filter: /^xall-app-assets$/, namespace: "xall" }, () => ({
+    build.onLoad({ filter: /^tavi-app-assets$/, namespace: "tavi" }, () => ({
       loader: "js",
       // Embedded as a file, not a string: its bytes go into the executable once and unencoded.
       contents: `import { readFileSync } from "node:fs"
@@ -109,7 +109,7 @@ const pluginRuntimePlugin: BunPlugin = {
     }))
     build.onLoad({ filter: /[/\\]internal[/\\]httpApi(?:Scalar|Swagger)\.js$/ }, () => ({
       contents:
-        'export const css = ""; export const javascript = \'document.body.textContent = "Scalar/Swagger UI assets are not bundled in XaLL Code"\'',
+        'export const css = ""; export const javascript = \'document.body.textContent = "Scalar/Swagger UI assets are not bundled in Tavi Code"\'',
       loader: "js",
     }))
   },
@@ -198,7 +198,7 @@ export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sh
       outfile: path.join(outdir, name, "bin", binary),
       execArgv: [
         "--smol",
-        `--user-agent=xall/${Script.channel}/${Script.version}/cli`,
+        `--user-agent=tavi/${Script.channel}/${Script.version}/cli`,
         "--use-system-ca",
         "--no-warnings",
         "--",
@@ -207,7 +207,7 @@ export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sh
     },
     define: {
       XALL_VERSION: `'${Script.version}'`,
-      XALL_CLI_NAME: "'xall'",
+      XALL_CLI_NAME: "'tavi'",
       XALL_CHANNEL: `'${Script.channel}'`,
       XALL_ARTIFACT: `'cli'`,
       ...(highlights ? { XALL_RELEASE_HIGHLIGHTS: JSON.stringify(highlights) } : {}),
@@ -229,7 +229,7 @@ export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sh
     path.join(outdir, name, "package.json"),
     JSON.stringify(
       {
-        name: `@xall-ai/${name}`,
+        name: `@aperfold/${name}`,
         version: Script.version,
         license: "MIT",
         os: [item.os],

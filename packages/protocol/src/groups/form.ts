@@ -1,5 +1,5 @@
-import { Form } from "@xall-ai/schema/form"
-import { Location } from "@xall-ai/schema/location"
+import { Form } from "@aperfold/schema/form"
+import { Location } from "@aperfold/schema/location"
 import { Context, Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, OpenApi } from "effect/http-api"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"

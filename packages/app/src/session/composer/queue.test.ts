@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionInboxInfo } from "@xall-ai/client/promise"
+import type { SessionInboxInfo } from "@aperfold/client/promise"
 import { extractPromptFromMessage } from "@/composer/prompt"
 import { blobDataUrl, setMediaBlobLoader } from "@/runtime/persistence/drafts"
 import { undoQueuedPrompt } from "./queue"

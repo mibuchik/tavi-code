@@ -1,10 +1,10 @@
 export * as SessionStored from "./stored.js"
 
 import { Schema } from "effect"
-import { FileAttachment, MediaRef } from "@xall-ai/schema/prompt"
-import { optional } from "@xall-ai/schema/schema"
-import { UserPayload as InboxUserPayload } from "@xall-ai/schema/session-inbox"
-import { Tool } from "@xall-ai/schema/tool"
+import { FileAttachment, MediaRef } from "@aperfold/schema/prompt"
+import { optional } from "@aperfold/schema/schema"
+import { UserPayload as InboxUserPayload } from "@aperfold/schema/session-inbox"
+import { Tool } from "@aperfold/schema/tool"
 import { SessionMessage } from "./message.js"
 
 /**

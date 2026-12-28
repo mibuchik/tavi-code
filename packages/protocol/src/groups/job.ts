@@ -1,5 +1,5 @@
-import { Job } from "@xall-ai/schema/job"
-import { Session } from "@xall-ai/schema/session"
+import { Job } from "@aperfold/schema/job"
+import { Session } from "@aperfold/schema/session"
 import { Schema, SchemaGetter } from "effect"
 import { HttpApiEndpoint, OpenApi } from "effect/http-api"
 import { InvalidRequestError, SessionNotFoundError } from "../errors.js"

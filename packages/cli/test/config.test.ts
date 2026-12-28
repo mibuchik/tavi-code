@@ -1,6 +1,6 @@
 import { NodeFileSystem } from "@effect/platform-node"
-import { Flock } from "@xall-ai/util/flock"
-import { Global } from "@xall-ai/util/global"
+import { Flock } from "@aperfold/util/flock"
+import { Global } from "@aperfold/util/global"
 import { Effect, FileSystem, Option, Schema } from "effect"
 import { expect, test } from "bun:test"
 import { parse } from "jsonc-parser"

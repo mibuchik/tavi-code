@@ -35,15 +35,15 @@ export default {
   "move.recovery.remove": "Worktree verwijderen",
   "mcp.manage": "MCP-servers beheren",
   timedOut: "De server deed er te lang over om te reageren",
-  "setup.mcp": "Server toevoegen met XaLL Code",
+  "setup.mcp": "Server toevoegen met Tavi Code",
   "setup.mcp.prompt":
-    "Help me een MCP-server toe te voegen aan mijn globale XaLL Code-configuratie. Vraag me welke service ik wil verbinden, stel die in en controleer of de verbinding werkt.",
-  "setup.plugins": "Plug-in toevoegen met XaLL Code",
+    "Help me een MCP-server toe te voegen aan mijn globale Tavi Code-configuratie. Vraag me welke service ik wil verbinden, stel die in en controleer of de verbinding werkt.",
+  "setup.plugins": "Plug-in toevoegen met Tavi Code",
   "setup.plugins.prompt":
-    "Help me een plug-in toe te voegen aan mijn globale XaLL Code-configuratie. Vraag me wat die moet doen, stel een plug-in voor en voeg die toe.",
-  "setup.skills": "Nieuwe vaardigheid met XaLL Code",
+    "Help me een plug-in toe te voegen aan mijn globale Tavi Code-configuratie. Vraag me wat die moet doen, stel een plug-in voor en voeg die toe.",
+  "setup.skills": "Nieuwe vaardigheid met Tavi Code",
   "setup.skills.prompt":
-    "Help me een nieuwe XaLL Code-vaardigheid te schrijven in mijn globale configuratie. Vraag me wat die je moet leren en schrijf daarna de SKILL.md.",
+    "Help me een nieuwe Tavi Code-vaardigheid te schrijven in mijn globale configuratie. Vraag me wat die je moet leren en schrijf daarna de SKILL.md.",
   changesFailed: "Kan wijzigingen niet laden",
   changesOffline: "Kan deze server niet bereiken",
   "mcp.signIn": "Aanmelden",
@@ -55,7 +55,7 @@ export default {
   "mcp.error.actionLabel": "Details voor {{name}}",
   "mcp.signIn.open": "Aanmelden bij {{name}}",
   "mcp.signIn.description":
-    "Je browser wordt geopend zodat je je kunt aanmelden bij {{name}}. Als die de machine waarop XaLL Code draait niet kan bereiken, plak dan hieronder de URL waarnaar je bent doorgestuurd.",
+    "Je browser wordt geopend zodat je je kunt aanmelden bij {{name}}. Als die de machine waarop Tavi Code draait niet kan bereiken, plak dan hieronder de URL waarnaar je bent doorgestuurd.",
   "mcp.signIn.waiting": "Wachten op autorisatie…",
   "mcp.signIn.failed": "Autorisatie mislukt: {{error}}",
   "mcp.signIn.expired": "Autorisatie verlopen",

@@ -1,23 +1,23 @@
 import { chmod } from "node:fs/promises"
-import { Agent } from "@xall-ai/core/agent"
-import { Bus } from "@xall-ai/core/bus"
+import { Agent } from "@aperfold/core/agent"
+import { Bus } from "@aperfold/core/bus"
 import { describe, expect } from "bun:test"
 import { Clock, Effect, Schedule, Schema } from "effect"
 import { TestClock } from "effect/testing"
-import { Config } from "@xall-ai/core/config"
-import { ConfigProviderPlugin } from "@xall-ai/core/config/plugin/provider"
-import { Credential } from "@xall-ai/core/credential"
-import { Model } from "@xall-ai/core/model"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { PluginHooks } from "@xall-ai/core/plugin/hooks"
-import { make } from "@xall-ai/core/plugin/provider/azure"
-import { Provider } from "@xall-ai/core/provider"
-import { Integration } from "@xall-ai/core/integration"
-import { Location } from "@xall-ai/core/location"
-import { Session } from "@xall-ai/core/session"
-import { Document, Info } from "@xall-ai/schema/config"
-import { AppProcess } from "@xall-ai/util/process"
+import { Config } from "@aperfold/core/config"
+import { ConfigProviderPlugin } from "@aperfold/core/config/plugin/provider"
+import { Credential } from "@aperfold/core/credential"
+import { Model } from "@aperfold/core/model"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { PluginHooks } from "@aperfold/core/plugin/hooks"
+import { make } from "@aperfold/core/plugin/provider/azure"
+import { Provider } from "@aperfold/core/provider"
+import { Integration } from "@aperfold/core/integration"
+import { Location } from "@aperfold/core/location"
+import { Session } from "@aperfold/core/session"
+import { Document, Info } from "@aperfold/schema/config"
+import { AppProcess } from "@aperfold/util/process"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -176,7 +176,7 @@ const seedProvider = (settings?: Provider.Settings) =>
     const catalog = yield* Provider.Service
     yield* catalog.transform((editor) => {
       editor.update(Provider.ID.azure, (provider) => {
-        provider.package = "@xall-ai/ai/providers/azure/responses"
+        provider.package = "@aperfold/ai/providers/azure/responses"
         if (settings) provider.settings = settings
       })
     })
@@ -197,7 +197,7 @@ const seedCatalog = Effect.gen(function* () {
     })
     editor.models.update(Provider.ID.azure, Model.ID.make("deepseek-v4-flash"), (model) => {
       model.name = "DeepSeek-V4-Flash"
-      model.package = "@xall-ai/ai/providers/openai-compatible"
+      model.package = "@aperfold/ai/providers/openai-compatible"
       model.settings = { baseURL: "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/models" }
     })
   })
@@ -720,7 +720,7 @@ describe("AzurePlugin resource name", () => {
       const models = yield* Model.Service
       yield* providers.transform((editor) => {
         editor.update(Provider.ID.azure, (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.activation = "enabled"
           provider.settings = {
             baseURL: "https://${AZURE_COGNITIVE_SERVICES_RESOURCE_NAME}.cognitiveservices.azure.com/openai",
@@ -728,7 +728,7 @@ describe("AzurePlugin resource name", () => {
         })
         editor.models.update(Provider.ID.azure, Model.ID.make("gpt-5-mini"), () => {})
         editor.models.update(Provider.ID.azure, Model.ID.make("anthropic"), (model) => {
-          model.package = "@xall-ai/ai/providers/anthropic"
+          model.package = "@aperfold/ai/providers/anthropic"
           model.settings = {
             resourceName: "model-resource",
             baseURL: "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1",
@@ -761,7 +761,7 @@ describe("AzurePlugin transport", () => {
       const variants: Record<string, (model: Model.MutableInfo) => void> = {
         responses: () => {},
         chat: (model) => {
-          model.package = "@xall-ai/ai/providers/azure/chat"
+          model.package = "@aperfold/ai/providers/azure/chat"
         },
         preview: (model) => {
           model.settings = { apiVersion: "2025-04-01-preview" }
@@ -773,12 +773,12 @@ describe("AzurePlugin transport", () => {
           model.settings = { baseURL: "https://gateway.example/azure" }
         },
         "non-azure": (model) => {
-          model.package = "@xall-ai/ai/providers/anthropic"
+          model.package = "@aperfold/ai/providers/anthropic"
         },
       }
       yield* providers.transform((editor) => {
         editor.update(Provider.ID.azure, (provider) => {
-          provider.package = "@xall-ai/ai/providers/azure/responses"
+          provider.package = "@aperfold/ai/providers/azure/responses"
           provider.activation = "enabled"
         })
         Object.entries(variants).forEach(([id, update]) =>

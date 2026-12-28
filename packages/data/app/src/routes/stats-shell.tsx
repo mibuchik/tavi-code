@@ -126,10 +126,10 @@ export function Header(props: { githubStars: string; links?: readonly HeaderLink
             data-slot="header-button"
             data-variant="contrast"
             href="https://xall.local/"
-            aria-label={i18n.t("header.tryXall")}
+            aria-label={i18n.t("header.tryTavi")}
           >
-            <strong data-slot="label">{i18n.t("header.tryXall")}</strong>
-            <strong data-slot="label-short">{i18n.t("header.tryXallShort")}</strong>
+            <strong data-slot="label">{i18n.t("header.tryTavi")}</strong>
+            <strong data-slot="label-short">{i18n.t("header.tryTaviShort")}</strong>
           </a>
           <a
             data-slot="github-mark"

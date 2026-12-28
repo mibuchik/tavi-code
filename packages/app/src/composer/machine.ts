@@ -1,4 +1,4 @@
-import type { SessionMessage } from "@xall-ai/schema/session-message"
+import type { SessionMessage } from "@aperfold/schema/session-message"
 import type { ComposerDelivery, ComposerSelection, ComposerSession } from "./adapter"
 import { parseSlashCommand } from "./client-slash-command"
 import type { PromptHistoryComment } from "./history/entry"

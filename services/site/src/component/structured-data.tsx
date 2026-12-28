@@ -14,7 +14,7 @@ export function JsonLd(props: { data: Record<string, unknown> }) {
   )
 }
 
-/** Anomaly, the company behind XaLL Code. Other blocks refer to it by its `@id`. */
+/** Anomaly, the company behind Tavi Code. Other blocks refer to it by its `@id`. */
 export const organizationData = {
   "@type": "Organization",
   "@id": organizationId,
@@ -28,7 +28,7 @@ export function websiteData(language: string) {
   return {
     "@type": "WebSite",
     "@id": `${config.baseUrl}/#website`,
-    name: "XaLL Code",
+    name: "Tavi Code",
     url: `${config.baseUrl}/`,
     inLanguage: language,
     publisher: { "@id": organizationId },

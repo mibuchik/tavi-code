@@ -8,7 +8,7 @@ if (process.argv[2] !== "serve") {
   plugin({
     name: "vite-tui-entry",
     setup(build) {
-      build.module("@xall-ai/tui", () => ({ loader: "object", exports: { run } }))
+      build.module("@aperfold/tui", () => ({ loader: "object", exports: { run } }))
     },
   })
 }

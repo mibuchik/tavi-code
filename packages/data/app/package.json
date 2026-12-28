@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@xall-ai/data-app",
+  "name": "@aperfold/data-app",
   "version": "2.4.0",
   "private": true,
   "type": "module",
@@ -22,9 +22,9 @@
   },
   "dependencies": {
     "@kobalte/core": "catalog:",
-    "@xall-ai/nav-menus": "workspace:*",
-    "@xall-ai/data-core": "workspace:*",
-    "@xall-ai/ui": "workspace:*",
+    "@aperfold/nav-menus": "workspace:*",
+    "@aperfold/data-core": "workspace:*",
+    "@aperfold/ui": "workspace:*",
     "@resvg/resvg-wasm": "2.6.2",
     "@solidjs/meta": "catalog:",
     "@solidjs/router": "catalog:",

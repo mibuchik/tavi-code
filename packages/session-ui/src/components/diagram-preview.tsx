@@ -1,5 +1,5 @@
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { DiagramPreview } from "@xall-ai/ui/diagram-preview"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { DiagramPreview } from "@aperfold/ui/diagram-preview"
 
 // Opens a rendered Mermaid diagram maximized when its button is pressed. The preview gets its own copy, so the diagram
 // in the message stays where it is, and keeps updating while it streams.

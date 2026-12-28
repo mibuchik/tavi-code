@@ -85,7 +85,7 @@ export function DialogUpdate(props: {
         <DialogHeader
           title={
             state().type === "installing"
-              ? "Updating XaLL Code"
+              ? "Updating Tavi Code"
               : state().type === "available" || state().type === "failed"
                 ? "Update available"
                 : "Update"
@@ -110,21 +110,21 @@ export function DialogUpdate(props: {
             </Match>
             <Match when={current.type === "available"}>
               <text fg={theme.text.muted}>
-                An update is available. After installing, you'll be prompted to restart XaLL Code.
+                An update is available. After installing, you'll be prompted to restart Tavi Code.
               </text>
             </Match>
             <Match when={current.type === "installing"}>
               <Spinner shimmer={theme.text.base}>
-                {current.type === "installing" ? `Installing XaLL Code ${current.version}…` : ""}
+                {current.type === "installing" ? `Installing Tavi Code ${current.version}…` : ""}
               </Spinner>
             </Match>
             <Match when={current.type === "installed"}>
               <text fg={theme.text.muted} wrapMode="word">
-                Update successful! Restart closes XaLL Code, then run xall to use the new version.
+                Update successful! Restart closes Tavi Code, then run tavi to use the new version.
               </text>
             </Match>
             <Match when={current.type === "current"}>
-              <text fg={theme.text.muted}>XaLL Code is already up to date.</text>
+              <text fg={theme.text.muted}>Tavi Code is already up to date.</text>
             </Match>
             <Match when={current.type === "unavailable"}>
               <text fg={theme.text.muted} wrapMode="word">

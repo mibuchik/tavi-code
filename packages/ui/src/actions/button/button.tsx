@@ -1,6 +1,6 @@
 import type { Root } from "@kobalte/core/button"
 import { type ComponentProps, Show, splitProps } from "solid-js"
-import { Icon, type IconProps } from "@xall-ai/ui/icon"
+import { Icon, type IconProps } from "@aperfold/ui/icon"
 import "./button.css"
 
 export interface ButtonProps

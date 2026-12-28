@@ -59,8 +59,8 @@ export namespace TimelineRow {
   }> {}
 
   /**
-   * `free-limit` marks XaLL Code Zen's daily free allowance running out and `go-limit` an XaLL Code Go subscription's
-   * usage limit. `budget-limit` marks an XaLL Code Console budget
+   * `free-limit` marks Tavi Code Zen's daily free allowance running out and `go-limit` an Tavi Code Go subscription's
+   * usage limit. `budget-limit` marks an Tavi Code Console budget
    * on all spend pausing paid models, and `model-budget-limit` one pausing only the models it covers. `resetAt` is when
    * the allowance or budget comes back, if known.
    */

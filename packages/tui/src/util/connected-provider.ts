@@ -1,4 +1,4 @@
-import type { IntegrationInfo } from "@xall-ai/client"
+import type { IntegrationInfo } from "@aperfold/client"
 
 export function hasConnectedProvider(integrations: readonly Pick<IntegrationInfo, "connections">[]) {
   return integrations.some((integration) => integration.connections.length > 0)

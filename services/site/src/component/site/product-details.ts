@@ -25,9 +25,9 @@ export const productDetails: Record<
   }
 > = {
   desktop: {
-    title: "XaLL Code | Desktop app for macOS, Windows and Linux",
+    title: "Tavi Code | Desktop app for macOS, Windows and Linux",
     description:
-      "Run as many XaLL Code agents as you want in parallel, see every change in a browser beside them and pick them up on any device. For macOS, Windows and Linux.",
+      "Run as many Tavi Code agents as you want in parallel, see every change in a browser beside them and pick them up on any device. For macOS, Windows and Linux.",
     operatingSystem: "macOS, Windows, Linux",
     intro:
       "Run several agents at once, each session in its own tab. Review every change as a diff, comment on any line, and check the result in the built-in browser. For macOS, Windows and Linux.",
@@ -52,14 +52,14 @@ export const productDetails: Record<
       // No footage yet: the row shows a placeholder until its clip lands.
       {
         title: "Extend it",
-        body: "Connect your tools and services so the agent can work with anything. Or have XaLL Code build plugins for itself, with their own UI in the sidebar.",
+        body: "Connect your tools and services so the agent can work with anything. Or have Tavi Code build plugins for itself, with their own UI in the sidebar.",
       },
     ],
   },
   terminal: {
-    title: "XaLL Code | Terminal UI for the open source coding agent",
+    title: "Tavi Code | Terminal UI for the open source coding agent",
     description:
-      "A fast terminal UI for XaLL Code that works in any shell, editor or remote server. Describe what you want, see each edit as a diff and approve commands.",
+      "A fast terminal UI for Tavi Code that works in any shell, editor or remote server. Describe what you want, see each edit as a diff and approve commands.",
     operatingSystem: "macOS, Linux, Windows",
     intro:
       "A fast terminal UI that works in any shell, editor or remote server. Describe what you want in plain words, watch each edit land as a diff, and choose which commands run on their own.",
@@ -70,7 +70,7 @@ export const productDetails: Record<
       { title: "One-off runs", body: "opencode run sends one message and prints the reply." },
       { title: "Agents and commands", body: "Switch agents with shift+tab and open every command with ctrl+p." },
       { title: "Auto-approve", body: "Run with --auto to allow every action you haven't denied." },
-      { title: "Any server", body: "Connect to an XaLL Code server by URL with --server." },
+      { title: "Any server", body: "Connect to an Tavi Code server by URL with --server." },
       { title: "Usage stats", body: "opencode stats shows shareable usage statistics." },
     ],
     showcase: [
@@ -97,12 +97,12 @@ export const productDetails: Record<
     ],
   },
   mobile: {
-    title: "XaLL Code | Mobile, your coding sessions on your phone",
-    description: "Start and steer XaLL Code sessions from your phone. Talk to the agent while it runs on your computer.",
+    title: "Tavi Code | Mobile, your coding sessions on your phone",
+    description: "Start and steer Tavi Code sessions from your phone. Talk to the agent while it runs on your computer.",
     // Android joins when it is available (androidStatus).
     operatingSystem: androidSoon ? "iOS" : "iOS, Android",
     intro:
-      "Start and steer sessions from your phone, wherever you are. Call a session and talk to the agent, or open any session to pick up where you left off, all on XaLL Code running on your own computer.",
+      "Start and steer sessions from your phone, wherever you are. Call a session and talk to the agent, or open any session to pick up where you left off, all on Tavi Code running on your own computer.",
     // The page shows only its four clips for now (5 Nov 2026). The grid's points, checked against
     // the iOS app's What's New entries (anomalyco/opencode-ios), are kept here to bring back:
     // "Every computer" takes two taps (the drawer title, then the server), and muting leaves
@@ -112,7 +112,7 @@ export const productDetails: Record<
     // { title: "Every computer", body: "Switch between the computers you've paired in one tap." },
     // { title: "Siri and Shortcuts", body: "Start a call or a session from Siri or Control Center." },
     // { title: "Follow along", body: "Watch the timeline update as the agent works." },
-    // { title: "Your computer", body: "Connects to XaLL Code running on your own machine." },
+    // { title: "Your computer", body: "Connects to Tavi Code running on your own machine." },
     // { title: "Share sheet", body: "Share anything to a session without opening the app." },
     // { title: "Mute sessions", body: "Keep a session in your list without getting its notifications." },
     features: [],
@@ -141,21 +141,21 @@ export const productDetails: Record<
     ],
   },
   sdk: {
-    title: "XaLL Code | TypeScript SDK for scripts, CI jobs and tools",
+    title: "Tavi Code | TypeScript SDK for scripts, CI jobs and tools",
     description:
-      "Drive XaLL Code from your own scripts, CI jobs and tools. The typed TypeScript client creates sessions, sends prompts and streams every event as it happens.",
+      "Drive Tavi Code from your own scripts, CI jobs and tools. The typed TypeScript client creates sessions, sends prompts and streams every event as it happens.",
     operatingSystem: "macOS, Linux, Windows",
     intro:
-      "Drive XaLL Code from your own scripts, CI jobs and tools. The SDK runs XaLL Code inside your process, with your config and models, and its typed client creates sessions, sends prompts and streams every event.",
+      "Drive Tavi Code from your own scripts, CI jobs and tools. The SDK runs Tavi Code inside your process, with your config and models, and its typed client creates sessions, sends prompts and streams every event.",
     features: [
-      { title: "TypeScript client", body: "Typed requests and events, the same values as @xall-ai/client." },
+      { title: "TypeScript client", body: "Typed requests and events, the same values as @aperfold/client." },
       { title: "Sessions from code", body: "Create sessions and send prompts from any script." },
-      { title: "Any model", body: "Uses whichever models your XaLL Code setup has." },
-      { title: "npm or bun", body: "Install it with npm i @xall-ai/sdk or bun add @xall-ai/sdk." },
-      { title: "In-process host", body: "Runs XaLL Code in memory, with no network hop." },
+      { title: "Any model", body: "Uses whichever models your Tavi Code setup has." },
+      { title: "npm or bun", body: "Install it with npm i ./packages/sdk or bun add ./packages/sdk." },
+      { title: "In-process host", body: "Runs Tavi Code in memory, with no network hop." },
       { title: "Your plugins", body: "Pass your own plugins in when you create the in-process host." },
       { title: "Promise or Effect", body: "A Promise API and an Effect API with the same values." },
-      { title: "Cloudflare Workers", body: "Run XaLL Code inside a Cloudflare Durable Object on Workers." },
+      { title: "Cloudflare Workers", body: "Run Tavi Code inside a Cloudflare Durable Object on Workers." },
     ],
     // Text only: the four points without their clips, so the page loads no video for them.
     showcaseMedia: false,
@@ -163,7 +163,7 @@ export const productDetails: Record<
       {
         title: "Fix CI from code",
         clip: "/product-videos/features/sdk-1",
-        body: "A short script asks XaLL Code to fix failing tests, then runs them again.",
+        body: "A short script asks Tavi Code to fix failing tests, then runs them again.",
       },
       {
         title: "Follow every step",
@@ -173,29 +173,29 @@ export const productDetails: Record<
       {
         title: "Build your own tools",
         clip: "/product-videos/features/sdk-3",
-        body: "Wire XaLL Code into bots, dashboards and workflows with a few lines.",
+        body: "Wire Tavi Code into bots, dashboards and workflows with a few lines.",
       },
       {
         title: "In your process",
         clip: "/product-videos/features/sdk-4",
-        body: "Runs XaLL Code inside your process, with your config and models.",
+        body: "Runs Tavi Code inside your process, with your config and models.",
       },
     ],
   },
   mini: {
-    title: "XaLL Code | Mini, a minimal terminal interface for the agent",
+    title: "Tavi Code | Mini, a minimal terminal interface for the agent",
     description:
-      "Mini runs XaLL Code in a minimal terminal interface. Replies print into your terminal's own scrollback, and only a prompt and a status line stay below.",
+      "Mini runs Tavi Code in a minimal terminal interface. Replies print into your terminal's own scrollback, and only a prompt and a status line stay below.",
     operatingSystem: "macOS, Linux, Windows",
     intro:
-      "A minimal terminal interface for XaLL Code. Run opencode mini and replies print straight into your terminal's own scrollback, so you scroll, search and copy them like any other output. Only the prompt and a status line stay at the bottom.",
+      "A minimal terminal interface for Tavi Code. Run opencode mini and replies print straight into your terminal's own scrollback, so you scroll, search and copy them like any other output. Only the prompt and a status line stay at the bottom.",
     features: [
       { title: "Your scrollback", body: "Replies become ordinary terminal history." },
       { title: "One prompt", body: "Agent, model, context and cost on one status line." },
       { title: "Permissions", body: "Allow edits and commands from the prompt area." },
       { title: "How much shows", body: "Quiet, default or everything, for thinking and tool output." },
       { title: "Pick up later", body: "Continue the last session with -c, or any with -s." },
-      { title: "Same XaLL Code", body: "The same server, agents and models as the other apps." },
+      { title: "Same Tavi Code", body: "The same server, agents and models as the other apps." },
       { title: "Agents", body: "Switch agents right from the prompt." },
       { title: "Compact", body: "Shrink a long session with /compact." },
     ],

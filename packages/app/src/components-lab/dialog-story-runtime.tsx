@@ -1,4 +1,4 @@
-import type { IntegrationInfo } from "@xall-ai/client/promise"
+import type { IntegrationInfo } from "@aperfold/client/promise"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
 import type { ParentProps } from "solid-js"
 import { LocalProvider } from "@/providers/models/selection"
@@ -113,8 +113,8 @@ export const STORY_PROJECTS = [
 ]
 
 const defaultProviders = [
-  { id: "opencode-go", name: "XaLL Code Go", package: "opencode-go", activation: "enabled" },
-  { id: "opencode", name: "XaLL Code Zen", package: "opencode", activation: "enabled" },
+  { id: "opencode-go", name: "Tavi Code Go", package: "opencode-go", activation: "enabled" },
+  { id: "opencode", name: "Tavi Code Zen", package: "opencode", activation: "enabled" },
   { id: "anthropic", name: "Anthropic", package: "anthropic", activation: "enabled" },
 ]
 
@@ -220,17 +220,17 @@ const fixtureIntegrations = [
   },
   {
     id: "opencode",
-    name: "XaLL Code Console",
+    name: "Tavi Code Console",
     methods: [
-      { type: "oauth", id: "console", label: "XaLL Code Console account" },
+      { type: "oauth", id: "console", label: "Tavi Code Console account" },
       { type: "key", label: "API key (service account)" },
     ],
     connections: [],
   },
   {
     id: "opencode-go",
-    name: "XaLL Code Go",
-    methods: [{ type: "oauth", id: "go", label: "Sign in with XaLL Code" }],
+    name: "Tavi Code Go",
+    methods: [{ type: "oauth", id: "go", label: "Sign in with Tavi Code" }],
     connections: [],
   },
   {
@@ -413,7 +413,7 @@ function jsonResponse<T>(body: T, status = 200) {
 }
 
 function errorResponse(tag: string, message: string, status: number) {
-  // SAFETY: the server's HTTP wire body for a tagged error, decoded at the XaLL Code client boundary.
+  // SAFETY: the server's HTTP wire body for a tagged error, decoded at the Tavi Code client boundary.
   // oxlint-disable-next-line anti-slop-effect/no-manual-tagged-construction -- see SAFETY above
   return jsonResponse({ _tag: tag, message }, status)
 }

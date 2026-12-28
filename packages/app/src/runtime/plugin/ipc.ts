@@ -1,8 +1,8 @@
 import { untrack } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
 import { Exit, Schema } from "effect"
-import type { Ipc, IpcCallOptions, IpcClient, IpcSpec } from "@xall-ai/plugin/gui"
-import type { Bridge } from "@xall-ai/plugin/gui/host"
+import type { Ipc, IpcCallOptions, IpcClient, IpcSpec } from "@aperfold/plugin/gui"
+import type { Bridge } from "@aperfold/plugin/gui/host"
 import {
   createIpcState,
   selectIpcAvailable,

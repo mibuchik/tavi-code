@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js"
 import { Menu } from "./menu"
-import { Button } from "@xall-ai/ui/button"
-import { Avatar } from "@xall-ai/ui/avatar"
-import { Icon } from "@xall-ai/ui/icon"
+import { Button } from "@aperfold/ui/button"
+import { Avatar } from "@aperfold/ui/avatar"
+import { Icon } from "@aperfold/ui/icon"
 
 const docs = `### Overview
 Composable menu primitive built on Kobalte's \`DropdownMenu\` and \`ContextMenu\`. The same item components (\`Item\`, \`CheckboxItem\`, \`RadioItem\`, \`SubTrigger\`) work inside either container.

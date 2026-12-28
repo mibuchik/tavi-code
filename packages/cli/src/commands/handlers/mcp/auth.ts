@@ -1,9 +1,9 @@
 import { confirm, intro, log, outro } from "@clack/prompts"
 import { Effect, Option } from "effect"
-import { Xall, type IntegrationInfo, type IntegrationOAuthMethod, type McpServer } from "@xall-ai/client"
+import { Xall, type IntegrationInfo, type IntegrationOAuthMethod, type McpServer } from "@aperfold/client"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
-import { Service } from "@xall-ai/client/effect/service"
+import { Service } from "@aperfold/client/effect/service"
 import { ServerConnection } from "../../../services/server-connection"
 import { selectIntegration, type IntegrationChoice } from "../../../ui/integration-picker"
 import { handlePromptErrors, prompt, requireInteractive } from "../../../ui/prompt"
@@ -29,7 +29,7 @@ const authenticate = Effect.fn("cli.mcp.auth.run")(function* (name?: string) {
   if (!name && choices.length === 0) {
     log.warn("No OAuth-capable MCP servers configured")
     log.info(
-      `Remote MCP servers support OAuth by default. Add one with \`xall mcp add\` or in xall.json:\n${exampleConfig}`,
+      `Remote MCP servers support OAuth by default. Add one with \`tavi mcp add\` or in tavi.json:\n${exampleConfig}`,
     )
     outro("Done")
     return

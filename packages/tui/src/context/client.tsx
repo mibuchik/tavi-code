@@ -1,5 +1,5 @@
-import type { XallClient, XallEvent } from "@xall-ai/client"
-import { createClientConnection, createPersistentPtyClient } from "@xall-ai/client/solid"
+import type { XallClient, XallEvent } from "@aperfold/client"
+import { createClientConnection, createPersistentPtyClient } from "@aperfold/client/solid"
 import { createGlobalEmitter } from "@solid-primitives/event-bus"
 import { onCleanup } from "solid-js"
 import { createSimpleContext } from "./helper"

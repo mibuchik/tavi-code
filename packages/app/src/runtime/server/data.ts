@@ -1,8 +1,8 @@
-import type { Data } from "@xall-ai/client/solid"
-import { isSessionNotFoundError, type XallEvent, type SessionInfo } from "@xall-ai/client/promise"
+import type { Data } from "@aperfold/client/solid"
+import { isSessionNotFoundError, type XallEvent, type SessionInfo } from "@aperfold/client/promise"
 import { onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
-import { uuid } from "@xall-ai/util/uuid"
+import { uuid } from "@aperfold/util/uuid"
 
 type SessionMutation = { readonly id: string; readonly type: "remove"; readonly sessionID: string }
 

@@ -1,5 +1,5 @@
-import { CrossSpawnSpawner } from "@xall-ai/util/cross-spawn-spawner"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { CrossSpawnSpawner } from "@aperfold/util/cross-spawn-spawner"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
 import { Deferred, Effect, Schema, Stream } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { randomBytes } from "node:crypto"

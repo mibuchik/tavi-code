@@ -1,8 +1,8 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { Session } from "@xall-ai/core/session"
-import { SessionEnvironment } from "@xall-ai/core/session/environment"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { Session } from "@aperfold/core/session"
+import { SessionEnvironment } from "@aperfold/core/session/environment"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(AppNodeBuilder.build(SessionEnvironment.node))

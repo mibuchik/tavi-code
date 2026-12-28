@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { Mime } from "@xall-ai/core/mime"
+import { Mime } from "@aperfold/core/mime"
 
 const ftyp = (hex: string) => Uint8Array.from(Buffer.from(hex, "hex"))
 

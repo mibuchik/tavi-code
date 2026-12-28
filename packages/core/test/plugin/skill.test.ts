@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { Config } from "@xall-ai/core/config"
-import { Document, Info } from "@xall-ai/schema/config"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { Config } from "@aperfold/core/config"
+import { Document, Info } from "@aperfold/schema/config"
 import { Effect, Layer, Stream } from "effect"
-import { SkillPlugin } from "@xall-ai/core/plugin/skill"
-import { Skill } from "@xall-ai/core/skill"
+import { SkillPlugin } from "@aperfold/core/plugin/skill"
+import { Skill } from "@aperfold/core/skill"
 import { testEffect } from "../lib/effect"
 import { host } from "./host"
 
@@ -38,9 +38,9 @@ describe("SkillPlugin.Plugin", () => {
       expect(skills).toContainEqual(
         expect.objectContaining({
           id: "xall",
-          name: "XaLL Code",
+          name: "Tavi Code",
           path: "skill://xall/SKILL.md",
-          description: expect.stringContaining("any question about XaLL Code itself"),
+          description: expect.stringContaining("any question about Tavi Code itself"),
         }),
       )
       expect(skills).toContainEqual(
@@ -48,10 +48,10 @@ describe("SkillPlugin.Plugin", () => {
           id: "report",
           name: "Report",
           path: "skill://report/SKILL.md",
-          description: expect.stringContaining("XaLL Code issue"),
+          description: expect.stringContaining("Tavi Code issue"),
         }),
       )
-      expect(report?.content).toContain("- xall version: 1.2.3")
+      expect(report?.content).toContain("- tavi version: 1.2.3")
       expect(report?.content).toContain("- install/channel: beta")
     }),
   )

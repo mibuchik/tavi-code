@@ -1,16 +1,16 @@
 import { describe, expect, test } from "bun:test"
-import { ai, AIError, Message } from "@xall-ai/ai/effect"
+import { ai, AIError, Message } from "@aperfold/ai/effect"
 import {
   LLMClient,
   RequestExecutor,
   WebSocketTransport,
   type ChannelObservation,
   type WebSocketChannelExchange,
-} from "@xall-ai/ai/route"
-import { configure } from "@xall-ai/ai/providers/openai"
-import { SessionModelTransport } from "@xall-ai/core/session/model-transport"
-import { WebSocketConstructor } from "@xall-ai/core/effect/websocket-constructor"
-import { Session } from "@xall-ai/schema/session"
+} from "@aperfold/ai/route"
+import { configure } from "@aperfold/ai/providers/openai"
+import { SessionModelTransport } from "@aperfold/core/session/model-transport"
+import { WebSocketConstructor } from "@aperfold/core/effect/websocket-constructor"
+import { Session } from "@aperfold/schema/session"
 import { Effect, Fiber, Layer, Stream } from "effect"
 import { Headers } from "effect/http"
 import { Socket } from "effect/socket"

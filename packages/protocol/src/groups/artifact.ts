@@ -1,6 +1,6 @@
-import { Artifact } from "@xall-ai/schema/artifact"
-import { Location } from "@xall-ai/schema/location"
-import { Session } from "@xall-ai/schema/session"
+import { Artifact } from "@aperfold/schema/artifact"
+import { Location } from "@aperfold/schema/location"
+import { Session } from "@aperfold/schema/session"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"
 import {

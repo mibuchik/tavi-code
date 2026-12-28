@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { Reference } from "@xall-ai/core/reference"
-import { ReferenceInstructions } from "@xall-ai/core/reference/instructions"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { Reference } from "@aperfold/core/reference"
+import { ReferenceInstructions } from "@aperfold/core/reference/instructions"
 import { it } from "./lib/effect"
 import { readInitial, readUpdate } from "./lib/instructions"
 

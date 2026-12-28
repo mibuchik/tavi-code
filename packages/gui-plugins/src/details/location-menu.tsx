@@ -1,10 +1,10 @@
-import { DiffChanges } from "@xall-ai/ui/diff-changes"
-import { Icon } from "@xall-ai/ui/icon"
-import { Menu } from "@xall-ai/ui/menu"
+import { DiffChanges } from "@aperfold/ui/diff-changes"
+import { Icon } from "@aperfold/ui/icon"
+import { Menu } from "@aperfold/ui/menu"
 import { createMemo, Match, onCleanup, Show, Switch } from "solid-js"
-import { createKeyed, usePlugin, type MountedSession, type SessionScreen } from "@xall-ai/plugin/gui"
+import { createKeyed, usePlugin, type MountedSession, type SessionScreen } from "@aperfold/plugin/gui"
 import type Details from "./index"
-import { Changes } from "@xall-ai/plugin/gui/review"
+import { Changes } from "@aperfold/plugin/gui/review"
 import { ReviewDetails } from "../review/contract"
 
 export default function SessionLocationMenu(props: { session: MountedSession; screen: SessionScreen; shown: boolean }) {

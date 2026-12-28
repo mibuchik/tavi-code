@@ -1,5 +1,5 @@
-import type { FileContent } from "@xall-ai/plugin/gui"
-import { getFilename } from "@xall-ai/util/path"
+import type { FileContent } from "@aperfold/plugin/gui"
+import { getFilename } from "@aperfold/util/path"
 import type { FileState } from "./types"
 
 // One normalized path's content lifecycle in the provider's directory. An unloaded or evicted file has no entry.

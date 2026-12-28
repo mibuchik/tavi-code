@@ -18,7 +18,7 @@
         "headers": {
           "content-type": "application/json"
         },
-        "body": "{\"text\":\"Hello from XaLL Code.\",\"model_id\":\"eleven_flash_v2_5\"}"
+        "body": "{\"text\":\"Hello from Tavi Code.\",\"model_id\":\"eleven_flash_v2_5\"}"
       },
       "response": {
         "status": 200,

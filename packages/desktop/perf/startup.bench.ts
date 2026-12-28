@@ -1,5 +1,5 @@
 import { app, bench, command, type LaunchContext, type Milestone } from "@hona/strobe"
-import { Service } from "@xall-ai/client/service"
+import { Service } from "@aperfold/client/service"
 import { spawn, spawnSync } from "node:child_process"
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { basename, dirname, join } from "node:path"

@@ -1,7 +1,7 @@
 import { BackgroundMoveHint } from "./message-timeline"
 
 export default {
-  title: "XaLL Code/Session/Background work",
+  title: "Tavi Code/Session/Background work",
   id: "session-background-work",
   args: { keybind: "Ctrl+B" },
   parameters: {

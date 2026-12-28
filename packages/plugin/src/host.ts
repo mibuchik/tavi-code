@@ -3,7 +3,7 @@ export * as Host from "./host.js"
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { Option, Schema } from "effect"
-import { importModule, resolveModule } from "@xall-ai/util/runtime-import"
+import { importModule, resolveModule } from "@aperfold/util/runtime-import"
 
 export interface Target {
   readonly directory: string

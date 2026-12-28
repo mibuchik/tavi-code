@@ -2,14 +2,14 @@ import { describe, expect, test } from "bun:test"
 import { Duration, Effect, Fiber, Layer, Schema } from "effect"
 import * as TestClock from "effect/testing/TestClock"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { LayerNodePlatform } from "@xall-ai/util/effect/app-node-platform"
-import { Permission } from "@xall-ai/core/permission"
-import { Session } from "@xall-ai/core/session"
-import { Tool } from "@xall-ai/core/tool"
-import { WebFetchTool } from "@xall-ai/core/tool/plugin/webfetch"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { LayerNodePlatform } from "@aperfold/util/effect/app-node-platform"
+import { Permission } from "@aperfold/core/permission"
+import { Session } from "@aperfold/core/session"
+import { Tool } from "@aperfold/core/tool"
+import { WebFetchTool } from "@aperfold/core/tool/plugin/webfetch"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { testEffect } from "./lib/effect"
 import { permissionLayer } from "./lib/permission"
 import { toolIdentity, executeTool, registerToolPlugin, toolDefinitions, toolNodeReplacements } from "./lib/tool"
@@ -22,7 +22,7 @@ const webFetchToolNode = makeLocationNode({
 
 const sessionID = Session.ID.make("ses_webfetch_test")
 const webFetchUserAgent =
-  "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; XaLL-Code/1.0"
+  "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; Tavi-Code/1.0"
 const requests: Array<{ readonly url: string; readonly headers: Record<string, string> }> = []
 const assertions: Permission.AssertInput[] = []
 const checks: Permission.AssertInput[] = []
@@ -696,7 +696,7 @@ describe("WebFetchTool registration", () => {
       })
       expect(requests).toHaveLength(2)
       expect(requests[0]?.headers["user-agent"]).toBe(webFetchUserAgent)
-      expect(requests[1]?.headers["user-agent"]).toBe("xall")
+      expect(requests[1]?.headers["user-agent"]).toBe("tavi")
     }),
   )
 

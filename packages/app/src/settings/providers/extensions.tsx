@@ -1,11 +1,11 @@
-import type { McpServer } from "@xall-ai/client/promise"
+import type { McpServer } from "@aperfold/client/promise"
 import { Component, For, Show, createEffect, createMemo, onCleanup, type JSX } from "solid-js"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { Icon } from "@xall-ai/ui/icon"
-import { Button } from "@xall-ai/ui/button"
-import { Switch } from "@xall-ai/ui/switch"
-import { Tabs } from "@xall-ai/ui/tabs"
-import { TruncatedText } from "@xall-ai/ui/truncated-text"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { Icon } from "@aperfold/ui/icon"
+import { Button } from "@aperfold/ui/button"
+import { Switch } from "@aperfold/ui/switch"
+import { Tabs } from "@aperfold/ui/tabs"
+import { TruncatedText } from "@aperfold/ui/truncated-text"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useData } from "@/runtime/server/current"
 import { useServerSDK } from "@/runtime/server/client"
@@ -274,7 +274,7 @@ export const SettingsExtensions: Component<{
                 <span class="settings-extension-heading text-13-medium">
                   {language.t("settings.extensions.availableAll")}
                 </span>
-                <ExternalLink class="settings-extension-link text-13-regular" href="https://xall.local/docs/skills">
+                <ExternalLink class="settings-extension-link text-13-regular" href="https://github.com/mibuchik/tavi-skills#readme">
                   {language.t("settings.extensions.addSkills")}
                 </ExternalLink>
               </div>

@@ -1,12 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@xall-ai/server",
+  "name": "@aperfold/server",
   "version": "2.4.1",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/mibuchik/tavi-code.git",
     "directory": "packages/server"
   },
   "publishConfig": {
@@ -29,17 +29,17 @@
   "dependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/platform-node-shared": "catalog:",
-    "@xall-ai/core": "workspace:*",
-    "@xall-ai/protocol": "workspace:*",
-    "@xall-ai/schema": "workspace:*",
-    "@xall-ai/simulation": "workspace:*",
-    "@xall-ai/util": "workspace:*",
+    "@aperfold/core": "workspace:*",
+    "@aperfold/protocol": "workspace:*",
+    "@aperfold/schema": "workspace:*",
+    "@aperfold/simulation": "workspace:*",
+    "@aperfold/util": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
     "@opencode/pty": "0.5.2",
-    "@xall-ai/client": "workspace:*",
-    "@xall-ai/plugin": "workspace:*",
+    "@aperfold/client": "workspace:*",
+    "@aperfold/plugin": "workspace:*",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
     "@typescript/native": "catalog:",

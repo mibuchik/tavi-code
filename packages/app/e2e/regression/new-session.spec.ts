@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import type { XallEvent, SessionMessageInfo, WorktreeDirectory } from "@xall-ai/client/promise"
-import { timelinePresets } from "@xall-ai/session-ui/timeline/detail"
+import type { XallEvent, SessionMessageInfo, WorktreeDirectory } from "@aperfold/client/promise"
+import { timelinePresets } from "@aperfold/session-ui/timeline/detail"
 import { draftHref, expectPath, holdRoute, NO_PROVIDER, project, provider, seed, sessionHref, T0 } from "../utils/app"
 import { mockXallServer } from "../utils/mock-server"
 import {
@@ -12,9 +12,9 @@ import {
   type WorkspaceInput,
 } from "../utils/workspace"
 
-const directory = "C:/XaLL Code/WorkspacePending"
+const directory = "C:/Tavi Code/WorkspacePending"
 
-const workspace = "C:/XaLL Code/pending-workspace"
+const workspace = "C:/Tavi Code/pending-workspace"
 
 const projectID = "proj_workspace_pending"
 
@@ -35,7 +35,7 @@ const submit = (page: Page) => page.locator('[data-action="composer-submit"]')
 const tabLink = (page: Page, sessionID: string) =>
   page.locator(`[data-titlebar-tab-link][href="${sessionHref(sessionID)}"]`)
 
-// A draft on the local project (C:/XaLL Code/WorkspacePending) beside one other session tab.
+// A draft on the local project (C:/Tavi Code/WorkspacePending) beside one other session tab.
 const pendingDraft = {
   name: "WorkspacePending",
   draftID,
@@ -60,7 +60,7 @@ test("the new session screen does not show session details", async ({ page }) =>
 })
 
 test("the location shortcuts choose worktrees from every state and keep cycling", async ({ page }) => {
-  const root = "C:/XaLL Code/LocationShortcut"
+  const root = "C:/Tavi Code/LocationShortcut"
 
   const existing = `${root}/.worktrees/quiet-river`
 
@@ -98,7 +98,7 @@ test("the location shortcuts choose worktrees from every state and keep cycling"
   await expectBranchOnly()
   await view.editor.press(`${modifier}+Alt+KeyO`)
   await expect(search).toBeFocused()
-  await page.getByRole("option", { name: /LocationShortcut main C:\/XaLL Code\/LocationShortcut$/ }).click()
+  await page.getByRole("option", { name: /LocationShortcut main C:\/Tavi Code\/LocationShortcut$/ }).click()
   await expect(newSessionBranch(page)).toHaveText("main")
   await expect(path).toHaveText(root)
   await view.editor.press(`${modifier}+Alt+KeyL`)
@@ -114,7 +114,7 @@ test("the location shortcuts choose worktrees from every state and keep cycling"
 })
 
 test("a draft opened in a worktree starts on the main checkout and targets it", async ({ page }) => {
-  const root = "C:/XaLL Code/LocalFromWorktree"
+  const root = "C:/Tavi Code/LocalFromWorktree"
 
   const worktree = `${root}/.worktrees/quiet-river`
 
@@ -259,7 +259,7 @@ test("a detached HEAD keeps the branch chip and opens the worktree step", async 
 })
 
 test("picker scrollbars overlay full-width rows and support dragging", async ({ page }) => {
-  const root = "C:/XaLL Code/OverlayMenus"
+  const root = "C:/Tavi Code/OverlayMenus"
 
   await openDraft(page, {
     name: "OverlayMenus",
@@ -400,19 +400,19 @@ test("the dialog chooses the base branch for a new worktree", async ({ page }) =
     .poll(() => view.worktreeRequests.map((request) => request.body))
     .toEqual([expect.objectContaining({ from: view.directory, branch: "release/base" })])
   expect(searches).toContainEqual({ directory: view.directory, search: "release", limit: 50 })
-  view.worktree.resolve({ status: 200, json: { directory: "C:/XaLL Code/BranchContext/.worktrees/stellar-orchid" } })
+  view.worktree.resolve({ status: 200, json: { directory: "C:/Tavi Code/BranchContext/.worktrees/stellar-orchid" } })
   await expect
     .poll(() => view.prompts)
     .toEqual([expect.objectContaining({ body: expect.objectContaining({ text: "Use the selected base" }) })])
 })
 
 test("the checkout branch opens the current project's worktree step", async ({ page }) => {
-  const existing = "C:/XaLL Code/BranchWorktrees/.worktrees/quiet-river"
+  const existing = "C:/Tavi Code/BranchWorktrees/.worktrees/quiet-river"
 
   const view = await openDraft(page, {
     name: "BranchWorktrees",
     vcs: (directory) => ({ current: directory === existing ? "quiet-river-branch" : "dev", default: "main" }),
-    worktrees: () => [{ directory: "C:/XaLL Code/BranchWorktrees" }, { directory: existing, strategy: "git" }],
+    worktrees: () => [{ directory: "C:/Tavi Code/BranchWorktrees" }, { directory: existing, strategy: "git" }],
   })
 
   const screen = page.locator('[data-component="new-session"]')
@@ -1288,7 +1288,7 @@ for (const binding of ["mod+alt+p", "none"]) {
   })
 }
 
-const accentRoot = "C:/XaLL Code/WorkspaceAccent"
+const accentRoot = "C:/Tavi Code/WorkspaceAccent"
 
 const accentWorkspace = `${accentRoot}/.worktrees/feature`
 

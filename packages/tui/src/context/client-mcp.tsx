@@ -1,4 +1,4 @@
-import { connectClientMcp, type ClientMcpConnection } from "@xall-ai/client/mcp"
+import { connectClientMcp, type ClientMcpConnection } from "@aperfold/client/mcp"
 import { createEffect, onCleanup, untrack } from "solid-js"
 import { useClientMcpExperiment } from "../config"
 import { useClient } from "./client"

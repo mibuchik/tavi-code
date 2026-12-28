@@ -5,10 +5,10 @@ import path from "path"
 import { Cause, Context, Deferred, Effect, Exit, Layer, Option, Schedule, Schema } from "effect"
 import { ChildProcess } from "effect/process"
 import { AbsolutePath, RelativePath } from "./schema.js"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { AppProcess } from "@xall-ai/util/process"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { FileDiff } from "@xall-ai/schema/file-diff"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { AppProcess } from "@aperfold/util/process"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { FileDiff } from "@aperfold/schema/file-diff"
 import { KeyedMutex } from "./effect/keyed-mutex.js"
 import { VcsPatch } from "./vcs/patch.js"
 import { gitExecutable } from "./util/git-executable.js"
@@ -19,7 +19,7 @@ export class Repository extends Schema.Class<Repository>("Git.Repository")({
   commonDirectory: AbsolutePath,
 }) {}
 
-// Included from $GIT_DIR/config via include.path (git >= 1.7.10); XaLL Code owns
+// Included from $GIT_DIR/config via include.path (git >= 1.7.10); Tavi Code owns
 // this file entirely, so updates are plain rewrites with no config parsing.
 const snapshotConfigFile = "xall.gitconfig"
 const snapshotConfigInclude = `[include]
@@ -200,7 +200,7 @@ export interface Interface {
   }
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Git") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Git") {}
 
 const layer = Layer.effect(
   Service,
@@ -926,7 +926,7 @@ const layer = Layer.effect(
       ).pipe(Effect.ignore, Effect.ensuring(fs.remove(temporary, { force: true }).pipe(Effect.ignore)))
     })
 
-    // Stores created by earlier releases would otherwise keep their original settings; only XaLL Code's include file is rewritten, never `config`.
+    // Stores created by earlier releases would otherwise keep their original settings; only Tavi Code's include file is rewritten, never `config`.
     const ensureSnapshotConfig = Effect.fnUntraced(function* (repository: Repository) {
       const file = path.join(repository.gitDirectory, snapshotConfigFile)
       const current = yield* fs.readFileStringSafe(file).pipe(Effect.orElseSucceed(() => undefined))

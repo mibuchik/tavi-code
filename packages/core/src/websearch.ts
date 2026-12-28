@@ -1,11 +1,11 @@
 export * as WebSearch from "./websearch.js"
 
-import { WebSearch } from "@xall-ai/schema/websearch"
-import type { Session } from "@xall-ai/schema/session"
-import { SessionEvent } from "@xall-ai/schema/session-event"
+import { WebSearch } from "@aperfold/schema/websearch"
+import type { Session } from "@aperfold/schema/session"
+import { SessionEvent } from "@aperfold/schema/session-event"
 import { Clock, Context, Effect, Layer, Option, Schema, Stream } from "effect"
 import { HttpClientError } from "effect/http"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Bus } from "./bus.js"
 import { KV } from "./kv.js"
 import { State } from "./state.js"
@@ -16,7 +16,7 @@ export type ID = WebSearch.ID
 export const Provider = WebSearch.Provider
 export type Provider = WebSearch.Provider
 
-export { Event } from "@xall-ai/schema/websearch"
+export { Event } from "@aperfold/schema/websearch"
 
 export const Input = WebSearch.Input
 export type Input = WebSearch.Input
@@ -67,7 +67,7 @@ export interface Interface extends State.Transformable<Editor> {
   ) => Effect.Effect<Response, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/WebSearch") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/WebSearch") {}
 
 type Data = {
   readonly providers: Map<ID, ProviderImplementation>

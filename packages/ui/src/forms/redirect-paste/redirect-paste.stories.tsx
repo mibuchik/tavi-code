@@ -1,5 +1,5 @@
 import { createEffect, createSignal, on, Show } from "solid-js"
-import { Button } from "@xall-ai/ui/button"
+import { Button } from "@aperfold/ui/button"
 import { RedirectPasteForm, type RedirectPasteError } from "./redirect-paste"
 
 type Phase = "editing" | "required" | "rejected" | "submitting" | "accepted"

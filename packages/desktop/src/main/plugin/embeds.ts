@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto"
 import { ImageView, screen, type BrowserWindow, type WebContentsView } from "electron"
-import type { BridgeLayout } from "@xall-ai/plugin/gui/host"
-import type { Embed } from "@xall-ai/plugin/gui/main"
+import type { BridgeLayout } from "@aperfold/plugin/gui/host"
+import type { Embed } from "@aperfold/plugin/gui/main"
 import { createCornerImages } from "../native/corners"
 import type { Instance } from "./lifecycle"
 

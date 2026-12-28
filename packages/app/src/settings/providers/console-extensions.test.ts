@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import type { ConfigEntry } from "@xall-ai/client/promise"
+import type { ConfigEntry } from "@aperfold/client/promise"
 import { consoleMcpLinks, consoleMcps, consoleSkillLink, consoleWorkspace } from "./console-extensions"
 
 type ServerConfig = NonNullable<

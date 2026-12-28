@@ -1,7 +1,7 @@
 import { app, dialog } from "electron"
 import type { BrowserWindow } from "electron"
 import { Effect } from "effect"
-import type { DesktopNativeKey } from "@xall-ai/app/i18n/desktop-native"
+import type { DesktopNativeKey } from "@aperfold/app/i18n/desktop-native"
 import { DesktopLogging, scoped } from "../native/logging"
 import { nativeT } from "../native/translations"
 import {

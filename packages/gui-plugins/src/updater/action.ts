@@ -1,4 +1,4 @@
-import type { UpdaterState } from "@xall-ai/plugin/gui/updater"
+import type { UpdaterState } from "@aperfold/plugin/gui/updater"
 import type { WindowUpdaterState } from "./window-machine"
 
 /**

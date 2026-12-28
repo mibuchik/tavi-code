@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Agent } from "@xall-ai/schema/agent"
-import { Config } from "@xall-ai/schema/config"
-import { Model } from "@xall-ai/schema/model"
-import { Prompt } from "@xall-ai/schema/prompt"
-import { Session } from "@xall-ai/schema/session"
-import { SessionMessage } from "@xall-ai/schema/session-message"
-import { Vcs } from "@xall-ai/schema/vcs"
+import { Agent } from "@aperfold/schema/agent"
+import { Config } from "@aperfold/schema/config"
+import { Model } from "@aperfold/schema/model"
+import { Prompt } from "@aperfold/schema/prompt"
+import { Session } from "@aperfold/schema/session"
+import { SessionMessage } from "@aperfold/schema/session-message"
+import { Vcs } from "@aperfold/schema/vcs"
 
 const Client = await import("../src/effect")
 

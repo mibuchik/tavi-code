@@ -4,8 +4,8 @@
   "apps": {
     "opencode": {
       "exe": {
-        "windows": "%LOCALAPPDATA%/Programs/ai.opencode.desktop/XaLL Code.exe",
-        "macos": "/Applications/XaLL Code.app/Contents/MacOS/XaLL Code"
+        "windows": "%LOCALAPPDATA%/Programs/ai.opencode.desktop/Tavi Code.exe",
+        "macos": "/Applications/Tavi Code.app/Contents/MacOS/Tavi Code"
       },
       "unset": ["XALL_*", "OTEL_*", "SENTRY_*"],
       "env": {
@@ -26,8 +26,8 @@
     "opencode-beta": {
       "extends": "opencode",
       "exe": {
-        "windows": "%LOCALAPPDATA%/Programs/ai.opencode.desktop.beta/XaLL Code Beta.exe",
-        "macos": "/Applications/XaLL Code Beta.app/Contents/MacOS/XaLL Code Beta"
+        "windows": "%LOCALAPPDATA%/Programs/ai.opencode.desktop.beta/Tavi Code Beta.exe",
+        "macos": "/Applications/Tavi Code Beta.app/Contents/MacOS/Tavi Code Beta"
       }
     }
   }

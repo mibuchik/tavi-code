@@ -1,10 +1,10 @@
 import { createMemo, lazy, onCleanup, Show, Suspense } from "solid-js"
-import { turnMessages, turnSources } from "@xall-ai/session-ui/sources"
-import { sourcesExperiment } from "@xall-ai/session-ui/sources/experiment"
-import { SourcesTitle } from "@xall-ai/session-ui/sources/title"
-import { createKeyed, LinkHandler, Panel, type MountedSession, type PanelTab, type Plugin } from "@xall-ai/plugin/gui"
+import { turnMessages, turnSources } from "@aperfold/session-ui/sources"
+import { sourcesExperiment } from "@aperfold/session-ui/sources/experiment"
+import { SourcesTitle } from "@aperfold/session-ui/sources/title"
+import { createKeyed, LinkHandler, Panel, type MountedSession, type PanelTab, type Plugin } from "@aperfold/plugin/gui"
 import type Sources from "./index"
-import { onIdle } from "@xall-ai/plugin/gui/builtin"
+import { onIdle } from "@aperfold/plugin/gui/builtin"
 
 /**
  * The Sources experiment's side panel: one transient tab per turn, keyed by the user message that opened it. The

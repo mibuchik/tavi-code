@@ -1,6 +1,6 @@
 export * as Image from "./image.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import { FileSystem } from "./filesystem.js"
 import { State } from "./state.js"
@@ -53,7 +53,7 @@ export interface Interface extends State.Transformable<Editor> {
   >
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Image") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Image") {}
 
 const layer = Layer.effect(
   Service,

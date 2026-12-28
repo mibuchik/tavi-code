@@ -1,7 +1,7 @@
-import type { CommandApi } from "@xall-ai/client/promise/api"
-import type { PromptInput } from "@xall-ai/schema/prompt-input"
-import type { Session } from "@xall-ai/schema/session"
-import type { SessionInbox } from "@xall-ai/schema/session-inbox"
+import type { CommandApi } from "@aperfold/client/promise/api"
+import type { PromptInput } from "@aperfold/schema/prompt-input"
+import type { Session } from "@aperfold/schema/session"
+import type { SessionInbox } from "@aperfold/schema/session-inbox"
 import type { Transform } from "./registration.js"
 
 export interface CommandInvocation {

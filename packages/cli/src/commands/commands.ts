@@ -3,6 +3,7 @@ import { Schema } from "effect"
 import { CliFlag } from "../framework/flag"
 import { Spec } from "../framework/spec"
 import { Updater } from "../services/updater"
+import { Marketplace } from "./marketplace"
 
 export const PrintLogs = GlobalFlag.Setting("print-logs")({
   flag: Flag.Boolean("print-logs").pipe(
@@ -57,14 +58,14 @@ const EffortParams = {
   ),
 }
 
-const Root = Spec.make(typeof XALL_CLI_NAME === "string" ? XALL_CLI_NAME : "xall", {
-  description: "XaLL Code command line interface",
+const Root = Spec.make(typeof XALL_CLI_NAME === "string" ? XALL_CLI_NAME : "tavi", {
+  description: "Tavi Code command line interface",
   params: {
     ...ServerParams,
     ...PermissionParams,
     ...EffortParams,
     directory: Argument.String("directory").pipe(
-      Argument.withDescription("Directory to start XaLL Code in"),
+      Argument.withDescription("Directory to start Tavi Code in"),
       Argument.optional,
     ),
     continue: Flag.Boolean("continue").pipe(
@@ -81,7 +82,7 @@ const Root = Spec.make(typeof XALL_CLI_NAME === "string" ? XALL_CLI_NAME : "xall
   },
   commands: [
     Spec.make("upgrade", {
-      description: "Upgrade XaLL Code to the latest or a specific version",
+      description: "Upgrade Tavi Code to the latest or a specific version",
       aliases: ["update"],
       params: {
         target: Argument.String("target").pipe(
@@ -96,7 +97,7 @@ const Root = Spec.make(typeof XALL_CLI_NAME === "string" ? XALL_CLI_NAME : "xall
       },
     }),
     Spec.make("uninstall", {
-      description: "Uninstall XaLL Code, keeping session data, configuration, and state",
+      description: "Uninstall Tavi Code, keeping session data, configuration, and state",
       params: {
         dryRun: Flag.Boolean("dry-run").pipe(
           Flag.withDescription("Show what would be removed without removing"),
@@ -291,6 +292,7 @@ const Root = Spec.make(typeof XALL_CLI_NAME === "string" ? XALL_CLI_NAME : "xall
         }),
       ],
     }),
+    Marketplace,
     Spec.make("plugin", {
       description: "Manage plugins",
       commands: [
@@ -410,7 +412,7 @@ const Root = Spec.make(typeof XALL_CLI_NAME === "string" ? XALL_CLI_NAME : "xall
       },
     }),
     Spec.make("run", {
-      description: "Run XaLL Code with a message",
+      description: "Run Tavi Code with a message",
       globalFlags: ServerFlags,
       params: {
         message: Argument.String("message").pipe(

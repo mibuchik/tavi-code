@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
-import { Xall, type SessionMessageInfo } from "@xall-ai/client"
-import { Session } from "@xall-ai/schema/session"
+import { Xall, type SessionMessageInfo } from "@aperfold/client"
+import { Session } from "@aperfold/schema/session"
 import { Effect } from "effect"
 import { it } from "../../core/test/lib/effect"
 import { ServerFetch } from "../src/fetch"

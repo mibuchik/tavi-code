@@ -8,7 +8,7 @@
 #
 # OPENCODE.AI · SECURITY CONTACTS · RFC 9116
 # ------------------------------------------------------------------------------
-# XaLL Code security contacts. Please report vulnerabilities privately.
+# Tavi Code security contacts. Please report vulnerabilities privately.
 # We do not accept AI-generated reports. Submitting one means an automatic ban.
 #
 # REPORTING CHANNELS

@@ -1,7 +1,7 @@
 export * as ConfigMigrateV1 from "./migrate.js"
 
-import { ConfigAgent } from "@xall-ai/schema/config/agent"
-import { ConfigModel } from "@xall-ai/schema/config/model"
+import { ConfigAgent } from "@aperfold/schema/config/agent"
+import { ConfigModel } from "@aperfold/schema/config/model"
 import { Option, Schema } from "effect"
 import { ConfigAgentV1 } from "./agent.js"
 import { ConfigCommandV1 } from "./command.js"
@@ -176,7 +176,7 @@ function migrateGoogleVertexAnthropicProvider(info: ConfigProviderV1.Info) {
 // Built-in provider routes are already native package specifiers; only npm packages load through the AI SDK.
 function packageSpecifier(npm: string) {
   const name = Provider.packageName(npm)
-  return name.startsWith("@xall-ai/ai/") ? name : Provider.aisdk(npm)
+  return name.startsWith("@aperfold/ai/") ? name : Provider.aisdk(npm)
 }
 
 // Renames retired provider IDs in V1 fields and the shared top-level model.

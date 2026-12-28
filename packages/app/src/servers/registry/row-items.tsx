@@ -1,4 +1,4 @@
-import { Menu } from "@xall-ai/ui/menu"
+import { Menu } from "@aperfold/ui/menu"
 import { For } from "solid-js"
 import { useServerRowItems } from "@/runtime/plugin/servers"
 

@@ -11,7 +11,7 @@ import {
   type ComponentProps,
   type ParentProps,
 } from "solid-js"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import "./field.css"
 
 type FieldContextValue = {

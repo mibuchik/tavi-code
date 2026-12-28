@@ -1,4 +1,4 @@
-import { Plugin } from "@xall-ai/plugin/tui"
+import { Plugin } from "@aperfold/plugin/tui"
 import { createMemo, Show } from "solid-js"
 import { useTerminalDimensions } from "@opentui/solid"
 import { FilePath } from "../../ui/file-path"
@@ -54,9 +54,9 @@ export function SidebarOnboarding(props: { context: Plugin.Context; sessionID: s
               ✕
             </text>
           </box>
-          <text fg={props.context.theme.text.muted}>XaLL Code runs locally with Ollama models (LeM / IoN).</text>
+          <text fg={props.context.theme.text.muted}>Run Tavi locally with Thread 1, Dabl 1 or Fimno 1.</text>
           <text fg={props.context.theme.text.muted}>
-            Configure providers and local endpoints in ~/.config/xall/xall.json
+            Run tavi debug paths config to find your provider settings.
           </text>
           <box
             id="sidebar.footer.getting-started.connect"

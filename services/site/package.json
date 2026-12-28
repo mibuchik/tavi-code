@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@xall-ai/site",
+  "name": "@aperfold/site",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -23,8 +23,8 @@
   "dependencies": {
     "@ibm/plex": "6.4.1",
     "@kitlangton/rolling-number": "0.4.1",
-    "@xall-ai/nav-menus": "workspace:*",
-    "@xall-ai/ui": "workspace:*",
+    "@aperfold/nav-menus": "workspace:*",
+    "@aperfold/ui": "workspace:*",
     "@solidjs/meta": "catalog:",
     "@solidjs/router": "catalog:",
     "@solidjs/start": "catalog:",

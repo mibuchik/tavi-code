@@ -1,2 +1,2 @@
-export * from "@xall-ai/schema/session-event"
-export * as SessionEvent from "@xall-ai/schema/session-event"
+export * from "@aperfold/schema/session-event"
+export * as SessionEvent from "@aperfold/schema/session-event"

@@ -1,4 +1,4 @@
-import type { SessionInfo } from "@xall-ai/client/promise"
+import type { SessionInfo } from "@aperfold/client/promise"
 import type { ServerCtx } from "@/runtime/server/runtime"
 import type { Platform } from "@/runtime/platform/platform"
 import { TranscriptTail } from "./tail"

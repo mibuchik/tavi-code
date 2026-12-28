@@ -1,5 +1,5 @@
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { Form } from "@xall-ai/schema/form"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { Form } from "@aperfold/schema/form"
 import { Clock, Deferred, Effect, Option, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { App } from "../../app.js"

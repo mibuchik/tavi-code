@@ -5,7 +5,7 @@ import type {
   ModelListOutput,
   XallClient,
   ProviderListOutput,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import type { RunAgent, RunCommand, RunProvider, RunReference } from "./types"
 
 type CurrentAgent = AgentListOutput["data"][number]

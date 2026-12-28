@@ -1,7 +1,7 @@
 export * as AISDKNative from "./aisdk-native.js"
 
 import { Effect, Option, Schema, Struct } from "effect"
-import { isRecord } from "@xall-ai/util/record"
+import { isRecord } from "@aperfold/util/record"
 import type { Provider } from "./provider.js"
 
 export const AISDK_PREFIX = "aisdk:"
@@ -12,7 +12,8 @@ export function packageName(value: undefined): undefined
 export function packageName(value: string | undefined): string | undefined
 export function packageName(value: string | undefined) {
   // Native provider entrypoints can persist in user configuration across the npm scope migration.
-  if (value?.startsWith("@opencode-ai/ai/")) return value.replace("@opencode-ai/", "@xall-ai/")
+  if (value?.startsWith("@opencode-ai/ai/") || value?.startsWith("@xall-ai/ai/"))
+    return "@aperfold" + value.slice(value.indexOf("/"))
   if (value === undefined || !isAISDK(value)) return value
   return value.slice(AISDK_PREFIX.length)
 }
@@ -91,7 +92,7 @@ export function rewrite<ID extends string>(
   if (target.package !== undefined || replacement !== input.specifier) target.package = replacement
   // Without `provider`, the native compatible package reports every AI SDK-mapped host as `openai-compatible`.
   const identity =
-    replacement === "@xall-ai/ai/providers/openai-compatible" && !input.builtins.has(input.specifier)
+    replacement === "@aperfold/ai/providers/openai-compatible" && !input.builtins.has(input.specifier)
       ? { provider: input.canonical ?? input.providerID }
       : {}
   target.settings = target.settings === undefined ? undefined : { ...translated.settings, ...identity }
@@ -111,32 +112,32 @@ export function rewrite<ID extends string>(
 }
 
 const PACKAGES: Readonly<Record<string, string>> = {
-  "@ai-sdk/amazon-bedrock": "@xall-ai/ai/providers/amazon-bedrock",
-  "@ai-sdk/alibaba": "@xall-ai/ai/providers/alibaba/chat",
-  "@ai-sdk/anthropic": "@xall-ai/ai/providers/anthropic",
-  "@ai-sdk/azure": "@xall-ai/ai/providers/azure/responses",
-  "@ai-sdk/cerebras": "@xall-ai/ai/providers/cerebras",
-  "@ai-sdk/cohere": "@xall-ai/ai/providers/cohere",
-  "@ai-sdk/deepinfra": "@xall-ai/ai/providers/deepinfra",
-  "@ai-sdk/google": "@xall-ai/ai/providers/google",
-  "@ai-sdk/google-vertex": "@xall-ai/ai/providers/google-vertex",
-  "@ai-sdk/google-vertex/anthropic": "@xall-ai/ai/providers/google-vertex/messages",
-  "@ai-sdk/groq": "@xall-ai/ai/providers/groq",
-  "@ai-sdk/mistral": "@xall-ai/ai/providers/mistral",
-  "@ai-sdk/openai": "@xall-ai/ai/providers/openai",
-  "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/openai-compatible",
-  "@ai-sdk/togetherai": "@xall-ai/ai/providers/togetherai",
-  "@ai-sdk/xai": "@xall-ai/ai/providers/xai",
-  "@ai-sdk/gateway": "@xall-ai/ai/providers/vercel-ai-gateway",
-  "@openrouter/ai-sdk-provider": "@xall-ai/ai/providers/openrouter",
-  "ai-gateway-provider": "@xall-ai/ai/providers/cloudflare-ai-gateway",
-  "venice-ai-sdk-provider": "@xall-ai/ai/providers/venice",
+  "@ai-sdk/amazon-bedrock": "@aperfold/ai/providers/amazon-bedrock",
+  "@ai-sdk/alibaba": "@aperfold/ai/providers/alibaba/chat",
+  "@ai-sdk/anthropic": "@aperfold/ai/providers/anthropic",
+  "@ai-sdk/azure": "@aperfold/ai/providers/azure/responses",
+  "@ai-sdk/cerebras": "@aperfold/ai/providers/cerebras",
+  "@ai-sdk/cohere": "@aperfold/ai/providers/cohere",
+  "@ai-sdk/deepinfra": "@aperfold/ai/providers/deepinfra",
+  "@ai-sdk/google": "@aperfold/ai/providers/google",
+  "@ai-sdk/google-vertex": "@aperfold/ai/providers/google-vertex",
+  "@ai-sdk/google-vertex/anthropic": "@aperfold/ai/providers/google-vertex/messages",
+  "@ai-sdk/groq": "@aperfold/ai/providers/groq",
+  "@ai-sdk/mistral": "@aperfold/ai/providers/mistral",
+  "@ai-sdk/openai": "@aperfold/ai/providers/openai",
+  "@ai-sdk/openai-compatible": "@aperfold/ai/providers/openai-compatible",
+  "@ai-sdk/togetherai": "@aperfold/ai/providers/togetherai",
+  "@ai-sdk/xai": "@aperfold/ai/providers/xai",
+  "@ai-sdk/gateway": "@aperfold/ai/providers/vercel-ai-gateway",
+  "@openrouter/ai-sdk-provider": "@aperfold/ai/providers/openrouter",
+  "ai-gateway-provider": "@aperfold/ai/providers/cloudflare-ai-gateway",
+  "venice-ai-sdk-provider": "@aperfold/ai/providers/venice",
 }
 
 const protocols = (name: string) => ({
-  "@ai-sdk/openai-compatible": `@xall-ai/ai/providers/${name}/chat`,
-  "@ai-sdk/anthropic": `@xall-ai/ai/providers/${name}/messages`,
-  "@ai-sdk/openai": `@xall-ai/ai/providers/${name}/responses`,
+  "@ai-sdk/openai-compatible": `@aperfold/ai/providers/${name}/chat`,
+  "@ai-sdk/anthropic": `@aperfold/ai/providers/${name}/messages`,
+  "@ai-sdk/openai": `@aperfold/ai/providers/${name}/responses`,
 })
 
 const HOSTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
@@ -146,21 +147,21 @@ const HOSTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "alibaba-coding-plan-cn": protocols("alibaba"),
   "alibaba-token-plan": protocols("alibaba"),
   "alibaba-token-plan-cn": protocols("alibaba"),
-  baseten: { "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/baseten" },
+  baseten: { "@ai-sdk/openai-compatible": "@aperfold/ai/providers/baseten" },
   "cloudflare-ai-gateway": {
-    "@ai-sdk/anthropic": "@xall-ai/ai/providers/cloudflare-ai-gateway",
-    "@ai-sdk/openai": "@xall-ai/ai/providers/cloudflare-ai-gateway",
-    "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/cloudflare-ai-gateway",
-    "ai-gateway-provider": "@xall-ai/ai/providers/cloudflare-ai-gateway",
+    "@ai-sdk/anthropic": "@aperfold/ai/providers/cloudflare-ai-gateway",
+    "@ai-sdk/openai": "@aperfold/ai/providers/cloudflare-ai-gateway",
+    "@ai-sdk/openai-compatible": "@aperfold/ai/providers/cloudflare-ai-gateway",
+    "ai-gateway-provider": "@aperfold/ai/providers/cloudflare-ai-gateway",
   },
-  cohere: { "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/cohere/chat" },
-  "cloudflare-workers-ai": { "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/cloudflare-workers-ai" },
-  deepseek: { "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/deepseek" },
-  digitalocean: { "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/digitalocean" },
-  "fireworks-ai": { "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/fireworks" },
+  cohere: { "@ai-sdk/openai-compatible": "@aperfold/ai/providers/cohere/chat" },
+  "cloudflare-workers-ai": { "@ai-sdk/openai-compatible": "@aperfold/ai/providers/cloudflare-workers-ai" },
+  deepseek: { "@ai-sdk/openai-compatible": "@aperfold/ai/providers/deepseek" },
+  digitalocean: { "@ai-sdk/openai-compatible": "@aperfold/ai/providers/digitalocean" },
+  "fireworks-ai": { "@ai-sdk/openai-compatible": "@aperfold/ai/providers/fireworks" },
   "google-vertex": {
-    "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/google-vertex/chat",
-    "@ai-sdk/mistral": "@xall-ai/ai/providers/google-vertex/mistral",
+    "@ai-sdk/openai-compatible": "@aperfold/ai/providers/google-vertex/chat",
+    "@ai-sdk/mistral": "@aperfold/ai/providers/google-vertex/mistral",
   },
   "kimi-for-coding": protocols("moonshot"),
   meta: protocols("meta"),
@@ -170,9 +171,9 @@ const HOSTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "minimax-cn-coding-plan": protocols("minimax"),
   moonshotai: protocols("moonshot"),
   "moonshotai-cn": protocols("moonshot"),
-  zai: { "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/zai/chat" },
+  zai: { "@ai-sdk/openai-compatible": "@aperfold/ai/providers/zai/chat" },
   "zai-coding-plan": protocols("zai-coding-plan"),
-  zhipuai: { "@ai-sdk/openai-compatible": "@xall-ai/ai/providers/zai/chat" },
+  zhipuai: { "@ai-sdk/openai-compatible": "@aperfold/ai/providers/zai/chat" },
   "zhipuai-coding-plan": protocols("zai-coding-plan"),
 }
 
@@ -180,7 +181,7 @@ export function native(npm: string, context: Context & { readonly settings?: Pro
   const host = HOSTS[context.providerID]?.[npm]
   if (host) return host
   if (npm === "@ai-sdk/amazon-bedrock/mantle") return mantle(context.modelID)
-  if (npm === "@ai-sdk/azure" && azureChat(context)) return "@xall-ai/ai/providers/azure/chat"
+  if (npm === "@ai-sdk/azure" && azureChat(context)) return "@aperfold/ai/providers/azure/chat"
   return PACKAGES[npm]
 }
 
@@ -189,17 +190,17 @@ const azureChat = (context: Context & { readonly settings?: Provider.Settings })
 
 // Mantle serves Claude only through Anthropic Messages and GPT-OSS only through Chat.
 const mantle = (modelID: string | undefined) => {
-  if (modelID === undefined) return "@xall-ai/ai/providers/amazon-bedrock/mantle"
-  if (modelID.includes("anthropic.")) return "@xall-ai/ai/providers/amazon-bedrock/mantle/messages"
-  return `@xall-ai/ai/providers/amazon-bedrock/mantle/${modelID.includes("gpt-oss") ? "chat" : "responses"}`
+  if (modelID === undefined) return "@aperfold/ai/providers/amazon-bedrock/mantle"
+  if (modelID.includes("anthropic.")) return "@aperfold/ai/providers/amazon-bedrock/mantle/messages"
+  return `@aperfold/ai/providers/amazon-bedrock/mantle/${modelID.includes("gpt-oss") ? "chat" : "responses"}`
 }
 
 // Old hyphenated Vertex entrypoints that stale configs may still name.
 const LEGACY_VERTEX: Readonly<Record<string, string>> = {
-  "@xall-ai/ai/providers/google-vertex-chat": "@xall-ai/ai/providers/google-vertex/chat",
-  "@xall-ai/ai/providers/google-vertex-responses": "@xall-ai/ai/providers/google-vertex/responses",
-  "@xall-ai/ai/providers/google-vertex-interactions": "@xall-ai/ai/providers/google-vertex/interactions",
-  "@xall-ai/ai/providers/google-vertex-mistral": "@xall-ai/ai/providers/google-vertex/mistral",
+  "@aperfold/ai/providers/google-vertex-chat": "@aperfold/ai/providers/google-vertex/chat",
+  "@aperfold/ai/providers/google-vertex-responses": "@aperfold/ai/providers/google-vertex/responses",
+  "@aperfold/ai/providers/google-vertex-interactions": "@aperfold/ai/providers/google-vertex/interactions",
+  "@aperfold/ai/providers/google-vertex-mistral": "@aperfold/ai/providers/google-vertex/mistral",
 }
 
 function resolve(
@@ -208,14 +209,14 @@ function resolve(
 ): string | undefined {
   const npm = packageName(specifier)
   if (isAISDK(specifier) || npm in PACKAGES || npm in (HOSTS[context.providerID] ?? {})) return native(npm, context)
-  if (npm === "@xall-ai/ai/providers/amazon-bedrock/mantle" || npm === "@xall-ai/ai/providers/amazon-bedrock-mantle")
+  if (npm === "@aperfold/ai/providers/amazon-bedrock/mantle" || npm === "@aperfold/ai/providers/amazon-bedrock-mantle")
     return mantle(context.modelID)
   if (npm in LEGACY_VERTEX) return LEGACY_VERTEX[npm]
   if (
-    (npm === "@xall-ai/ai/providers/azure" || npm === "@xall-ai/ai/providers/azure/responses") &&
+    (npm === "@aperfold/ai/providers/azure" || npm === "@aperfold/ai/providers/azure/responses") &&
     azureChat(context)
   )
-    return "@xall-ai/ai/providers/azure/chat"
+    return "@aperfold/ai/providers/azure/chat"
   return context.builtins.has(npm) ? npm : undefined
 }
 
@@ -226,18 +227,18 @@ type Overlay = {
 }
 
 function options(replacement: string, modelID: string | undefined, settings: Legacy): Overlay {
-  const converse = replacement === "@xall-ai/ai/providers/amazon-bedrock" && modelID !== undefined
+  const converse = replacement === "@aperfold/ai/providers/amazon-bedrock" && modelID !== undefined
   const kept = Struct.omit(settings, ["headers", "extraBody", "useCompletionUrls", ...OPENROUTER_KEYS])
   const thinking = converse ? bedrockThinking(modelID, settings) : undefined
   return {
     settings: {
-      ...(replacement.startsWith("@xall-ai/ai/providers/amazon-bedrock") ? bedrockSettings(kept, converse) : kept),
+      ...(replacement.startsWith("@aperfold/ai/providers/amazon-bedrock") ? bedrockSettings(kept, converse) : kept),
       ...(thinking === undefined ? {} : { thinking }),
     },
     ...(settings.headers === undefined ? {} : { headers: settings.headers }),
     ...(settings.extraBody === undefined ? {} : { body: settings.extraBody }),
     ...(converse ? bedrockRequest(modelID, settings) : {}),
-    ...(replacement === "@xall-ai/ai/providers/openrouter" ? openRouterRequest(settings) : {}),
+    ...(replacement === "@aperfold/ai/providers/openrouter" ? openRouterRequest(settings) : {}),
   }
 }
 

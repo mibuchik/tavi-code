@@ -1,18 +1,18 @@
 export * as Provider from "./provider.js"
 
 import { Context, Effect, Layer, Option, Schema, Stream, Struct } from "effect"
-import { Provider } from "@xall-ai/schema/provider"
-import { Model } from "@xall-ai/schema/model"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { HttpTimeout, type ProviderPackage } from "@xall-ai/ai/effect"
-import { Npm } from "@xall-ai/util/npm"
+import { Provider } from "@aperfold/schema/provider"
+import { Model } from "@aperfold/schema/model"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { HttpTimeout, type ProviderPackage } from "@aperfold/ai/effect"
+import { Npm } from "@aperfold/util/npm"
 import type { DeepMutable } from "./schema.js"
-import { importModule, resolveModule } from "@xall-ai/util/runtime-import"
+import { importModule, resolveModule } from "@aperfold/util/runtime-import"
 import { Bus } from "./bus.js"
 import { Integration } from "./integration.js"
 import { State } from "./state.js"
 import { IntegrationConnection } from "./integration/connection.js"
-import { Credential } from "@xall-ai/schema/credential"
+import { Credential } from "@aperfold/schema/credential"
 import { Location } from "./location.js"
 import { freeze } from "immer"
 import { AISDKNative } from "./aisdk-native.js"
@@ -29,171 +29,171 @@ export class LoadError extends Schema.TaggedError<LoadError>()("Provider.LoadErr
 
 const packages = new Map<string, Promise<unknown>>()
 const builtins = new Map<string, () => Promise<unknown>>([
-  ["@xall-ai/ai/providers/alibaba", () => import("@xall-ai/ai/providers/alibaba")],
-  ["@xall-ai/ai/providers/alibaba/chat", () => import("@xall-ai/ai/providers/alibaba/chat")],
-  ["@xall-ai/ai/providers/alibaba/messages", () => import("@xall-ai/ai/providers/alibaba/messages")],
-  ["@xall-ai/ai/providers/alibaba/responses", () => import("@xall-ai/ai/providers/alibaba/responses")],
-  ["@xall-ai/ai/providers/alibaba/images", () => import("@xall-ai/ai/providers/alibaba/images")],
-  ["@xall-ai/ai/providers/alibaba/embeddings", () => import("@xall-ai/ai/providers/alibaba/embeddings")],
-  ["@xall-ai/ai/providers/amazon-bedrock", () => import("@xall-ai/ai/providers/amazon-bedrock")],
-  ["@xall-ai/ai/providers/amazon-bedrock/mantle", () => import("@xall-ai/ai/providers/amazon-bedrock/mantle")],
+  ["@aperfold/ai/providers/alibaba", () => import("@aperfold/ai/providers/alibaba")],
+  ["@aperfold/ai/providers/alibaba/chat", () => import("@aperfold/ai/providers/alibaba/chat")],
+  ["@aperfold/ai/providers/alibaba/messages", () => import("@aperfold/ai/providers/alibaba/messages")],
+  ["@aperfold/ai/providers/alibaba/responses", () => import("@aperfold/ai/providers/alibaba/responses")],
+  ["@aperfold/ai/providers/alibaba/images", () => import("@aperfold/ai/providers/alibaba/images")],
+  ["@aperfold/ai/providers/alibaba/embeddings", () => import("@aperfold/ai/providers/alibaba/embeddings")],
+  ["@aperfold/ai/providers/amazon-bedrock", () => import("@aperfold/ai/providers/amazon-bedrock")],
+  ["@aperfold/ai/providers/amazon-bedrock/mantle", () => import("@aperfold/ai/providers/amazon-bedrock/mantle")],
   [
-    "@xall-ai/ai/providers/amazon-bedrock/mantle/chat",
-    () => import("@xall-ai/ai/providers/amazon-bedrock/mantle/chat"),
+    "@aperfold/ai/providers/amazon-bedrock/mantle/chat",
+    () => import("@aperfold/ai/providers/amazon-bedrock/mantle/chat"),
   ],
   [
-    "@xall-ai/ai/providers/amazon-bedrock/mantle/messages",
-    () => import("@xall-ai/ai/providers/amazon-bedrock/mantle/messages"),
+    "@aperfold/ai/providers/amazon-bedrock/mantle/messages",
+    () => import("@aperfold/ai/providers/amazon-bedrock/mantle/messages"),
   ],
   [
-    "@xall-ai/ai/providers/amazon-bedrock/mantle/responses",
-    () => import("@xall-ai/ai/providers/amazon-bedrock/mantle/responses"),
+    "@aperfold/ai/providers/amazon-bedrock/mantle/responses",
+    () => import("@aperfold/ai/providers/amazon-bedrock/mantle/responses"),
   ],
-  ["@xall-ai/ai/providers/anthropic", () => import("@xall-ai/ai/providers/anthropic")],
-  ["@xall-ai/ai/providers/anthropic-compatible", () => import("@xall-ai/ai/providers/anthropic-compatible")],
-  ["@xall-ai/ai/providers/azure", () => import("@xall-ai/ai/providers/azure")],
-  ["@xall-ai/ai/providers/azure/chat", () => import("@xall-ai/ai/providers/azure/chat")],
-  ["@xall-ai/ai/providers/azure/responses", () => import("@xall-ai/ai/providers/azure/responses")],
-  ["@xall-ai/ai/providers/azure/images", () => import("@xall-ai/ai/providers/azure/images")],
-  ["@xall-ai/ai/providers/azure/embeddings", () => import("@xall-ai/ai/providers/azure/embeddings")],
-  ["@xall-ai/ai/providers/azure/messages", () => import("@xall-ai/ai/providers/azure/messages")],
-  ["@xall-ai/ai/providers/baseten", () => import("@xall-ai/ai/providers/baseten")],
-  ["@xall-ai/ai/providers/baseten/decisions", () => import("@xall-ai/ai/providers/baseten/decisions")],
-  ["@xall-ai/ai/providers/byteplus/videos", () => import("@xall-ai/ai/providers/byteplus/videos")],
-  ["@xall-ai/ai/providers/cerebras", () => import("@xall-ai/ai/providers/cerebras")],
-  ["@xall-ai/ai/providers/cloudflare-ai-gateway", () => import("@xall-ai/ai/providers/cloudflare-ai-gateway")],
+  ["@aperfold/ai/providers/anthropic", () => import("@aperfold/ai/providers/anthropic")],
+  ["@aperfold/ai/providers/anthropic-compatible", () => import("@aperfold/ai/providers/anthropic-compatible")],
+  ["@aperfold/ai/providers/azure", () => import("@aperfold/ai/providers/azure")],
+  ["@aperfold/ai/providers/azure/chat", () => import("@aperfold/ai/providers/azure/chat")],
+  ["@aperfold/ai/providers/azure/responses", () => import("@aperfold/ai/providers/azure/responses")],
+  ["@aperfold/ai/providers/azure/images", () => import("@aperfold/ai/providers/azure/images")],
+  ["@aperfold/ai/providers/azure/embeddings", () => import("@aperfold/ai/providers/azure/embeddings")],
+  ["@aperfold/ai/providers/azure/messages", () => import("@aperfold/ai/providers/azure/messages")],
+  ["@aperfold/ai/providers/baseten", () => import("@aperfold/ai/providers/baseten")],
+  ["@aperfold/ai/providers/baseten/decisions", () => import("@aperfold/ai/providers/baseten/decisions")],
+  ["@aperfold/ai/providers/byteplus/videos", () => import("@aperfold/ai/providers/byteplus/videos")],
+  ["@aperfold/ai/providers/cerebras", () => import("@aperfold/ai/providers/cerebras")],
+  ["@aperfold/ai/providers/cloudflare-ai-gateway", () => import("@aperfold/ai/providers/cloudflare-ai-gateway")],
   [
-    "@xall-ai/ai/providers/cloudflare-ai-gateway/decisions",
-    () => import("@xall-ai/ai/providers/cloudflare-ai-gateway/decisions"),
+    "@aperfold/ai/providers/cloudflare-ai-gateway/decisions",
+    () => import("@aperfold/ai/providers/cloudflare-ai-gateway/decisions"),
   ],
-  ["@xall-ai/ai/providers/cloudflare-workers-ai", () => import("@xall-ai/ai/providers/cloudflare-workers-ai")],
+  ["@aperfold/ai/providers/cloudflare-workers-ai", () => import("@aperfold/ai/providers/cloudflare-workers-ai")],
   [
-    "@xall-ai/ai/providers/cloudflare-workers-ai/decisions",
-    () => import("@xall-ai/ai/providers/cloudflare-workers-ai/decisions"),
-  ],
-  [
-    "@xall-ai/ai/providers/cloudflare-workers-ai/images",
-    () => import("@xall-ai/ai/providers/cloudflare-workers-ai/images"),
-  ],
-  ["@xall-ai/ai/providers/cohere", () => import("@xall-ai/ai/providers/cohere")],
-  ["@xall-ai/ai/providers/cohere/chat", () => import("@xall-ai/ai/providers/cohere/chat")],
-  ["@xall-ai/ai/providers/cohere/embeddings", () => import("@xall-ai/ai/providers/cohere/embeddings")],
-  ["@xall-ai/ai/providers/deepinfra", () => import("@xall-ai/ai/providers/deepinfra")],
-  ["@xall-ai/ai/providers/deepinfra/embeddings", () => import("@xall-ai/ai/providers/deepinfra/embeddings")],
-  ["@xall-ai/ai/providers/deepseek", () => import("@xall-ai/ai/providers/deepseek")],
-  ["@xall-ai/ai/providers/digitalocean", () => import("@xall-ai/ai/providers/digitalocean")],
-  ["@xall-ai/ai/providers/digitalocean/decisions", () => import("@xall-ai/ai/providers/digitalocean/decisions")],
-  ["@xall-ai/ai/providers/digitalocean/embeddings", () => import("@xall-ai/ai/providers/digitalocean/embeddings")],
-  ["@xall-ai/ai/providers/digitalocean/images", () => import("@xall-ai/ai/providers/digitalocean/images")],
-  ["@xall-ai/ai/providers/digitalocean/responses", () => import("@xall-ai/ai/providers/digitalocean/responses")],
-  ["@xall-ai/ai/providers/fireworks", () => import("@xall-ai/ai/providers/fireworks")],
-  ["@xall-ai/ai/providers/fireworks/embeddings", () => import("@xall-ai/ai/providers/fireworks/embeddings")],
-  ["@xall-ai/ai/providers/google", () => import("@xall-ai/ai/providers/google")],
-  ["@xall-ai/ai/providers/google/decisions", () => import("@xall-ai/ai/providers/google/decisions")],
-  ["@xall-ai/ai/providers/google/interactions", () => import("@xall-ai/ai/providers/google/interactions")],
-  ["@xall-ai/ai/providers/google/embeddings", () => import("@xall-ai/ai/providers/google/embeddings")],
-  ["@xall-ai/ai/providers/google/images", () => import("@xall-ai/ai/providers/google/images")],
-  ["@xall-ai/ai/providers/google/videos", () => import("@xall-ai/ai/providers/google/videos")],
-  ["@xall-ai/ai/providers/google-vertex", () => import("@xall-ai/ai/providers/google-vertex")],
-  ["@xall-ai/ai/providers/google-vertex/chat", () => import("@xall-ai/ai/providers/google-vertex/chat")],
-  ["@xall-ai/ai/providers/google-vertex/gemini", () => import("@xall-ai/ai/providers/google-vertex/gemini")],
-  [
-    "@xall-ai/ai/providers/google-vertex/interactions",
-    () => import("@xall-ai/ai/providers/google-vertex/interactions"),
-  ],
-  ["@xall-ai/ai/providers/google-vertex/messages", () => import("@xall-ai/ai/providers/google-vertex/messages")],
-  ["@xall-ai/ai/providers/google-vertex/mistral", () => import("@xall-ai/ai/providers/google-vertex/mistral")],
-  ["@xall-ai/ai/providers/google-vertex/responses", () => import("@xall-ai/ai/providers/google-vertex/responses")],
-  ["@xall-ai/ai/providers/google-vertex/embeddings", () => import("@xall-ai/ai/providers/google-vertex/embeddings")],
-  ["@xall-ai/ai/providers/google-vertex/images", () => import("@xall-ai/ai/providers/google-vertex/images")],
-  ["@xall-ai/ai/providers/google-vertex-messages", () => import("@xall-ai/ai/providers/google-vertex-messages")],
-  ["@xall-ai/ai/providers/groq", () => import("@xall-ai/ai/providers/groq")],
-  ["@xall-ai/ai/providers/meta", () => import("@xall-ai/ai/providers/meta")],
-  ["@xall-ai/ai/providers/meta/chat", () => import("@xall-ai/ai/providers/meta/chat")],
-  ["@xall-ai/ai/providers/meta/images", () => import("@xall-ai/ai/providers/meta/images")],
-  ["@xall-ai/ai/providers/meta/messages", () => import("@xall-ai/ai/providers/meta/messages")],
-  ["@xall-ai/ai/providers/meta/responses", () => import("@xall-ai/ai/providers/meta/responses")],
-  ["@xall-ai/ai/providers/minimax", () => import("@xall-ai/ai/providers/minimax")],
-  ["@xall-ai/ai/providers/minimax/chat", () => import("@xall-ai/ai/providers/minimax/chat")],
-  ["@xall-ai/ai/providers/minimax/images", () => import("@xall-ai/ai/providers/minimax/images")],
-  ["@xall-ai/ai/providers/minimax/messages", () => import("@xall-ai/ai/providers/minimax/messages")],
-  ["@xall-ai/ai/providers/minimax/responses", () => import("@xall-ai/ai/providers/minimax/responses")],
-  ["@xall-ai/ai/providers/minimax/videos", () => import("@xall-ai/ai/providers/minimax/videos")],
-  ["@xall-ai/ai/providers/mistral", () => import("@xall-ai/ai/providers/mistral")],
-  ["@xall-ai/ai/providers/moonshot", () => import("@xall-ai/ai/providers/moonshot")],
-  ["@xall-ai/ai/providers/moonshot/chat", () => import("@xall-ai/ai/providers/moonshot/chat")],
-  ["@xall-ai/ai/providers/moonshot/messages", () => import("@xall-ai/ai/providers/moonshot/messages")],
-  ["@xall-ai/ai/providers/moonshot/responses", () => import("@xall-ai/ai/providers/moonshot/responses")],
-  ["@xall-ai/ai/providers/openai", () => import("@xall-ai/ai/providers/openai")],
-  ["@xall-ai/ai/providers/openai/chat", () => import("@xall-ai/ai/providers/openai/chat")],
-  ["@xall-ai/ai/providers/openai/responses", () => import("@xall-ai/ai/providers/openai/responses")],
-  ["@xall-ai/ai/providers/openai/images", () => import("@xall-ai/ai/providers/openai/images")],
-  ["@xall-ai/ai/providers/openai/embeddings", () => import("@xall-ai/ai/providers/openai/embeddings")],
-  ["@xall-ai/ai/providers/openai-compatible", () => import("@xall-ai/ai/providers/openai-compatible")],
-  [
-    "@xall-ai/ai/providers/openai-compatible/responses",
-    () => import("@xall-ai/ai/providers/openai-compatible/responses"),
-  ],
-  ["@xall-ai/ai/providers/openai-compatible/images", () => import("@xall-ai/ai/providers/openai-compatible/images")],
-  [
-    "@xall-ai/ai/providers/openai-compatible/decisions",
-    () => import("@xall-ai/ai/providers/openai-compatible/decisions"),
+    "@aperfold/ai/providers/cloudflare-workers-ai/decisions",
+    () => import("@aperfold/ai/providers/cloudflare-workers-ai/decisions"),
   ],
   [
-    "@xall-ai/ai/providers/openai-compatible/embeddings",
-    () => import("@xall-ai/ai/providers/openai-compatible/embeddings"),
+    "@aperfold/ai/providers/cloudflare-workers-ai/images",
+    () => import("@aperfold/ai/providers/cloudflare-workers-ai/images"),
+  ],
+  ["@aperfold/ai/providers/cohere", () => import("@aperfold/ai/providers/cohere")],
+  ["@aperfold/ai/providers/cohere/chat", () => import("@aperfold/ai/providers/cohere/chat")],
+  ["@aperfold/ai/providers/cohere/embeddings", () => import("@aperfold/ai/providers/cohere/embeddings")],
+  ["@aperfold/ai/providers/deepinfra", () => import("@aperfold/ai/providers/deepinfra")],
+  ["@aperfold/ai/providers/deepinfra/embeddings", () => import("@aperfold/ai/providers/deepinfra/embeddings")],
+  ["@aperfold/ai/providers/deepseek", () => import("@aperfold/ai/providers/deepseek")],
+  ["@aperfold/ai/providers/digitalocean", () => import("@aperfold/ai/providers/digitalocean")],
+  ["@aperfold/ai/providers/digitalocean/decisions", () => import("@aperfold/ai/providers/digitalocean/decisions")],
+  ["@aperfold/ai/providers/digitalocean/embeddings", () => import("@aperfold/ai/providers/digitalocean/embeddings")],
+  ["@aperfold/ai/providers/digitalocean/images", () => import("@aperfold/ai/providers/digitalocean/images")],
+  ["@aperfold/ai/providers/digitalocean/responses", () => import("@aperfold/ai/providers/digitalocean/responses")],
+  ["@aperfold/ai/providers/fireworks", () => import("@aperfold/ai/providers/fireworks")],
+  ["@aperfold/ai/providers/fireworks/embeddings", () => import("@aperfold/ai/providers/fireworks/embeddings")],
+  ["@aperfold/ai/providers/google", () => import("@aperfold/ai/providers/google")],
+  ["@aperfold/ai/providers/google/decisions", () => import("@aperfold/ai/providers/google/decisions")],
+  ["@aperfold/ai/providers/google/interactions", () => import("@aperfold/ai/providers/google/interactions")],
+  ["@aperfold/ai/providers/google/embeddings", () => import("@aperfold/ai/providers/google/embeddings")],
+  ["@aperfold/ai/providers/google/images", () => import("@aperfold/ai/providers/google/images")],
+  ["@aperfold/ai/providers/google/videos", () => import("@aperfold/ai/providers/google/videos")],
+  ["@aperfold/ai/providers/google-vertex", () => import("@aperfold/ai/providers/google-vertex")],
+  ["@aperfold/ai/providers/google-vertex/chat", () => import("@aperfold/ai/providers/google-vertex/chat")],
+  ["@aperfold/ai/providers/google-vertex/gemini", () => import("@aperfold/ai/providers/google-vertex/gemini")],
+  [
+    "@aperfold/ai/providers/google-vertex/interactions",
+    () => import("@aperfold/ai/providers/google-vertex/interactions"),
+  ],
+  ["@aperfold/ai/providers/google-vertex/messages", () => import("@aperfold/ai/providers/google-vertex/messages")],
+  ["@aperfold/ai/providers/google-vertex/mistral", () => import("@aperfold/ai/providers/google-vertex/mistral")],
+  ["@aperfold/ai/providers/google-vertex/responses", () => import("@aperfold/ai/providers/google-vertex/responses")],
+  ["@aperfold/ai/providers/google-vertex/embeddings", () => import("@aperfold/ai/providers/google-vertex/embeddings")],
+  ["@aperfold/ai/providers/google-vertex/images", () => import("@aperfold/ai/providers/google-vertex/images")],
+  ["@aperfold/ai/providers/google-vertex-messages", () => import("@aperfold/ai/providers/google-vertex-messages")],
+  ["@aperfold/ai/providers/groq", () => import("@aperfold/ai/providers/groq")],
+  ["@aperfold/ai/providers/meta", () => import("@aperfold/ai/providers/meta")],
+  ["@aperfold/ai/providers/meta/chat", () => import("@aperfold/ai/providers/meta/chat")],
+  ["@aperfold/ai/providers/meta/images", () => import("@aperfold/ai/providers/meta/images")],
+  ["@aperfold/ai/providers/meta/messages", () => import("@aperfold/ai/providers/meta/messages")],
+  ["@aperfold/ai/providers/meta/responses", () => import("@aperfold/ai/providers/meta/responses")],
+  ["@aperfold/ai/providers/minimax", () => import("@aperfold/ai/providers/minimax")],
+  ["@aperfold/ai/providers/minimax/chat", () => import("@aperfold/ai/providers/minimax/chat")],
+  ["@aperfold/ai/providers/minimax/images", () => import("@aperfold/ai/providers/minimax/images")],
+  ["@aperfold/ai/providers/minimax/messages", () => import("@aperfold/ai/providers/minimax/messages")],
+  ["@aperfold/ai/providers/minimax/responses", () => import("@aperfold/ai/providers/minimax/responses")],
+  ["@aperfold/ai/providers/minimax/videos", () => import("@aperfold/ai/providers/minimax/videos")],
+  ["@aperfold/ai/providers/mistral", () => import("@aperfold/ai/providers/mistral")],
+  ["@aperfold/ai/providers/moonshot", () => import("@aperfold/ai/providers/moonshot")],
+  ["@aperfold/ai/providers/moonshot/chat", () => import("@aperfold/ai/providers/moonshot/chat")],
+  ["@aperfold/ai/providers/moonshot/messages", () => import("@aperfold/ai/providers/moonshot/messages")],
+  ["@aperfold/ai/providers/moonshot/responses", () => import("@aperfold/ai/providers/moonshot/responses")],
+  ["@aperfold/ai/providers/openai", () => import("@aperfold/ai/providers/openai")],
+  ["@aperfold/ai/providers/openai/chat", () => import("@aperfold/ai/providers/openai/chat")],
+  ["@aperfold/ai/providers/openai/responses", () => import("@aperfold/ai/providers/openai/responses")],
+  ["@aperfold/ai/providers/openai/images", () => import("@aperfold/ai/providers/openai/images")],
+  ["@aperfold/ai/providers/openai/embeddings", () => import("@aperfold/ai/providers/openai/embeddings")],
+  ["@aperfold/ai/providers/openai-compatible", () => import("@aperfold/ai/providers/openai-compatible")],
+  [
+    "@aperfold/ai/providers/openai-compatible/responses",
+    () => import("@aperfold/ai/providers/openai-compatible/responses"),
+  ],
+  ["@aperfold/ai/providers/openai-compatible/images", () => import("@aperfold/ai/providers/openai-compatible/images")],
+  [
+    "@aperfold/ai/providers/openai-compatible/decisions",
+    () => import("@aperfold/ai/providers/openai-compatible/decisions"),
   ],
   [
-    "@xall-ai/ai/providers/openai-compatible-responses",
-    () => import("@xall-ai/ai/providers/openai-compatible-responses"),
-  ],
-  ["@xall-ai/ai/providers/opencode/decisions", () => import("@xall-ai/ai/providers/opencode/decisions")],
-  ["@xall-ai/ai/providers/openrouter", () => import("@xall-ai/ai/providers/openrouter")],
-  ["@xall-ai/ai/providers/openrouter/decisions", () => import("@xall-ai/ai/providers/openrouter/decisions")],
-  ["@xall-ai/ai/providers/openrouter/embeddings", () => import("@xall-ai/ai/providers/openrouter/embeddings")],
-  ["@xall-ai/ai/providers/openrouter/images", () => import("@xall-ai/ai/providers/openrouter/images")],
-  ["@xall-ai/ai/providers/openrouter/videos", () => import("@xall-ai/ai/providers/openrouter/videos")],
-  ["@xall-ai/ai/providers/openrouter/responses", () => import("@xall-ai/ai/providers/openrouter/responses")],
-  ["@xall-ai/ai/providers/togetherai", () => import("@xall-ai/ai/providers/togetherai")],
-  ["@xall-ai/ai/providers/typesafe-ai/decisions", () => import("@xall-ai/ai/providers/typesafe-ai/decisions")],
-  ["@xall-ai/ai/providers/venice", () => import("@xall-ai/ai/providers/venice")],
-  ["@xall-ai/ai/providers/venice/responses", () => import("@xall-ai/ai/providers/venice/responses")],
-  ["@xall-ai/ai/providers/volcengine/videos", () => import("@xall-ai/ai/providers/volcengine/videos")],
-  ["@xall-ai/ai/providers/vercel-ai-gateway", () => import("@xall-ai/ai/providers/vercel-ai-gateway")],
-  ["@xall-ai/ai/providers/vercel-ai-gateway/chat", () => import("@xall-ai/ai/providers/vercel-ai-gateway/chat")],
-  [
-    "@xall-ai/ai/providers/vercel-ai-gateway/messages",
-    () => import("@xall-ai/ai/providers/vercel-ai-gateway/messages"),
+    "@aperfold/ai/providers/openai-compatible/embeddings",
+    () => import("@aperfold/ai/providers/openai-compatible/embeddings"),
   ],
   [
-    "@xall-ai/ai/providers/vercel-ai-gateway/responses",
-    () => import("@xall-ai/ai/providers/vercel-ai-gateway/responses"),
+    "@aperfold/ai/providers/openai-compatible-responses",
+    () => import("@aperfold/ai/providers/openai-compatible-responses"),
+  ],
+  ["@aperfold/ai/providers/opencode/decisions", () => import("@aperfold/ai/providers/opencode/decisions")],
+  ["@aperfold/ai/providers/openrouter", () => import("@aperfold/ai/providers/openrouter")],
+  ["@aperfold/ai/providers/openrouter/decisions", () => import("@aperfold/ai/providers/openrouter/decisions")],
+  ["@aperfold/ai/providers/openrouter/embeddings", () => import("@aperfold/ai/providers/openrouter/embeddings")],
+  ["@aperfold/ai/providers/openrouter/images", () => import("@aperfold/ai/providers/openrouter/images")],
+  ["@aperfold/ai/providers/openrouter/videos", () => import("@aperfold/ai/providers/openrouter/videos")],
+  ["@aperfold/ai/providers/openrouter/responses", () => import("@aperfold/ai/providers/openrouter/responses")],
+  ["@aperfold/ai/providers/togetherai", () => import("@aperfold/ai/providers/togetherai")],
+  ["@aperfold/ai/providers/typesafe-ai/decisions", () => import("@aperfold/ai/providers/typesafe-ai/decisions")],
+  ["@aperfold/ai/providers/venice", () => import("@aperfold/ai/providers/venice")],
+  ["@aperfold/ai/providers/venice/responses", () => import("@aperfold/ai/providers/venice/responses")],
+  ["@aperfold/ai/providers/volcengine/videos", () => import("@aperfold/ai/providers/volcengine/videos")],
+  ["@aperfold/ai/providers/vercel-ai-gateway", () => import("@aperfold/ai/providers/vercel-ai-gateway")],
+  ["@aperfold/ai/providers/vercel-ai-gateway/chat", () => import("@aperfold/ai/providers/vercel-ai-gateway/chat")],
+  [
+    "@aperfold/ai/providers/vercel-ai-gateway/messages",
+    () => import("@aperfold/ai/providers/vercel-ai-gateway/messages"),
   ],
   [
-    "@xall-ai/ai/providers/vercel-ai-gateway/decisions",
-    () => import("@xall-ai/ai/providers/vercel-ai-gateway/decisions"),
+    "@aperfold/ai/providers/vercel-ai-gateway/responses",
+    () => import("@aperfold/ai/providers/vercel-ai-gateway/responses"),
   ],
-  ["@xall-ai/ai/providers/vercel-ai-gateway/images", () => import("@xall-ai/ai/providers/vercel-ai-gateway/images")],
   [
-    "@xall-ai/ai/providers/vercel-ai-gateway/embeddings",
-    () => import("@xall-ai/ai/providers/vercel-ai-gateway/embeddings"),
+    "@aperfold/ai/providers/vercel-ai-gateway/decisions",
+    () => import("@aperfold/ai/providers/vercel-ai-gateway/decisions"),
   ],
-  ["@xall-ai/ai/providers/xai", () => import("@xall-ai/ai/providers/xai")],
-  ["@xall-ai/ai/providers/xai/images", () => import("@xall-ai/ai/providers/xai/images")],
-  ["@xall-ai/ai/providers/xai/videos", () => import("@xall-ai/ai/providers/xai/videos")],
-  ["@xall-ai/ai/providers/zai", () => import("@xall-ai/ai/providers/zai")],
-  ["@xall-ai/ai/providers/zai/chat", () => import("@xall-ai/ai/providers/zai/chat")],
-  ["@xall-ai/ai/providers/zai/images", () => import("@xall-ai/ai/providers/zai/images")],
-  ["@xall-ai/ai/providers/zai-coding-plan", () => import("@xall-ai/ai/providers/zai-coding-plan")],
-  ["@xall-ai/ai/providers/zai-coding-plan/chat", () => import("@xall-ai/ai/providers/zai-coding-plan/chat")],
-  ["@xall-ai/ai/providers/zai-coding-plan/messages", () => import("@xall-ai/ai/providers/zai-coding-plan/messages")],
+  ["@aperfold/ai/providers/vercel-ai-gateway/images", () => import("@aperfold/ai/providers/vercel-ai-gateway/images")],
   [
-    "@xall-ai/ai/providers/zai-coding-plan/responses",
-    () => import("@xall-ai/ai/providers/zai-coding-plan/responses"),
+    "@aperfold/ai/providers/vercel-ai-gateway/embeddings",
+    () => import("@aperfold/ai/providers/vercel-ai-gateway/embeddings"),
+  ],
+  ["@aperfold/ai/providers/xai", () => import("@aperfold/ai/providers/xai")],
+  ["@aperfold/ai/providers/xai/images", () => import("@aperfold/ai/providers/xai/images")],
+  ["@aperfold/ai/providers/xai/videos", () => import("@aperfold/ai/providers/xai/videos")],
+  ["@aperfold/ai/providers/zai", () => import("@aperfold/ai/providers/zai")],
+  ["@aperfold/ai/providers/zai/chat", () => import("@aperfold/ai/providers/zai/chat")],
+  ["@aperfold/ai/providers/zai/images", () => import("@aperfold/ai/providers/zai/images")],
+  ["@aperfold/ai/providers/zai-coding-plan", () => import("@aperfold/ai/providers/zai-coding-plan")],
+  ["@aperfold/ai/providers/zai-coding-plan/chat", () => import("@aperfold/ai/providers/zai-coding-plan/chat")],
+  ["@aperfold/ai/providers/zai-coding-plan/messages", () => import("@aperfold/ai/providers/zai-coding-plan/messages")],
+  [
+    "@aperfold/ai/providers/zai-coding-plan/responses",
+    () => import("@aperfold/ai/providers/zai-coding-plan/responses"),
   ],
 ])
 
-/** Native `@xall-ai/ai/providers/*` entrypoints bundled with Core and loadable by name from config. */
+/** Native `@aperfold/ai/providers/*` entrypoints bundled with Core and loadable by name from config. */
 export const builtinPackages: ReadonlySet<string> = new Set(builtins.keys())
 
 export const loadPackage = Effect.fn("Provider.loadPackage")(function* (input: string, npm?: Npm.Interface) {
@@ -201,7 +201,7 @@ export const loadPackage = Effect.fn("Provider.loadPackage")(function* (input: s
   const builtin = builtins.get(specifier)
   if (builtin) return yield* importPackage(specifier, specifier, builtin)
   const resolved = yield* Effect.sync(() => {
-    if (specifier.startsWith("file://") || specifier.startsWith("@xall-ai/ai/")) return specifier
+    if (specifier.startsWith("file://") || specifier.startsWith("@aperfold/ai/")) return specifier
     try {
       return import.meta.resolve(specifier)
     } catch {
@@ -228,7 +228,7 @@ export const loadPackage = Effect.fn("Provider.loadPackage")(function* (input: s
 const settingsKeys = Struct.keys(Provider.Settings.schema.fields)
 const providerOnlyKeys = settingsKeys.filter((key) => !(key in Model.Settings.schema.fields))
 
-/** The provider options: every settings key XaLL Code doesn't read itself. */
+/** The provider options: every settings key Tavi Code doesn't read itself. */
 export function nativeSettings(settings: Settings) {
   return Struct.omit(settings, settingsKeys)
 }
@@ -299,7 +299,7 @@ export type Info = Provider.Info
 
 export type MutableInfo = DeepMutable<Info>
 
-export { Event } from "@xall-ai/schema/provider"
+export { Event } from "@aperfold/schema/provider"
 
 /** Provider metadata owns its drafts; model definitions remain immutable inputs. */
 export type Definition = {
@@ -339,7 +339,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly snapshot: () => Effect.Effect<Snapshot>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Provider") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Provider") {}
 
 // Every location references the same index for a shared immutable definition array.
 const definitions = new WeakMap<readonly Model.Info[], Map<ID, ReadonlyMap<Model.ID, Model.Info>>>()

@@ -1,5 +1,5 @@
-import type { KeymapCommand } from "@xall-ai/plugin/tui/context"
-import type { XallClient } from "@xall-ai/client"
+import type { KeymapCommand } from "@aperfold/plugin/tui/context"
+import type { XallClient } from "@aperfold/client"
 import { measureEditText, type WidthMethod } from "@opentui/core"
 import path from "path"
 import { parseSlashHead } from "./parse"

@@ -1,5 +1,5 @@
-import { ServerConnection, useCurrentRoute, useGlobal, useLanguage, useServers, useTabs } from "@xall-ai/app/desktop"
-import { showToast } from "@xall-ai/ui/toast"
+import { ServerConnection, useCurrentRoute, useGlobal, useLanguage, useServers, useTabs } from "@aperfold/app/desktop"
+import { showToast } from "@aperfold/ui/toast"
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js"
 import type { ElectronAPI } from "../api-types"
 import type { StartupEvent } from "../startup/machine"

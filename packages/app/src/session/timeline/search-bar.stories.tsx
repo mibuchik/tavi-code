@@ -1,8 +1,8 @@
-import type { SessionMessageInfo } from "@xall-ai/client/promise"
-import type { SessionDocument } from "@xall-ai/session-ui/document"
-import { CurrentSessionProviders, emptySessionDocument, STORY_MODEL, STORY_TIME } from "@xall-ai/session-ui/storybook"
-import { SessionTimeline } from "@xall-ai/session-ui/timeline"
-import { Button } from "@xall-ai/ui/button"
+import type { SessionMessageInfo } from "@aperfold/client/promise"
+import type { SessionDocument } from "@aperfold/session-ui/document"
+import { CurrentSessionProviders, emptySessionDocument, STORY_MODEL, STORY_TIME } from "@aperfold/session-ui/storybook"
+import { SessionTimeline } from "@aperfold/session-ui/timeline"
+import { Button } from "@aperfold/ui/button"
 import { createEffect, createSignal, on, Show } from "solid-js"
 import { TimelineSearchBar } from "./search-bar"
 import { createTranscriptSearch } from "./search-controller"
@@ -105,7 +105,7 @@ function FindStory(props: Args) {
 }
 
 export default {
-  title: "XaLL Code/Session/Find in transcript",
+  title: "Tavi Code/Session/Find in transcript",
   id: "session-transcript-find",
   args: { query: "trail", open: true, empty: false } satisfies Args,
   render: (args: Args) => <FindStory {...args} />,

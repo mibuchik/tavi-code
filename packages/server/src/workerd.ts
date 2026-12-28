@@ -1,19 +1,19 @@
 export * as ServerWorkerd from "./workerd"
 
 import { Effect, Layer } from "effect"
-import { ConfigPluginSource } from "@xall-ai/core/config/plugin/source"
-import { Database } from "@xall-ai/core/database/database"
-import { sqliteLayer } from "@xall-ai/core/database/sqlite.workerd"
-import type { DurableObjectStorage } from "@xall-ai/core/database/sqlite.workerd"
-import { EnvironmentUnavailable } from "@xall-ai/core/environment/unavailable"
-import { FileSystem } from "@xall-ai/core/filesystem"
-import { FileSystemSearch } from "@xall-ai/core/filesystem/search"
-import { Pty } from "@xall-ai/core/pty"
-import { Snapshot } from "@xall-ai/core/snapshot"
-import { Vcs } from "@xall-ai/core/vcs"
-import { CrossSpawnSpawner } from "@xall-ai/util/cross-spawn-spawner"
-import type { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Npm } from "@xall-ai/util/npm"
+import { ConfigPluginSource } from "@aperfold/core/config/plugin/source"
+import { Database } from "@aperfold/core/database/database"
+import { sqliteLayer } from "@aperfold/core/database/sqlite.workerd"
+import type { DurableObjectStorage } from "@aperfold/core/database/sqlite.workerd"
+import { EnvironmentUnavailable } from "@aperfold/core/environment/unavailable"
+import { FileSystem } from "@aperfold/core/filesystem"
+import { FileSystemSearch } from "@aperfold/core/filesystem/search"
+import { Pty } from "@aperfold/core/pty"
+import { Snapshot } from "@aperfold/core/snapshot"
+import { Vcs } from "@aperfold/core/vcs"
+import { CrossSpawnSpawner } from "@aperfold/util/cross-spawn-spawner"
+import type { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Npm } from "@aperfold/util/npm"
 import { ServerFetch } from "./fetch"
 import type { ServerOptions } from "./options"
 
@@ -46,7 +46,7 @@ export interface Options {
   readonly config?: { readonly content?: string }
   /** models.dev catalog options; the bundled snapshot is the boot-time floor either way. */
   readonly models?: ServerOptions["models"]
-  /** Replaces `globalThis.fetch` for XaLL Code's own HTTP requests, e.g. to route them through a Service Binding. */
+  /** Replaces `globalThis.fetch` for Tavi Code's own HTTP requests, e.g. to route them through a Service Binding. */
   readonly fetch?: ServerOptions["fetch"]
 }
 

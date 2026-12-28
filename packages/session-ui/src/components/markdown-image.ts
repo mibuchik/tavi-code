@@ -1,5 +1,5 @@
-import { abort } from "@xall-ai/util/abort"
-import { isLineRangeHash, parsePathLineSuffix } from "@xall-ai/util/path"
+import { abort } from "@aperfold/util/abort"
+import { isLineRangeHash, parsePathLineSuffix } from "@aperfold/util/path"
 import type { ReadMarkdownImage } from "../context/markdown"
 import {
   INITIAL_MARKDOWN_IMAGES_STATE,

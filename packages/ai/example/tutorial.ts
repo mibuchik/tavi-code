@@ -1,10 +1,10 @@
 import { Config, Effect, Formatter, Schema, Stream } from "effect"
 import { HttpClientResponse } from "effect/http"
 import { NodeFileSystem } from "@effect/platform-node"
-import { ai, AIClient, Media, Message, ProviderID, ToolRuntime } from "@xall-ai/ai/effect"
-import { tool } from "@xall-ai/ai/effect"
-import { Route, Auth, Endpoint, Framing, Protocol, RequestExecutor } from "@xall-ai/ai/route"
-import { OpenAI } from "@xall-ai/ai/providers"
+import { ai, AIClient, Media, Message, ProviderID, ToolRuntime } from "@aperfold/ai/effect"
+import { tool } from "@aperfold/ai/effect"
+import { Route, Auth, Endpoint, Framing, Protocol, RequestExecutor } from "@aperfold/ai/route"
+import { OpenAI } from "@aperfold/ai/providers"
 
 /**
  * A runnable walkthrough of the LLM package use-site API.

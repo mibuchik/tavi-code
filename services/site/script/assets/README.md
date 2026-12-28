@@ -13,7 +13,7 @@ Latest release: **v2.2.5** (Oct 30 2026). Source: `gh api 'repos/anomalyco/openc
 | --------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ---- | -------------------------------------------------------------------------------------------- |
 | /brand Desktop              | `public/product-videos/capture-straight/desktop-landscape.jpg`         | Frame 0 of a video. Storybook stories + Playwright, then the CSS 3D compositor | Storybook build, model **"Claude Sonnet 4"**                                                                                    | 1920×1080 JPG, 1×          | Dark | Not the app. UI fills about 40% of the frame. Wrong model name                               |
 | /brand Mobile               | `.../capture-straight/mobile-landscape.jpg`                            | Same as above, phone layout                                                    | **"Claude Sonnet 4"**                                                                                                           | 1920×1080 JPG              | Dark | Small phone in a landscape frame. Wrong model name                                           |
-| /brand Terminal (preferred) | `.../capture-straight/terminal-landscape.jpg`                          | VHS + XaLL Code TUI **2.2.2**, live free model                                  | Model **"Big Pickle"**                                                                                                          | 1920×1080 JPG              | Dark | 3 releases old. Wrong model name                                                             |
+| /brand Terminal (preferred) | `.../capture-straight/terminal-landscape.jpg`                          | VHS + Tavi Code TUI **2.2.2**, live free model                                  | Model **"Big Pickle"**                                                                                                          | 1920×1080 JPG              | Dark | 3 releases old. Wrong model name                                                             |
 | /press stills (15)          | `public/press-media/frames/<slug>-frame-N.jpg`                         | `script/press-media.sh` takes frames from `real-straight/*.mp4` at fixed times | desktop: packages/app `origin/dev` bf544cd419 + e2e mock server; mobile: opencode-ios in the simulator; terminal/sdk: TUI 2.2.2 | 1920×1080 JPG (from H.264) | Dark | Frames from a video with zoom and motion blur. Some are crops in the middle of a camera move |
 | /press films, posters       | `public/product-videos/{real,capture}-straight/*.{mp4,jpg}`            | Same recordings                                                                | 2.2.2 / origin/dev Oct 31                                                                                                       | 1920×1080, 1080×1350       | Dark | Posters are video frames, not stills                                                         |
 | /press feature clips        | `public/product-videos/features/<slug>-N.{mp4,jpg}`                    | Same recordings                                                                | Same                                                                                                                            | 1600×1000                  | Dark | Same                                                                                         |
@@ -33,10 +33,10 @@ Rules for every surface:
 
 - **Real product UI.** Use the released product (or a build of the release tag). Do not use Storybook for official stills.
 - **Demo data only.** Use an isolated `HOME`, a fixture repo created by the script, and no real config, auth or sessions.
-- **Stable text.** A scripted model (`script/assets/stub-model.ts`) replaces only the model. XaLL Code still runs the tools: reads, the edit and its diff, the permission prompt and `bun test`. The model is named **"Claude Opus 5.5"** (provider "XaLL Code").
+- **Stable text.** A scripted model (`script/assets/stub-model.ts`) replaces only the model. Tavi Code still runs the tools: reads, the edit and its diff, the permission prompt and `bun test`. The model is named **"Claude Opus 5.5"** (provider "Tavi Code").
 - **Fixed geometry.** Logical window 1600×1000 at 2× (3200×2000 PNG). Light and dark from the product's own theme setting.
 - **Names.** `<surface>/<surface>-<beat>-<mode>@2x.png`, for example `terminal/terminal-permission-light@2x.png`.
-- **Manifest.** `manifest.json` records the XaLL Code version, the capture time, the generator commit, and the width, height, size and SHA-256 of each file.
+- **Manifest.** `manifest.json` records the Tavi Code version, the capture time, the generator commit, and the width, height, size and SHA-256 of each file.
 
 ### Terminal (TUI): automated
 
@@ -91,9 +91,9 @@ Text that still changes between runs: the run time and tok/s in the footer (`Bui
 The SDK has no UI. Two options:
 
 1. **Terminal capture (preferred).** Add a second VHS tape that opens the snippet in nvim and runs it in a split. This exists as a recording in `real-cli/term/gen.py` (`sdk2-*`). Move it into `capture-assets.ts` as `surfaces.sdk`, with the same stub model (it already replays the SDK steps) and `Screenshot` instead of video.
-2. **Static render.** Render the snippet from `src/component/site/products.tsx` with Shiki and the XaLL Code light and dark syntax themes in headless Chromium at 2×. This is simple and fully deterministic, but it does not show the product running.
+2. **Static render.** Render the snippet from `src/component/site/products.tsx` with Shiki and the Tavi Code light and dark syntax themes in headless Chromium at 2×. This is simple and fully deterministic, but it does not show the product running.
 
-The site's `sdkSnippet` shows the v2 `@xall-ai/sdk` API (`XaLL Code.create()`); render that.
+The site's `sdkSnippet` shows the v2 `@aperfold/sdk` API (`Tavi.create()`); render that.
 
 ### Web: Playwright against `packages/app` (not automated yet)
 
@@ -130,7 +130,7 @@ The `real-ios` recording builds `anomalyco/opencode-ios` in the simulator, drive
 xcrun simctl boot "iPhone 17 Pro"
 xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 xcrun simctl ui booted appearance light      # then dark
-xcodebuild test -scheme XaLL Code -only-testing:XaLL CodeUITests/ScreenshotTests -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+xcodebuild test -scheme Tavi Code -only-testing:Tavi CodeUITests/ScreenshotTests -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 xcrun simctl io booted screenshot mobile/mobile-session-light@3x.png
 ```
 
@@ -183,7 +183,7 @@ jobs:
       - env: { TAG: "${{ github.event.release.tag_name }}" }
         run: |
           VERSION="${TAG#v}"
-          bun add -g --trust "@xall-ai/cli@${VERSION:-latest}"
+          bash scripts/install.sh "${TAG:-latest}"
       - run: bun install
       - name: Capture
         working-directory: packages/console/app

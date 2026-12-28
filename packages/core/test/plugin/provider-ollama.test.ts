@@ -1,15 +1,15 @@
-import { Bus } from "@xall-ai/core/bus"
-import { Config } from "@xall-ai/core/config"
-import { Environment, makeFiles } from "@xall-ai/core/environment/index"
-import { EnvironmentUnavailable } from "@xall-ai/core/environment/unavailable"
-import { Integration } from "@xall-ai/core/integration"
-import { Model } from "@xall-ai/core/model"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { OllamaPlugin, make } from "@xall-ai/core/plugin/provider/ollama"
-import { ProviderPlugins } from "@xall-ai/core/plugin/provider"
-import { Provider } from "@xall-ai/core/provider"
-import { Document, Event, Info } from "@xall-ai/schema/config"
+import { Bus } from "@aperfold/core/bus"
+import { Config } from "@aperfold/core/config"
+import { Environment, makeFiles } from "@aperfold/core/environment/index"
+import { EnvironmentUnavailable } from "@aperfold/core/environment/unavailable"
+import { Integration } from "@aperfold/core/integration"
+import { Model } from "@aperfold/core/model"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { OllamaPlugin, make } from "@aperfold/core/plugin/provider/ollama"
+import { ProviderPlugins } from "@aperfold/core/plugin/provider"
+import { Provider } from "@aperfold/core/provider"
+import { Document, Event, Info } from "@aperfold/schema/config"
 import { describe, expect } from "bun:test"
 import { Duration, Effect, Layer, Schema } from "effect"
 import { eventually } from "../lib/eventually"
@@ -101,7 +101,7 @@ describe("OllamaPlugin", () => {
             id: providerID,
             name: "Ollama",
             activation: "enabled",
-            package: "@xall-ai/ai/providers/openai-compatible",
+            package: "@aperfold/ai/providers/openai-compatible",
             settings: { baseURL: `${server.url.origin}/v1`, provider: "ollama", apiKey: "" },
           })
           expect(model).toMatchObject({
@@ -218,7 +218,7 @@ describe("OllamaPlugin", () => {
           yield* providers.transform((editor) => {
             editor.update(providerID, (provider) => {
               provider.name = "Ollama"
-              provider.package = "@xall-ai/ai/providers/openai-compatible"
+              provider.package = "@aperfold/ai/providers/openai-compatible"
               provider.integrationID = Integration.ID.make("ollama")
             })
             editor.models.update(providerID, Model.ID.make("static-model"), () => {})

@@ -1,7 +1,7 @@
 export * as GlobTool from "./glob.js"
 
-import { ToolFailure } from "@xall-ai/ai/effect"
-import type { Context } from "@xall-ai/plugin/effect/plugin"
+import { ToolFailure } from "@aperfold/ai/effect"
+import type { Context } from "@aperfold/plugin/effect/plugin"
 import { Effect, Schema } from "effect"
 import path from "path"
 import { toolFailure } from "../runtime.js"

@@ -1,8 +1,8 @@
 import { createSignal, Index, Show } from "solid-js"
 import { Effect, Option, Predicate, Schema } from "effect"
-import { Button } from "@xall-ai/ui/button"
-import { Dialog } from "@xall-ai/ui/dialog"
-import { usePlugin, type DialogHandle, type SetupContext } from "@xall-ai/plugin/gui"
+import { Button } from "@aperfold/ui/button"
+import { Dialog } from "@aperfold/ui/dialog"
+import { usePlugin, type DialogHandle, type SetupContext } from "@aperfold/plugin/gui"
 import type definition from "./index"
 
 const CHANGELOG_URL = "https://xall.local/changelog.json"

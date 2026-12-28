@@ -1,5 +1,5 @@
 import { app } from "electron"
-import type { Endpoint } from "@xall-ai/client/service"
+import type { Endpoint } from "@aperfold/client/service"
 import { Context, Effect, FileSystem, Layer, Option, Path, Schema } from "effect"
 import { SidecarChanged } from "../../shared/ipc-rpc/events"
 import { CHANNEL } from "../constants"
@@ -106,7 +106,7 @@ const prepare = Effect.fn("BackgroundService.prepare")(function* (mode: Backgrou
   const version = serviceVersion({ channel: CHANNEL, isolated, mode, version: cli.version })
 
   if (isolated) process.env.XDG_STATE_HOME = app.getPath("userData")
-  const client = yield* Effect.promise(() => import("@xall-ai/client/service"))
+  const client = yield* Effect.promise(() => import("@aperfold/client/service"))
 
   const file =
     process.env.XALL_DESKTOP_SERVER_CHANNEL === "local"

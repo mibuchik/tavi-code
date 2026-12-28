@@ -1,6 +1,6 @@
-import type { SessionStatsInfo } from "@xall-ai/client"
-import { Plugin } from "@xall-ai/plugin/tui"
-import { activityCalendar } from "@xall-ai/util/activity-calendar"
+import type { SessionStatsInfo } from "@aperfold/client"
+import { Plugin } from "@aperfold/plugin/tui"
+import { activityCalendar } from "@aperfold/util/activity-calendar"
 import { TextAttributes } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createMemo, createResource, createSignal, For, Show } from "solid-js"
@@ -62,7 +62,7 @@ export function StatsPoster(props: { stats: SessionStatsInfo }) {
     <box width={width()} flexDirection="column" alignItems="center" flexShrink={0} gap={compact() ? 1 : 2}>
       <box width="100%" flexDirection={width() < 44 ? "column" : "row"} justifyContent="space-between">
         <text fg={theme.text.base} attributes={TextAttributes.BOLD}>
-          xall / stats
+          Tavi Code / stats
         </text>
         <text fg={theme.text.muted}>{dates()}</text>
       </box>
@@ -131,7 +131,7 @@ export function StatsPoster(props: { stats: SessionStatsInfo }) {
         </For>
       </box>
       <box width="100%" flexDirection="row" justifyContent="flex-end">
-        <text fg={theme.text.base}>XaLL AI</text>
+        <text fg={theme.text.base}>Tavi · Aperfold</text>
       </box>
     </box>
   )

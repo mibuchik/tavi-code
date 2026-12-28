@@ -1,9 +1,9 @@
 import fs from "fs/promises"
 import os from "os"
 import { Effect } from "effect"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { EffectFlock } from "@xall-ai/util/effect-flock"
-import { Global } from "@xall-ai/util/global"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { EffectFlock } from "@aperfold/util/effect-flock"
+import { Global } from "@aperfold/util/global"
 
 type Msg = {
   key: string

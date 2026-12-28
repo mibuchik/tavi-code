@@ -1,7 +1,7 @@
-import { ClientError, Xall } from "@xall-ai/client/promise"
+import { ClientError, Xall } from "@aperfold/client/promise"
 import { Predicate } from "effect"
 import path from "node:path"
-import type { ServerEndpoint } from "@xall-ai/plugin/gui/main"
+import type { ServerEndpoint } from "@aperfold/plugin/gui/main"
 
 type Memory = Readonly<Record<"rss" | "heapTotal" | "heapUsed" | "external" | "arrayBuffers", number>>
 

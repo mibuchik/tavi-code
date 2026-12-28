@@ -1,13 +1,13 @@
 import { createMemo, createSignal, onCleanup, Show, untrack } from "solid-js"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { showToast } from "@xall-ai/ui/toast"
-import { Tooltip } from "@xall-ai/ui/tooltip"
-import { usePlugin } from "@xall-ai/plugin/gui"
-import { motionGlobals, motionTuning } from "@xall-ai/ui/motion-tuning"
-import { duration } from "@xall-ai/util/duration"
-import { SessionTurn } from "@xall-ai/util/session-turn"
-import { builtinContext } from "@xall-ai/plugin/gui/builtin"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { showToast } from "@aperfold/ui/toast"
+import { Tooltip } from "@aperfold/ui/tooltip"
+import { usePlugin } from "@aperfold/plugin/gui"
+import { motionGlobals, motionTuning } from "@aperfold/ui/motion-tuning"
+import { duration } from "@aperfold/util/duration"
+import { SessionTurn } from "@aperfold/util/session-turn"
+import { builtinContext } from "@aperfold/plugin/gui/builtin"
 import {
   initialFocusToggleState,
   isFocusToggleActive,

@@ -1,5 +1,5 @@
-import type { XallEvent } from "@xall-ai/client/promise"
-import { createClientConnection, type ClientConnectionStatus } from "@xall-ai/client/solid"
+import type { XallEvent } from "@aperfold/client/promise"
+import { createClientConnection, type ClientConnectionStatus } from "@aperfold/client/solid"
 import { createGlobalEmitter } from "@solid-primitives/event-bus"
 import { type Accessor, createEffect, on, onCleanup } from "solid-js"
 import { createApiForServer, type ServerApi } from "@/runtime/server/api"

@@ -1,7 +1,7 @@
 import { createEffect, createMemo, createResource, createSignal, onCleanup, untrack } from "solid-js"
-import { writeClipboard } from "@xall-ai/session-ui/copy"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { writeClipboard } from "@aperfold/session-ui/copy"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ExternalLink } from "@/runtime/platform/external-link"
@@ -164,14 +164,14 @@ export function SettingsAbout(props: { active: boolean }) {
       </div>
 
       <p class="settings-about-faint">
-        <ExternalLink href="https://xall.local">
+        <ExternalLink href="https://aperfold.vercel.app">
           <bdi dir="ltr">{language.t("settings.about.website")}</bdi>
         </ExternalLink>
       </p>
 
       <div class="settings-about-details">
         <p>{language.t("settings.about.description")}</p>
-        <p>{language.t("settings.about.trademark")}</p>
+        <p>{language.t("settings.about.publisher")}</p>
         <p>{language.t("settings.about.typeset")}</p>
         <p>
           <button type="button" class="settings-about-link" onClick={() => void showNotices()}>

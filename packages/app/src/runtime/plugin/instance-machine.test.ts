@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Store } from "@xall-ai/plugin/gui"
-import type { Entry } from "@xall-ai/plugin/gui/host"
+import { Store } from "@aperfold/plugin/gui"
+import type { Entry } from "@aperfold/plugin/gui/host"
 import {
   createPluginHostState,
   selectPluginDefinitions,

@@ -1,4 +1,4 @@
-import { desktopZoomLevels } from "@xall-ai/app/desktop-menu"
+import { desktopZoomLevels } from "@aperfold/app/desktop-menu"
 import { Schema } from "effect"
 import { Rpc, RpcGroup } from "effect/rpc"
 

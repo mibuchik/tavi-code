@@ -1,4 +1,4 @@
-import { Integration } from "@xall-ai/core/integration"
+import { Integration } from "@aperfold/core/integration"
 import { Effect } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
 import { Api } from "../api"
@@ -7,11 +7,11 @@ import {
   IntegrationMethodNotFoundError,
   IntegrationNotFoundError,
   InvalidRequestError,
-} from "@xall-ai/protocol/errors"
+} from "@aperfold/protocol/errors"
 import { response } from "../location"
-import { WellKnown } from "@xall-ai/core/wellknown"
-import { Config } from "@xall-ai/core/config"
-import { ManagedPolicy } from "@xall-ai/core/managed-policy"
+import { WellKnown } from "@aperfold/core/wellknown"
+import { Config } from "@aperfold/core/config"
+import { ManagedPolicy } from "@aperfold/core/managed-policy"
 
 const statements = Effect.fnUntraced(function* () {
   const config = yield* Config.Service

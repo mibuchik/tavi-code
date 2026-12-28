@@ -1,14 +1,14 @@
 export * as ConfigReferencePlugin from "./reference.js"
 
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { Document } from "@xall-ai/schema/config"
-import { ConfigReference } from "@xall-ai/schema/config/reference"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { Document } from "@aperfold/schema/config"
+import { ConfigReference } from "@aperfold/schema/config/reference"
 import path from "path"
 import { Effect } from "effect"
 import { Config } from "../../config.js"
 import { Reference } from "../../reference.js"
 import { AbsolutePath } from "../../schema.js"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { Location } from "../../location.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 

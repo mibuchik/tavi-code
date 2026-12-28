@@ -1,9 +1,9 @@
-import { Location } from "@xall-ai/core/location"
-import { LocationServiceMap } from "@xall-ai/core/location-service-map"
-import { Mcp } from "@xall-ai/core/mcp/index"
-import { PtyTicket } from "@xall-ai/core/pty/ticket"
-import { ForbiddenError, McpServerNotFoundError } from "@xall-ai/protocol/errors"
-import { PTY_CONNECT_TOKEN_HEADER, PTY_CONNECT_TOKEN_HEADER_VALUE } from "@xall-ai/protocol/groups/pty"
+import { Location } from "@aperfold/core/location"
+import { LocationServiceMap } from "@aperfold/core/location-service-map"
+import { Mcp } from "@aperfold/core/mcp/index"
+import { PtyTicket } from "@aperfold/core/pty/ticket"
+import { ForbiddenError, McpServerNotFoundError } from "@aperfold/protocol/errors"
+import { PTY_CONNECT_TOKEN_HEADER, PTY_CONNECT_TOKEN_HEADER_VALUE } from "@aperfold/protocol/groups/pty"
 import { Effect, Queue } from "effect"
 import { HttpServerResponse } from "effect/http"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
@@ -109,7 +109,7 @@ export const McpHandler = HttpApiBuilder.group(Api, "server.mcp", (handlers) =>
 
           return yield* Effect.gen(function* () {
             const mcp = yield* Mcp.Service
-            const { McpSocketClient } = yield* Effect.promise(() => import("@xall-ai/core/mcp/socket-client"))
+            const { McpSocketClient } = yield* Effect.promise(() => import("@aperfold/core/mcp/socket-client"))
             const socket = yield* Effect.orDie(ctx.request.upgrade)
             const outbox = yield* Queue.unbounded<Outbound>()
             yield* holdLocation(outbox)

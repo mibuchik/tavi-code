@@ -1,5 +1,5 @@
-import type { Plugin } from "@xall-ai/plugin/tui"
-import type { SessionMessageInfo } from "@xall-ai/client"
+import type { Plugin } from "@aperfold/plugin/tui"
+import type { SessionMessageInfo } from "@aperfold/client"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createMemo, createSignal, For } from "solid-js"
 import { SidebarTodo } from "../../sidebar/todo"

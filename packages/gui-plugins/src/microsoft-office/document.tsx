@@ -1,7 +1,7 @@
 import { createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js"
-import { Button } from "@xall-ai/ui/button"
-import { Loader } from "@xall-ai/ui/loader"
-import { createLatest, usePlugin } from "@xall-ai/plugin/gui"
+import { Button } from "@aperfold/ui/button"
+import { Loader } from "@aperfold/ui/loader"
+import { createLatest, usePlugin } from "@aperfold/plugin/gui"
 import { createOfficeWorker, type WorkerClient } from "./office-worker"
 import {
   createWordPaintState,
@@ -31,7 +31,7 @@ import {
   type WordPageSize,
   type WordSpan,
 } from "./word-protocol"
-import type { FileViewerProps } from "@xall-ai/plugin/gui/file"
+import type { FileViewerProps } from "@aperfold/plugin/gui/file"
 
 type Client = WorkerClient<WordMethods>
 

@@ -50,5 +50,5 @@ function StandaloneLab() {
   )
 }
 
-document.title = "XaLL Code Components Lab"
+document.title = "Tavi Code Components Lab"
 render(StandaloneLab, document.getElementById("story-root")!)

@@ -448,7 +448,7 @@ export function CoverTitle() {
 
   return (
     <span data-slot="cover-word" ref={root}>
-      <canvas ref={canvas} role="img" aria-label="XaLL Code" />
+      <canvas ref={canvas} role="img" aria-label="Tavi Code" />
     </span>
   )
 }

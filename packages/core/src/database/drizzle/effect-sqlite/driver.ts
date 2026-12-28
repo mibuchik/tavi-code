@@ -37,7 +37,7 @@ export const DefaultServices = Layer.merge(EffectCache.Default, EffectLogger.Def
  * @example
  * ```ts
  * import { SqliteClient } from "@effect/sql-sqlite-node"
- * import { EffectDrizzleSqlite } from "@xall-ai/core/database/drizzle"
+ * import { EffectDrizzleSqlite } from "@aperfold/core/database/drizzle"
  * import { Effect } from "effect"
  *
  * const db = yield* EffectDrizzleSqlite.make({ relations }).pipe(

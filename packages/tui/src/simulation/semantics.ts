@@ -1,5 +1,5 @@
 import type { Renderable } from "@opentui/core"
-import type { SimulationProtocol } from "@xall-ai/simulation/protocol"
+import type { SimulationProtocol } from "@aperfold/simulation/protocol"
 
 type Definition = Omit<SimulationProtocol.Frontend.SemanticNode, "id" | "element" | "parent">
 

@@ -1,7 +1,7 @@
 export * as SessionGenerate from "./generate.js"
 
 import type { FileSystem } from "../filesystem.js"
-import { LLMClient, Message, type AIError } from "@xall-ai/ai/effect"
+import { LLMClient, Message, type AIError } from "@aperfold/ai/effect"
 import { Effect } from "effect"
 import { Bus } from "../bus.js"
 import { Database } from "../database/database.js"

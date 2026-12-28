@@ -11,10 +11,11 @@ import {
   type SessionMessageAssistantTool,
   type SessionMessageIdle,
   type SessionMessageInfo,
-} from "@xall-ai/client/promise"
-import { SessionMessage } from "@xall-ai/schema/session-message"
+} from "@aperfold/client/promise"
+import { SessionMessage } from "@aperfold/schema/session-message"
+import { taviModel } from "@aperfold/util/tavi-model"
 import { EOL } from "node:os"
-import { toolOutputText, type MiniToolPart } from "@xall-ai/tui/mini/tool"
+import { toolOutputText, type MiniToolPart } from "@aperfold/tui/mini/tool"
 import { UI } from "./ui"
 
 type Input = {
@@ -494,8 +495,11 @@ function renderer(input: Input) {
       // Each retried attempt of a step starts it again.
       if (event.type === "session.step.started" && !steps.has(event.data.assistantMessageID)) {
         const rest = { snapshot: event.data.snapshot }
-        if (!step("step-start", time, partID(event.id), event.data.assistantMessageID, rest))
-          block(`> ${event.data.agent} · ${event.data.model.id}`)
+        if (!step("step-start", time, partID(event.id), event.data.assistantMessageID, rest)) {
+          const model = taviModel(event.data.model)
+          const agent = model && event.data.agent === "build" ? "Tavi" : event.data.agent
+          block(`> ${agent} · ${model?.name ?? event.data.model.id}`)
+        }
         return
       }
       if (event.type === "session.step.ended") {

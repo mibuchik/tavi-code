@@ -1,6 +1,6 @@
 import type { SessionUpdate } from "@agentclientprotocol/sdk"
-import type { XallClient } from "@xall-ai/client/effect"
-import type { SessionMessage } from "@xall-ai/schema/session-message"
+import type { XallClient } from "@aperfold/client/effect"
+import type { SessionMessage } from "@aperfold/schema/session-message"
 import { Effect, Option, Stream } from "effect"
 import type { Capabilities } from "./capabilities"
 import { ACPClient } from "./client"

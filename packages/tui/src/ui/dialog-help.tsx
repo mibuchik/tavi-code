@@ -2,7 +2,7 @@ import { Keymap } from "../context/keymap"
 import { useTheme } from "../context/theme"
 import { DialogHeader, DialogLayout, useDialog } from "./dialog"
 
-export function DialogHelp() {
+export function DialogHelp(props: { version: string }) {
   const dialog = useDialog()
   const theme = useTheme().surface("dialog")
   const shortcuts = Keymap.useShortcuts()
@@ -32,6 +32,10 @@ export function DialogHelp() {
         </box>
       }
     >
+      <text fg={theme.text.base}>
+        <b>Tavi Code</b> {props.version} · Aperfold
+      </text>
+      <text fg={theme.text.muted}>Use /models to choose the model behind Tavi.</text>
       <text fg={theme.text.muted}>
         Press {shortcuts.get("command.palette.show")} to see all available actions and commands in any context.
       </text>

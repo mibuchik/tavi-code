@@ -1,4 +1,4 @@
-import type { SessionMessageInfo } from "@xall-ai/client/promise"
+import type { SessionMessageInfo } from "@aperfold/client/promise"
 import { useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useData } from "@/runtime/server/current"

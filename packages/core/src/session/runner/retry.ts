@@ -1,9 +1,9 @@
 export * as SessionRunnerRetry from "./retry.js"
 
-import { AIError, isRetryable } from "@xall-ai/ai/effect"
-import { Agent } from "@xall-ai/schema/agent"
-import { Model } from "@xall-ai/schema/model"
-import { SessionError } from "@xall-ai/schema/session-error"
+import { AIError, isRetryable } from "@aperfold/ai/effect"
+import { Agent } from "@aperfold/schema/agent"
+import { Model } from "@aperfold/schema/model"
+import { SessionError } from "@aperfold/schema/session-error"
 import { Clock, Duration, Effect } from "effect"
 import { Bus } from "../../bus.js"
 import { ModelRetry } from "../../model-retry.js"

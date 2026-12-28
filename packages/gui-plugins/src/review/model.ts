@@ -1,9 +1,9 @@
-import type { FileDiffInfo } from "@xall-ai/client/promise"
-import type { SessionReviewLineComment } from "@xall-ai/session-ui/session-review"
-import { previewSelectedLines } from "@xall-ai/session-ui/pierre/selection-bridge"
-import { artifactMime } from "@xall-ai/util/artifact"
-import { bytesToBase64 } from "@xall-ai/util/base64"
-import { checksum } from "@xall-ai/util/encode"
+import type { FileDiffInfo } from "@aperfold/client/promise"
+import type { SessionReviewLineComment } from "@aperfold/session-ui/session-review"
+import { previewSelectedLines } from "@aperfold/session-ui/pierre/selection-bridge"
+import { artifactMime } from "@aperfold/util/artifact"
+import { bytesToBase64 } from "@aperfold/util/base64"
+import { checksum } from "@aperfold/util/encode"
 import { focusManager, useQueryClient } from "@tanstack/solid-query"
 import { debounce } from "@solid-primitives/scheduled"
 import { createMemo, createSignal, on, onCleanup, untrack, type Accessor } from "solid-js"
@@ -13,7 +13,7 @@ import {
   type MountedSession,
   type SessionScreen,
   type SetupContext,
-} from "@xall-ai/plugin/gui"
+} from "@aperfold/plugin/gui"
 import type Review from "./index"
 import {
   filterRenderableDiff,

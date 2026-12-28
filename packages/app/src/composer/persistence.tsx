@@ -1,5 +1,5 @@
-import { base64Encode } from "@xall-ai/util/encode"
-import { createSimpleContext } from "@xall-ai/ui/context"
+import { base64Encode } from "@aperfold/util/encode"
+import { createSimpleContext } from "@aperfold/ui/context"
 import { useParams, useSearchParams } from "@solidjs/router"
 import { createMemo, createResource, createRoot, getOwner, onCleanup } from "solid-js"
 import { requireServerKey } from "@/shell/routes/session"

@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { Mcp } from "@xall-ai/core/mcp/index"
-import { McpInstructions } from "@xall-ai/core/mcp/instructions"
-import { McpTool } from "@xall-ai/core/tool/mcp"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { Mcp } from "@aperfold/core/mcp/index"
+import { McpInstructions } from "@aperfold/core/mcp/instructions"
+import { McpTool } from "@aperfold/core/tool/mcp"
 import { it } from "./lib/effect"
 import { readInitial, readUpdate } from "./lib/instructions"
 

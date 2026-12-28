@@ -1,6 +1,6 @@
-import { Browser } from "@xall-ai/plugin-browser/rpc"
+import { Browser } from "@aperfold/plugin-browser/rpc"
 import { Schema } from "effect"
-import { Ipc } from "@xall-ai/plugin/gui"
+import { Ipc } from "@aperfold/plugin/gui"
 
 const text = (maximum: number) => Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(maximum))
 

@@ -8,8 +8,8 @@ import {
   type Context,
   type Persisted,
   type SessionRef,
-} from "@xall-ai/plugin/gui"
-import { liveAccessor, PluginContext } from "@xall-ai/plugin/gui/host"
+} from "@aperfold/plugin/gui"
+import { liveAccessor, PluginContext } from "@aperfold/plugin/gui/host"
 import type { Platform } from "@/runtime/platform/platform"
 import { flushPersisted } from "@/runtime/persistence/persist"
 import { Persist, persisted, removePersisted } from "@/runtime/persistence/storage"

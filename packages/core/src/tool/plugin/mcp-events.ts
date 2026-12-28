@@ -1,8 +1,8 @@
 export * as McpEventTools from "./mcp-events.js"
 
-import { ToolFailure } from "@xall-ai/ai/effect"
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import { Hash } from "@xall-ai/util/hash"
+import { ToolFailure } from "@aperfold/ai/effect"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import { Hash } from "@aperfold/util/hash"
 import { Effect, Schedule, Schema, Scope, Stream } from "effect"
 import { Flag } from "../../flag.js"
 import { McpClient } from "../../mcp/client.js"

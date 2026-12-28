@@ -2,23 +2,23 @@
 
 export * as SkillPlugin from "./skill.js"
 
-import { define, type Context } from "@xall-ai/plugin/effect/plugin"
-import { Document } from "@xall-ai/schema/config"
+import { define, type Context } from "@aperfold/plugin/effect/plugin"
+import { Document } from "@aperfold/schema/config"
 import { Effect } from "effect"
 import { AbsolutePath } from "../schema.js"
 import { Skill } from "../skill.js"
 import { Config } from "../config.js"
 import os from "os"
-import xallContent from "./skill/xall.md" with { type: "text" }
+import taviContent from "./skill/tavi.md" with { type: "text" }
 import reportContent from "./skill/report.md" with { type: "text" }
 
-export const XallContent = xallContent
+export const TaviContent = taviContent
 export const ReportContent = reportContent
 
-export const XallDescription =
-  "Use this skill for any question about XaLL Code itself, including how XaLL Code works, using or configuring it, troubleshooting it, developing plugins or integrations, and configuring agents, commands, skills, tools, permissions, MCP servers, providers, local Ollama models, themes, and keybinds."
+export const TaviDescription =
+  "Use this skill for any question about Tavi Code itself, including how Tavi Code works, using or configuring it, troubleshooting it, developing plugins or integrations, and configuring agents, commands, skills, tools, permissions, MCP servers, providers, local Ollama models, themes, and keybinds."
 const REPORT_DESCRIPTION =
-  "Use when the user wants to report a XaLL Code issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue."
+  "Use when the user wants to report a Tavi Code issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue."
 
 export const Plugin = define({
   id: "xall.skill",
@@ -28,10 +28,10 @@ export const Plugin = define({
       editor.add(
         Skill.Info.make({
           id: Skill.ID.make("xall"),
-          name: Skill.Name.make("XaLL Code"),
-          description: XallDescription,
+          name: Skill.Name.make("Tavi Code"),
+          description: TaviDescription,
           path: AbsolutePath.make("skill://xall/SKILL.md"),
-          content: XallContent,
+          content: TaviContent,
         }),
       )
       editor.add(
@@ -61,7 +61,7 @@ const reportContentWithDiagnostics = Effect.fn("SkillPlugin.reportContentWithDia
     "",
     "These values were captured when the built-in report skill was registered. Verify them before publishing.",
     "",
-    `- xall version: ${app.version}`,
+    `- tavi version: ${app.version}`,
     `- install/channel: ${app.channel}`,
     `- OS: ${os.type()} ${os.release()} (${os.platform()} ${os.arch()}${emulated ? ", emulated on ARM64" : ""})`,
     `- Terminal: ${terminal()}`,

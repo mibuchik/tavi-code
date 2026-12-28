@@ -1,6 +1,6 @@
-# XaLL Code Desktop
+# Tavi Code Desktop
 
-The XaLL Code Desktop app, built with Electron.
+The Tavi Code Desktop app, built with Electron.
 
 ## Development
 
@@ -36,7 +36,7 @@ default. `bun dev --download-server <version>` instead downloads that CLI versio
 
 ## Beta channel
 
-Every push to the `beta` branch publishes XaLL Code Beta (`ai.opencode.desktop.beta`) as version `0.0.0-beta-<run>` to
+Every push to the `beta` branch publishes Tavi Code Beta (`ai.opencode.desktop.beta`) as version `0.0.0-beta-<run>` to
 the `beta` update channel. Beta publishes only the desktop app; the CLI and SDK packages ship
 from `dev`. Install it from `https://xall.local/update/api/beta/desktop/opencode/<asset>`, for example
 `opencode-desktop-mac-arm64.dmg` or `opencode-desktop-win-x64.exe`. Installed builds update in place on every platform.
@@ -59,7 +59,7 @@ and `SENTRY_*` environment removed), so it never touches the developer's app, pr
 ```bash
 # A returning user's launches of two packaged builds (pack each with XALL_CHANNEL=beta or prod), or two installed
 # channels.
-strobe bench perf/startup.bench.ts --target desktop --base exe:<old>/XaLL Code.exe --head exe:<new>/XaLL Code.exe
+strobe bench perf/startup.bench.ts --target desktop --base exe:<old>/Tavi Code.exe --head exe:<new>/Tavi Code.exe
 strobe bench perf/startup.bench.ts --target desktop --base app:opencode --head app:opencode-beta
 
 # The first launch after an install.

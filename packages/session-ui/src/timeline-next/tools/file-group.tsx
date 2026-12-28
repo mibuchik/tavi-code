@@ -1,4 +1,4 @@
-import type { FileDiffInfo, SessionMessageAssistantTool } from "@xall-ai/client/promise"
+import type { FileDiffInfo, SessionMessageAssistantTool } from "@aperfold/client/promise"
 import { createTwoFilesPatch, diffLines } from "diff"
 import { createMemo } from "solid-js"
 import { changedFileDiff } from "../../components/apply-patch-file"

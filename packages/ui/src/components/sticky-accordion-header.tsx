@@ -1,4 +1,4 @@
-import { Accordion } from "@xall-ai/ui/accordion"
+import { Accordion } from "@aperfold/ui/accordion"
 import { ParentProps } from "solid-js"
 
 export function StickyAccordionHeader(

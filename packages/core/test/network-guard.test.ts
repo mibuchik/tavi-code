@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test"
 import { Effect, Layer } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@xall-ai/util/effect/app-node-platform"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@aperfold/util/effect/app-node-platform"
 import { it, refuseNetwork } from "./lib/effect"
 
 describe("test harness network guard", () => {

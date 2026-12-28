@@ -1,6 +1,6 @@
 import { createMemo, Show } from "solid-js"
-import { Card } from "@xall-ai/ui/card"
-import { Icon } from "@xall-ai/ui/icon"
+import { Card } from "@aperfold/ui/card"
+import { Icon } from "@aperfold/ui/icon"
 import { LinkedText } from "./linked-text"
 
 export function SessionErrorMessage(props: { message: string; links?: boolean }) {

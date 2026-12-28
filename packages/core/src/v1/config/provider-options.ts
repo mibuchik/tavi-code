@@ -1,6 +1,6 @@
 export * as ConfigProviderOptionsV1 from "./provider-options.js"
 
-import { isRecord } from "@xall-ai/util/record"
+import { isRecord } from "@aperfold/util/record"
 
 type Options = Readonly<Record<string, unknown>>
 

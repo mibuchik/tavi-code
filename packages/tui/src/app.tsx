@@ -3,11 +3,11 @@ import path from "path"
 import { render, useRenderer, useTerminalDimensions } from "@opentui/solid"
 import "./component/spinner-renderable"
 import { Effect, Latch } from "effect"
-import { Service, type Endpoint } from "@xall-ai/client/effect/service"
-import { Xall, type SessionInfo } from "@xall-ai/client"
-import { MegaThink } from "@xall-ai/schema/mega-think"
-import { Global } from "@xall-ai/util/global"
-import { noTimeoutFetch } from "@xall-ai/util/no-timeout-fetch"
+import { Service, type Endpoint } from "@aperfold/client/effect/service"
+import { Xall, type SessionInfo } from "@aperfold/client"
+import { MegaThink } from "@aperfold/schema/mega-think"
+import { Global } from "@aperfold/util/global"
+import { noTimeoutFetch } from "@aperfold/util/no-timeout-fetch"
 import { ClipboardProvider, useClipboard } from "./context/clipboard"
 import { LogProvider, type LogSink } from "./context/log"
 import { ExitProvider, useExit } from "./context/exit"
@@ -90,10 +90,10 @@ import { PromptHistoryProvider } from "./prompt/history"
 import { FrecencyProvider } from "./prompt/frecency"
 import { PromptStashProvider } from "./prompt/stash"
 import { Toast, ToastProvider, useToast } from "./ui/toast"
-import { isFallbackTitle } from "@xall-ai/util/session-title-fallback"
+import { isFallbackTitle } from "@aperfold/util/session-title-fallback"
 import * as Model from "./util/model"
 import { ArgsProvider, useArgs, type Args } from "./context/args"
-import { openUrl } from "@xall-ai/util/open"
+import { openUrl } from "@aperfold/util/open"
 import { PromptRefProvider, usePromptRef } from "./context/prompt"
 import { Config, ConfigProvider, useConfig } from "./config"
 import { newSessionLocation } from "./config/new-session-location"
@@ -274,7 +274,7 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
           )
         }
         if (process.env.XALL_DRIVE) {
-          const { Drive } = yield* Effect.promise(() => import("@xall-ai/simulation/frontend"))
+          const { Drive } = yield* Effect.promise(() => import("@aperfold/simulation/frontend"))
           return yield* Drive.create(options, input.app.version)
         }
         return yield* Effect.acquireRelease(
@@ -344,6 +344,7 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
                       <TuiPathsProvider
                         value={{
                           cwd: process.cwd(),
+                          config: global.config,
                           home: global.home,
                           state: global.state,
                           worktree: global.data + "/worktree",
@@ -641,23 +642,23 @@ function App() {
     if (!terminalTitleEnabled()) return
 
     if (route.data.type === "home") {
-      setTerminalTitle(renderer, "XaLL Code")
+      setTerminalTitle(renderer, "Tavi Code")
       return
     }
 
     if (route.data.type === "session") {
       const title = session?.title
       if (!title || isFallbackTitle(title)) {
-        setTerminalTitle(renderer, "XaLL Code")
+        setTerminalTitle(renderer, "Tavi Code")
         return
       }
 
-      setTerminalTitle(renderer, `OC | ${title.length > 40 ? title.slice(0, 37) + "…" : title}`)
+      setTerminalTitle(renderer, `Tavi Code | ${title.length > 40 ? title.slice(0, 37) + "…" : title}`)
       return
     }
 
     if (route.data.type === "plugin") {
-      setTerminalTitle(renderer, `OC | ${route.data.name}`)
+      setTerminalTitle(renderer, `Tavi Code | ${route.data.name}`)
     }
   })
 
@@ -1171,7 +1172,7 @@ function App() {
         ? [
             {
               name: "xall.update",
-              title: "Update XaLL Code",
+              title: "Update Tavi Code",
               slash: { name: "update" },
               run: () => updater.open?.("manual"),
               category: "System",
@@ -1267,9 +1268,9 @@ function App() {
       {
         name: "help.show",
         title: "Help",
-        slash: { name: "help" },
+        slash: { name: "help", aliases: ["about"] },
         run: () => {
-          dialog.replace(() => <DialogHelp />)
+          dialog.replace(() => <DialogHelp version={app.version} />)
         },
         category: "System",
       },
@@ -1277,7 +1278,7 @@ function App() {
         name: "docs.open",
         title: "Open help",
         run: () => {
-          dialog.replace(() => <DialogHelp />)
+          dialog.replace(() => <DialogHelp version={app.version} />)
         },
         category: "System",
       },

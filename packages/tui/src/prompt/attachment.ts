@@ -1,4 +1,4 @@
-import type { PromptInput } from "@xall-ai/schema"
+import type { PromptInput } from "@aperfold/schema"
 
 type PromptFile = PromptInput.FileAttachment
 type PromptFileIdentity = Pick<PromptFile, "uri" | "name" | "description">

@@ -6,5 +6,5 @@ export {
   JsonRpc,
   SimulationRequestError,
   UiRpcs,
-} from "@xall-ai/protocol/simulation"
-export * as SimulationProtocol from "@xall-ai/protocol/simulation"
+} from "@aperfold/protocol/simulation"
+export * as SimulationProtocol from "@aperfold/protocol/simulation"

@@ -1,10 +1,10 @@
 import { Popover } from "@kobalte/core/popover"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Keybind } from "@xall-ai/ui/keybind"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Keybind } from "@aperfold/ui/keybind"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import { createSignal, onCleanup, Show, Suspense, untrack, type Component } from "solid-js"
-import { Command, createKeyed, usePlugin, type MountedSession } from "@xall-ai/plugin/gui"
+import { Command, createKeyed, usePlugin, type MountedSession } from "@aperfold/plugin/gui"
 import type { DetailsPanelProps } from "./panel"
 import {
   detailsPopoverFocusesContent,

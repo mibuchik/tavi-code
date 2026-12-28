@@ -2,12 +2,12 @@ export * as TestWebSearch from "./websearch"
 
 import { Context, Deferred, Effect, Layer } from "effect"
 import { HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Bus } from "@xall-ai/core/bus"
-import { KV } from "@xall-ai/core/kv"
-import { WebSearch } from "@xall-ai/core/websearch"
-import type { Session } from "@xall-ai/schema/session"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Bus } from "@aperfold/core/bus"
+import { KV } from "@aperfold/core/kv"
+import { WebSearch } from "@aperfold/core/websearch"
+import type { Session } from "@aperfold/schema/session"
 
 export interface Interface extends WebSearch.Interface {
   readonly queries: readonly WebSearch.Input[]

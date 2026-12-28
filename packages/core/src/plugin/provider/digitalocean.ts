@@ -1,5 +1,5 @@
-import type { IntegrationOAuthMethodRegistration } from "@xall-ai/plugin/effect/integration"
-import { define } from "@xall-ai/plugin/effect/plugin"
+import type { IntegrationOAuthMethodRegistration } from "@aperfold/plugin/effect/integration"
+import { define } from "@aperfold/plugin/effect/plugin"
 import { Clock, Deferred, Effect, Option, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import type { Server } from "node:http"

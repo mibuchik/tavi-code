@@ -1,13 +1,13 @@
 import { Show } from "solid-js"
 import { createStore } from "solid-js/store"
-import { Button } from "@xall-ai/ui/button"
-import { timelinePresets, type TimelineDetail } from "@xall-ai/session-ui/timeline/detail"
+import { Button } from "@aperfold/ui/button"
+import { timelinePresets, type TimelineDetail } from "@aperfold/session-ui/timeline/detail"
 import { SettingsList } from "./list"
 import { TimelineDetailControl } from "./timeline-detail"
 import "./settings.css"
 
 export default {
-  title: "XaLL Code/Settings/Timeline detail",
+  title: "Tavi Code/Settings/Timeline detail",
   id: "settings-timeline-detail",
   args: { preset: "compact" },
   argTypes: { preset: { options: [...timelinePresets.map((preset) => preset.id), "custom"] } },

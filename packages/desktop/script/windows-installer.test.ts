@@ -59,7 +59,7 @@ LangString appCannotBeClosed \${LANG_ENGLISH} "cannot close"
 !define APP_FILENAME "@opencodedesktop"
 !define UNINSTALL_FILENAME "Uninstall Xall.exe"
 !define UNINSTALL_REGISTRY_KEY "${uninstallKey}"
-!define SHORTCUT_NAME "XaLL Code Installer Test"
+!define SHORTCUT_NAME "Tavi Code Installer Test"
 !define APP_64 "${path.join(dir, "app.7z")}"
 !define APP_64_HASH "${payloadHash}"
 !define APP_64_UNPACKED_SIZE 1
@@ -226,12 +226,12 @@ const directoryCases = [
     shared: [
       "Xall.exe",
       "Uninstall Xall.exe",
-      "XaLL Code Beta.exe",
-      "Uninstall XaLL Code Beta.exe",
+      "Tavi Code Beta.exe",
+      "Uninstall Tavi Code Beta.exe",
       "resources/app.asar",
     ],
     expected: "ai.opencode.desktop",
-    left: ["XaLL Code Beta.exe", "Uninstall XaLL Code Beta.exe", "resources/app.asar"],
+    left: ["Tavi Code Beta.exe", "Uninstall Tavi Code Beta.exe", "resources/app.asar"],
     uninstallKept: false,
   },
   {

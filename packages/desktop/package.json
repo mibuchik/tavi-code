@@ -1,12 +1,12 @@
 {
-  "name": "@xall-ai/desktop",
+  "name": "@aperfold/desktop",
   "private": true,
   "version": "2.4.1",
   "type": "module",
   "license": "MIT",
   "homepage": "https://xall.local",
   "author": {
-    "name": "XaLL Code",
+    "name": "Tavi Code",
     "email": "hello@xall.local"
   },
   "scripts": {
@@ -32,12 +32,12 @@
     "@effect/platform-node": "catalog:",
     "@hona/strobe": "catalog:",
     "@lydell/node-pty": "catalog:",
-    "@xall-ai/app": "workspace:*",
-    "@xall-ai/gui-plugins": "workspace:*",
-    "@xall-ai/plugin": "workspace:*",
-    "@xall-ai/client": "workspace:*",
-    "@xall-ai/schema": "workspace:*",
-    "@xall-ai/ui": "workspace:*",
+    "@aperfold/app": "workspace:*",
+    "@aperfold/gui-plugins": "workspace:*",
+    "@aperfold/plugin": "workspace:*",
+    "@aperfold/client": "workspace:*",
+    "@aperfold/schema": "workspace:*",
+    "@aperfold/ui": "workspace:*",
     "@sentry/solid": "catalog:",
     "@solidjs/router": "catalog:",
     "@types/bun": "catalog:",

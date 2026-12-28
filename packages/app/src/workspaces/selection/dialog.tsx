@@ -1,24 +1,24 @@
 import "@pierre/trees/web-components"
 import { FileTree } from "@pierre/trees"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@xall-ai/ui/dialog"
-import { Button } from "@xall-ai/ui/button"
-import { Divider } from "@xall-ai/ui/divider"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@aperfold/ui/dialog"
+import { Button } from "@aperfold/ui/button"
+import { Divider } from "@aperfold/ui/divider"
 import {
   displayName,
   getProjectAvatarSource,
   getProjectAvatarVariant,
   ProjectAvatar,
-} from "@xall-ai/ui/project-avatar"
-import { TextInput } from "@xall-ai/ui/text-input"
-import { Tooltip } from "@xall-ai/ui/tooltip"
-import { useDialog } from "@xall-ai/ui/context/dialog"
+} from "@aperfold/ui/project-avatar"
+import { TextInput } from "@aperfold/ui/text-input"
+import { Tooltip } from "@aperfold/ui/tooltip"
+import { useDialog } from "@aperfold/ui/context/dialog"
 import { createEffect, createMemo, createSignal, For, on, onCleanup, onMount, Show, untrack } from "solid-js"
 import { useServer } from "@/runtime/server/current"
 import { inferHomeDirectory } from "@/runtime/server/global-sync/bootstrap"
 import { useLanguage } from "@/runtime/i18n/language"
 import { ServerConnection, serverName, useServers } from "@/runtime/server/registry"
 import { pathKey } from "@/workspaces/path-key"
-import type { LocationRef } from "@xall-ai/client/promise"
+import type { LocationRef } from "@aperfold/client/promise"
 import {
   absoluteTreePath,
   canonicalPickerPath,

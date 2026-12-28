@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 import { $ } from "bun"
 import pkg from "../package.json"
-import { Script } from "@xall-ai/script"
-import { archiveDir, npmDir } from "@xall-ai/script/pack"
+import { Script } from "@aperfold/script"
+import { archiveDir, npmDir } from "@aperfold/script/pack"
 import { existsSync } from "fs"
 import { chmod, mkdir, rm, utimes } from "node:fs/promises"
 import path from "node:path"
@@ -18,18 +18,19 @@ await mkdir(archiveDir, { recursive: true })
 await packDistribution({
   root,
   name: pkg.name,
-  command: "xall",
-  binary: "xall",
-  packagePrefix: "@xall-ai/cli-",
+  command: "tavi",
+  legacyCommand: "xall",
+  binary: "tavi",
+  packagePrefix: "@aperfold/cli-",
   archive: (target) => target.startsWith("linux-"),
 })
 if (existsSync(path.join(root, "node"))) {
   await packDistribution({
     root: path.join(root, "node"),
-    name: "@xall-ai/cli-node",
+    name: "@aperfold/cli-node",
     command: "xall-node",
     binary: "xall-node",
-    packagePrefix: "@xall-ai/cli-node-",
+    packagePrefix: "@aperfold/cli-node-",
     archive: () => true,
   })
 }
@@ -80,7 +81,7 @@ async function packDistribution(input: {
         scripts: { postinstall: "node ./postinstall.mjs" },
         version,
         license: pkg.license,
-        repository: { type: "git", url: "git+https://github.com/anomalyco/opencode.git" },
+        repository: { type: "git", url: "git+https://github.com/mibuchik/tavi-code.git" },
         os: ["darwin", "linux", "win32"],
         cpu: ["arm64", "x64"],
         optionalDependencies: binaries,
@@ -90,7 +91,7 @@ async function packDistribution(input: {
     ),
   )
 
-  await Promise.all(Object.keys(binaries).map((name) => pack(`${input.root}/${name.replace("@xall-ai/", "")}`)))
+  await Promise.all(Object.keys(binaries).map((name) => pack(`${input.root}/${name.replace("@aperfold/", "")}`)))
   await pack(`${input.root}/${input.name}`)
   await Promise.all(
     Object.keys(binaries)
@@ -98,7 +99,7 @@ async function packDistribution(input: {
       .filter(input.archive)
       .map((target) =>
         archive(
-          path.join(input.root, `${input.packagePrefix.replace("@xall-ai/", "")}${target}`, "bin"),
+          path.join(input.root, `${input.packagePrefix.replace("@aperfold/", "")}${target}`, "bin"),
           target,
           input.binary,
         ),

@@ -1,11 +1,11 @@
 import { Show, createMemo, type ComponentProps, type JSX } from "solid-js"
-import { ProgressCircle } from "@xall-ai/ui/progress-circle"
-import { Button } from "@xall-ai/ui/button"
-import { Menu } from "@xall-ai/ui/menu"
-import { Tooltip } from "@xall-ai/ui/tooltip"
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { lastAssistantWithUsage } from "@xall-ai/client/solid"
-import { usePlugin, type MountedSession } from "@xall-ai/plugin/gui"
+import { ProgressCircle } from "@aperfold/ui/progress-circle"
+import { Button } from "@aperfold/ui/button"
+import { Menu } from "@aperfold/ui/menu"
+import { Tooltip } from "@aperfold/ui/tooltip"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { lastAssistantWithUsage } from "@aperfold/client/solid"
+import { usePlugin, type MountedSession } from "@aperfold/plugin/gui"
 import { catalogModel, syncCatalog } from "./catalog"
 
 export function SessionContextUsage(props: {

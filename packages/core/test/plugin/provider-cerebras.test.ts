@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { CerebrasPlugin } from "@xall-ai/core/plugin/provider/cerebras"
-import { Provider } from "@xall-ai/core/provider"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { CerebrasPlugin } from "@aperfold/core/plugin/provider/cerebras"
+import { Provider } from "@aperfold/core/provider"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -21,7 +21,7 @@ describe("CerebrasPlugin", () => {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.make("cerebras"), (item) => {
-          item.package = "@xall-ai/ai/providers/cerebras"
+          item.package = "@aperfold/ai/providers/cerebras"
           item.headers = { ...item.headers, Existing: "1" }
         })
       })
@@ -48,7 +48,7 @@ describe("CerebrasPlugin", () => {
       const providerID = Provider.ID.make("custom-cerebras")
       yield* catalog.transform((catalog) => {
         catalog.update(providerID, (item) => {
-          item.package = "@xall-ai/ai/providers/cerebras"
+          item.package = "@aperfold/ai/providers/cerebras"
           item.headers = { Existing: "1" }
         })
       })

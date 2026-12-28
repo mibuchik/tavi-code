@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, mock, spyOn, test } from "bun:test"
 import path from "node:path"
-import { Xall, type LocationGetOutput, type ModelRef, type SessionInfo } from "@xall-ai/client/promise"
+import { Xall, type LocationGetOutput, type ModelRef, type SessionInfo } from "@aperfold/client/promise"
 import { createWorktreeLocation, resolveSessionTarget, SessionTargetMutationError } from "../src/session-target"
 
 function location(directory: string): LocationGetOutput {

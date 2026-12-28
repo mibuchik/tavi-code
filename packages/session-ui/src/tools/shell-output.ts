@@ -1,4 +1,4 @@
-import { isShellNotFoundError, type ShellOutputInput, type ShellOutputOutput } from "@xall-ai/client/promise"
+import { isShellNotFoundError, type ShellOutputInput, type ShellOutputOutput } from "@aperfold/client/promise"
 import {
   createShellFollowerState,
   SHELL_READ_TIMEOUT_MS,

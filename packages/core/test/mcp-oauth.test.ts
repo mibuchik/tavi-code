@@ -1,13 +1,13 @@
 import { afterAll, describe, expect, test } from "bun:test"
 import { OAuthError, UnauthorizedError, type AuthProvider } from "@modelcontextprotocol/client"
 import path from "path"
-import { ConfigMCP } from "@xall-ai/schema/config/mcp"
-import { Credential } from "@xall-ai/core/credential"
-import { Database } from "@xall-ai/core/database/database"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { Integration } from "@xall-ai/core/integration"
-import { McpClient } from "@xall-ai/core/mcp/client"
-import { McpOAuth } from "@xall-ai/core/mcp/oauth"
+import { ConfigMCP } from "@aperfold/schema/config/mcp"
+import { Credential } from "@aperfold/core/credential"
+import { Database } from "@aperfold/core/database/database"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { Integration } from "@aperfold/core/integration"
+import { McpClient } from "@aperfold/core/mcp/client"
+import { McpOAuth } from "@aperfold/core/mcp/oauth"
 import { Cause, Effect, Exit, ManagedRuntime } from "effect"
 import { TestClock } from "effect/testing"
 import { hostEnvironmentLayer } from "./fixture/environment"
@@ -401,9 +401,9 @@ describe("MCP OAuth", () => {
       expect(url.searchParams.get("client_id")).toBe("registered")
       expect(registrations).toHaveLength(1)
       expect(registrations[0]).toMatchObject({
-        client_name: "XaLL Code",
-        client_uri: "https://xall.local",
-        logo_uri: "https://xall.local/web-app-manifest-512x512.png",
+        client_name: "Tavi Code",
+        client_uri: "https://aperfold.vercel.app",
+        logo_uri: "https://aperfold.vercel.app/brand/tavi.svg",
       })
     })
 
@@ -460,7 +460,7 @@ describe("MCP OAuth connections", () => {
   const id = Credential.ID.make("cred_test")
 
   // Each instance has its own database connection, in-process lock table and file lock client over one file,
-  // like two XaLL Code processes sharing a database.
+  // like two Tavi Code processes sharing a database.
   const instance = (file: string) =>
     ManagedRuntime.make(
       AppNodeBuilder.build(Credential.node, [Database.node.replace(Database.configured({ path: file }))]),

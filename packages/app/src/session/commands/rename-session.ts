@@ -1,4 +1,4 @@
-import type { SessionInfo } from "@xall-ai/client/promise"
+import type { SessionInfo } from "@aperfold/client/promise"
 import { useQueryClient } from "@tanstack/solid-query"
 import { useLanguage } from "@/runtime/i18n/language"
 import { ServerConnection } from "@/runtime/server/registry"

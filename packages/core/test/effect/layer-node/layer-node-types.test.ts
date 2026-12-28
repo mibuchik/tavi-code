@@ -1,7 +1,7 @@
 import { test } from "bun:test"
 import { Context, Effect, Layer } from "effect"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { makeGlobalNode, makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { makeGlobalNode, makeLocationNode } from "@aperfold/util/effect/app-node"
 
 class A extends Context.Service<A, {}>()("test/LayerNodeA") {}
 class B extends Context.Service<B, {}>()("test/LayerNodeB") {}

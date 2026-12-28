@@ -1,10 +1,10 @@
 {
   "groups": [
     {
-      "name": "XaLL Code",
+      "name": "Tavi Code",
       "layers": [
         {
-          "name": "XaLL Code",
+          "name": "Tavi Code",
           "image-name": "icon.png",
           "glass": false
         }

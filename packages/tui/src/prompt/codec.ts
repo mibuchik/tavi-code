@@ -1,6 +1,6 @@
-import { mediaHashFromUri, type PromptAttachment } from "@xall-ai/client"
-import type { Prompt, PromptInput } from "@xall-ai/schema"
-import { Skill } from "@xall-ai/schema/skill"
+import { mediaHashFromUri, type PromptAttachment } from "@aperfold/client"
+import type { Prompt, PromptInput } from "@aperfold/schema"
+import { Skill } from "@aperfold/schema/skill"
 import type { Types } from "effect"
 
 export type EditablePromptInput = Types.DeepMutable<PromptInput.Prompt>

@@ -1,4 +1,4 @@
-import type { FileDiffInfo, SessionMessageInfo, SessionStatus } from "@xall-ai/client/promise"
+import type { FileDiffInfo, SessionMessageInfo, SessionStatus } from "@aperfold/client/promise"
 
 export type SessionDocument = {
   sessionID: string

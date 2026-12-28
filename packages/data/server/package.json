@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@xall-ai/data-server",
+  "name": "@aperfold/data-server",
   "version": "2.4.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "typecheck:tsc": "tsc --noEmit"
   },
   "dependencies": {
-    "@xall-ai/data-core": "workspace:*",
+    "@aperfold/data-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

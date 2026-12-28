@@ -7,7 +7,7 @@ export type PendingSession = { id: string; title?: string } & (
   | { state: "working" }
 )
 
-const APP = "xall"
+const APP = "tavi"
 const ROOT = ""
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()

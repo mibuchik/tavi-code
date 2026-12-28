@@ -1,4 +1,4 @@
-import type { LayoutRoute, Locale } from "@xall-ai/app/desktop"
+import type { LayoutRoute, Locale } from "@aperfold/app/desktop"
 import type { ServerReadyData } from "../../shared/ipc-contract"
 import { localServerStartupError } from "./initialization"
 

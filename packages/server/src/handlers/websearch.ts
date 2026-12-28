@@ -1,5 +1,5 @@
-import { WebSearch } from "@xall-ai/core/websearch"
-import { InvalidRequestError, ServiceUnavailableError } from "@xall-ai/protocol/errors"
+import { WebSearch } from "@aperfold/core/websearch"
+import { InvalidRequestError, ServiceUnavailableError } from "@aperfold/protocol/errors"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

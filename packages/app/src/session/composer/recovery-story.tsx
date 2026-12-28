@@ -1,5 +1,5 @@
-import { CurrentSessionProviders, pendingAndQueuedDocument } from "@xall-ai/session-ui/storybook"
-import { SessionTimeline } from "@xall-ai/session-ui/timeline"
+import { CurrentSessionProviders, pendingAndQueuedDocument } from "@aperfold/session-ui/storybook"
+import { SessionTimeline } from "@aperfold/session-ui/timeline"
 import { createSignal, type ParentProps } from "solid-js"
 import { Composer } from "@/composer/composer"
 import { createPromptController } from "@/session/story-model"

@@ -1,5 +1,5 @@
 import type { createMiddleware } from "@solidjs/start/middleware"
-import { Resource } from "@xall-ai/data-core/resource"
+import { Resource } from "@aperfold/data-core/resource"
 
 // Only production may be indexed: dev.xall.local and the personal stages run unreleased builds, and
 // search engines must never list them in place of xall.local. Every response there asks them not

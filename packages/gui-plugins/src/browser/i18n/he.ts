@@ -37,7 +37,7 @@ export default {
   "site.insecure": "החיבור אינו מאובטח",
   "site.insecure.description": "אל תזין סיסמאות או מידע פרטי אחר בדף זה.",
   "site.local": "שרת מקומי",
-  "site.local.description": "כתובות מקומיות נפתחות במחשב שמריץ את שרת XaLL Code.",
+  "site.local.description": "כתובות מקומיות נפתחות במחשב שמריץ את שרת Tavi Code.",
   "site.file": "קובץ בסביבת העבודה",
   "site.file.description": "רק קבצים בתוך סביבת העבודה של הפעלה זו יכולים להיפתח כאן.",
   "site.network": "הדפים נטענים דרך הרשת של {{server}}.",

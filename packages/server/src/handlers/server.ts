@@ -2,8 +2,8 @@ import { hostname } from "node:os"
 import { Duration, Effect } from "effect"
 import { HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"
-import { PersistentPty } from "@xall-ai/core/persistent-pty"
-import { UnauthorizedError } from "@xall-ai/protocol/errors"
+import { PersistentPty } from "@aperfold/core/persistent-pty"
+import { UnauthorizedError } from "@aperfold/protocol/errors"
 import { Api } from "../api"
 import { ServerAuth } from "../auth"
 import { ServerInfo } from "../server-info"
@@ -39,7 +39,7 @@ export const ServerHandler = HttpApiBuilder.group(Api, "server.server", (handler
           if (token === undefined) {
             if (!browser) return yield* new UnauthorizedError({ message: "Pairing link expired or already used" })
             return HttpServerResponse.text(
-              "This pairing link expired or was already used. Run `xall pair` to get a new one.",
+              "This pairing link expired or was already used. Run `tavi pair` to get a new one.",
               { status: 401 },
             )
           }

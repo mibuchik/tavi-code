@@ -1,4 +1,4 @@
-import type { XallClient, SessionInfo, SessionMessageInfo } from "@xall-ai/client/promise"
+import type { XallClient, SessionInfo, SessionMessageInfo } from "@aperfold/client/promise"
 
 export type SessionExportData = {
   info: SessionInfo

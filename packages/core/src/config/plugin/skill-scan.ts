@@ -1,6 +1,6 @@
 export * as SkillScan from "./skill-scan.js"
 
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { FSUtil } from "@aperfold/util/fs-util"
 import path from "path"
 import { Effect } from "effect"
 

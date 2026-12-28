@@ -1,9 +1,9 @@
-import { LLMClient, RequestExecutor } from "@xall-ai/ai/route"
+import { LLMClient, RequestExecutor } from "@aperfold/ai/route"
 import { Effect, Layer, Option } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientError } from "effect/http"
 import { Socket } from "effect/socket"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { httpClient } from "@xall-ai/util/effect/app-node-platform"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { httpClient } from "@aperfold/util/effect/app-node-platform"
 import { ClientTls } from "#client-tls"
 import { WebSocketConstructor } from "./websocket-constructor.js"
 

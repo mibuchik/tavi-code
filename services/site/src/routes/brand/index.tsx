@@ -773,7 +773,7 @@ export default function Brand() {
                           // The files' own sizes: the logo 240 × 300 (square 300 × 300), the wordmarks 640 × 115.
                           width={family.kind === "logo" ? (asset.file.endsWith("-square") ? 300 : 240) : 640}
                           height={family.kind === "logo" ? 300 : 115}
-                          alt={`XaLL Code ${lower(family.title)}, ${lower(asset.name)}`}
+                          alt={`Tavi Code ${lower(family.title)}, ${lower(asset.name)}`}
                         />
                       </div>
                       <div data-slot="meta">
@@ -863,7 +863,7 @@ export default function Brand() {
                                   src={tile.svg}
                                   width={tile.file.includes("-logo-") ? 240 : 640}
                                   height={tile.file.includes("-logo-") ? 300 : 115}
-                                  alt={`XaLL Code ${lower(row.title)}, ${lower(group.name)}, ${lower(tile.name)}`}
+                                  alt={`Tavi Code ${lower(row.title)}, ${lower(group.name)}, ${lower(tile.name)}`}
                                 />
                               </div>
                               <div data-slot="meta">
@@ -1136,7 +1136,7 @@ export default function Brand() {
                         <Match when={example.id === "lockup"}>
                           <div data-slot="lockup">
                             <Mark code="var(--logo-code)" inner="var(--logo-inner)" />
-                            <span>XaLL Code Pro</span>
+                            <span>Tavi Code Pro</span>
                           </div>
                         </Match>
                         <Match when={example.id === "color"}>
@@ -1198,7 +1198,7 @@ export default function Brand() {
                           <PartnerLockup partner={partner.name} />
                         </div>
                         <span data-slot="name">
-                          XaLL Code × {partner.name}, {themeName(tone)}
+                          Tavi Code × {partner.name}, {themeName(tone)}
                         </span>
                       </li>
                     )}
@@ -1254,7 +1254,7 @@ const partnerMarks: Record<string, { path: string; size: number }> = {
 }
 
 /**
- * The XaLL Code logo at 32 × 40px (an 8px stroke), a 12px ×, and a partner's logo, with 3 strokes (24px)
+ * The Tavi Code logo at 32 × 40px (an 8px stroke), a 12px ×, and a partner's logo, with 3 strokes (24px)
  * on each side of the ×.
  */
 function PartnerLockup(props: { partner: string }) {

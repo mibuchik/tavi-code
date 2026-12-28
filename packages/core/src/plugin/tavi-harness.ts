@@ -1,9 +1,9 @@
-export * as XallHarnessPlugin from "./xall-harness.js"
+export * as TaviHarnessPlugin from "./tavi-harness.js"
 
 import path from "node:path"
-import { Tool } from "@xall-ai/schema/tool"
-import { isRecord } from "@xall-ai/util/record"
-import { define } from "@xall-ai/plugin/effect/plugin"
+import { Tool } from "@aperfold/schema/tool"
+import { isRecord } from "@aperfold/util/record"
+import { define } from "@aperfold/plugin/effect/plugin"
 import { Effect } from "effect"
 import { Environment } from "../environment/index.js"
 import { FileAccess } from "../file-access.js"

@@ -1,5 +1,5 @@
-import { Icon } from "@xall-ai/ui/icon"
-import "@xall-ai/ui/text-input.css"
+import { Icon } from "@aperfold/ui/icon"
+import "@aperfold/ui/text-input.css"
 import { Show } from "solid-js"
 import type { TimelineSearchController } from "./search-controller"
 import "./search-bar.css"

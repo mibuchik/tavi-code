@@ -1,8 +1,8 @@
-import { Button } from "@xall-ai/ui/button"
+import { Button } from "@aperfold/ui/button"
 import { DockPrompt } from "./dock-prompt"
 
 export default {
-  title: "XaLL Code/Requests/Prompt frame",
+  title: "Tavi Code/Requests/Prompt frame",
   id: "components-dock-prompt",
   component: DockPrompt,
   args: { experimental: false },

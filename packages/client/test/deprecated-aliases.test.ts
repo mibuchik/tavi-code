@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test"
-import { compile } from "@xall-ai/httpapi-codegen"
+import { compile } from "@aperfold/httpapi-codegen"
 import {
   ClientApi,
   clientNamespace,
   effectOmitEndpoints,
   groupNames,
   promiseOmitEndpoints,
-} from "@xall-ai/protocol/client"
+} from "@aperfold/protocol/client"
 import { Effect } from "effect"
 import { HttpClient } from "effect/http"
 import { Xall as EffectXall } from "../src/effect/index"

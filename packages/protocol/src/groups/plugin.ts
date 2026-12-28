@@ -1,5 +1,5 @@
-import { Location } from "@xall-ai/schema/location"
-import { Plugin } from "@xall-ai/schema/plugin"
+import { Location } from "@aperfold/schema/location"
+import { Plugin } from "@aperfold/schema/plugin"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import { InvalidRequestError, PluginNotFoundError, ServiceUnavailableError } from "../errors.js"

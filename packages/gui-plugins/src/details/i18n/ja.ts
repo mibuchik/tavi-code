@@ -35,15 +35,15 @@ export default {
   "move.recovery.remove": "ワークツリーを削除",
   "mcp.manage": "MCPサーバーを管理",
   timedOut: "サーバーの応答に時間がかかりすぎました",
-  "setup.mcp": "XaLL Codeでサーバーを追加",
+  "setup.mcp": "Tavi Codeでサーバーを追加",
   "setup.mcp.prompt":
-    "グローバルのXaLL Code設定にMCPサーバーを追加するのを手伝ってください。接続したいサービスを私に確認してから設定し、接続できることを確認してください。",
-  "setup.plugins": "XaLL Codeでプラグインを追加",
+    "グローバルのTavi Code設定にMCPサーバーを追加するのを手伝ってください。接続したいサービスを私に確認してから設定し、接続できることを確認してください。",
+  "setup.plugins": "Tavi Codeでプラグインを追加",
   "setup.plugins.prompt":
-    "グローバルのXaLL Code設定にプラグインを追加するのを手伝ってください。何をさせたいかを私に確認し、プラグインを提案してから追加してください。",
-  "setup.skills": "XaLL Codeで新しいスキルを作成",
+    "グローバルのTavi Code設定にプラグインを追加するのを手伝ってください。何をさせたいかを私に確認し、プラグインを提案してから追加してください。",
+  "setup.skills": "Tavi Codeで新しいスキルを作成",
   "setup.skills.prompt":
-    "グローバル設定に新しいXaLL Codeスキルを書くのを手伝ってください。何を教えるべきかを私に確認してから、そのSKILL.mdを書いてください。",
+    "グローバル設定に新しいTavi Codeスキルを書くのを手伝ってください。何を教えるべきかを私に確認してから、そのSKILL.mdを書いてください。",
   changesFailed: "変更を読み込めませんでした",
   changesOffline: "このサーバーにアクセスできません",
   "mcp.signIn": "サインイン",
@@ -55,7 +55,7 @@ export default {
   "mcp.error.actionLabel": "{{name}}の詳細",
   "mcp.signIn.open": "{{name}}にサインイン",
   "mcp.signIn.description":
-    "ブラウザーが開き、{{name}}にサインインできます。ブラウザーからXaLL Codeを実行しているマシンにアクセスできない場合は、リダイレクト先のURLを下に貼り付けてください。",
+    "ブラウザーが開き、{{name}}にサインインできます。ブラウザーからTavi Codeを実行しているマシンにアクセスできない場合は、リダイレクト先のURLを下に貼り付けてください。",
   "mcp.signIn.waiting": "認証を待機中…",
   "mcp.signIn.failed": "認証に失敗しました: {{error}}",
   "mcp.signIn.expired": "認証の有効期限が切れました",

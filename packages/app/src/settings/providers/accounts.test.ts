@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import type { IntegrationInfo } from "@xall-ai/client/promise"
+import type { IntegrationInfo } from "@aperfold/client/promise"
 import { activeProviderAccount, providerAccounts } from "./accounts"
 
 const integration = (connections: IntegrationInfo["connections"]): IntegrationInfo => ({

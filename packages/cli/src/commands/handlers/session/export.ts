@@ -1,6 +1,6 @@
 import { autocomplete, cancel, intro, isCancel, log, outro } from "@clack/prompts"
-import { Xall } from "@xall-ai/client"
-import { Service } from "@xall-ai/client/effect/service"
+import { Xall } from "@aperfold/client"
+import { Service } from "@aperfold/client/effect/service"
 import { Effect, Option } from "effect"
 import { EOL } from "node:os"
 import { Commands } from "../../commands"

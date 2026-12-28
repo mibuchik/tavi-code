@@ -1,9 +1,9 @@
-import { markdown } from "@xall-ai/ui/storybook/fixtures"
+import { markdown } from "@aperfold/ui/storybook/fixtures"
 import { createEffect, createSignal, onCleanup } from "solid-js"
 import { Markdown } from "./markdown"
 
 export default {
-  title: "XaLL Code/Conversation/Markdown response",
+  title: "Tavi Code/Conversation/Markdown response",
   id: "components-markdown",
   component: Markdown,
   parameters: {

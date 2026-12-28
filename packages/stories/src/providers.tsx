@@ -1,8 +1,8 @@
 import { createEffect, onCleanup, onMount, type ParentProps } from "solid-js"
 import { MetaProvider } from "@solidjs/meta"
-import { DialogProvider } from "@xall-ai/ui/context/dialog"
-import { Font } from "@xall-ai/ui/font"
-import { ThemeProvider, useTheme, type ColorScheme } from "@xall-ai/ui/theme"
+import { DialogProvider } from "@aperfold/ui/context/dialog"
+import { Font } from "@aperfold/ui/font"
+import { ThemeProvider, useTheme, type ColorScheme } from "@aperfold/ui/theme"
 import { LanguageProvider, UiI18nBridge, useLanguage } from "@/runtime/i18n/language"
 import { SettingsProvider } from "@/settings/model"
 

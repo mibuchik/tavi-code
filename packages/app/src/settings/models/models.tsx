@@ -1,5 +1,5 @@
-import { useFilteredList } from "@xall-ai/ui/hooks"
-import { Switch } from "@xall-ai/ui/switch"
+import { useFilteredList } from "@aperfold/ui/hooks"
+import { Switch } from "@aperfold/ui/switch"
 import {
   type Component,
   createEffect,

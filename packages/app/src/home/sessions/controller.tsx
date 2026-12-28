@@ -1,8 +1,8 @@
-import type { SessionInfo } from "@xall-ai/client/promise"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { Button } from "@xall-ai/ui/button"
-import { DialogFooter, DialogHeader, DialogTitleGroup, Dialog } from "@xall-ai/ui/dialog"
-import { prefersReducedMotion } from "@xall-ai/ui/motion"
+import type { SessionInfo } from "@aperfold/client/promise"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { Button } from "@aperfold/ui/button"
+import { DialogFooter, DialogHeader, DialogTitleGroup, Dialog } from "@aperfold/ui/dialog"
+import { prefersReducedMotion } from "@aperfold/ui/motion"
 import { hashKey, onlineManager, useQueryClient } from "@tanstack/solid-query"
 import {
   type Accessor,

@@ -1,12 +1,12 @@
 export * as Tool from "./tool.js"
-export { CallID, Content, Error, FileContent, TextContent } from "@xall-ai/schema/tool"
-export type { Context, Metadata, Namespace, Options, Result } from "@xall-ai/schema/tool"
+export { CallID, Content, Error, FileContent, TextContent } from "@aperfold/schema/tool"
+export type { Context, Metadata, Namespace, Options, Result } from "@aperfold/schema/tool"
 
-import { ToolDefinition, type ToolCall } from "@xall-ai/ai/effect"
-import type { CodeMode } from "@xall-ai/codemode"
-import { Tool } from "@xall-ai/schema/tool"
+import { ToolDefinition, type ToolCall } from "@aperfold/ai/effect"
+import type { CodeMode } from "@aperfold/codemode"
+import { Tool } from "@aperfold/schema/tool"
 import { Context, Effect, Layer, Ref, Result, Schema, SchemaIssue, Types } from "effect"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import type { Agent } from "./agent.js"
 import { CodeModeCatalog } from "./codemode/catalog.js"
 import { CodeModeTool } from "./codemode/tool.js"
@@ -81,7 +81,7 @@ export interface Snapshot {
   }) => Effect.Effect<NormalizedResult, Tool.Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Tool") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Tool") {}
 
 const layer = Layer.effect(
   Service,

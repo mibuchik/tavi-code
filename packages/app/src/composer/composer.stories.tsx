@@ -1,7 +1,7 @@
 import { Show, createEffect, createMemo, on, onMount, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { ModelSelection } from "@/providers/models/selection"
-import { STORY_MODEL, emptySessionDocument, pendingAndQueuedDocument } from "@xall-ai/session-ui/storybook"
+import { STORY_MODEL, emptySessionDocument, pendingAndQueuedDocument } from "@aperfold/session-ui/storybook"
 import { Composer } from "./composer"
 import type { ComposerModel } from "./model"
 import { createComposerEditor } from "./editor/interaction"
@@ -9,7 +9,7 @@ import type { ComposerHistory, ComposerPersistedState, ComposerSuggestion } from
 import { buildPromptRequest } from "./request"
 import { promptLength } from "./prompt-parts"
 import { SessionPreview } from "@/session/story-model"
-import { Skill } from "@xall-ai/schema/skill"
+import { Skill } from "@aperfold/schema/skill"
 import { resolveSessionComposerSelection } from "@/session/composer/selection"
 
 const pixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
@@ -386,7 +386,7 @@ type FlowArgs = {
 }
 
 export default {
-  title: "XaLL Code/Composer/Flow",
+  title: "Tavi Code/Composer/Flow",
   component: Composer,
   parameters: { layout: "centered" },
   // States that only change the composer's props share this render, so moving between them keeps one composer.

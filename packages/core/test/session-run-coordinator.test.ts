@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber, Layer } from "effect"
-import { SessionInbox } from "@xall-ai/core/session/inbox"
-import { SessionRunCoordinator } from "@xall-ai/core/session/run-coordinator"
+import { SessionInbox } from "@aperfold/core/session/inbox"
+import { SessionRunCoordinator } from "@aperfold/core/session/run-coordinator"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(Layer.empty)

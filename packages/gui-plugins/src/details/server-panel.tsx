@@ -1,16 +1,16 @@
-import type { PluginInfo } from "@xall-ai/client"
-import { Button } from "@xall-ai/ui/button"
-import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@xall-ai/ui/dialog"
-import { ErrorDetails } from "@xall-ai/ui/error-details"
-import { Icon } from "@xall-ai/ui/icon"
-import { Loader } from "@xall-ai/ui/loader"
-import { createMcpSignIn, type McpSignInFailure } from "@xall-ai/ui/mcp-sign-in"
-import { MenuScroll } from "@xall-ai/ui/menu-scroll"
-import { RedirectPasteForm } from "@xall-ai/ui/redirect-paste"
-import { Switch } from "@xall-ai/ui/switch"
-import { showToast } from "@xall-ai/ui/toast"
-import { Tooltip } from "@xall-ai/ui/tooltip"
-import { TruncatedText } from "@xall-ai/ui/truncated-text"
+import type { PluginInfo } from "@aperfold/client"
+import { Button } from "@aperfold/ui/button"
+import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@aperfold/ui/dialog"
+import { ErrorDetails } from "@aperfold/ui/error-details"
+import { Icon } from "@aperfold/ui/icon"
+import { Loader } from "@aperfold/ui/loader"
+import { createMcpSignIn, type McpSignInFailure } from "@aperfold/ui/mcp-sign-in"
+import { MenuScroll } from "@aperfold/ui/menu-scroll"
+import { RedirectPasteForm } from "@aperfold/ui/redirect-paste"
+import { Switch } from "@aperfold/ui/switch"
+import { showToast } from "@aperfold/ui/toast"
+import { Tooltip } from "@aperfold/ui/tooltip"
+import { TruncatedText } from "@aperfold/ui/truncated-text"
 import {
   children,
   createMemo,
@@ -26,9 +26,9 @@ import {
   type JSX,
 } from "solid-js"
 import { createStore } from "solid-js/store"
-import { createKeyed, useDrawer, usePlugin, type MountedSession, type ServerRef } from "@xall-ai/plugin/gui"
+import { createKeyed, useDrawer, usePlugin, type MountedSession, type ServerRef } from "@aperfold/plugin/gui"
 import { globalConfigDirectory, serviceConfigFile } from "./config-file"
-import { builtinContext } from "@xall-ai/plugin/gui/builtin"
+import { builtinContext } from "@aperfold/plugin/gui/builtin"
 import { createFlyoutMotion } from "./flyout-motion"
 import {
   configActionView,
@@ -995,7 +995,7 @@ function ServiceConfigLink(props: { owner: ServiceProps; service: Service }) {
   )
 }
 
-// Starts a draft session in the global configuration's directory that asks XaLL Code to set the service up.
+// Starts a draft session in the global configuration's directory that asks Tavi Code to set the service up.
 function ServiceSetup(props: { owner: ServiceProps; service: Service }) {
   const ctx = usePlugin()
 

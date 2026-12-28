@@ -12,7 +12,7 @@ type Tab = { readonly draftID: string }
 
 const tab: Tab = { draftID: "draft" }
 
-const directory = "/Users/me/Documents/XaLL Code"
+const directory = "/Users/me/Documents/Tavi Code"
 
 const error = new Error("timed out")
 

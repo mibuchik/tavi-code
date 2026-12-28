@@ -1,8 +1,8 @@
-import type { LocationRef, UsageLimitsInfo } from "@xall-ai/client/promise"
-import { Button } from "@xall-ai/ui/button"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@xall-ai/ui/dialog"
-import { Loader } from "@xall-ai/ui/loader"
+import type { LocationRef, UsageLimitsInfo } from "@aperfold/client/promise"
+import { Button } from "@aperfold/ui/button"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@aperfold/ui/dialog"
+import { Loader } from "@aperfold/ui/loader"
 import {
   createEffect,
   createMemo,
@@ -40,7 +40,7 @@ import {
 } from "./machine"
 import "./dialog.css"
 
-/** The Usage dialog: the location's XaLL Code Go allowance and Console budgets, refreshed when it opens. */
+/** The Usage dialog: the location's Tavi Code Go allowance and Console budgets, refreshed when it opens. */
 export function DialogUsage(props: {
   location: LocationRef
   /** The model in use, so a per-model budget shows this model's counter. */

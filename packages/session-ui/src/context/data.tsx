@@ -4,8 +4,8 @@ import type {
   SessionStatus,
   ShellOutputInput,
   ShellOutputOutput,
-} from "@xall-ai/client/promise"
-import { createSimpleContext } from "@xall-ai/ui/context"
+} from "@aperfold/client/promise"
+import { createSimpleContext } from "@aperfold/ui/context"
 import { PreloadMultiFileDiffResult } from "@pierre/diffs/ssr"
 
 export type SessionSummary = Pick<SessionInfo, "id" | "parentID" | "title" | "time">

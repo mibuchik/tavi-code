@@ -1,6 +1,6 @@
 import { createMemo, Show } from "solid-js"
-import type { SessionInfo } from "@xall-ai/client/promise"
-import { Menu } from "@xall-ai/ui/menu"
+import type { SessionInfo } from "@aperfold/client/promise"
+import { Menu } from "@aperfold/ui/menu"
 import { useLanguage } from "@/runtime/i18n/language"
 import { ServerConnection } from "@/runtime/server/registry"
 import { useGlobal } from "@/runtime/server/runtime"

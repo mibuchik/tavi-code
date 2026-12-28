@@ -1,6 +1,6 @@
 import { onCleanup, type Accessor } from "solid-js"
-import { isServiceUnavailableError } from "@xall-ai/client/promise"
-import { createKeyed, type MountedSession } from "@xall-ai/plugin/gui"
+import { isServiceUnavailableError } from "@aperfold/client/promise"
+import { createKeyed, type MountedSession } from "@aperfold/plugin/gui"
 import {
   CATALOG_LOAD_TIMEOUT_MS,
   createCatalogState,

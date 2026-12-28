@@ -11,8 +11,8 @@ import Notifications from "../feature-plugins/system/notifications"
 import Plugins from "../feature-plugins/system/plugins"
 import Storybook from "../feature-plugins/system/storybook"
 import Stats from "../feature-plugins/system/stats"
-import Latex from "@xall-ai/latex/plugin"
-import Merman from "@xall-ai/merman/plugin"
+import Latex from "@aperfold/latex/plugin"
+import Merman from "@aperfold/merman/plugin"
 
 export const builtins = [
   HomeFooter,

@@ -1,5 +1,5 @@
-import type { ChangeKind } from "@xall-ai/plugin/gui/review"
-import type { FileNode } from "@xall-ai/plugin/gui"
+import type { ChangeKind } from "@aperfold/plugin/gui/review"
+import type { FileNode } from "@aperfold/plugin/gui"
 import {
   buildGitStatusMap,
   buildKindsStatus,

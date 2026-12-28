@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "bun:test"
 import { createRequire } from "node:module"
 import { createComponent, render } from "solid-js/web"
-import type { GeneratedProjectIcon, ProjectIconStore } from "@xall-ai/ui/project-avatar"
+import type { GeneratedProjectIcon, ProjectIconStore } from "@aperfold/ui/project-avatar"
 
 // Bun does not compile Solid JSX. Compile the real avatar with the same presets as Vite.
 const require = createRequire(import.meta.url)
@@ -26,9 +26,9 @@ Bun.plugin({
   },
 })
 
-const { ProjectAvatar, ProjectIconStoreProvider, generateProjectIcon } = await import("@xall-ai/ui/project-avatar")
+const { ProjectAvatar, ProjectIconStoreProvider, generateProjectIcon } = await import("@aperfold/ui/project-avatar")
 
-const { motionTuning } = await import("@xall-ai/ui/motion-tuning")
+const { motionTuning } = await import("@aperfold/ui/motion-tuning")
 
 // Generated avatars are opt-in under Knobs → Experiments.
 motionTuning.list().forEach((knob) => {

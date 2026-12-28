@@ -1,6 +1,6 @@
-import { Browser } from "@xall-ai/plugin-browser/rpc"
-import { DialogProvider } from "@xall-ai/ui/context/dialog"
-import { ResizeHandle } from "@xall-ai/ui/resize-handle"
+import { Browser } from "@aperfold/plugin-browser/rpc"
+import { DialogProvider } from "@aperfold/ui/context/dialog"
+import { ResizeHandle } from "@aperfold/ui/resize-handle"
 import {
   batch,
   createSignal,
@@ -21,7 +21,7 @@ import {
   type Bridge,
   type BridgeLayout,
   type Entry,
-} from "@xall-ai/plugin/gui/host"
+} from "@aperfold/plugin/gui/host"
 import {
   type Appearance,
   type App,
@@ -44,7 +44,7 @@ import {
   type SetupContext,
   type Storage,
   type Workspaces,
-} from "@xall-ai/plugin/gui"
+} from "@aperfold/plugin/gui"
 import barStyles from "./bar.css?inline"
 import type { History } from "./history"
 import browserEn from "./i18n/en"
@@ -54,7 +54,7 @@ import SessionBrowserPane from "./panel"
 import { BrowserPane, type PaneEvent } from "./ipc"
 import { pageShortcut } from "./keys"
 import { normalizeURL, refusal } from "./policy"
-import { type BuiltinLayout } from "@xall-ai/plugin/gui/builtin"
+import { type BuiltinLayout } from "@aperfold/plugin/gui/builtin"
 
 /** The renderer host pieces the pane runs on, passed in by `packages/app/component-tests/browser-pane.spec.ts`. */
 type PaneHost = {

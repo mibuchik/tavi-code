@@ -13,14 +13,14 @@ import {
   type ComponentProps,
   type JSX,
 } from "solid-js"
-import { FileIcon } from "@xall-ai/ui/file-icon"
+import { FileIcon } from "@aperfold/ui/file-icon"
 import { useI18n } from "../../context/i18n"
-import { Button } from "@xall-ai/ui/button"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Keybind } from "@xall-ai/ui/keybind"
-import { Tooltip } from "@xall-ai/ui/tooltip"
-import { Loader } from "@xall-ai/ui/loader"
+import { Button } from "@aperfold/ui/button"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Keybind } from "@aperfold/ui/keybind"
+import { Tooltip } from "@aperfold/ui/tooltip"
+import { Loader } from "@aperfold/ui/loader"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import {
   createLineCommentEditorState,

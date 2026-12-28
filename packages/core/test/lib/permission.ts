@@ -1,4 +1,4 @@
-import { Permission } from "@xall-ai/core/permission"
+import { Permission } from "@aperfold/core/permission"
 import { Effect, Layer } from "effect"
 
 export const permissionLayer = (overrides: Partial<Permission.Interface> = {}) =>

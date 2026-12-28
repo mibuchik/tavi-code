@@ -1,5 +1,5 @@
-import { Icon } from "@xall-ai/ui/icon"
-import { Menu } from "@xall-ai/ui/menu"
+import { Icon } from "@aperfold/ui/icon"
+import { Menu } from "@aperfold/ui/menu"
 import { Popover } from "@kobalte/core/popover"
 import { createMemo, For, Match, Show, Switch, untrack, type Accessor, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -11,7 +11,7 @@ import {
   type IconName,
   type MountedSession,
   type SessionScreen,
-} from "@xall-ai/plugin/gui"
+} from "@aperfold/plugin/gui"
 import { usePluginHost } from "@/runtime/plugin/host"
 import { Contribution } from "@/runtime/plugin/render"
 import { composerLanePlacement, type useComposerLaneAlignment } from "./composer-lane"

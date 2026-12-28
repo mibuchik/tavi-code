@@ -1,7 +1,7 @@
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { Tooltip } from "@xall-ai/ui/tooltip"
-import { Icon } from "@xall-ai/ui/icon"
-import { Keybind } from "@xall-ai/ui/keybind"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { Tooltip } from "@aperfold/ui/tooltip"
+import { Icon } from "@aperfold/ui/icon"
+import { Keybind } from "@aperfold/ui/keybind"
 import { useCommand } from "@/shell/commands/command"
 import { Show, createComputed, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -12,7 +12,7 @@ import {
   getProjectAvatarSource,
   getProjectAvatarVariant,
   ProjectAvatar,
-} from "@xall-ai/ui/project-avatar"
+} from "@aperfold/ui/project-avatar"
 import { Schema } from "effect"
 import { createPresence } from "@/runtime/presence"
 import { Composer } from "@/composer/composer"

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { Session } from "@xall-ai/schema/session"
+import { Session } from "@aperfold/schema/session"
 import { SessionsCursor } from "../src/groups/session.js"
 
 test("SessionsCursor remains the canonical session list cursor", () => {

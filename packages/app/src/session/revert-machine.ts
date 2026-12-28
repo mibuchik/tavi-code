@@ -1,4 +1,4 @@
-import type { SessionMessageUser } from "@xall-ai/client/promise"
+import type { SessionMessageUser } from "@aperfold/client/promise"
 import type { ContextItem, Prompt } from "@/composer/state"
 
 // A hung wait, media pin or revert request fails, so undo and redo cannot stay disabled forever.

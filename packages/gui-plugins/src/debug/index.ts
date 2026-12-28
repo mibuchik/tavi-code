@@ -1,6 +1,6 @@
-import { builtinCatalog } from "@xall-ai/plugin/gui/builtin"
+import { builtinCatalog } from "@aperfold/plugin/gui/builtin"
 import { Schema } from "effect"
-import { Plugin, Store } from "@xall-ai/plugin/gui"
+import { Plugin, Store } from "@aperfold/plugin/gui"
 import en from "./i18n/en"
 
 export default Plugin.define({

@@ -9,8 +9,8 @@ import {
   Provider,
   Reference,
   Skill,
-} from "@xall-ai/plugin/effect"
-import { Tool } from "@xall-ai/schema/tool"
+} from "@aperfold/plugin/effect"
+import { Tool } from "@aperfold/schema/tool"
 
 const key = Symbol.for("xall.plugin.v2.effect")
 ;(globalThis as typeof globalThis & { [key]?: unknown })[key] = {

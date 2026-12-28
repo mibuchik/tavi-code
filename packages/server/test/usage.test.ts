@@ -1,9 +1,9 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { expect } from "bun:test"
-import { UsageLimits } from "@xall-ai/core/usage-limits"
-import { Money } from "@xall-ai/schema/money"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { UsageLimits } from "@aperfold/core/usage-limits"
+import { Money } from "@aperfold/schema/money"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Effect, Layer } from "effect"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
@@ -40,7 +40,7 @@ const request = (get: UsageLimits.Interface["get"]) =>
     return { status: response.status, body: yield* Effect.promise(() => response.json()) }
   })
 
-it.live("returns the usage limits of the XaLL Code Console workspace a location is signed in to", () =>
+it.live("returns the usage limits of the Tavi Code Console workspace a location is signed in to", () =>
   Effect.gen(function* () {
     const limits: UsageLimits.Info = {
       workspace: { id: "wrk_anomaly", usageURL: "https://xall.local/console/wrk_anomaly/activity/overview" },
@@ -67,7 +67,7 @@ it.live("returns the usage limits of the XaLL Code Console workspace a location 
   }),
 )
 
-it.live("returns null for a location that isn't signed in to XaLL Code Console", () =>
+it.live("returns null for a location that isn't signed in to Tavi Code Console", () =>
   Effect.gen(function* () {
     const result = yield* request(() => Effect.succeed(undefined))
 
@@ -79,10 +79,10 @@ it.live("returns null for a location that isn't signed in to XaLL Code Console",
 it.live("reports usage limits Console can't provide as unavailable", () =>
   Effect.gen(function* () {
     const result = yield* request(() =>
-      Effect.fail(new UsageLimits.UnavailableError({ message: "XaLL Code Console budgets are unavailable" })),
+      Effect.fail(new UsageLimits.UnavailableError({ message: "Tavi Code Console budgets are unavailable" })),
     )
 
     expect(result.status).toBe(503)
-    expect(result.body).toMatchObject({ message: "XaLL Code Console budgets are unavailable", service: "opencode" })
+    expect(result.body).toMatchObject({ message: "Tavi Code Console budgets are unavailable", service: "opencode" })
   }),
 )

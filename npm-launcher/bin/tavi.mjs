@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * XaLL Code npm launcher (Linux x64 & Windows x64).
+ * Tavi Code npm launcher (Linux x64 & Windows x64).
  * Downloads the exact matching GitHub Release binary, verifies SHA-256 against SHA256SUMS.txt,
- * caches it locally, and forwards execution to `xall` / `xall.exe`.
+ * caches it locally, and forwards execution to `tavi` / `tavi.exe`.
  */
 
 import { createHash } from "node:crypto"
@@ -12,7 +12,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-const REPO = "mibuchik/xall-code"
+const REPO = "mibuchik/tavi-code"
 const PKG_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "package.json")
 const VERSION = JSON.parse(fs.readFileSync(PKG_PATH, "utf-8")).version
 const TAG = `v${VERSION}`
@@ -21,10 +21,10 @@ const BASE_URL = `https://github.com/${REPO}/releases/download/${TAG}`
 function cacheRoot() {
   if (process.platform === "win32") {
     const base = process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local")
-    return path.join(base, "xall-code", TAG)
+    return path.join(base, "tavi-code", TAG)
   }
   const base = process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache")
-  return path.join(base, "xall-code", TAG)
+  return path.join(base, "tavi-code", TAG)
 }
 
 async function fetchBuffer(url) {
@@ -42,15 +42,22 @@ function parseChecksum(sumsText, filename) {
       return match[1].toLowerCase()
     }
   }
-  throw new Error(`Checksum for ${filename} not found in SHA256SUMS.txt`)
+  return undefined
 }
 
-async function downloadVerified(filename, destFile) {
-  console.error(`[xall-code] Fetching SHA256SUMS.txt (${TAG})...`)
+async function downloadVerified(dir, suffix) {
+  console.error(`[tavi-code] Fetching SHA256SUMS.txt (${TAG})...`)
   const sumsText = (await fetchBuffer(`${BASE_URL}/SHA256SUMS.txt`)).toString("utf-8")
-  const expected = parseChecksum(sumsText, filename)
+  const archive = ["tavi", "xall"].flatMap((binary) => {
+    const filename = `${binary}-code-${VERSION}-${suffix}`
+    const expected = parseChecksum(sumsText, filename)
+    return expected ? [{ filename, binary, expected }] : []
+  })[0]
+  if (!archive) throw new Error(`No checksum for ${suffix} in ${TAG}`)
+  const { filename, binary, expected } = archive
+  const destFile = path.join(dir, filename)
 
-  console.error(`[xall-code] Downloading ${filename}...`)
+  console.error(`[tavi-code] Downloading ${filename}...`)
   const data = await fetchBuffer(`${BASE_URL}/${filename}`)
   const actual = createHash("sha256").update(data).digest("hex")
   if (actual !== expected) {
@@ -61,8 +68,8 @@ async function downloadVerified(filename, destFile) {
   const tmp = `${destFile}.tmp.${process.pid}`
   fs.writeFileSync(tmp, data)
   fs.renameSync(tmp, destFile)
-  console.error(`[xall-code] Verified SHA-256 (${actual.slice(0, 12)}...).`)
-  return destFile
+  console.error(`[tavi-code] Verified SHA-256 (${actual.slice(0, 12)}...).`)
+  return { archivePath: destFile, binary }
 }
 
 async function ensureBinary() {
@@ -77,25 +84,22 @@ async function ensureBinary() {
 
   const dir = cacheRoot()
   if (platform === "linux") {
-    const binPath = path.join(dir, "xall")
+    const binPath = path.join(dir, "tavi")
     if (fs.existsSync(binPath)) return binPath
-    const archive = `xall-code-${VERSION}-linux-x64.tar.gz`
-    const archivePath = path.join(dir, archive)
-    await downloadVerified(archive, archivePath)
-    const tar = spawnSync("tar", ["-xzf", archivePath, "-C", dir], { stdio: "inherit" })
+    const { archivePath, binary } = await downloadVerified(dir, "linux-x64.tar.gz")
+    const tar = spawnSync("tar", ["-xzf", archivePath, "-C", dir, binary], { stdio: "inherit" })
     if (tar.status !== 0) {
-      throw new Error(`Failed to extract ${archive} (exit ${tar.status})`)
+      throw new Error(`Failed to extract ${archivePath} (exit ${tar.status})`)
     }
     fs.rmSync(archivePath, { force: true })
+    if (binary !== "tavi") fs.renameSync(path.join(dir, binary), binPath)
     fs.chmodSync(binPath, 0o755)
     return binPath
   }
 
-  const exePath = path.join(dir, "xall.exe")
+  const exePath = path.join(dir, "tavi.exe")
   if (fs.existsSync(exePath)) return exePath
-  const archive = `xall-code-${VERSION}-win-x64.zip`
-  const archivePath = path.join(dir, archive)
-  await downloadVerified(archive, archivePath)
+  const { archivePath, binary } = await downloadVerified(dir, "win-x64.zip")
   const ps = spawnSync(
     "powershell.exe",
     [
@@ -107,9 +111,10 @@ async function ensureBinary() {
     { stdio: "inherit" },
   )
   if (ps.status !== 0) {
-    throw new Error(`Failed to extract ${archive} (exit ${ps.status})`)
+    throw new Error(`Failed to extract ${archivePath} (exit ${ps.status})`)
   }
   fs.rmSync(archivePath, { force: true })
+  if (binary !== "tavi") fs.renameSync(path.join(dir, `${binary}.exe`), exePath)
   return exePath
 }
 
@@ -131,6 +136,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(`[xall-code] ERROR: ${err instanceof Error ? err.message : String(err)}`)
+  console.error(`[tavi-code] ERROR: ${err instanceof Error ? err.message : String(err)}`)
   process.exit(1)
 })

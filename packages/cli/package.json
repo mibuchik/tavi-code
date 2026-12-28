@@ -1,11 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@xall-ai/cli",
+  "name": "@aperfold/cli",
   "version": "2.4.1",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "xall": "./bin/xall.cjs"
+    "tavi": "./bin/tavi.cjs",
+    "xall": "./bin/tavi.cjs"
   },
   "files": [
     "bin"
@@ -18,7 +19,7 @@
     "build": "bun run script/build.ts",
     "build:node": "bun run script/build-node.ts",
     "pack": "bun run script/pack.ts",
-    "pack:docker": "chmod +x dist/cli-linux-*-musl/bin/xall && mkdir -p ../../dist/docker && docker buildx build --platform linux/amd64,linux/arm64 --output type=oci,dest=../../dist/docker/xall-image.tar .",
+    "pack:docker": "chmod +x dist/cli-linux-*-musl/bin/tavi && mkdir -p ../../dist/docker && docker buildx build --platform linux/amd64,linux/arm64 --output type=oci,dest=../../dist/docker/tavi-image.tar .",
     "dev": "bun run src/index.ts",
     "test": "bun test --timeout 30000 --only-failures",
     "typecheck": "bun check --no-script -b",
@@ -29,13 +30,13 @@
     "@clack/core": "1.0.0-alpha.1",
     "@clack/prompts": "1.0.0-alpha.1",
     "@effect/platform-node": "catalog:",
-    "@xall-ai/client": "workspace:*",
-    "@xall-ai/plugin": "workspace:*",
+    "@aperfold/client": "workspace:*",
+    "@aperfold/plugin": "workspace:*",
     "@opencode/pty": "0.5.2",
-    "@xall-ai/schema": "workspace:*",
-    "@xall-ai/server": "workspace:*",
-    "@xall-ai/tui": "workspace:*",
-    "@xall-ai/util": "workspace:*",
+    "@aperfold/schema": "workspace:*",
+    "@aperfold/server": "workspace:*",
+    "@aperfold/tui": "workspace:*",
+    "@aperfold/util": "workspace:*",
     "@opentui/core": "catalog:",
     "@opentui/solid": "catalog:",
     "@opentunnel/client": "0.6.1",
@@ -51,8 +52,8 @@
     "ws": "8.21.0"
   },
   "devDependencies": {
-    "@xall-ai/script": "workspace:*",
-    "@xall-ai/protocol": "workspace:*",
+    "@aperfold/script": "workspace:*",
+    "@aperfold/protocol": "workspace:*",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
     "@typescript/native": "catalog:",

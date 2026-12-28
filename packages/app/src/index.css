@@ -1,6 +1,6 @@
-@import "@xall-ai/ui/styles/tailwind";
-@import "@xall-ai/session-ui/styles";
-@import "@xall-ai/ui/styles/tokens";
+@import "@aperfold/ui/styles/tailwind";
+@import "@aperfold/session-ui/styles";
+@import "@aperfold/ui/styles/tokens";
 @import "tw-animate-css";
 
 /* Set on the timeline viewport and changed on every frame while the composer region grows. Neither inherits, so a change

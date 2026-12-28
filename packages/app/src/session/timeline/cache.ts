@@ -10,8 +10,8 @@ import {
   type Context,
   type JSX,
 } from "solid-js"
-import { DataContext, useData } from "@xall-ai/session-ui/context"
-import { MarkdownContext, useMarkdown } from "@xall-ai/session-ui/context/markdown"
+import { DataContext, useData } from "@aperfold/session-ui/context"
+import { MarkdownContext, useMarkdown } from "@aperfold/session-ui/context/markdown"
 import { createScopedCache } from "@/runtime/server/scoped-cache"
 import { useWorkspaceLocation, WorkspaceLocationContext } from "@/workspaces/location"
 import { createTimelineCacheEntryState, transitionTimelineCacheEntry } from "./cache-machine"

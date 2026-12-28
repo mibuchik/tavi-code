@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { FormInfo } from "@xall-ai/client/promise"
+import type { FormInfo } from "@aperfold/client/promise"
 import {
   buildElicitationAnswer,
   createElicitationDockState,

@@ -35,15 +35,15 @@ export default {
   "move.recovery.remove": "Eyða vinnutré",
   "mcp.manage": "Stjórna MCP-netþjónum",
   timedOut: "Netþjónninn var of lengi að svara",
-  "setup.mcp": "Bæta við netþjóni með XaLL Code",
+  "setup.mcp": "Bæta við netþjóni með Tavi Code",
   "setup.mcp.prompt":
-    "Hjálpaðu mér að bæta MCP-netþjóni við víðværu XaLL Code-stillingarnar mínar. Spurðu mig hvaða þjónustu ég vil tengja, settu hana svo upp og athugaðu hvort hún tengist.",
-  "setup.plugins": "Bæta við viðbót með XaLL Code",
+    "Hjálpaðu mér að bæta MCP-netþjóni við víðværu Tavi Code-stillingarnar mínar. Spurðu mig hvaða þjónustu ég vil tengja, settu hana svo upp og athugaðu hvort hún tengist.",
+  "setup.plugins": "Bæta við viðbót með Tavi Code",
   "setup.plugins.prompt":
-    "Hjálpaðu mér að bæta viðbót við víðværu XaLL Code-stillingarnar mínar. Spurðu mig hvað hún á að gera, stingdu upp á viðbót og bættu henni svo við.",
-  "setup.skills": "Ný færni með XaLL Code",
+    "Hjálpaðu mér að bæta viðbót við víðværu Tavi Code-stillingarnar mínar. Spurðu mig hvað hún á að gera, stingdu upp á viðbót og bættu henni svo við.",
+  "setup.skills": "Ný færni með Tavi Code",
   "setup.skills.prompt":
-    "Hjálpaðu mér að skrifa nýja XaLL Code-færni í víðværu stillingunum mínum. Spurðu mig hvað hún á að kenna þér og skrifaðu svo SKILL.md fyrir hana.",
+    "Hjálpaðu mér að skrifa nýja Tavi Code-færni í víðværu stillingunum mínum. Spurðu mig hvað hún á að kenna þér og skrifaðu svo SKILL.md fyrir hana.",
   changesFailed: "Ekki tókst að hlaða breytingum",
   changesOffline: "Ekki næst samband við þennan netþjón",
   "mcp.signIn": "Skrá inn",
@@ -55,7 +55,7 @@ export default {
   "mcp.error.actionLabel": "Upplýsingar um {{name}}",
   "mcp.signIn.open": "Skrá inn á {{name}}",
   "mcp.signIn.description":
-    "Vafrinn opnast svo þú getir skráð þig inn á {{name}}. Ef hann nær ekki sambandi við vélina sem keyrir XaLL Code skaltu líma slóðina sem honum var vísað á hér fyrir neðan.",
+    "Vafrinn opnast svo þú getir skráð þig inn á {{name}}. Ef hann nær ekki sambandi við vélina sem keyrir Tavi Code skaltu líma slóðina sem honum var vísað á hér fyrir neðan.",
   "mcp.signIn.waiting": "Bíður eftir heimild…",
   "mcp.signIn.failed": "Heimild mistókst: {{error}}",
   "mcp.signIn.expired": "Heimild útrunnin",

@@ -1,5 +1,5 @@
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js"
-import type { Data } from "@xall-ai/client/solid"
+import type { Data } from "@aperfold/client/solid"
 import type { ServerSDK } from "@/runtime/server/client"
 import {
   createSessionHandoffState,

@@ -1,11 +1,11 @@
 export * as LocationWatcher from "./location-watcher.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Cause, Context, Effect, Exit, Layer, Scope, Semaphore, Stream } from "effect"
-import { FileSystem } from "@xall-ai/schema/filesystem"
+import { FileSystem } from "@aperfold/schema/filesystem"
 import path from "path"
 import { Bus } from "../bus.js"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Git } from "../git.js"
 import { Location } from "../location.js"
 import { Plugin } from "../plugin.js"
@@ -14,7 +14,7 @@ import { Watcher } from "./watcher.js"
 
 export interface Interface {}
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/LocationWatcher") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/LocationWatcher") {}
 
 const layer = Layer.effect(
   Service,

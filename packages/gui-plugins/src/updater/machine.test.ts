@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test"
 import { Effect, Exit, Scope } from "effect"
-import type { UpdaterState } from "@xall-ai/plugin/gui/updater"
+import type { UpdaterState } from "@aperfold/plugin/gui/updater"
 import {
   initUpdaterMachine,
   make,

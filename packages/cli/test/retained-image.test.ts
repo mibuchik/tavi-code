@@ -81,7 +81,7 @@ windows("installed accepts package-manager and curl binaries only", () =>
         ),
         true,
       ],
-      [path.join(home, "AppData", "Local", "Programs", "XaLL Code", "resources", "xall-cli.exe"), false],
+      [path.join(home, "AppData", "Local", "Programs", "Tavi Code", "resources", "xall-cli.exe"), false],
       [path.join(home, "node_modules", "bun", "bin", "bun.exe"), false],
     ] as const
     const results = cases.map(([executable]) => {

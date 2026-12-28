@@ -1,5 +1,5 @@
-import { hasProviderIcon, ProviderIcon } from "@xall-ai/ui/provider-icon"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { hasProviderIcon, ProviderIcon } from "@aperfold/ui/provider-icon"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import { Show } from "solid-js"
 
 /**

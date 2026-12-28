@@ -1,6 +1,6 @@
 import { Option, Schema } from "effect"
-import { withStatics } from "@xall-ai/schema/schema"
-import { Tool } from "@xall-ai/schema/tool"
+import { withStatics } from "@aperfold/schema/schema"
+import { Tool } from "@aperfold/schema/tool"
 import {
   type BaseRequest,
   CacheHint,

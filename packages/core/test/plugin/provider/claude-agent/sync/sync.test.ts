@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test"
 import type { LanguageModelV3Prompt } from "@ai-sdk/provider"
-import { Fingerprint } from "@xall-ai/core/plugin/provider/claude-agent/sync/fingerprint"
-import { SyncDecision } from "@xall-ai/core/plugin/provider/claude-agent/sync/decide"
-import { CatchUp } from "@xall-ai/core/plugin/provider/claude-agent/sync/catch-up"
+import { Fingerprint } from "@aperfold/core/plugin/provider/claude-agent/sync/fingerprint"
+import { SyncDecision } from "@aperfold/core/plugin/provider/claude-agent/sync/decide"
+import { CatchUp } from "@aperfold/core/plugin/provider/claude-agent/sync/catch-up"
 
 const user = (text: string): LanguageModelV3Prompt[number] => ({ role: "user", content: [{ type: "text", text }] })
 const assistant = (text: string): LanguageModelV3Prompt[number] => ({

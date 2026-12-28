@@ -1,12 +1,12 @@
-export * as XallTools from "./xall.js"
+export * as TaviTools from "./tavi.js"
 
-import { SystemPart, ToolFailure } from "@xall-ai/ai/effect"
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import type { SessionHooks } from "@xall-ai/plugin/effect/session"
-import { Model } from "@xall-ai/schema/model"
-import { AbsolutePath } from "@xall-ai/schema/schema"
-import { Session } from "@xall-ai/schema/session"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { SystemPart, ToolFailure } from "@aperfold/ai/effect"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import type { SessionHooks } from "@aperfold/plugin/effect/session"
+import { Model } from "@aperfold/schema/model"
+import { AbsolutePath } from "@aperfold/schema/schema"
+import { Session } from "@aperfold/schema/session"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Effect, Schema } from "effect"
 import { toolFailure } from "../runtime.js"
 import { FileAccess } from "../../file-access.js"
@@ -95,7 +95,7 @@ const ModelsOutput = Schema.Struct({
 
 export const Plugin = {
   id: "xall.tools",
-  effect: Effect.fn("XallTools.Plugin")(function* (ctx: Context) {
+  effect: Effect.fn("TaviTools.Plugin")(function* (ctx: Context) {
     const access = yield* FileAccess.Service
     const permission = yield* Permission.Service
     const hook = (event: SessionHooks["context"]) =>
@@ -114,7 +114,7 @@ export const Plugin = {
         draft.namespace({
           name: "xall",
           description:
-            "Tools for managing XaLL Code itself, such as working with sessions and worktrees, searching the available models, and reading MCP resources.",
+            "Tools for managing Tavi Code itself, such as working with sessions and worktrees, searching the available models, and reading MCP resources.",
         })
         draft.add({
           name: "session_rename",

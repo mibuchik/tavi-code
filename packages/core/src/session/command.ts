@@ -1,8 +1,8 @@
 export * as SessionCommand from "./command.js"
 
-import type { PromptInput } from "@xall-ai/schema/prompt-input"
-import type { Session } from "@xall-ai/schema/session"
-import type { SessionInbox } from "@xall-ai/schema/session-inbox"
+import type { PromptInput } from "@aperfold/schema/prompt-input"
+import type { Session } from "@aperfold/schema/session"
+import type { SessionInbox } from "@aperfold/schema/session-inbox"
 import { Effect } from "effect"
 import { Command } from "../command.js"
 import { Instance } from "../instance/service.js"

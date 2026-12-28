@@ -1,5 +1,5 @@
-import type { FileDiffInfo } from "@xall-ai/client/promise"
-import { Contract, type SessionRef } from "@xall-ai/plugin/gui"
+import type { FileDiffInfo } from "@aperfold/client/promise"
+import { Contract, type SessionRef } from "@aperfold/plugin/gui"
 
 /** Why the session directory's uncommitted changes did not load: the request failed, or took too long. */
 export type ReviewDetailsFailure =

@@ -1,8 +1,8 @@
-import { Button } from "@xall-ai/ui/button"
-import { Icon } from "@xall-ai/ui/icon"
-import { Switch } from "@xall-ai/ui/switch"
-import { Tabs } from "@xall-ai/ui/tabs"
-import { isLocationNotFoundError } from "@xall-ai/client/promise"
+import { Button } from "@aperfold/ui/button"
+import { Icon } from "@aperfold/ui/icon"
+import { Switch } from "@aperfold/ui/switch"
+import { Tabs } from "@aperfold/ui/tabs"
+import { isLocationNotFoundError } from "@aperfold/client/promise"
 import {
   type Component,
   For,
@@ -55,7 +55,7 @@ const ExtensionRow: Component<{
   /** An MCP server's status, shown as a dot in the icon's place, as on the server-wide page. */
   status?: string
   name: string
-  /** Where XaLL Code Console manages it; the name links there. */
+  /** Where Tavi Code Console manages it; the name links there. */
   console?: string
   /** Console's server of the same name, which the user's config replaces. */
   replaces?: string
@@ -510,7 +510,7 @@ export const ProjectSettingsExtensions: Component<{
                 kind="skills"
                 empty={projectSkills().length === 0}
                 action={
-                  <ExternalLink class="settings-extension-link" href="https://xall.local/docs/skills">
+                  <ExternalLink class="settings-extension-link" href="https://github.com/mibuchik/tavi-skills#readme">
                     {language.t("settings.extensions.addSkills")}
                   </ExternalLink>
                 }

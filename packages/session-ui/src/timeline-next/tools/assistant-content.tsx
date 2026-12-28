@@ -1,4 +1,4 @@
-import type { SessionMessageAssistant } from "@xall-ai/client/promise"
+import type { SessionMessageAssistant } from "@aperfold/client/promise"
 import { Match, Switch } from "solid-js"
 import { AssistantTextContent } from "../../message/message-content"
 import {

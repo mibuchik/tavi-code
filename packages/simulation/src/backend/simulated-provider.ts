@@ -1,6 +1,6 @@
-import { SdkPlugins } from "@xall-ai/core/plugin/sdk"
-import { Tool } from "@xall-ai/core/tool"
-import { Plugin } from "@xall-ai/plugin/effect"
+import { SdkPlugins } from "@aperfold/core/plugin/sdk"
+import { Tool } from "@aperfold/core/tool"
+import { Plugin } from "@aperfold/plugin/effect"
 import { createHash } from "node:crypto"
 import {
   Cause,
@@ -40,7 +40,7 @@ export interface Interface {
   readonly stream: (request: ProviderRequest) => Stream.Stream<ProviderResponseEvent, ProviderDisconnectedError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/simulation/SimulatedProvider") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/simulation/SimulatedProvider") {}
 
 interface ProviderInvocation extends ProviderRequest {
   readonly id: string

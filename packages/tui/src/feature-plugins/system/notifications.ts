@@ -1,5 +1,5 @@
-import { Plugin } from "@xall-ai/plugin/tui"
-import type { AttentionSoundName } from "@xall-ai/plugin/tui/context"
+import { Plugin } from "@aperfold/plugin/tui"
+import type { AttentionSoundName } from "@aperfold/plugin/tui/context"
 
 function notify(
   context: Plugin.Context,

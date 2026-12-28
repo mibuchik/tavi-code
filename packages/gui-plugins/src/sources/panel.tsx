@@ -1,10 +1,10 @@
 import { createMemo } from "solid-js"
-import { turnMessages, turnSources } from "@xall-ai/session-ui/sources"
-import { sourcesExperiment } from "@xall-ai/session-ui/sources/experiment"
-import { SourcesPanel } from "@xall-ai/session-ui/sources/panel"
-import { usePlugin, type MountedSession } from "@xall-ai/plugin/gui"
+import { turnMessages, turnSources } from "@aperfold/session-ui/sources"
+import { sourcesExperiment } from "@aperfold/session-ui/sources/experiment"
+import { SourcesPanel } from "@aperfold/session-ui/sources/panel"
+import { usePlugin, type MountedSession } from "@aperfold/plugin/gui"
 import type Sources from "./index"
-import { Browser } from "@xall-ai/plugin/gui/browser"
+import { Browser } from "@aperfold/plugin/gui/browser"
 
 export default function SourcesTab(props: { session: MountedSession; from: string }) {
   const ctx = usePlugin<typeof Sources>()

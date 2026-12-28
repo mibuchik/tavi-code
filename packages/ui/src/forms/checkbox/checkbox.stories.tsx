@@ -1,5 +1,5 @@
 import { createEffect, createSignal } from "solid-js"
-import { Icon } from "@xall-ai/ui/icon"
+import { Icon } from "@aperfold/ui/icon"
 import { Checkbox, type CheckboxProps } from "./checkbox"
 
 const docs = `### Overview

@@ -1,5 +1,5 @@
-import { Button } from "@xall-ai/ui/button"
-import { useDialog } from "@xall-ai/ui/context/dialog"
+import { Button } from "@aperfold/ui/button"
+import { useDialog } from "@aperfold/ui/context/dialog"
 import { onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import { DialogStoryRuntime } from "@/components-lab/dialog-story-runtime"
@@ -25,7 +25,7 @@ function makeModel(input: {
     api: {
       id: input.id,
       url: `https://api.${input.providerID}.example/v1`,
-      npm: `@xall-ai/ai/providers/${input.providerID}`,
+      npm: `@aperfold/ai/providers/${input.providerID}`,
     },
     name: input.name,
     family: input.family,
@@ -62,7 +62,7 @@ const models: StoryModel[] = [
     id: "kimi-k3",
     name: "Kimi K3",
     providerID: "opencode-go",
-    providerName: "XaLL Code Go",
+    providerName: "Tavi Code Go",
     family: "kimi",
     inputCost: 1,
     outputCost: 3,
@@ -72,7 +72,7 @@ const models: StoryModel[] = [
     id: "big-pickle",
     name: "Big Pickle",
     providerID: "opencode",
-    providerName: "XaLL Code Zen",
+    providerName: "Tavi Code Zen",
     family: "pickle",
     inputCost: 0,
     outputCost: 0,
@@ -81,7 +81,7 @@ const models: StoryModel[] = [
     id: "claude-opus-5-5",
     name: "Claude Opus 5.5",
     providerID: "opencode",
-    providerName: "XaLL Code Zen",
+    providerName: "Tavi Code Zen",
     family: "claude-opus",
     inputCost: 5,
     outputCost: 25,

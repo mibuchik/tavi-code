@@ -1,5 +1,5 @@
-import { Agent } from "@xall-ai/schema/agent"
-import { Location } from "@xall-ai/schema/location"
+import { Agent } from "@aperfold/schema/agent"
+import { Location } from "@aperfold/schema/location"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"

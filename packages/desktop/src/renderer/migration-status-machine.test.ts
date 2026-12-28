@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { ExperimentalMigrationV1StatusOutput } from "@xall-ai/client/promise"
+import type { ExperimentalMigrationV1StatusOutput } from "@aperfold/client/promise"
 import {
   createMigrationState,
   selectMigrationProgress,

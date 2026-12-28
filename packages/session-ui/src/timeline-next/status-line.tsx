@@ -1,4 +1,4 @@
-import { TextShimmer } from "@xall-ai/ui/text-shimmer"
+import { TextShimmer } from "@aperfold/ui/text-shimmer"
 import { Show, type JSX } from "solid-js"
 import type { TimelineGap } from "./spacing"
 

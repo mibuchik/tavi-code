@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import type { XallEvent, SessionMessageInfo } from "@xall-ai/client/promise"
+import type { XallEvent, SessionMessageInfo } from "@aperfold/client/promise"
 import {
   NO_PROVIDER,
   REMOTE_SERVER,
@@ -45,7 +45,7 @@ test("recently closed shows ten sessions and searches older closures in close or
         "xall.window.browser.dat:tabs.closed": sessions.slice(1).map((session, index) => ({
           tab: { type: "session", server: SERVER, sessionId: session.id },
           index,
-          info: { title: session.title, directory: "C:/XaLL Code/ClosedTabs", prompted: true },
+          info: { title: session.title, directory: "C:/Tavi Code/ClosedTabs", prompted: true },
         })),
       },
     },
@@ -101,7 +101,7 @@ test("recently closed keeps the keyboard-focused session in view when the menu o
         "xall.window.browser.dat:tabs.closed": sessions.slice(1).map((item, index) => ({
           tab: { type: "session", server: SERVER, sessionId: item.id },
           index,
-          info: { title: item.title, directory: "C:/XaLL Code/ClosedOverflow", prompted: true },
+          info: { title: item.title, directory: "C:/Tavi Code/ClosedOverflow", prompted: true },
         })),
       },
     },
@@ -140,7 +140,7 @@ test("recently closed fills remaining slots in Home order without open or duplic
         "xall.window.browser.dat:tabs.closed": sessions.slice(10).map((session, index) => ({
           tab: { type: "session", server: SERVER, sessionId: session.id },
           index,
-          info: { title: session.title, directory: "C:/XaLL Code/OtherTabs", prompted: true },
+          info: { title: session.title, directory: "C:/Tavi Code/OtherTabs", prompted: true },
         })),
       },
     },
@@ -170,7 +170,7 @@ test("tab strip keeps draft tabs as wide as session tabs and navigates on mouse 
   const workspace = await mockWorkspace(page, {
     name: "Tabs",
     sessions: [a, b],
-    seed: { tabs: [a.id, { draft: "draft_tab_width", directory: "C:/XaLL Code/Tabs" }, b.id] },
+    seed: { tabs: [a.id, { draft: "draft_tab_width", directory: "C:/Tavi Code/Tabs" }, b.id] },
   })
 
   await page.goto(sessionHref(a.id))
@@ -267,16 +267,16 @@ test("inactive session attention dots share the close control without marking th
 test("the browser title names the open session and resets after leaving it", async ({ page }) => {
   await mockWorkspace(page, { name: "Tabs", sessions: [a, b] })
   await page.goto(sessionHref(a.id))
-  await expect(page).toHaveTitle(`${a.title} · XaLL Code`)
+  await expect(page).toHaveTitle(`${a.title} · Tavi Code`)
 
   const tabB = page.locator(`[data-titlebar-tab-slot]:has(a[href="${sessionHref(b.id)}"])`)
   await tabB.locator("[data-titlebar-tab-link]").click()
   await expectPath(page, sessionHref(b.id))
-  await expect(page).toHaveTitle(`${b.title} · XaLL Code`)
+  await expect(page).toHaveTitle(`${b.title} · Tavi Code`)
 
   await page.getByRole("button", { name: "Home", exact: true }).click()
   await expectPath(page, "/")
-  await expect(page).toHaveTitle("XaLL Code")
+  await expect(page).toHaveTitle("Tavi Code")
 })
 
 for (const [tabLayout, direction, label] of [
@@ -289,7 +289,7 @@ for (const [tabLayout, direction, label] of [
       name: "Tabs",
       sessions: [a, b, c],
       seed: {
-        tabs: [a.id, { draft: "draft_bulk_close", directory: "C:/XaLL Code/Tabs" }, b.id, c.id],
+        tabs: [a.id, { draft: "draft_bulk_close", directory: "C:/Tavi Code/Tabs" }, b.id, c.id],
         settings: { appearance: { tabLayout } },
       },
     })
@@ -906,7 +906,7 @@ test("an unfocused window preserves a restored manual unread reminder", async ({
 
 test("vertical tabs resize, scroll, show shortcut hints, and navigate", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 480 })
-  const directory = "C:/XaLL Code/Tabs"
+  const directory = "C:/Tavi Code/Tabs"
   await mockWorkspace(page, {
     name: "Tabs",
     sessions: [a, b],
@@ -1069,7 +1069,7 @@ for (const [screen, href] of [
       sessions: [a],
       seed: {
         settings: { appearance: { tabLayout: "vertical", sidebarOpen: false } },
-        tabs: [a.id, { draft: "draft_collapsed_sidebar", directory: "C:/XaLL Code/Tabs" }],
+        tabs: [a.id, { draft: "draft_collapsed_sidebar", directory: "C:/Tavi Code/Tabs" }],
       },
     })
     await page.goto(href)
@@ -1609,10 +1609,10 @@ test("five loaded workspace tabs stay rendered and reactive through repeated swi
 
 test("each session tab shows its own file tab after a switch to a session in another folder", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const directory = "C:/XaLL Code/FolderSwitch"
+  const directory = "C:/Tavi Code/FolderSwitch"
   const alpha = { id: "ses_folderswitch_alpha", title: "Folder switch alpha" }
   const beta = { id: "ses_folderswitch_beta", title: "Folder switch beta" }
-  const other = { id: "ses_folderswitch_other", title: "Folder switch other", directory: "C:/XaLL Code/FolderOther" }
+  const other = { id: "ses_folderswitch_other", title: "Folder switch other", directory: "C:/Tavi Code/FolderOther" }
   await openSession(page, {
     name: "FolderSwitch",
     sessions: [alpha, beta, other],
@@ -1659,7 +1659,7 @@ test("each session tab shows its own file tab after a switch to a session in ano
 
 test("tab shortcuts cycle side-panel tabs when the side panel is focused with multiple tabs", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const directory = "C:/XaLL Code/SidePanelTabs"
+  const directory = "C:/Tavi Code/SidePanelTabs"
   const alpha = { id: "ses_side_tabs_alpha", title: "Side tabs alpha" }
   const beta = { id: "ses_side_tabs_beta", title: "Side tabs beta" }
   await openSession(page, {
@@ -1854,7 +1854,7 @@ test("⌘W in the side panel closes its last New tab with the panel, and only th
 test("the Windows titlebar menu pastes through the desktop edit action", async ({ page }) => {
   await mockWorkspace(page, { name: "WindowsMenu", sessions: [] })
   await page.goto(`/e2e/utils/windows-menu.html?${new URLSearchParams({ server: SERVER })}`)
-  await page.getByRole("button", { name: "XaLL Code menu", exact: true }).click()
+  await page.getByRole("button", { name: "Tavi Code menu", exact: true }).click()
   await page.getByRole("menuitem", { name: "Edit", exact: true }).click()
   const paste = page.getByRole("menuitem", { name: /^Paste/ })
   await expect(paste).toHaveText("PasteCtrl+V")
@@ -1870,7 +1870,7 @@ test("the Windows titlebar menu swaps one submenu for the next as the pointer mo
   await page.clock.install()
   await mockWorkspace(page, { name: "WindowsMenu", sessions: [] })
   await page.goto(`/e2e/utils/windows-menu.html?${new URLSearchParams({ server: SERVER })}`)
-  await page.getByRole("button", { name: "XaLL Code menu", exact: true }).click()
+  await page.getByRole("button", { name: "Tavi Code menu", exact: true }).click()
   const parents = ["File", "Edit", "View"].map((name) => page.getByRole("menuitem", { name, exact: true }))
   const submenus = page.locator('[role="menu"].desktop-app-menu-sub')
 
@@ -1899,7 +1899,7 @@ test("the Windows titlebar menu keeps a submenu open while the pointer crosses o
   await page.clock.install()
   await mockWorkspace(page, { name: "WindowsMenu", sessions: [] })
   await page.goto(`/e2e/utils/windows-menu.html?${new URLSearchParams({ server: SERVER })}`)
-  await page.getByRole("button", { name: "XaLL Code menu", exact: true }).click()
+  await page.getByRole("button", { name: "Tavi Code menu", exact: true }).click()
   const file = page.getByRole("menuitem", { name: "File", exact: true })
   const fileBox = (await file.boundingBox())!
   const from = { x: fileBox.x + fileBox.width / 2, y: fileBox.y + fileBox.height / 2 }
@@ -1928,7 +1928,7 @@ test("the Windows titlebar menu highlights each parent item the pointer drifts d
   await page.clock.install()
   await mockWorkspace(page, { name: "WindowsMenu", sessions: [] })
   await page.goto(`/e2e/utils/windows-menu.html?${new URLSearchParams({ server: SERVER })}`)
-  await page.getByRole("button", { name: "XaLL Code menu", exact: true }).click()
+  await page.getByRole("button", { name: "Tavi Code menu", exact: true }).click()
   const view = page.getByRole("menuitem", { name: "View", exact: true })
   const box = (await view.boundingBox())!
   const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
@@ -1955,7 +1955,7 @@ test("the Windows menu shares the vertical sidebar's icon lane", async ({ page }
   })
   await page.goto(`/e2e/utils/windows-menu.html?${new URLSearchParams({ server: SERVER })}`)
 
-  const menu = page.getByRole("button", { name: "XaLL Code menu", exact: true }).locator("svg")
+  const menu = page.getByRole("button", { name: "Tavi Code menu", exact: true }).locator("svg")
 
   const home = page.locator('[data-action="vertical-tabs-home"] svg')
   await expect(home).toBeVisible()
@@ -2082,7 +2082,7 @@ test("with the side panel open, ⌘W closes its tabs from anywhere, ⌥⌘W the 
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const directory = "C:/XaLL Code/SideCloseAnywhere"
+  const directory = "C:/Tavi Code/SideCloseAnywhere"
   const alpha = { id: "ses_side_anywhere_alpha", title: "Side anywhere alpha" }
   const beta = { id: "ses_side_anywhere_beta", title: "Side anywhere beta" }
   await openSession(page, {
@@ -2137,7 +2137,7 @@ const holdClock = (page: Page) => page.evaluate(() => Date.now()).then((now) => 
 // Closes Alpha's side tabs with ⌘W until the side panel empties and collapses, as an overshooting hand would.
 async function emptySidePanel(page: Page, beforeLastClose?: () => Promise<void>) {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const directory = "C:/XaLL Code/SideCloseOvershoot"
+  const directory = "C:/Tavi Code/SideCloseOvershoot"
   const alpha = { id: "ses_side_close_alpha", title: "Side close alpha" }
   const beta = { id: "ses_side_close_beta", title: "Side close beta" }
   await openSession(page, {
@@ -2175,7 +2175,7 @@ test("opening a session from the inbox keeps the list's scroll position and rows
   const sessions = Array.from({ length: 24 }, (_, index) => ({
     id: `ses_inbox_${String(index).padStart(2, "0")}`,
     title: `Inbox session ${index}`,
-    directory: index === 14 ? "C:/XaLL Code/Inbox/worktrees/unopened" : "C:/XaLL Code/Inbox",
+    directory: index === 14 ? "C:/Tavi Code/Inbox/worktrees/unopened" : "C:/Tavi Code/Inbox",
     time: { created: T0, updated: T0 + 100 - index, idle: T0 + index, viewed: T0 + 100 },
   }))
 

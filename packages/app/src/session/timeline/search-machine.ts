@@ -1,5 +1,5 @@
-import type { SessionMessageInfo } from "@xall-ai/client/promise"
-import { Timeline } from "@xall-ai/session-ui/timeline/projection"
+import type { SessionMessageInfo } from "@aperfold/client/promise"
+import { Timeline } from "@aperfold/session-ui/timeline/projection"
 
 // Frames a seek waits for the match's virtualized row and its async Markdown to mount.
 export const TIMELINE_SEARCH_SEEK_LIMIT = 12

@@ -1,5 +1,5 @@
-import { Location } from "@xall-ai/schema/location"
-import { UsageLimits } from "@xall-ai/schema/usage-limits"
+import { Location } from "@aperfold/schema/location"
+import { UsageLimits } from "@aperfold/schema/usage-limits"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import { ServiceUnavailableError } from "../errors.js"
@@ -18,7 +18,7 @@ export const UsageGroup = HttpApiGroup.make("server.usage")
           identifier: "experimental.usage.limits",
           summary: "Get usage limits",
           description:
-            "Return the XaLL Code Go allowance and Console budgets of the XaLL Code Console workspace the location is signed in to, or null when it isn't signed in.",
+            "Return the Tavi Code Go allowance and Console budgets of the Tavi Code Console workspace the location is signed in to, or null when it isn't signed in.",
         }),
       ),
   )

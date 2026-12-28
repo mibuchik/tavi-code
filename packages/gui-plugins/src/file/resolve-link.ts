@@ -1,5 +1,5 @@
-import { parsePathLineSuffix } from "@xall-ai/util/path"
-import type { Files, LineRange } from "@xall-ai/plugin/gui"
+import { parsePathLineSuffix } from "@aperfold/util/path"
+import type { Files, LineRange } from "@aperfold/plugin/gui"
 
 export type ParsedFileLink = {
   /** The normalized path: absolute, or relative with any leading `../` kept. */

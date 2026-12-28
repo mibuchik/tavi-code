@@ -9,7 +9,7 @@ export type OgAssets = {
   layout: WebAssembly.Module
   resvg: WebAssembly.Module
   fonts: { name: string; data: ArrayBuffer; weight: 400 | 700 }[]
-  // @xall-ai/ui's provider icon sprite.
+  // @aperfold/ui's provider icon sprite.
   sprite: string
 }
 

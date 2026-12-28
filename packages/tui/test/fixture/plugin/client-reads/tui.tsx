@@ -1,4 +1,4 @@
-import { Plugin } from "@xall-ai/plugin/tui"
+import { Plugin } from "@aperfold/plugin/tui"
 
 // Reads messages through the plugin client, whose files must stay inline bytes.
 export default Plugin.define({

@@ -1,14 +1,14 @@
-import { createData } from "@xall-ai/client/solid"
-import { withMediaRefs, type LocationRef } from "@xall-ai/client"
-import type { Plugin } from "@xall-ai/plugin/tui"
+import { createData } from "@aperfold/client/solid"
+import { withMediaRefs, type LocationRef } from "@aperfold/client"
+import type { Plugin } from "@aperfold/plugin/tui"
 import { createEffect, on } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createSimpleContext } from "./helper"
 import { useClient } from "./client"
 import { useConfig } from "../config"
 
-export { locationKey } from "@xall-ai/client/solid"
-export type { FormWithLocation } from "@xall-ai/client/solid"
+export { locationKey } from "@aperfold/client/solid"
+export type { FormWithLocation } from "@aperfold/client/solid"
 
 export const { use: useData, provider: DataProvider } = createSimpleContext({
   name: "Data",

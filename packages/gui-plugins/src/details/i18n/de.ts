@@ -36,15 +36,15 @@ export default {
   "move.recovery.remove": "Worktree löschen",
   "mcp.manage": "MCP-Server verwalten",
   timedOut: "Der Server hat zu lange für eine Antwort gebraucht",
-  "setup.mcp": "Server mit XaLL Code hinzufügen",
+  "setup.mcp": "Server mit Tavi Code hinzufügen",
   "setup.mcp.prompt":
-    "Hilf mir, einen MCP-Server zu meiner globalen XaLL Code-Konfiguration hinzuzufügen. Frag mich, welchen Dienst ich verbinden möchte, richte ihn dann ein und prüfe, ob die Verbindung funktioniert.",
-  "setup.plugins": "Plugin mit XaLL Code hinzufügen",
+    "Hilf mir, einen MCP-Server zu meiner globalen Tavi Code-Konfiguration hinzuzufügen. Frag mich, welchen Dienst ich verbinden möchte, richte ihn dann ein und prüfe, ob die Verbindung funktioniert.",
+  "setup.plugins": "Plugin mit Tavi Code hinzufügen",
   "setup.plugins.prompt":
-    "Hilf mir, ein Plugin zu meiner globalen XaLL Code-Konfiguration hinzuzufügen. Frag mich, was es tun soll, schlage ein Plugin vor und füge es dann hinzu.",
-  "setup.skills": "Neuer Skill mit XaLL Code",
+    "Hilf mir, ein Plugin zu meiner globalen Tavi Code-Konfiguration hinzuzufügen. Frag mich, was es tun soll, schlage ein Plugin vor und füge es dann hinzu.",
+  "setup.skills": "Neuer Skill mit Tavi Code",
   "setup.skills.prompt":
-    "Hilf mir, einen neuen XaLL Code-Skill in meiner globalen Konfiguration zu schreiben. Frag mich, was er dir beibringen soll, und schreibe dann seine SKILL.md.",
+    "Hilf mir, einen neuen Tavi Code-Skill in meiner globalen Konfiguration zu schreiben. Frag mich, was er dir beibringen soll, und schreibe dann seine SKILL.md.",
   changesFailed: "Änderungen konnten nicht geladen werden",
   changesOffline: "Server nicht erreichbar",
   "mcp.signIn": "Anmelden",
@@ -56,7 +56,7 @@ export default {
   "mcp.error.actionLabel": "Details für {{name}}",
   "mcp.signIn.open": "Bei {{name}} anmelden",
   "mcp.signIn.description":
-    "Ihr Browser wird geöffnet, damit Sie sich bei {{name}} anmelden können. Wenn er den Rechner, auf dem XaLL Code läuft, nicht erreicht, fügen Sie unten die URL ein, zu der er weitergeleitet wurde.",
+    "Ihr Browser wird geöffnet, damit Sie sich bei {{name}} anmelden können. Wenn er den Rechner, auf dem Tavi Code läuft, nicht erreicht, fügen Sie unten die URL ein, zu der er weitergeleitet wurde.",
   "mcp.signIn.waiting": "Warten auf Autorisierung…",
   "mcp.signIn.failed": "Autorisierung fehlgeschlagen: {{error}}",
   "mcp.signIn.expired": "Autorisierung abgelaufen",

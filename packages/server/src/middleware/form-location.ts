@@ -1,7 +1,7 @@
-import { Instance } from "@xall-ai/core/instance/service"
-import { LocationServiceMap } from "@xall-ai/core/location-services"
-import { Session } from "@xall-ai/core/session"
-import { LocationNotFoundError, InvalidRequestError, SessionNotFoundError } from "@xall-ai/protocol/errors"
+import { Instance } from "@aperfold/core/instance/service"
+import { LocationServiceMap } from "@aperfold/core/location-services"
+import { Session } from "@aperfold/core/session"
+import { LocationNotFoundError, InvalidRequestError, SessionNotFoundError } from "@aperfold/protocol/errors"
 import { Effect, Layer } from "effect"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiMiddleware } from "effect/http-api"
@@ -10,7 +10,7 @@ import { locationErrors, requestRef, sessionInfo, type LocationServices } from "
 export class FormLocationMiddleware extends HttpApiMiddleware.Service<
   FormLocationMiddleware,
   { provides: LocationServices }
->()("@xall-ai/HttpApiFormLocation", {
+>()("@aperfold/HttpApiFormLocation", {
   error: [InvalidRequestError, SessionNotFoundError, LocationNotFoundError],
 }) {}
 

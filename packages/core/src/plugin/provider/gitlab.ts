@@ -3,8 +3,8 @@ import { App } from "../../app.js"
 import { Clock, Deferred, Effect, Equal, Exit, Option, Schema, Semaphore } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import type { Server, ServerResponse } from "node:http"
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { Form } from "@xall-ai/schema/form"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { Form } from "@aperfold/schema/form"
 import type { DiscoveredWorkflowModel } from "gitlab-ai-provider"
 import { Credential } from "../../credential.js"
 import { Integration } from "../../integration.js"
@@ -20,7 +20,7 @@ import { ProviderRefresh } from "./refresh.js"
 const providerID = Provider.ID.gitlab
 const integrationID = Integration.ID.make("gitlab")
 const methodID = Integration.MethodID.make("pkce")
-// Instance-owned, trusted GitLab OAuth application for XaLL Code. Registered with
+// Instance-owned, trusted GitLab OAuth application for Tavi Code. Registered with
 // redirect URI http://127.0.0.1:8080/callback on gitlab.com. Self-managed instances
 // need their own application; override with GITLAB_OAUTH_CLIENT_ID in that case.
 const bundledClientID = "fd180700a8f9c5d5557aca231632dd0611a1135a3bb510a741d5a988a3394fa7"

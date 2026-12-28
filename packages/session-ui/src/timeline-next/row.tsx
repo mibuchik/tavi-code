@@ -3,9 +3,9 @@ import type {
   SessionMessageInfo,
   SessionMessageUser,
   SessionStatus,
-} from "@xall-ai/client/promise"
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { SessionTurn } from "@xall-ai/util/session-turn"
+} from "@aperfold/client/promise"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { SessionTurn } from "@aperfold/util/session-turn"
 import { Predicate } from "effect"
 import {
   For,
@@ -21,10 +21,10 @@ import {
   type Accessor,
   type JSX,
 } from "solid-js"
-import { DiffChanges } from "@xall-ai/ui/diff-changes"
-import { Icon } from "@xall-ai/ui/icon"
-import { Spring, frameLoop, prefersReducedMotion } from "@xall-ai/ui/motion"
-import { springStyle } from "@xall-ai/ui/motion/solid"
+import { DiffChanges } from "@aperfold/ui/diff-changes"
+import { Icon } from "@aperfold/ui/icon"
+import { Spring, frameLoop, prefersReducedMotion } from "@aperfold/ui/motion"
+import { springStyle } from "@aperfold/ui/motion/solid"
 import { Dynamic } from "solid-js/web"
 import type { SessionUserActions, SessionUserAttachmentReference, SessionUserComment } from "../actions"
 import { useData } from "../context"
@@ -45,7 +45,7 @@ import {
   shouldSnapUserRun,
   transitionSteerArrival,
 } from "../timeline/steer-arrival-machine"
-import { Badge } from "@xall-ai/ui/badge"
+import { Badge } from "@aperfold/ui/badge"
 import { attached } from "../components/message-file"
 import { CompactionMessage, CompactionQueued } from "./compaction"
 import { unwrapErrorMessage } from "./errors"

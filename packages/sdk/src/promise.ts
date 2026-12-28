@@ -1,8 +1,8 @@
 export * as PromiseSdk from "./promise"
 
-import { Xall, type XallClient } from "@xall-ai/client"
-import type { Plugin } from "@xall-ai/plugin"
-import { Session } from "@xall-ai/schema/session"
+import { Xall, type XallClient } from "@aperfold/client"
+import type { Plugin } from "@aperfold/plugin"
+import { Session } from "@aperfold/schema/session"
 import { Effect, Schema } from "effect"
 import { EmbeddedHost } from "./internal/host"
 
@@ -43,7 +43,7 @@ export async function create(options: CreateOptions = {}, embed: EmbeddedHost.Em
               key: (session) => instances.key(Schema.encodeSync(Session.Info)(session)),
               configure: (key) =>
                 Effect.gen(function* () {
-                  const { PluginPromise } = yield* Effect.promise(() => import("@xall-ai/core/plugin/promise"))
+                  const { PluginPromise } = yield* Effect.promise(() => import("@aperfold/core/plugin/promise"))
                   const configuration = yield* Effect.tryPromise(async () => instances.configure(key))
                   return { plugins: configuration.plugins.map(PluginPromise.fromPromise) }
                 }),
@@ -55,7 +55,7 @@ export async function create(options: CreateOptions = {}, embed: EmbeddedHost.Em
   )
   const client = Xall.make({ baseUrl: "http://opencode.local", fetch: host.fetch })
   const register = async (plugin: Plugin.Plugin) => {
-    const { PluginPromise } = await import("@xall-ai/core/plugin/promise")
+    const { PluginPromise } = await import("@aperfold/core/plugin/promise")
     return host.runtime.runPromise(host.plugins.register(PluginPromise.fromPromise(plugin)))
   }
   return {
@@ -70,6 +70,6 @@ export async function create(options: CreateOptions = {}, embed: EmbeddedHost.Em
 
 async function adaptPlugins(plugins: ReadonlyArray<Plugin.Plugin> | undefined) {
   if (!plugins?.length) return undefined
-  const { PluginPromise } = await import("@xall-ai/core/plugin/promise")
+  const { PluginPromise } = await import("@aperfold/core/plugin/promise")
   return plugins.map(PluginPromise.fromPromise)
 }

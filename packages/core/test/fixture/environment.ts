@@ -1,6 +1,6 @@
-import { Environment } from "@xall-ai/core/environment/index"
-import { CrossSpawnSpawner } from "@xall-ai/util/cross-spawn-spawner"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { Environment } from "@aperfold/core/environment/index"
+import { CrossSpawnSpawner } from "@aperfold/util/cross-spawn-spawner"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
 import { Effect, Layer } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 

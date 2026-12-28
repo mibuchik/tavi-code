@@ -4,9 +4,9 @@ import type { MockServerConfig } from "../utils/mock-server"
 import { mockWorkspace } from "../utils/workspace"
 import { expectSessionTitle } from "../utils/waits"
 
-const directory = "C:\\XaLL Code\\main"
+const directory = "C:\\Tavi Code\\main"
 
-const workspace = "C:\\XaLL Code\\worktree"
+const workspace = "C:\\Tavi Code\\worktree"
 
 const sessionID = "ses_mcp_workspace"
 

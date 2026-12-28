@@ -35,15 +35,15 @@ export default {
   "move.recovery.remove": "Dzēst darbkoku",
   "mcp.manage": "Pārvaldīt MCP serverus",
   timedOut: "Serveris pārāk ilgi neatbildēja",
-  "setup.mcp": "Pievienot serveri ar XaLL Code",
+  "setup.mcp": "Pievienot serveri ar Tavi Code",
   "setup.mcp.prompt":
-    "Palīdzi man pievienot MCP serveri manai globālajai XaLL Code konfigurācijai. Pajautā, kuru pakalpojumu vēlos savienot, tad iestati to un pārbaudi, vai tas savienojas.",
-  "setup.plugins": "Pievienot spraudni ar XaLL Code",
+    "Palīdzi man pievienot MCP serveri manai globālajai Tavi Code konfigurācijai. Pajautā, kuru pakalpojumu vēlos savienot, tad iestati to un pārbaudi, vai tas savienojas.",
+  "setup.plugins": "Pievienot spraudni ar Tavi Code",
   "setup.plugins.prompt":
-    "Palīdzi man pievienot spraudni manai globālajai XaLL Code konfigurācijai. Pajautā, ko tam vajadzētu darīt, iesaki spraudni un tad pievieno to.",
-  "setup.skills": "Jauna prasme ar XaLL Code",
+    "Palīdzi man pievienot spraudni manai globālajai Tavi Code konfigurācijai. Pajautā, ko tam vajadzētu darīt, iesaki spraudni un tad pievieno to.",
+  "setup.skills": "Jauna prasme ar Tavi Code",
   "setup.skills.prompt":
-    "Palīdzi man uzrakstīt jaunu XaLL Code prasmi manā globālajā konfigurācijā. Pajautā, ko tai vajadzētu tev iemācīt, tad uzraksti tās SKILL.md.",
+    "Palīdzi man uzrakstīt jaunu Tavi Code prasmi manā globālajā konfigurācijā. Pajautā, ko tai vajadzētu tev iemācīt, tad uzraksti tās SKILL.md.",
   changesFailed: "Neizdevās ielādēt izmaiņas",
   changesOffline: "Nevar sasniegt šo serveri",
   "mcp.signIn": "Pierakstīties",
@@ -55,7 +55,7 @@ export default {
   "mcp.error.actionLabel": "{{name}} detaļas",
   "mcp.signIn.open": "Pierakstīties pakalpojumā {{name}}",
   "mcp.signIn.description":
-    "Tiks atvērta pārlūkprogramma, lai jūs varētu pierakstīties pakalpojumā {{name}}. Ja tā nevar sasniegt datoru, kurā darbojas XaLL Code, ielīmējiet zemāk URL, uz kuru tā tika novirzīta.",
+    "Tiks atvērta pārlūkprogramma, lai jūs varētu pierakstīties pakalpojumā {{name}}. Ja tā nevar sasniegt datoru, kurā darbojas Tavi Code, ielīmējiet zemāk URL, uz kuru tā tika novirzīta.",
   "mcp.signIn.waiting": "Gaida autorizāciju…",
   "mcp.signIn.failed": "Autorizācija neizdevās: {{error}}",
   "mcp.signIn.expired": "Autorizācijas termiņš beidzies",

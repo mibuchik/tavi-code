@@ -1,6 +1,6 @@
-import { R2Sql } from "@xall-ai/data-core/r2-sql"
-import { layer } from "@xall-ai/data-core/runtime"
-import { syncData } from "@xall-ai/data-core/stat-sync"
+import { R2Sql } from "@aperfold/data-core/r2-sql"
+import { layer } from "@aperfold/data-core/runtime"
+import { syncData } from "@aperfold/data-core/stat-sync"
 import { Effect, Layer } from "effect"
 
 // Runs one sync pass in this process, for local use. Deployed stages run the

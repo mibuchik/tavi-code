@@ -1,7 +1,7 @@
 import { Show, type JSX } from "solid-js"
-import { Icon } from "@xall-ai/ui/icon"
-import { Menu } from "@xall-ai/ui/menu"
-import { usePlugin } from "@xall-ai/plugin/gui"
+import { Icon } from "@aperfold/ui/icon"
+import { Menu } from "@aperfold/ui/menu"
+import { usePlugin } from "@aperfold/plugin/gui"
 import { createInlineRename } from "./inline-rename"
 
 /**

@@ -1,6 +1,6 @@
 import { Effect } from "effect"
 import { Xall as EffectXall, type AppApi as EffectApi } from "../src/effect"
-import type { Session } from "@xall-ai/schema/session"
+import type { Session } from "@aperfold/schema/session"
 import type { DiscoverOptions } from "../src/service"
 
 type EffectClient = Effect.Success<ReturnType<typeof EffectXall.make>>

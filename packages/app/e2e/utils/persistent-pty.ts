@@ -1,6 +1,6 @@
 import type { WebSocketRoute } from "@playwright/test"
-import type { XallEvent } from "@xall-ai/client/promise"
-import type { PersistentPty } from "@xall-ai/schema/persistent-pty"
+import type { XallEvent } from "@aperfold/client/promise"
+import type { PersistentPty } from "@aperfold/schema/persistent-pty"
 import { Predicate } from "effect"
 
 // Serves the session-scoped persistent PTY routes (`/api/experimental/.../terminal`, `/api/experimental/persistent-pty`)

@@ -1,6 +1,6 @@
 import type { Config, Path } from "@/runtime/server/types"
-import type { LocationGetInput, LocationGetOutput, ProjectListOutput } from "@xall-ai/client/promise"
-import { retry } from "@xall-ai/util/retry"
+import type { LocationGetInput, LocationGetOutput, ProjectListOutput } from "@aperfold/client/promise"
+import { retry } from "@aperfold/util/retry"
 import type { SetStoreFunction } from "solid-js/store"
 import type { GlobalStore } from "./types"
 import { normalizeProjectInfo } from "./utils"

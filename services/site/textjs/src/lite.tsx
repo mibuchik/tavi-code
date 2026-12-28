@@ -4,7 +4,7 @@ import { renderToConsole } from "@textjs/react"
 import { EmbeddedOpencode } from "../.upstream/opencode-console/embed"
 import { createDemoClient } from "../.upstream/opencode-console/lib/demo"
 
-// opencode.try(): XaLL Code Lite, the XaLL Code TUI built with Text.js, in sandbox mode. Its
+// opencode.try(): Tavi Code Lite, the Tavi Code TUI built with Text.js, in sandbox mode. Its
 // in-memory backend scripts the agent, so nothing runs and nothing is installed. The source comes
 // from anomalyco/textjs (apps/opencode-console) at the commit script/build.ts pins. The site also
 // starts it on its own when a visitor opens DevTools (src/lib/console-api.ts).
@@ -29,7 +29,7 @@ export async function start(options: { away?: () => boolean; onExit?: () => void
     stop()
     options.onExit?.()
   }
-  // The app sets its own theme (XaLL Code dark), like the native TUI.
+  // The app sets its own theme (Tavi Code dark), like the native TUI.
   const root = await renderToConsole(<EmbeddedOpencode client={createDemoClient()} onExit={exit} />, {
     responsive: true,
     input: input.engine,

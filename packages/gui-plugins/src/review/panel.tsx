@@ -1,7 +1,7 @@
 import { createMemo, createSignal, Match, onCleanup, Show, Switch, untrack, type JSX } from "solid-js"
-import { Loader } from "@xall-ai/ui/loader"
+import { Loader } from "@aperfold/ui/loader"
 import { Dynamic } from "solid-js/web"
-import type { FileDiffInfo } from "@xall-ai/client/promise"
+import type { FileDiffInfo } from "@aperfold/client/promise"
 import {
   SESSION_REVIEW_V2_SIDEBAR_WIDTH_MAX,
   SESSION_REVIEW_V2_SIDEBAR_WIDTH_MIN,
@@ -9,9 +9,9 @@ import {
   SessionReviewV2Sidebar,
   SessionReviewV2SidebarToggle,
   type SessionReviewExpandMode,
-} from "@xall-ai/session-ui/v2/session-review-v2"
-import { SessionReviewFilePreviewV2 } from "@xall-ai/session-ui/v2/session-review-file-preview-v2"
-import { DiffChanges } from "@xall-ai/ui/diff-changes"
+} from "@aperfold/session-ui/v2/session-review-v2"
+import { SessionReviewFilePreviewV2 } from "@aperfold/session-ui/v2/session-review-file-preview-v2"
+import { DiffChanges } from "@aperfold/ui/diff-changes"
 import type {
   SessionReviewComment,
   SessionReviewCommentActions,
@@ -20,7 +20,7 @@ import type {
   SessionReviewDiffStyle,
   SessionReviewFocus,
   SessionReviewLineComment,
-} from "@xall-ai/session-ui/session-review"
+} from "@aperfold/session-ui/session-review"
 import {
   createKeyed,
   usePlugin,
@@ -28,8 +28,8 @@ import {
   type MountedSession,
   type PanelSidebar,
   type SessionScreen,
-} from "@xall-ai/plugin/gui"
-import { FileTree, OpenInApp } from "@xall-ai/plugin/gui/file"
+} from "@aperfold/plugin/gui"
+import { FileTree, OpenInApp } from "@aperfold/plugin/gui/file"
 import type Review from "./index"
 import {
   applyFileListKeyDown,

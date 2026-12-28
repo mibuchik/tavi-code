@@ -1,17 +1,20 @@
 export * as IdentityPlugin from "./identity.js"
 
-import { SystemPart } from "@xall-ai/ai/effect"
-import { define } from "@xall-ai/plugin/effect/plugin"
-import type { SessionHooks } from "@xall-ai/plugin/effect/session"
-import { Model } from "@xall-ai/schema/model"
+import { SystemPart } from "@aperfold/ai/effect"
+import { define } from "@aperfold/plugin/effect/plugin"
+import type { SessionHooks } from "@aperfold/plugin/effect/session"
+import { Model } from "@aperfold/schema/model"
+import { taviModel } from "@aperfold/util/tavi-model"
 import { Effect } from "effect"
 import { OptimizePlugin } from "./optimize.js"
 
 export function identity(model: { readonly name: string; readonly ref: Model.Ref }) {
+  const name = model.name === model.ref.id ? (taviModel(model.ref)?.name ?? model.name) : model.name
   return [
     "# Runtime Identity",
-    "- Product: XaLL Code by XaLL AI",
-    `- Model: ${model.name}`,
+    "- Product: Tavi Code by Aperfold",
+    "- Assistant: Tavi",
+    `- Model: ${name}`,
     `- Provider ID: ${model.ref.providerID}`,
     `- Model ID: ${model.ref.id}`,
   ].join("\n")

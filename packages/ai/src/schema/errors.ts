@@ -1,6 +1,6 @@
 import { Schema } from "effect"
-import { NonNegativeInt } from "@xall-ai/schema"
-import { Tool } from "@xall-ai/schema/tool"
+import { NonNegativeInt } from "@aperfold/schema"
+import { Tool } from "@aperfold/schema/tool"
 import { ProviderID, RouteID } from "./ids.js"
 import type { LLMResponse } from "./events.js"
 import { awsErrorType, providerCodes } from "../utils/provider-codes.js"

@@ -1,4 +1,4 @@
-import { FileDiff } from "@xall-ai/schema/file-diff"
+import { FileDiff } from "@aperfold/schema/file-diff"
 import { createTwoFilesPatch, diffLines } from "diff"
 
 export function fileDiff(

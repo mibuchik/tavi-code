@@ -1,4 +1,4 @@
-import type { FormInfo, PermissionRequest, SessionInfo } from "@xall-ai/client/promise"
+import type { FormInfo, PermissionRequest, SessionInfo } from "@aperfold/client/promise"
 
 function sessionTreeRequest<T>(
   session: SessionInfo[],

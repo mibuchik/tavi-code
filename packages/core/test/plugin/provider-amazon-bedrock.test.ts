@@ -1,11 +1,11 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Credential } from "@xall-ai/core/credential"
-import { Integration } from "@xall-ai/core/integration"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { AmazonBedrockPlugin } from "@xall-ai/core/plugin/provider/amazon-bedrock"
-import { Provider } from "@xall-ai/core/provider"
+import { Credential } from "@aperfold/core/credential"
+import { Integration } from "@aperfold/core/integration"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { AmazonBedrockPlugin } from "@aperfold/core/plugin/provider/amazon-bedrock"
+import { Provider } from "@aperfold/core/provider"
 import { withEnv } from "../fixture/env"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
@@ -37,7 +37,7 @@ const seedBedrock = Effect.fn(function* (settings?: Provider.Settings) {
   const catalog = yield* Provider.Service
   yield* catalog.transform((catalog) => {
     catalog.update(Provider.ID.amazonBedrock, (item) => {
-      item.package = "@xall-ai/ai/providers/amazon-bedrock"
+      item.package = "@aperfold/ai/providers/amazon-bedrock"
       if (settings) item.settings = settings
     })
   })
@@ -51,7 +51,7 @@ describe("AmazonBedrockPlugin", () => {
         const catalog = yield* seedBedrock({ endpoint: "https://bedrock.example" })
         yield* addPlugin()
         const result = required(yield* catalog.get(Provider.ID.amazonBedrock))
-        expect(result.package).toBe("@xall-ai/ai/providers/amazon-bedrock")
+        expect(result.package).toBe("@aperfold/ai/providers/amazon-bedrock")
         expect(result.settings).toEqual({ baseURL: "https://bedrock.example", region: "us-east-1" })
       }),
     ),
@@ -152,7 +152,7 @@ describe("AmazonBedrockPlugin", () => {
         const catalog = yield* Provider.Service
         yield* catalog.transform((catalog) => {
           catalog.update(Provider.ID.amazonBedrock, (item) => {
-            item.package = "@xall-ai/ai/providers/amazon-bedrock"
+            item.package = "@aperfold/ai/providers/amazon-bedrock"
             item.activation = "disabled"
           })
         })
@@ -206,13 +206,13 @@ describe("AmazonBedrockPlugin", () => {
         const catalog = yield* Provider.Service
         yield* catalog.transform((catalog) => {
           catalog.update(Provider.ID.make("mantle"), (item) => {
-            item.package = "@xall-ai/ai/providers/amazon-bedrock/mantle/responses"
+            item.package = "@aperfold/ai/providers/amazon-bedrock/mantle/responses"
           })
           catalog.update(Provider.ID.make("native"), (item) => {
-            item.package = "@xall-ai/ai/providers/amazon-bedrock"
+            item.package = "@aperfold/ai/providers/amazon-bedrock"
           })
           catalog.update(Provider.ID.make("other"), (item) => {
-            item.package = "@xall-ai/ai/providers/anthropic"
+            item.package = "@aperfold/ai/providers/anthropic"
           })
         })
         yield* addPlugin()

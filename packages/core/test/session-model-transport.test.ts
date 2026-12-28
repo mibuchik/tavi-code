@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test"
-import { AIError, HttpContext, InvalidRequestError, TransportError } from "@xall-ai/ai/effect"
+import { AIError, HttpContext, InvalidRequestError, TransportError } from "@aperfold/ai/effect"
 import type {
   ChannelObservation,
   WebSocketChannelExchange,
   WebSocketConnection,
   WebSocketConnector,
-} from "@xall-ai/ai/route"
-import { SessionModelTransport } from "@xall-ai/core/session/model-transport"
-import { Session } from "@xall-ai/schema/session"
+} from "@aperfold/ai/route"
+import { SessionModelTransport } from "@aperfold/core/session/model-transport"
+import { Session } from "@aperfold/schema/session"
 import { Cause, Deferred, Effect, Fiber, Metric, Queue, Stream } from "effect"
 import { TestClock } from "effect/testing"
 import { Headers } from "effect/http"

@@ -3,8 +3,8 @@ import { Commands } from "../commands"
 import { Runtime } from "../../framework/runtime"
 import { ServerConnection } from "../../services/server-connection"
 import { Config } from "../../config"
-import { resolve } from "@xall-ai/tui/config"
-import { Global } from "@xall-ai/util/global"
+import { resolve } from "@aperfold/tui/config"
+import { Global } from "@aperfold/util/global"
 
 export default Runtime.handler(Commands.commands.mini, (input) =>
   Effect.gen(function* () {

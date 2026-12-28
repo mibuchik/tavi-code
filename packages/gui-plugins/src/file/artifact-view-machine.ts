@@ -1,5 +1,5 @@
-import type { FileContent } from "@xall-ai/plugin/gui"
-import { artifactKind, type ArtifactKind } from "@xall-ai/util/artifact"
+import type { FileContent } from "@aperfold/plugin/gui"
+import { artifactKind, type ArtifactKind } from "@aperfold/util/artifact"
 
 export type ArtifactMode = "preview" | "source"
 

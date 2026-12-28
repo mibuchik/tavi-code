@@ -1,5 +1,5 @@
-import { Icon, type IconProps } from "@xall-ai/ui/icon"
-import { Toast, showToast, type ToastOptions } from "@xall-ai/ui/toast"
+import { Icon, type IconProps } from "@aperfold/ui/icon"
+import { Toast, showToast, type ToastOptions } from "@aperfold/ui/toast"
 import { createEffect, type JSX } from "solid-js"
 import { Predicate } from "effect"
 import { useLanguage } from "@/runtime/i18n/language"

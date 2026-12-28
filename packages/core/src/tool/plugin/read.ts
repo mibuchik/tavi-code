@@ -1,10 +1,10 @@
 export * as ReadTool from "./read.js"
 
-import type { Context } from "@xall-ai/plugin/effect/plugin"
+import type { Context } from "@aperfold/plugin/effect/plugin"
 import { basename, dirname, extname, isAbsolute, join, relative } from "path"
-import { ToolFailure } from "@xall-ai/ai/effect"
+import { ToolFailure } from "@aperfold/ai/effect"
 import { Effect, Schema } from "effect"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Location } from "../../location.js"
 import { FileAccess } from "../../file-access.js"
 import { Permission } from "../../permission.js"

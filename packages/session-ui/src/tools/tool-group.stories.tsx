@@ -6,7 +6,7 @@ import { storyDocument, storyTool } from "../storybook/current-session-scenarios
 import { type ContextGroupPart, CurrentContextToolGroup } from "./tool-renderer"
 
 export default {
-  title: "XaLL Code/Work/Tool group",
+  title: "Tavi Code/Work/Tool group",
   id: "current-tool-group",
   component: CurrentContextToolGroup,
 }

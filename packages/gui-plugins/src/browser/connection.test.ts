@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import { Browser } from "@xall-ai/plugin-browser/rpc"
-import type { IpcClient } from "@xall-ai/plugin/gui"
+import { Browser } from "@aperfold/plugin-browser/rpc"
+import type { IpcClient } from "@aperfold/plugin/gui"
 import { openBinding } from "./connection"
 import type { BrowserPane, PaneEvent } from "./ipc"
 

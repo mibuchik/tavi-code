@@ -1,5 +1,5 @@
 import { NodeFileSystem } from "@effect/platform-node"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { afterEach, beforeEach, expect, test } from "bun:test"
 import { Effect, FileSystem } from "effect"
 import fs from "node:fs/promises"
@@ -110,9 +110,9 @@ test("pair --remote without a terminal fails before enabling anything, and help 
   expect(pair.exitCode).toBe(1)
   expect(pair.output).toBe(
     [
-      "This will expose your XaLL Code server to the internet.",
+      "This will expose your Tavi Code server to the internet.",
       "Traffic is end-to-end encrypted, and access requires your server password.",
-      "To pair locally instead, run `xall pair` without the --remote flag.",
+      "To pair locally instead, run `tavi pair` without the --remote flag.",
       "Run interactively or pass --yes to continue.",
       "",
     ].join(os.EOL),

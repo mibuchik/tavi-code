@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { motionTuning } from "@xall-ai/ui/motion-tuning"
+import { motionTuning } from "@aperfold/ui/motion-tuning"
 import { sameMotion, storyMotion } from "./motion"
 
 test("a remounted story's replay buttons rebuild the inspector, though their ids match", () => {

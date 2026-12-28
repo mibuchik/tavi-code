@@ -10,22 +10,22 @@ import {
   QuotaExceededError,
   RateLimitError,
   TransportError,
-} from "@xall-ai/ai/effect"
-import { RequestExecutor } from "@xall-ai/ai/route"
-import { OpenAIChat } from "@xall-ai/ai/protocols"
-import { TestLLM } from "@xall-ai/ai/testing"
-import { AISDK } from "@xall-ai/core/aisdk"
-import { Credential } from "@xall-ai/core/credential"
-import { Generate } from "@xall-ai/core/generate"
-import { Integration } from "@xall-ai/core/integration"
-import { IntegrationConnection } from "@xall-ai/core/integration/connection"
-import { ModelResolver } from "@xall-ai/core/model-resolver"
-import { ModelsDev } from "@xall-ai/core/models-dev"
-import { ID, Info, Model, Ref, VariantID } from "@xall-ai/core/model"
-import { Provider } from "@xall-ai/core/provider"
-import { Variant } from "@xall-ai/core/variant"
-import { Money } from "@xall-ai/schema/money"
-import { Npm } from "@xall-ai/util/npm"
+} from "@aperfold/ai/effect"
+import { RequestExecutor } from "@aperfold/ai/route"
+import { OpenAIChat } from "@aperfold/ai/protocols"
+import { TestLLM } from "@aperfold/ai/testing"
+import { AISDK } from "@aperfold/core/aisdk"
+import { Credential } from "@aperfold/core/credential"
+import { Generate } from "@aperfold/core/generate"
+import { Integration } from "@aperfold/core/integration"
+import { IntegrationConnection } from "@aperfold/core/integration/connection"
+import { ModelResolver } from "@aperfold/core/model-resolver"
+import { ModelsDev } from "@aperfold/core/models-dev"
+import { ID, Info, Model, Ref, VariantID } from "@aperfold/core/model"
+import { Provider } from "@aperfold/core/provider"
+import { Variant } from "@aperfold/core/variant"
+import { Money } from "@aperfold/schema/money"
+import { Npm } from "@aperfold/util/npm"
 import { Effect, Exit, Fiber, Layer } from "effect"
 import { TestClock } from "effect/testing"
 import { HttpClient, HttpClientResponse } from "effect/http"
@@ -280,31 +280,31 @@ describe("image and decision generation", () => {
     Info.make({
       ...Info.default(Provider.ID.openai, ID.make("gpt-image-1-mini")),
       type: "image",
-      package: "@xall-ai/ai/providers/openai/images",
+      package: "@aperfold/ai/providers/openai/images",
     }),
     Info.make({
       ...Info.default(Provider.ID.opencode, ID.make("gpt-image-2.5-sunburst")),
       type: "image",
-      package: "@xall-ai/ai/providers/openai/images",
+      package: "@aperfold/ai/providers/openai/images",
     }),
     Info.make({
       ...Info.default(Provider.ID.make("zai"), ID.make("glm-image")),
       type: "image",
-      package: "@xall-ai/ai/providers/zai/images",
+      package: "@aperfold/ai/providers/zai/images",
     }),
     Info.make({
       ...Info.default(Provider.ID.openai, ID.make("gpt-5")),
-      package: "@xall-ai/ai/providers/openai/responses",
+      package: "@aperfold/ai/providers/openai/responses",
     }),
     Info.make({
       ...Info.default(Provider.ID.make("openrouter"), ID.make("typesafe/jev-1.13")),
       type: "decision",
-      package: "@xall-ai/ai/providers/openrouter/decisions",
+      package: "@aperfold/ai/providers/openrouter/decisions",
     }),
     Info.make({
       ...Info.default(Provider.ID.make("lmstudio"), ID.make("openjev")),
       type: "decision",
-      package: "@xall-ai/ai/providers/openai-compatible/decisions",
+      package: "@aperfold/ai/providers/openai-compatible/decisions",
     }),
   ].concat(
     decisionCatalog(),
@@ -312,7 +312,7 @@ describe("image and decision generation", () => {
       const gemini = Info.make({
         ...Info.default(Provider.ID.make("google"), ID.make("gemini-3.1-flash-image")),
         type: "image",
-        package: "@xall-ai/ai/providers/google/images",
+        package: "@aperfold/ai/providers/google/images",
       })
       return [{ ...gemini, variants: Variant.resolve(gemini, Variant.supports({ supported: true, effort: ["high"] })) }]
     })(),
@@ -340,7 +340,7 @@ describe("image and decision generation", () => {
       ),
     available: (types) => Effect.succeed(catalog.filter((model) => (types ?? ["chat"]).includes(model.type ?? "chat"))),
   })
-  // An XaLL Code Console login keeps its server and organization as credential metadata.
+  // An Tavi Code Console login keeps its server and organization as credential metadata.
   const mediaIntegrations = Layer.mock(Integration.Service, {
     revision: () => 0,
     connection: {
@@ -702,7 +702,7 @@ function decisionCatalog() {
     api: {
       systemone: {
         base_url: "https://api.typesafe.ai/v1",
-        sdk: { opencodeai: "@xall-ai/ai/providers/typesafe-ai/decisions" },
+        sdk: { opencodeai: "@aperfold/ai/providers/typesafe-ai/decisions" },
         ...(compatibility ? { compatibility } : {}),
       },
     },
@@ -725,7 +725,7 @@ function decisionCatalog() {
               api: {
                 "gemini-decisions": {
                   base_url: "https://gemini.test/v1beta",
-                  sdk: { opencodeai: "@xall-ai/ai/providers/google/decisions" },
+                  sdk: { opencodeai: "@aperfold/ai/providers/google/decisions" },
                 },
               },
             },

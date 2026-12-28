@@ -1,5 +1,5 @@
-import { motionGlobals, motionPresets, motionTuning, type MotionKnob } from "@xall-ai/ui/motion-tuning"
-import { applyMotion, motionField } from "@xall-ai/ui/motion-tuning-fields"
+import { motionGlobals, motionPresets, motionTuning, type MotionKnob } from "@aperfold/ui/motion-tuning"
+import { applyMotion, motionField } from "@aperfold/ui/motion-tuning-fields"
 import { action, type Field, type Values } from "knobs"
 
 /**

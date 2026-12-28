@@ -1,6 +1,6 @@
 import { createMemo, Show } from "solid-js"
-import { Button } from "@xall-ai/ui/button"
-import { Select } from "@xall-ai/ui/select"
+import { Button } from "@aperfold/ui/button"
+import { Select } from "@aperfold/ui/select"
 import { useLanguage } from "@/runtime/i18n/language"
 import { SettingsRow } from "@/settings/row"
 import type { WebSearchRequestModel } from "./websearch"

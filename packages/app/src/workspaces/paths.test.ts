@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionInfo } from "@xall-ai/client/promise"
+import type { SessionInfo } from "@aperfold/client/promise"
 import {
   filterWorkspaceInventory,
   inspectWorkspaceDeletion,
@@ -31,7 +31,7 @@ describe("isWorkspaceDirectory", () => {
     expect(isWorkspaceDirectory(undefined, "C:\\repo-workspaces\\feature")).toBe(false)
   })
 
-  const root = "C:/XaLL Code/WorkspaceAccent"
+  const root = "C:/Tavi Code/WorkspaceAccent"
 
   const inventoried = withWorktreeInventory(
     normalizeProjectInfo({
@@ -43,16 +43,16 @@ describe("isWorkspaceDirectory", () => {
     [
       { directory: root },
       { directory: `${root}/.worktrees/feature`, strategy: "git" },
-      { directory: "C:/XaLL Code/WorkspaceCopy", strategy: "copy" },
-      { directory: "C:/XaLL Code/RegisteredDirectory" },
+      { directory: "C:/Tavi Code/WorkspaceCopy", strategy: "copy" },
+      { directory: "C:/Tavi Code/RegisteredDirectory" },
     ],
   )
 
   test.each([
     { name: "nested main directory", directory: `${root}/packages/app`, expected: false },
     { name: "unregistered sibling with the same prefix", directory: `${root}/.worktrees/feature-x`, expected: false },
-    { name: "workspace using another strategy", directory: "C:/XaLL Code/WorkspaceCopy", expected: true },
-    { name: "registered directory without a strategy", directory: "C:/XaLL Code/RegisteredDirectory", expected: true },
+    { name: "workspace using another strategy", directory: "C:/Tavi Code/WorkspaceCopy", expected: true },
+    { name: "registered directory without a strategy", directory: "C:/Tavi Code/RegisteredDirectory", expected: true },
   ])("classifies an inventoried $name", ({ directory, expected }) => {
     expect(isWorkspaceDirectory(inventoried, directory)).toBe(expected)
   })

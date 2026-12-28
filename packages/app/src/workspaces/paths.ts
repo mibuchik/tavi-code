@@ -1,6 +1,6 @@
-import { containsDirectory, sameDirectory } from "@xall-ai/util/path"
+import { containsDirectory, sameDirectory } from "@aperfold/util/path"
 import type { WorkspaceDefaultDestination, WorkspaceLastUsed } from "@/settings/model"
-import type { SessionInfo, WorktreeDirectory } from "@xall-ai/client/promise"
+import type { SessionInfo, WorktreeDirectory } from "@aperfold/client/promise"
 
 type WorkspaceProject = {
   worktree: string

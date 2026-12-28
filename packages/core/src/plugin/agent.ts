@@ -1,7 +1,7 @@
 export * as AgentPlugin from "./agent.js"
 
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { Model } from "@xall-ai/schema/model"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { Model } from "@aperfold/schema/model"
 import { Effect } from "effect"
 import { Agent } from "../agent.js"
 
@@ -55,31 +55,31 @@ export const Plugin = define({
   effect: Effect.fn(function* (ctx) {
     yield* ctx.agent.transform((editor) => {
       editor.update(Agent.defaultID, (item) => {
-        item.name = Agent.Name.make("LeM Code")
-        item.description = "Default XaLL Code coding agent tuned for local editing, reasoning, and verification."
+        item.name = Agent.Name.make("Tavi")
+        item.description = "Aperfold’s coding assistant for local editing, reasoning, and verification."
         item.mode = "primary"
         item.permissions.push({ action: "question", resource: "*", effect: "allow" })
       })
 
       editor.update(Agent.ID.make("lem-fast"), (item) => {
-        item.name = Agent.Name.make("LeM Fast")
-        item.description = "Low-latency local mode using xallmi-lem without extended thinking."
+        item.name = Agent.Name.make("Fimno 1 Fast")
+        item.description = "Low-latency local mode using Fimno 1 without extended thinking."
         item.mode = "primary"
         item.model = Model.Ref.parse("ollama/xallmi-lem:latest#ultra_low")
         item.permissions.push({ action: "question", resource: "*", effect: "allow" })
       })
 
       editor.update(Agent.ID.make("lem-think"), (item) => {
-        item.name = Agent.Name.make("LeM Think")
-        item.description = "Deep-reasoning local mode using xallmi-lem with high thinking effort."
+        item.name = Agent.Name.make("Fimno 1 Think")
+        item.description = "Deep-reasoning local mode using Fimno 1 with high thinking effort."
         item.mode = "primary"
         item.model = Model.Ref.parse("ollama/xallmi-lem:latest#high")
         item.permissions.push({ action: "question", resource: "*", effect: "allow" })
       })
 
       editor.update(Agent.ID.make("ion"), (item) => {
-        item.name = Agent.Name.make("IoN")
-        item.description = "Heavyweight reasoning and review agent powered by xallbi-ion."
+        item.name = Agent.Name.make("Dabl 1")
+        item.description = "Heavyweight reasoning and review agent powered by Dabl 1."
         item.mode = "primary"
         item.model = Model.Ref.parse("ollama/xallbi-ion:latest#high")
         item.permissions.push({ action: "question", resource: "*", effect: "allow" })

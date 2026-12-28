@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://xall.local/desktop-theme.json",
-  "title": "XaLL Code Desktop Theme",
-  "description": "A theme definition for the XaLL Code desktop application",
+  "title": "Tavi Code Desktop Theme",
+  "description": "A theme definition for the Tavi Code desktop application",
   "type": "object",
   "required": ["name", "id", "light", "dark"],
   "properties": {

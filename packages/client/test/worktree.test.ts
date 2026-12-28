@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Worktree } from "@xall-ai/schema/worktree"
+import { Worktree } from "@aperfold/schema/worktree"
 
 describe("Worktree.adopt", () => {
   const event = {

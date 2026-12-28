@@ -1,5 +1,5 @@
-import { encodeFilePath, getFilename } from "@xall-ai/util/path"
-import { parseSessionMention } from "@xall-ai/util/session-mention"
+import { encodeFilePath, getFilename } from "@aperfold/util/path"
+import { parseSessionMention } from "@aperfold/util/session-mention"
 import { serializePrompt } from "./prompt-parts"
 import type { FileSelection } from "@/workspaces/files/model"
 import type {

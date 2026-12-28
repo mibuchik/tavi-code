@@ -1,5 +1,5 @@
-import type { Data } from "@xall-ai/client/solid"
-import type { LocationRef, XallClient, ProjectListOutput, WorktreeDirectory } from "@xall-ai/client/promise"
+import type { Data } from "@aperfold/client/solid"
+import type { LocationRef, XallClient, ProjectListOutput, WorktreeDirectory } from "@aperfold/client/promise"
 import type { Schema } from "effect"
 import type { JSX } from "solid-js"
 import type { Store } from "solid-js/store"

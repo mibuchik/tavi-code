@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import type { CompactionUpdate, SessionNotification } from "@agentclientprotocol/sdk"
-import type { XallEventEncoded } from "@xall-ai/protocol/groups/event"
+import type { XallEventEncoded } from "@aperfold/protocol/groups/event"
 import { Schema } from "effect"
 import { durableEvent, enqueued, ephemeralEvent, startSession, turn, type InitializeOptions } from "./wire-fixture"
 

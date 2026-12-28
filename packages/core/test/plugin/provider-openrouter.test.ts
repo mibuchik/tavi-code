@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
-import { Model } from "@xall-ai/core/model"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { ProviderPlugins } from "@xall-ai/core/plugin/provider"
-import { OpenRouterPlugin } from "@xall-ai/core/plugin/provider/openrouter"
-import { Provider } from "@xall-ai/core/provider"
+import { Model } from "@aperfold/core/model"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { ProviderPlugins } from "@aperfold/core/plugin/provider"
+import { OpenRouterPlugin } from "@aperfold/core/plugin/provider/openrouter"
+import { Provider } from "@aperfold/core/provider"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -27,7 +27,7 @@ describe("OpenRouterPlugin", () => {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.openrouter, (provider) => {
-          provider.package = "@xall-ai/ai/providers/openrouter"
+          provider.package = "@aperfold/ai/providers/openrouter"
           provider.headers = { Existing: "value" }
         })
         catalog.update(Provider.ID.make("nvidia"), () => {})
@@ -36,8 +36,8 @@ describe("OpenRouterPlugin", () => {
 
       expect((yield* catalog.get(Provider.ID.openrouter))?.headers).toEqual({
         Existing: "value",
-        "HTTP-Referer": "https://xall.local/",
-        "X-Title": "opencode",
+        "HTTP-Referer": "https://aperfold.vercel.app/",
+        "X-Title": "Tavi Code",
       })
       expect((yield* catalog.get(Provider.ID.make("nvidia")))?.headers).toBeUndefined()
     }),
@@ -49,7 +49,7 @@ describe("OpenRouterPlugin", () => {
       const models = yield* Model.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.openrouter, (provider) => {
-          provider.package = "@xall-ai/ai/providers/openrouter"
+          provider.package = "@aperfold/ai/providers/openrouter"
         })
         catalog.update(Provider.ID.openai, () => {})
         catalog.models.update(Provider.ID.openrouter, Model.ID.make("openai/gpt-5-chat"), () => {})

@@ -1,11 +1,11 @@
 export * as PluginInternal from "./internal.js"
 
-import { LLMClient } from "@xall-ai/ai/effect"
-import type { Plugin } from "@xall-ai/plugin/effect/plugin"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { LLMClient } from "@aperfold/ai/effect"
+import type { Plugin } from "@aperfold/plugin/effect/plugin"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
 import type { Generation } from "./service.js"
-import { httpClient, httpFetch } from "@xall-ai/util/effect/app-node-platform"
-import { AppProcess } from "@xall-ai/util/process"
+import { httpClient, httpFetch } from "@aperfold/util/effect/app-node-platform"
+import { AppProcess } from "@aperfold/util/process"
 import { Context, Effect, Scope } from "effect"
 import { FetchHttpClient, HttpClient } from "effect/http"
 import { Agent } from "../agent.js"
@@ -24,6 +24,7 @@ import { ConfigFormatterPlugin } from "../config/plugin/formatter.js"
 import { ConfigImagePlugin } from "../config/plugin/image.js"
 import { ConfigInstructionPlugin } from "../config/plugin/instruction.js"
 import { ConfigLocationWatcherPlugin } from "../config/plugin/location-watcher.js"
+import { ConfigMarketplacePlugin } from "../config/plugin/marketplace.js"
 import { ConfigMcpPlugin } from "../config/plugin/mcp.js"
 import { ConfigProviderPlugin } from "../config/plugin/provider.js"
 import { ConfigPolicyPlugin } from "../config/plugin/policy.js"
@@ -48,8 +49,8 @@ import { Generate } from "../generate.js"
 import { Form } from "../form.js"
 import { FileSystem } from "../filesystem.js"
 import { LocationWatcherPolicy } from "../filesystem/location-watcher-policy.js"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Global } from "@xall-ai/util/global"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Global } from "@aperfold/util/global"
 import { Image } from "../image.js"
 import { InstructionDiscovery } from "../instruction-discovery.js"
 import { Integration } from "../integration.js"
@@ -58,7 +59,7 @@ import { KV } from "../kv.js"
 import { Location } from "../location.js"
 import { ModelsDev } from "../models-dev.js"
 import { Mcp } from "../mcp/index.js"
-import { Npm } from "@xall-ai/util/npm"
+import { Npm } from "@aperfold/util/npm"
 import { Permission } from "../permission.js"
 import { Reference } from "../reference.js"
 import { WebSearch } from "../websearch.js"
@@ -82,7 +83,7 @@ import { GrepTool } from "../tool/plugin/grep.js"
 import { ImageGenerateTool } from "../tool/plugin/image-generate.js"
 import { McpEventTools } from "../tool/plugin/mcp-events.js"
 import { McpResourceTools } from "../tool/plugin/mcp-resource.js"
-import { XallTools } from "../tool/plugin/xall.js"
+import { TaviTools } from "../tool/plugin/tavi.js"
 import { QuestionTool } from "../tool/plugin/question.js"
 import { ReadToolFileSystem } from "../tool/read-filesystem.js"
 import { ReadTool } from "../tool/plugin/read.js"
@@ -99,7 +100,7 @@ import { WebSearchTool } from "../tool/plugin/websearch.js"
 import { WellKnown } from "../wellknown.js"
 import { WriteTool } from "../tool/plugin/write.js"
 import { AgentPlugin } from "./agent.js"
-import BrowserPlugin from "@xall-ai/plugin-browser"
+import BrowserPlugin from "@aperfold/plugin-browser"
 import { CommandPlugin } from "./command.js"
 import { IdentityPlugin } from "./identity.js"
 import { ForkNoticePlugin } from "./fork-notice.js"
@@ -118,7 +119,7 @@ import { OptimizePlugin } from "./optimize.js"
 import { VcsGitPlugin } from "./vcs/git.js"
 import { VerbosityPlugin } from "./verbosity.js"
 import { WarmingPlugin } from "./warming.js"
-import { XallHarnessPlugin } from "./xall-harness.js"
+import { TaviHarnessPlugin } from "./tavi-harness.js"
 import { WellKnownPlugin } from "../wellknown/plugin.js"
 
 const services = [
@@ -247,9 +248,10 @@ export type InternalPlugin = Plugin<Requirements | Scope.Scope>
 
 const pre = [
   ToolInputRepairPlugin.Plugin,
-  XallHarnessPlugin.Plugin,
+  TaviHarnessPlugin.Plugin,
   ConfigWorktreePlugin.Plugin,
   ConfigMcpPlugin.Plugin,
+  ConfigMarketplacePlugin.Plugin,
   McpCodeModeDefaultsPlugin.Plugin,
   WellKnownPlugin.Plugin,
   VcsGitPlugin.Plugin,
@@ -273,7 +275,7 @@ const pre = [
   GlobTool.Plugin,
   GrepTool.Plugin,
   ImageGenerateTool.Plugin,
-  XallTools.Plugin,
+  TaviTools.Plugin,
   McpEventTools.Plugin,
   McpResourceTools.Plugin,
   QuestionTool.Plugin,

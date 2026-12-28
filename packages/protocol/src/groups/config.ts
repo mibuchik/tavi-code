@@ -1,5 +1,5 @@
-import { Config } from "@xall-ai/schema/config"
-import { ConfigShell } from "@xall-ai/schema/config/shell"
+import { Config } from "@aperfold/schema/config"
+import { ConfigShell } from "@aperfold/schema/config/shell"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"

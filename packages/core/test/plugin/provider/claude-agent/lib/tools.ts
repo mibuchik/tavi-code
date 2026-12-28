@@ -7,10 +7,10 @@ import type {
   LanguageModelV3StreamPart,
   LanguageModelV3ToolResultPart,
 } from "@ai-sdk/provider"
-import type { SessionRequestKind } from "@xall-ai/plugin/effect/session"
+import type { SessionRequestKind } from "@aperfold/plugin/effect/session"
 import { Effect } from "effect"
-import type { ClaudeAgentLanguageModel } from "@xall-ai/core/plugin/provider/claude-agent/language-model/claude-agent-language-model"
-import { RequestKind } from "@xall-ai/core/plugin/provider/claude-agent/language-model/request-kind"
+import type { ClaudeAgentLanguageModel } from "@aperfold/core/plugin/provider/claude-agent/language-model/claude-agent-language-model"
+import { RequestKind } from "@aperfold/core/plugin/provider/claude-agent/language-model/request-kind"
 import { TestSessions } from "./sessions"
 
 export const tools: LanguageModelV3FunctionTool[] = [

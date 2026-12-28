@@ -1,5 +1,5 @@
-import { Agent } from "@xall-ai/schema/agent"
-import { Permission } from "@xall-ai/schema/permission"
+import { Agent } from "@aperfold/schema/agent"
+import { Permission } from "@aperfold/schema/permission"
 import { Schema } from "effect"
 
 export const AssertInput = Schema.Struct({

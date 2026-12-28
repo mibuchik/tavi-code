@@ -128,7 +128,7 @@ test("the project menu loads changes on demand and opens review", async ({ page 
     "main",
     /1 Changed file.*\+7.*-3/,
     "",
-    "C:/XaLL Code/ProjectChanges",
+    "C:/Tavi Code/ProjectChanges",
     "",
     "Edit project",
   ])
@@ -176,7 +176,7 @@ test("the project menu shows a failed changes load and loads again in place", as
 })
 
 test("a session in a worktree subfolder names its worktree and lists cached worktrees at once", async ({ page }) => {
-  const root = "C:/XaLL Code/SmokeWorktrees"
+  const root = "C:/Tavi Code/SmokeWorktrees"
   await mockStressTimeline(page, {
     sessions: fixture.sessions.map((item) =>
       item.id === fixture.targetID ? { ...item, directory: `${root}/feature/packages/app` } : { ...item },
@@ -216,7 +216,7 @@ test("a session in a worktree subfolder names its worktree and lists cached work
 })
 
 test("a subagent shows its details but cannot move to another worktree", async ({ page }) => {
-  const root = "C:/XaLL Code/SmokeWorktrees"
+  const root = "C:/Tavi Code/SmokeWorktrees"
 
   await mockStressTimeline(page, {
     sessions: fixture.sessions.map((item) =>
@@ -243,7 +243,7 @@ test("a subagent shows its details but cannot move to another worktree", async (
 })
 
 test("the details follow the routed session when it moves to another worktree", async ({ page }) => {
-  const root = "C:/XaLL Code/SmokeWorktrees"
+  const root = "C:/Tavi Code/SmokeWorktrees"
 
   const sessions = fixture.sessions.map((item) =>
     item.id === fixture.targetID ? { ...item, directory: `${root}/feature` } : { ...item },
@@ -289,7 +289,7 @@ test("the details follow the routed session when it moves to another worktree", 
 test("a new worktree that does not receive the session offers Retry and Delete worktree after the menu closes", async ({
   page,
 }) => {
-  const created = "C:/XaLL Code/worktrees/quiet-river"
+  const created = "C:/Tavi Code/worktrees/quiet-river"
   const creates: unknown[] = []
   const removes: unknown[] = []
   const moves: unknown[] = []
@@ -340,7 +340,7 @@ test("a new worktree that does not receive the session offers Retry and Delete w
 })
 
 test("a session that starts running while its new worktree is created stays put until Retry", async ({ page }) => {
-  const created = "C:/XaLL Code/worktrees/calm-lake"
+  const created = "C:/Tavi Code/worktrees/calm-lake"
   const moves: unknown[] = []
 
   const view = await openSession(page, {
@@ -818,7 +818,7 @@ test("Extensions lists open config files and skills in a side tab and start setu
     mcp: [{ name: "atlas-search", status: { status: "connected" } }],
     plugins: [],
     skills: [
-      { id: "opencode", name: "XaLL Code", path: "skill://opencode/SKILL.md", content: "# Built-in XaLL Code guide" },
+      { id: "opencode", name: "Tavi Code", path: "skill://opencode/SKILL.md", content: "# Built-in Tavi Code guide" },
       { id: "release-notes", name: "release-notes", path: skill, content: "Release notes" },
     ],
     configEntries: [
@@ -860,10 +860,10 @@ test("Extensions lists open config files and skills in a side tab and start setu
 
   await trigger.click()
   await row("Skills").hover()
-  await list("Skills").getByRole("button", { name: "XaLL Code", exact: true }).click()
+  await list("Skills").getByRole("button", { name: "Tavi Code", exact: true }).click()
   await expect(summary).toBeHidden()
   await expect(page.getByRole("tab", { name: "SKILL.md", exact: true })).toHaveAttribute("aria-selected", "true")
-  await expect(page.getByRole("heading", { name: "Built-in XaLL Code guide", exact: true })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Built-in Tavi Code guide", exact: true })).toBeVisible()
   await expect(page.getByText("Failed to load file", { exact: true })).toHaveCount(0)
   expect(builtinReads).toBe(0)
 
@@ -877,10 +877,10 @@ test("Extensions lists open config files and skills in a side tab and start setu
   // An empty list offers a draft session in the global configuration's directory, its prompt filled in.
   await trigger.click()
   await row("Plugins").hover()
-  await list("Plugins").getByRole("button", { name: "Add a plugin with XaLL Code", exact: true }).click()
+  await list("Plugins").getByRole("button", { name: "Add a plugin with Tavi Code", exact: true }).click()
   await expect(page).toHaveURL(/\/new-session\?/)
   await expect(page.locator('[data-component="composer-editor"]')).toContainText(
-    "Help me add a plugin to my global XaLL Code config.",
+    "Help me add a plugin to my global Tavi Code config.",
   )
 })
 

@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import type { Job } from "@xall-ai/core/job"
-import { SessionBackground } from "@xall-ai/core/session/background"
-import { SessionMessage } from "@xall-ai/core/session/message"
-import { SessionSchema } from "@xall-ai/core/session/schema"
+import type { Job } from "@aperfold/core/job"
+import { SessionBackground } from "@aperfold/core/session/background"
+import { SessionMessage } from "@aperfold/core/session/message"
+import { SessionSchema } from "@aperfold/core/session/schema"
 import { it } from "./lib/effect"
 
 const root = SessionSchema.ID.make("ses_root")

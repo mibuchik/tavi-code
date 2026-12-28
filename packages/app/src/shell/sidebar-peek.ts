@@ -1,7 +1,7 @@
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack, type Accessor } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
-import { frameLoop, prefersReducedMotion, Spring, type DurationOptions } from "@xall-ai/ui/motion"
-import { motionTimeScale } from "@xall-ai/ui/motion-tuning"
+import { frameLoop, prefersReducedMotion, Spring, type DurationOptions } from "@aperfold/ui/motion"
+import { motionTimeScale } from "@aperfold/ui/motion-tuning"
 import {
   INITIAL_SIDEBAR_PEEK_STATE,
   PEEK_BLUR_EVENT,

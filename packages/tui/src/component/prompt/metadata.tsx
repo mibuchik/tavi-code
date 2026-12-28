@@ -1,7 +1,9 @@
 import { RGBA, TextAttributes } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
-import { createMemo, Show } from "solid-js"
+import { createEffect, createMemo, on, Show } from "solid-js"
 import { useTheme } from "../../context/theme"
+import { glow, illuminate, timing, useMotion } from "../../ui/motion"
+import { SweepText } from "../sweep-text"
 import { Locale } from "../../util/locale"
 import { stringWidth } from "../../util/string-width"
 
@@ -22,6 +24,13 @@ export function PromptMetadataRow(props: {
 }) {
   const theme = useTheme()
   const dimensions = useTerminalDimensions()
+  const change = useMotion()
+  const selection = createMemo(() => [props.agent, props.model, props.provider, props.variant, props.mode].join("|"))
+  createEffect(
+    on(selection, () => {
+      if (!props.muted) change.play(timing.signal, "join")
+    }, { defer: true }),
+  )
   const layout = createMemo(() => {
     if (props.mode === "shell") return { agent: props.agent ?? "Shell", model: "" }
     return promptMetadataLayout({
@@ -43,7 +52,11 @@ export function PromptMetadataRow(props: {
         fallback={<box height={1} />}
       >
         <Show when={layout().agent}>
-          {(agent) => <text fg={fade(props.highlight, props.agentAlpha)}>{agent()}</text>}
+          {(agent) => (
+            <text fg={fade(illuminate(props.highlight, theme.text.base, glow(change.progress()) * 0.6), props.agentAlpha)}>
+              {agent()}
+            </text>
+          )}
         </Show>
         <Show when={props.mode === "normal" && layout().auto}>
           <text fg={fade(theme.text.muted, props.agentAlpha)}>auto</text>
@@ -53,7 +66,9 @@ export function PromptMetadataRow(props: {
             <Show when={layout().agent}>
               <text fg={fade(theme.text.muted, props.modelAlpha)}>·</text>
             </Show>
-            <text
+            <SweepText
+              sweep={change.progress()}
+              light={theme.text.action.primary.selected}
               flexShrink={1}
               minWidth={0}
               wrapMode="none"
@@ -61,7 +76,7 @@ export function PromptMetadataRow(props: {
               fg={fade(props.muted ? theme.text.muted : theme.text.base, props.modelAlpha)}
             >
               {layout().model}
-            </text>
+            </SweepText>
             <Show when={layout().provider}>
               {(provider) => (
                 <text flexShrink={0} fg={fade(theme.text.muted, props.modelAlpha)}>

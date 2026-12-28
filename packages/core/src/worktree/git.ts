@@ -1,8 +1,8 @@
 export * as WorktreeGit from "./git.js"
 
 import { Effect } from "effect"
-import { Worktree } from "@xall-ai/schema/worktree"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { Worktree } from "@aperfold/schema/worktree"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Git } from "../git.js"
 import { canonical, DirectoryUnavailableError } from "./directory.js"
 import type { Strategy } from "./strategies.js"

@@ -1,8 +1,8 @@
 import { createEffect, createRoot, createSignal, For, on, onCleanup, untrack } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
-import { Icon } from "@xall-ai/ui/icon"
-import { Toast, toaster } from "@xall-ai/ui/toast"
-import { abort } from "@xall-ai/util/abort"
+import { Icon } from "@aperfold/ui/icon"
+import { Toast, toaster } from "@aperfold/ui/toast"
+import { abort } from "@aperfold/util/abort"
 import { useLanguage } from "@/runtime/i18n/language"
 import {
   INITIAL_UPLOAD_MACHINE_STATE,

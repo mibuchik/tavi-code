@@ -1,8 +1,8 @@
 import { Predicate, Schema, SchemaGetter } from "effect"
 import { HttpApi, HttpApiEndpoint, HttpApiGroup, HttpApiSchema } from "effect/http-api"
-import { PersistentPty } from "@xall-ai/schema/persistent-pty"
-import { Pty } from "@xall-ai/schema/pty"
-import { Worktree } from "@xall-ai/schema/worktree"
+import { PersistentPty } from "@aperfold/schema/persistent-pty"
+import { Pty } from "@aperfold/schema/pty"
+import { Worktree } from "@aperfold/schema/worktree"
 
 // Handlers answer plain fixture data: undefined properties are dropped, and other non-JSON values become null.
 const Json = Schema.Json.pipe(

@@ -1,8 +1,8 @@
-import { Button } from "@xall-ai/ui/button"
-import { Icon } from "@xall-ai/ui/icon"
-import { Loader } from "@xall-ai/ui/loader"
+import { Button } from "@aperfold/ui/button"
+import { Icon } from "@aperfold/ui/icon"
+import { Loader } from "@aperfold/ui/loader"
 import { Show } from "solid-js"
-import { createKeyed, usePlugin } from "@xall-ai/plugin/gui"
+import { createKeyed, usePlugin } from "@aperfold/plugin/gui"
 import { sshName } from "./name"
 import type { SshController } from "./state"
 

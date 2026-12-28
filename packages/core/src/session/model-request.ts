@@ -16,8 +16,8 @@ import {
   ToolMessage,
   type ToolResultPart,
   UserMessage,
-} from "@xall-ai/ai/effect"
-import type { StreamOptions } from "@xall-ai/ai/route"
+} from "@aperfold/ai/effect"
+import type { StreamOptions } from "@aperfold/ai/route"
 import type {
   SessionCompaction,
   SessionContext,
@@ -26,13 +26,13 @@ import type {
   SessionRequestKind,
   SessionRequestMessage,
   SessionTitle,
-} from "@xall-ai/plugin/effect/session"
-import type { Agent } from "@xall-ai/schema/agent"
-import type { Model } from "@xall-ai/schema/model"
-import type { Content } from "@xall-ai/schema/tool"
+} from "@aperfold/plugin/effect/session"
+import type { Agent } from "@aperfold/schema/agent"
+import type { Model } from "@aperfold/schema/model"
+import type { Content } from "@aperfold/schema/tool"
 import { Cause, Context, Effect, Layer, Result, Stream } from "effect"
 import { HttpClientRequest, HttpClientResponse } from "effect/http"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { App } from "../app.js"
 import { Instructions } from "../instructions/index.js"
 import { Permission } from "../permission.js"
@@ -284,7 +284,7 @@ export interface Interface {
   readonly title: (input: Input) => Effect.Effect<Prepared<SessionTitle>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/SessionModelRequest") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/SessionModelRequest") {}
 
 export const layer = Layer.effect(
   Service,

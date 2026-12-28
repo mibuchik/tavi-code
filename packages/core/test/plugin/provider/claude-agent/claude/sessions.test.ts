@@ -1,11 +1,11 @@
 import { describe, expect } from "bun:test"
 import { Effect, Fiber } from "effect"
 import { TestClock } from "effect/testing"
-import { ClaudeSessions } from "@xall-ai/core/plugin/provider/claude-agent/claude/sessions"
-import { ClaudeAgentLanguageModel } from "@xall-ai/core/plugin/provider/claude-agent/language-model/claude-agent-language-model"
-import { RequestKind } from "@xall-ai/core/plugin/provider/claude-agent/language-model/request-kind"
-import { ClaudeSystemPrompt } from "@xall-ai/core/plugin/provider/claude-agent/language-model/system-prompt"
-import { SessionRecord } from "@xall-ai/core/plugin/provider/claude-agent/sync/record"
+import { ClaudeSessions } from "@aperfold/core/plugin/provider/claude-agent/claude/sessions"
+import { ClaudeAgentLanguageModel } from "@aperfold/core/plugin/provider/claude-agent/language-model/claude-agent-language-model"
+import { RequestKind } from "@aperfold/core/plugin/provider/claude-agent/language-model/request-kind"
+import { ClaudeSystemPrompt } from "@aperfold/core/plugin/provider/claude-agent/language-model/system-prompt"
+import { SessionRecord } from "@aperfold/core/plugin/provider/claude-agent/sync/record"
 import { it } from "../../../../lib/effect"
 import { FakeClaude } from "../lib/fake-claude"
 import { TestSessions } from "../lib/sessions"
@@ -159,7 +159,7 @@ describe("Claude sessions", () => {
       yield* Effect.addFinalizer(() => registry.close())
       const sessions = yield* registry.attach(test.input)
       const model = yield* TestSessions.model(sessions)
-      // XaLL Code may save no assistant text when cancellation happens early.
+      // Tavi Code may save no assistant text when cancellation happens early.
       const prompt = [...first, { role: "user" as const, content: [{ type: "text" as const, text: "Continue" }] }]
       expect(TestSessions.text(yield* TestSessions.reply(model, prompt))).toBe("COPPER-OTTER")
       expect(claude.runs[1]!.args).toContain(`--resume=${saved.claudeSessionID}`)
@@ -172,7 +172,7 @@ describe("Claude sessions", () => {
     }),
   )
 
-  it.effect("chat keeps the Claude Code preset when XaLL Code's built-in prompt changes", () =>
+  it.effect("chat keeps the Claude Code preset when Tavi Code's built-in prompt changes", () =>
     Effect.gen(function* () {
       const claude = FakeClaude.make([
         FakeClaude.expectStartup(),
@@ -183,13 +183,13 @@ describe("Claude sessions", () => {
       const test = yield* TestSessions.start(claude)
       yield* TestSessions.reply(test.model, first)
       const prompt = TestSessions.followup()
-      prompt[0] = { role: "system", content: "A changed XaLL Code built-in agent prompt" }
+      prompt[0] = { role: "system", content: "A changed Tavi Code built-in agent prompt" }
       yield* TestSessions.reply(test.model, prompt)
       expect(claude.runs).toHaveLength(1)
       const run = claude.runs[0]!
       const init = run.received.find((message) => message.request?.subtype === "initialize").request
       expect(init.systemPrompt).toBeUndefined()
-      expect(JSON.stringify(run.received)).not.toContain("A changed XaLL Code built-in agent prompt")
+      expect(JSON.stringify(run.received)).not.toContain("A changed Tavi Code built-in agent prompt")
       yield* test.registry.close()
       claude.check()
     }),
@@ -377,7 +377,7 @@ describe("Claude sessions", () => {
         FakeClaude.expectInterrupt(),
       ])
       const test = yield* TestSessions.start(claude)
-      // XaLL Code's session hooks set these on chats and branches alike.
+      // Tavi Code's session hooks set these on chats and branches alike.
       const settings = {
         "claude-agent": {
           [ClaudeSystemPrompt.AGENT_OPTION]: "AGENT-ROLE",

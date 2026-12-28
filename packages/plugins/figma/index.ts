@@ -1,4 +1,4 @@
-import { Plugin, Skill } from "@xall-ai/plugin"
+import { Plugin, Skill } from "@aperfold/plugin"
 import { readFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import matter from "gray-matter"

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { Effect } from "effect"
-import type { FormFields } from "@xall-ai/client"
+import type { FormFields } from "@aperfold/client"
 import { answerForm } from "../src/commands/handlers/auth/form"
 
 test("resolves hidden defaults without an interactive terminal", async () => {

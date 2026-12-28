@@ -1,5 +1,5 @@
-import type { WorktreeDirectory } from "@xall-ai/client/promise"
-import { getFilename, sameDirectory } from "@xall-ai/util/path"
+import type { WorktreeDirectory } from "@aperfold/client/promise"
+import { getFilename, sameDirectory } from "@aperfold/util/path"
 
 /** The menu shows what it already has, with an error, once a worktree refresh and list take this long. */
 export const WORKTREES_LOAD_TIMEOUT_MS = 15_000

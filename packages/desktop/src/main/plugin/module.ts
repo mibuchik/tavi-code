@@ -4,8 +4,8 @@ import {
   inertModule,
   pluginWindowModules,
   type pluginSharedModules,
-} from "@xall-ai/plugin/gui/host"
-import type { Plugin } from "@xall-ai/plugin/gui/main"
+} from "@aperfold/plugin/gui/host"
+import type { Plugin } from "@aperfold/plugin/gui/main"
 
 const native = createRequire(import.meta.url)
 
@@ -13,12 +13,12 @@ const native = createRequire(import.meta.url)
 // checks against. In main, the window SDK's name resolves to the main SDK.
 const shared = {
   effect: () => import("effect"),
-  "@xall-ai/plugin/gui": () => import("@xall-ai/plugin/gui/main"),
-  "@xall-ai/plugin/gui/main": () => import("@xall-ai/plugin/gui/main"),
-  "@xall-ai/plugin/rpc": () => import("@xall-ai/plugin/rpc"),
-  "@xall-ai/schema/rpc": () => import("@xall-ai/schema/rpc"),
-  "@xall-ai/client": () => import("@xall-ai/client"),
-  "@xall-ai/client/effect": () => import("@xall-ai/client/effect"),
+  "@aperfold/plugin/gui": () => import("@aperfold/plugin/gui/main"),
+  "@aperfold/plugin/gui/main": () => import("@aperfold/plugin/gui/main"),
+  "@aperfold/plugin/rpc": () => import("@aperfold/plugin/rpc"),
+  "@aperfold/schema/rpc": () => import("@aperfold/schema/rpc"),
+  "@aperfold/client": () => import("@aperfold/client"),
+  "@aperfold/client/effect": () => import("@aperfold/client/effect"),
 } satisfies Record<(typeof pluginSharedModules)[number], () => Promise<object>>
 
 const windowOnly = new Set<string>(pluginWindowModules)

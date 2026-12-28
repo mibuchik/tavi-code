@@ -1,4 +1,4 @@
-import { Location } from "@xall-ai/schema/location"
+import { Location } from "@aperfold/schema/location"
 import { Context, Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/http-api"
 import { ServiceUnavailableError } from "../errors.js"

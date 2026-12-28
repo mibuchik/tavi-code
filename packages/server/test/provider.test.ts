@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
-import { SdkPlugins } from "@xall-ai/core/plugin/sdk"
-import { Plugin } from "@xall-ai/plugin/effect"
+import { SdkPlugins } from "@aperfold/core/plugin/sdk"
+import { Plugin } from "@aperfold/plugin/effect"
 import { Context, Deferred, Effect, Fiber, Layer, Option } from "effect"
 import { HttpEffect, HttpRouter, HttpServer } from "effect/http"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
@@ -27,7 +27,7 @@ it.live(
               providers: {
                 custom: {
                   name: "Configured Custom Provider",
-                  package: "@xall-ai/ai/providers/openai-compatible",
+                  package: "@aperfold/ai/providers/openai-compatible",
                   settings: { apiKey: "secret" },
                   models: { chat: {} },
                 },

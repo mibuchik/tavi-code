@@ -1,8 +1,8 @@
 export * as BrowserMachine from "./machine.js"
 
-import type { Permission } from "@xall-ai/schema/permission"
-import type { Session } from "@xall-ai/schema/session"
-import { Tool } from "@xall-ai/schema/tool"
+import type { Permission } from "@aperfold/schema/permission"
+import type { Session } from "@aperfold/schema/session"
+import { Tool } from "@aperfold/schema/tool"
 import type { Browser } from "./rpc.js"
 import { BrowserSkill } from "./skill.js"
 

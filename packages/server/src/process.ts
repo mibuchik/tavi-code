@@ -1,15 +1,15 @@
 export * as ServerProcess from "./process"
 
 import { NodeHttpServer } from "@effect/platform-node"
-import { Bus } from "@xall-ai/core/bus"
-import { SessionRestart } from "@xall-ai/core/session/execution/restart"
-import { Schedule } from "@xall-ai/core/schedule"
-import { InstallationEvent } from "@xall-ai/schema/installation-event"
-import { hasPtyConnectTicketURL } from "@xall-ai/protocol/groups/pty"
-import { hasPersistentPtyConnectTicketURL } from "@xall-ai/protocol/groups/persistent-pty"
-import { hasMcpClientTicketURL } from "@xall-ai/protocol/groups/mcp"
-import { isPairingConnectURL } from "@xall-ai/protocol/groups/server"
-import { Global } from "@xall-ai/util/global"
+import { Bus } from "@aperfold/core/bus"
+import { SessionRestart } from "@aperfold/core/session/execution/restart"
+import { Schedule } from "@aperfold/core/schedule"
+import { InstallationEvent } from "@aperfold/schema/installation-event"
+import { hasPtyConnectTicketURL } from "@aperfold/protocol/groups/pty"
+import { hasPersistentPtyConnectTicketURL } from "@aperfold/protocol/groups/persistent-pty"
+import { hasMcpClientTicketURL } from "@aperfold/protocol/groups/mcp"
+import { isPairingConnectURL } from "@aperfold/protocol/groups/server"
+import { Global } from "@aperfold/util/global"
 import { Cause, Context, Effect, Exit, Latch, Layer, Option, Ref, Scope } from "effect"
 import { HttpMiddleware, HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
 import { NetAddress } from "effect/net"
@@ -232,7 +232,7 @@ function unavailable(status: Status.State) {
       {
         code: "service_failed",
         message: "The background service could not start.",
-        action: "Run `xall service restart` after checking the service logs.",
+        action: "Run `tavi service restart` after checking the service logs.",
       },
       { status: 503 },
     )

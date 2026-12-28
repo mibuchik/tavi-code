@@ -1,5 +1,5 @@
-import { Button } from "@xall-ai/ui/button"
-import { Menu } from "@xall-ai/ui/menu"
+import { Button } from "@aperfold/ui/button"
+import { Menu } from "@aperfold/ui/menu"
 import { createEffect, For, on, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/runtime/i18n/language"

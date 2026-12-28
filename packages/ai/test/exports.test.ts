@@ -14,10 +14,10 @@ import {
   LLMEvent,
   Media,
   RawEvent,
-} from "@xall-ai/ai/effect"
-import { AI } from "@xall-ai/ai"
-import { Speech, SpeechClient, SpeechEvent, TranscriptionClient } from "@xall-ai/ai/experimental"
-import { Route, Protocol, RequestExecutor, WebSocketTransport } from "@xall-ai/ai/route"
+} from "@aperfold/ai/effect"
+import { AI } from "@aperfold/ai"
+import { Speech, SpeechClient, SpeechEvent, TranscriptionClient } from "@aperfold/ai/experimental"
+import { Route, Protocol, RequestExecutor, WebSocketTransport } from "@aperfold/ai/route"
 import {
   Alibaba,
   AssemblyAI,
@@ -41,7 +41,7 @@ import {
   VercelAIGateway,
   XAI,
   ZAI,
-} from "@xall-ai/ai/providers"
+} from "@aperfold/ai/providers"
 import {
   AnthropicMessages,
   OpenAIChat,
@@ -50,8 +50,8 @@ import {
   OpenAIResponses,
   OpenResponses,
   OpenResponsesChannel,
-} from "@xall-ai/ai/protocols"
-import { TestLLM } from "@xall-ai/ai/testing"
+} from "@aperfold/ai/protocols"
+import { TestLLM } from "@aperfold/ai/testing"
 
 describe("public exports", () => {
   test("modality, provider, and protocol entrypoints load first in a fresh process", async () => {
@@ -134,7 +134,7 @@ describe("public exports", () => {
   })
 
   test("provider barrels expose user-facing facades", async () => {
-    const { OpenAICompatibleResponses } = await import("@xall-ai/ai/providers")
+    const { OpenAICompatibleResponses } = await import("@aperfold/ai/providers")
 
     expect(OpenAI.model).toBeFunction()
     expect(OpenAI.embedding).toBeFunction()

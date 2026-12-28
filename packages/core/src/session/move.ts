@@ -1,9 +1,9 @@
 export * as SessionMove from "./move.js"
 
-import type { Session } from "@xall-ai/schema/session"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Global } from "@xall-ai/util/global"
+import type { Session } from "@aperfold/schema/session"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Global } from "@aperfold/util/global"
 import { Cause, Context, Effect, Layer, Schema } from "effect"
 import path from "path"
 import { Bus } from "../bus.js"
@@ -49,7 +49,7 @@ export interface Interface {
   >
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/SessionMove") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/SessionMove") {}
 
 const layer = Layer.effect(
   Service,

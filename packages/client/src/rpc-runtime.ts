@@ -1,8 +1,8 @@
 export * as RpcRuntime from "./rpc-runtime.js"
 
-import type { Rpc } from "@xall-ai/schema/rpc"
-import type { XallEvent } from "@xall-ai/protocol/groups/event"
-import { RpcError, RpcInternalError } from "@xall-ai/protocol/errors"
+import type { Rpc } from "@aperfold/schema/rpc"
+import type { XallEvent } from "@aperfold/protocol/groups/event"
+import { RpcError, RpcInternalError } from "@aperfold/protocol/errors"
 import { Effect, Schema } from "effect"
 
 type RpcEvent = Extract<XallEvent, { type: `rpc.${string}` }>

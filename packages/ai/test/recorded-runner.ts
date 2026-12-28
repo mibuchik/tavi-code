@@ -1,4 +1,4 @@
-import type { HttpRecorder } from "@xall-ai/http-recorder"
+import type { HttpRecorder } from "@aperfold/http-recorder"
 import { test, type TestOptions } from "bun:test"
 import { Effect, type Layer } from "effect"
 import { testEffect } from "./lib/effect.js"

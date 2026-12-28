@@ -1,4 +1,4 @@
-import { Effort } from "@xall-ai/schema/effort"
+import { Effort } from "@aperfold/schema/effort"
 import { createMemo } from "solid-js"
 import { useLocal } from "../context/local"
 import { DialogSelect } from "../ui/dialog-select"

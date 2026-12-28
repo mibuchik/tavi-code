@@ -1,4 +1,4 @@
-import { Plugin } from "@xall-ai/plugin/tui"
+import { Plugin } from "@aperfold/plugin/tui"
 import { useTerminalDimensions } from "@opentui/solid"
 import { batch, createSignal, For, Show } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"

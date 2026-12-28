@@ -2,10 +2,10 @@ export * as Ripgrep from "./ripgrep.js"
 
 import { Context, Effect, Fiber, Layer, Schema, Stream } from "effect"
 import { ChildProcess } from "effect/process"
-import { Entry, Match } from "@xall-ai/schema/filesystem"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { collectStream, waitForAbort } from "@xall-ai/util/process"
-import { TextBoundary } from "@xall-ai/util/text-boundary"
+import { Entry, Match } from "@aperfold/schema/filesystem"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { collectStream, waitForAbort } from "@aperfold/util/process"
+import { TextBoundary } from "@aperfold/util/text-boundary"
 import { Environment } from "./environment/index.js"
 import { NonNegativeInt, PositiveInt, RelativePath } from "./schema.js"
 import { RipgrepBinary } from "./ripgrep/binary.js"
@@ -90,7 +90,7 @@ export interface Interface {
   readonly grep: (input: GrepInput) => Effect.Effect<readonly Match[], Error | InvalidPatternError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Ripgrep") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Ripgrep") {}
 
 const failure = (message: string, cause?: unknown) => new Error({ message, cause })
 

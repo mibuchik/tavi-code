@@ -27,7 +27,7 @@ Pair with \`Diff\` or \`Code\` to align comments to lines.
 `
 
 export default {
-  title: "XaLL Code/Review/Line comments",
+  title: "Tavi Code/Review/Line comments",
   id: "components-line-comment",
   component: LineComment,
   args: { inline: false },

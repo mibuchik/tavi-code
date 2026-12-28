@@ -37,10 +37,10 @@ type PageMarkdown = {
  * negotiation, llms.txt and llms-full.txt all read this list.
  */
 export const pageMarkdown: Record<string, PageMarkdown> = {
-  "/": { title: "Home", description: "What XaLL Code is, its apps and features", markdown: homeMarkdown },
+  "/": { title: "Home", description: "What Tavi Code is, its apps and features", markdown: homeMarkdown },
   "/product": {
     title: "Product",
-    description: "Every XaLL Code product and extension, more open source from Anomaly, and every download",
+    description: "Every Tavi Code product and extension, more open source from Anomaly, and every download",
     markdown: productsMarkdown,
   },
   ...Object.fromEntries(
@@ -67,7 +67,7 @@ export const pageMarkdown: Record<string, PageMarkdown> = {
   ),
   "/changelog": {
     title: "Changelog",
-    description: "Release notes for every XaLL Code release",
+    description: "Release notes for every Tavi Code release",
     markdown: changelogMarkdown,
     changelog: (releases, query) =>
       changelogView(releases, { page: Number(query.get("page") ?? 1) || 1, filter: areaKeys(query.getAll("area")) }),
@@ -81,7 +81,7 @@ export const pageMarkdown: Record<string, PageMarkdown> = {
   "/brand": { title: "Brand", description: "Logos, wordmarks, colors and usage rules", markdown: brandMarkdown },
   "/font": {
     title: "Font",
-    description: "The XaLL Code font, how its six letters are built, and how to download it",
+    description: "The Tavi Code font, how its six letters are built, and how to download it",
     markdown: fontMarkdown,
     englishOnly: true,
   },
@@ -93,13 +93,13 @@ export const pageMarkdown: Record<string, PageMarkdown> = {
   },
   [privacyPolicy.path]: {
     title: privacyPolicy.title,
-    description: "How XaLL Code collects, uses and shares personal data",
+    description: "How Tavi Code collects, uses and shares personal data",
     markdown: (context) => legalMarkdown(privacyPolicy, context),
     englishOnly: true,
   },
   [termsOfService.path]: {
     title: termsOfService.title,
-    description: "The terms that govern the XaLL Code website and hosted services",
+    description: "The terms that govern the Tavi Code website and hosted services",
     markdown: (context) => legalMarkdown(termsOfService, context),
     englishOnly: true,
   },
@@ -113,7 +113,7 @@ export function findPageMarkdown(path: string): PageMarkdown | undefined {
   if (!tag) return
   return {
     title: `Changelog ${tag}`,
-    description: `Release notes for XaLL Code ${tag}`,
+    description: `Release notes for Tavi Code ${tag}`,
     markdown: changelogEntryPageMarkdown,
     changelog: (releases) => changelogEntryView(releases, tag),
   }

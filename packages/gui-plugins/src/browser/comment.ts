@@ -1,7 +1,7 @@
-import { Browser } from "@xall-ai/plugin-browser/rpc"
-import { uuid } from "@xall-ai/util/uuid"
+import { Browser } from "@aperfold/plugin-browser/rpc"
+import { uuid } from "@aperfold/util/uuid"
 import { Schema } from "effect"
-import type { ComposerNote } from "@xall-ai/plugin/gui"
+import type { ComposerNote } from "@aperfold/plugin/gui"
 import type { PaneElement } from "./ipc"
 
 /** A comment on a picked element. The ref is absent once the page navigated. */

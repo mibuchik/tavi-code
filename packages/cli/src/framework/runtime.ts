@@ -2,10 +2,10 @@ import { Effect, FileSystem, Scope } from "effect"
 import { Command } from "effect/cli"
 import { PrintLogs } from "../commands/commands"
 import { Spec } from "./spec"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { Updater } from "../services/updater"
 import { Config } from "../config"
-import { Npm } from "@xall-ai/util/npm"
+import { Npm } from "@aperfold/util/npm"
 
 export type Input<Value> =
   Value extends Spec.Node<infer _Name, infer Command, infer _Commands>

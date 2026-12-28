@@ -22,7 +22,7 @@ it.live("integration policy filters /connect and blocks denied integrations and 
             providers: {
               custom: {
                 name: "Configured Custom Provider",
-                package: "@xall-ai/ai/providers/openai-compatible",
+                package: "@aperfold/ai/providers/openai-compatible",
                 settings: { apiKey: "secret" },
                 models: { chat: {} },
               },

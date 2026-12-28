@@ -1,25 +1,25 @@
 import { describe, expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { Bus } from "@xall-ai/core/bus"
-import { Config } from "@xall-ai/core/config"
-import { Generate } from "@xall-ai/core/generate"
-import { Job } from "@xall-ai/core/job"
-import { Location } from "@xall-ai/core/location"
-import { Model } from "@xall-ai/core/model"
-import { Permission } from "@xall-ai/core/permission"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { Provider } from "@xall-ai/core/provider"
-import { Session } from "@xall-ai/core/session"
-import { SessionEvent } from "@xall-ai/core/session/event"
-import { Tool } from "@xall-ai/core/tool"
-import { ImageGenerateTool } from "@xall-ai/core/tool/plugin/image-generate"
-import { XallTools } from "@xall-ai/core/tool/plugin/xall"
-import { Document, Event, Info } from "@xall-ai/schema/config"
-import { ConfigExperimental } from "@xall-ai/schema/config/experimental"
-import type { ImageRequest, ImageResult } from "@xall-ai/schema/generate"
-import { Global } from "@xall-ai/util/global"
+import { Bus } from "@aperfold/core/bus"
+import { Config } from "@aperfold/core/config"
+import { Generate } from "@aperfold/core/generate"
+import { Job } from "@aperfold/core/job"
+import { Location } from "@aperfold/core/location"
+import { Model } from "@aperfold/core/model"
+import { Permission } from "@aperfold/core/permission"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { Provider } from "@aperfold/core/provider"
+import { Session } from "@aperfold/core/session"
+import { SessionEvent } from "@aperfold/core/session/event"
+import { Tool } from "@aperfold/core/tool"
+import { ImageGenerateTool } from "@aperfold/core/tool/plugin/image-generate"
+import { TaviTools } from "@aperfold/core/tool/plugin/tavi"
+import { Document, Event, Info } from "@aperfold/schema/config"
+import { ConfigExperimental } from "@aperfold/schema/config/experimental"
+import type { ImageRequest, ImageResult } from "@aperfold/schema/generate"
+import { Global } from "@aperfold/util/global"
 import { Effect, Layer, Schedule, Stream } from "effect"
 import { testEffect } from "./lib/effect"
 import { permissionLayer } from "./lib/permission"
@@ -98,7 +98,7 @@ const setup = (providerID = "test") =>
     const location = yield* Location.Service
     const host = yield* PluginHost.make(plugins, "test")
     yield* ImageGenerateTool.Plugin.effect(host)
-    yield* XallTools.Plugin.effect(host)
+    yield* TaviTools.Plugin.effect(host)
     const session = yield* sessions.create({
       location: Location.Ref.make({ directory: location.directory }),
       model: Model.Ref.make({ providerID: Provider.ID.make(providerID), id: Model.ID.make("chat") }),

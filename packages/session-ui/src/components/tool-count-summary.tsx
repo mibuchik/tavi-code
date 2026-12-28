@@ -1,5 +1,5 @@
 import { Index, createMemo } from "solid-js"
-import { useI18n, type UiI18nPluralKey } from "@xall-ai/ui/context"
+import { useI18n, type UiI18nPluralKey } from "@aperfold/ui/context"
 import { AnimatedCountLabel } from "./tool-count-label"
 
 export type CountItem = {

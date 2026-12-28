@@ -1,9 +1,9 @@
 import { expect } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
-import { Plugin } from "@xall-ai/plugin"
-import type { WorktreeDefinition } from "@xall-ai/plugin/effect/worktree"
-import { PluginPromise } from "@xall-ai/core/plugin/promise"
-import { State } from "@xall-ai/core/state"
+import { Plugin } from "@aperfold/plugin"
+import type { WorktreeDefinition } from "@aperfold/plugin/effect/worktree"
+import { PluginPromise } from "@aperfold/core/plugin/promise"
+import { State } from "@aperfold/core/state"
 import { it } from "../lib/effect"
 import { host } from "./host"
 

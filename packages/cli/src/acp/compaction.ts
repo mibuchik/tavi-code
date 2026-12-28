@@ -1,7 +1,7 @@
 import type { SessionUpdate } from "@agentclientprotocol/sdk"
-import type { XallEvent } from "@xall-ai/client/effect"
-import type { SessionError } from "@xall-ai/schema/session-error"
-import { SessionMessage } from "@xall-ai/schema/session-message"
+import type { XallEvent } from "@aperfold/client/effect"
+import type { SessionError } from "@aperfold/schema/session-error"
+import { SessionMessage } from "@aperfold/schema/session-message"
 
 const MarkerMeta = "opencode/compaction"
 

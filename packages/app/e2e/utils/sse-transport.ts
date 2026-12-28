@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import type { XallEvent } from "@xall-ai/client/promise"
+import type { XallEvent } from "@aperfold/client/promise"
 
 export type SseConnectionRecord = {
   id: number

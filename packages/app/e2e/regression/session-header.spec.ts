@@ -1,4 +1,4 @@
-import type { SessionMessageInfo } from "@xall-ai/client/promise"
+import type { SessionMessageInfo } from "@aperfold/client/promise"
 import { expect, test, type Page } from "@playwright/test"
 import { REMOTE_SERVER, seed, sessionHref } from "../utils/app"
 import { fixture, mockStressTimeline } from "../utils/session-fixture"
@@ -204,8 +204,8 @@ test("the web session header leaves window dragging to the browser", async ({ pa
 })
 
 test.describe("location", () => {
-  const root = "C:/XaLL Code/Location"
-  const worktree = "C:/XaLL Code/Worktrees/location/quiet-falcon"
+  const root = "C:/Tavi Code/Location"
+  const worktree = "C:/Tavi Code/Worktrees/location/quiet-falcon"
   const trigger = (page: Page) => page.locator('[data-slot="session-location-trigger"]')
 
   const workspace = {

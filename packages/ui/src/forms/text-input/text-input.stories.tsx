@@ -1,7 +1,7 @@
 import { createEffect, createSignal, splitProps } from "solid-js"
-import { Field } from "@xall-ai/ui/field"
-import { Icon } from "@xall-ai/ui/icon"
-import { Keybind } from "@xall-ai/ui/keybind"
+import { Field } from "@aperfold/ui/field"
+import { Icon } from "@aperfold/ui/icon"
+import { Keybind } from "@aperfold/ui/keybind"
 import { TextInput, type TextInputProps } from "./text-input"
 
 const docs = `### Overview

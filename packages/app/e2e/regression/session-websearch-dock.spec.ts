@@ -3,7 +3,7 @@ import { sessionHref } from "../utils/app"
 import { expectSessionTitle } from "../utils/waits"
 import { mockWorkspace, type WorkspaceInput } from "../utils/workspace"
 
-const directory = "C:/XaLL Code/WebSearchDock"
+const directory = "C:/Tavi Code/WebSearchDock"
 
 const sessionID = "ses_websearch_dock"
 

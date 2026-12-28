@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { nextDesktopZoomLevel } from "@xall-ai/app/desktop-menu"
+import { nextDesktopZoomLevel } from "@aperfold/app/desktop-menu"
 import {
   createZoomState,
   selectRequestedZoom,

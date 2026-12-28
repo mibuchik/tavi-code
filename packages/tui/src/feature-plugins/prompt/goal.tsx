@@ -1,5 +1,5 @@
-import type { Plugin } from "@xall-ai/plugin/tui"
-import { Goal } from "@xall-ai/schema/goal"
+import type { Plugin } from "@aperfold/plugin/tui"
+import { Goal } from "@aperfold/schema/goal"
 import { createEffect, createMemo, createSignal, on, onCleanup, Show, type Accessor } from "solid-js"
 import { Keymap } from "../../context/keymap"
 import { useTheme } from "../../context/theme"

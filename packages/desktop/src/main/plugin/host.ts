@@ -1,5 +1,5 @@
 import { app, BrowserWindow } from "electron"
-import { builtins } from "@xall-ai/gui-plugins/main"
+import { builtins } from "@aperfold/gui-plugins/main"
 import {
   pluginIdAvailable,
   runsOn,
@@ -8,7 +8,7 @@ import {
   type BridgeMenubarItem,
   type Entry,
   type Scope,
-} from "@xall-ai/plugin/gui/host"
+} from "@aperfold/plugin/gui/host"
 import {
   MenubarItem,
   type Plugin,
@@ -31,9 +31,9 @@ import {
   type ServerEndpoint,
   type ServerEndpoints,
   type Windows,
-} from "@xall-ai/plugin/gui/main"
-import type { BuiltinCatalog, BuiltinMainContext, Lifecycle } from "@xall-ai/plugin/gui/builtin"
-import type { XallClient, PluginGuiBundle } from "@xall-ai/client"
+} from "@aperfold/plugin/gui/main"
+import type { BuiltinCatalog, BuiltinMainContext, Lifecycle } from "@aperfold/plugin/gui/builtin"
+import type { XallClient, PluginGuiBundle } from "@aperfold/client"
 import { Exit, Match, Predicate, Schema } from "effect"
 import type { PluginEndpoint, PluginInstalled } from "../../shared/ipc-rpc/plugins"
 import {
@@ -125,7 +125,7 @@ type Listing = {
   readonly skipped: ReadonlyMap<string, string>
 }
 
-const loadClient = () => import("@xall-ai/client")
+const loadClient = () => import("@aperfold/client")
 
 /** The client of the app's own server, made once the client module loaded and again when the endpoint changes. */
 type SidecarClient = {

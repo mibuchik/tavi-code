@@ -1,7 +1,7 @@
 import { createEffect } from "solid-js"
 import { getRequestEvent } from "solid-js/web"
 import { createStore } from "solid-js/store"
-import { createSimpleContext } from "@xall-ai/ui/context"
+import { createSimpleContext } from "@aperfold/ui/context"
 import {
   LOCALES,
   cookie,

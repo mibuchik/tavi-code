@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionMessageAssistant, SessionMessageInfo, SessionMessageUser } from "@xall-ai/client/promise"
+import type { SessionMessageAssistant, SessionMessageInfo, SessionMessageUser } from "@aperfold/client/promise"
 import { Predicate } from "effect"
 import { createRoot } from "solid-js"
 import { subagentReport } from "../storybook/current-session-fixtures"

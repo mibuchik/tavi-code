@@ -1,5 +1,5 @@
-import { DataProvider, type TurnDiffInput } from "@xall-ai/session-ui/context"
-import { MarkdownProvider, type ReadMarkdownImage } from "@xall-ai/session-ui/context/markdown"
+import { DataProvider, type TurnDiffInput } from "@aperfold/session-ui/context"
+import { MarkdownProvider, type ReadMarkdownImage } from "@aperfold/session-ui/context/markdown"
 import { useNavigate, useParams } from "@solidjs/router"
 import { useQuery } from "@tanstack/solid-query"
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack, type ParentProps } from "solid-js"

@@ -1,4 +1,4 @@
-import { statModel } from "@xall-ai/data-core/domain/model-normalization"
+import { statModel } from "@aperfold/data-core/domain/model-normalization"
 
 const glmFlashModel = "glm-5.3-flash"
 

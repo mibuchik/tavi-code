@@ -1,7 +1,7 @@
-import { builtinCatalog } from "@xall-ai/plugin/gui/builtin"
+import { builtinCatalog } from "@aperfold/plugin/gui/builtin"
 import { Schema } from "effect"
-import { Plugin, Store } from "@xall-ai/plugin/gui"
-import { BuiltinStore } from "@xall-ai/plugin/gui/builtin"
+import { Plugin, Store } from "@aperfold/plugin/gui"
+import { BuiltinStore } from "@aperfold/plugin/gui/builtin"
 import en from "./i18n/en"
 
 const ReleaseNotes = Schema.Struct({ enabled: Schema.Boolean })

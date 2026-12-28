@@ -1,12 +1,12 @@
-import type { MiniFrontendInput } from "@xall-ai/tui/mini"
-import { createModelPreferenceRepository } from "@xall-ai/tui/model-preference"
+import type { MiniFrontendInput } from "@aperfold/tui/mini"
+import { createModelPreferenceRepository } from "@aperfold/tui/model-preference"
 import fs from "node:fs"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { ReadStream } from "node:tty"
 import { XALL_VERSION } from "./version"
 
-export const INTERACTIVE_INPUT_ERROR = "xall mini requires a controlling terminal for input"
+export const INTERACTIVE_INPUT_ERROR = "tavi mini requires a controlling terminal for input"
 
 export type InteractiveStdin = {
   stdin: NodeJS.ReadStream
@@ -151,7 +151,7 @@ export function createMiniHost(input: {
     },
     editor: {
       async open(options) {
-        const { openEditor } = await import("@xall-ai/tui/editor")
+        const { openEditor } = await import("@aperfold/tui/editor")
         return openEditor(options)
       },
     },

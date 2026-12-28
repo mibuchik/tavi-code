@@ -24,8 +24,8 @@ export function cliErrorMessage(input: unknown): string | undefined {
     return [
       `Model not found: ${field(model, "providerID")}/${field(model, "modelID")}`,
       ...(suggestions.length ? ["Did you mean: " + suggestions.join(", ")] : []),
-      "Try: `xall models` to list available models",
-      "Or check your config (xall.json) provider/model names",
+      "Try: `tavi models` to list available models",
+      "Or check your config (tavi.json) provider/model names",
     ].join("\n")
   }
 

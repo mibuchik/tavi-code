@@ -1,14 +1,14 @@
 export * as ServerProcess from "./server-process"
 
 import { NodeServices } from "@effect/platform-node"
-import { Service } from "@xall-ai/client/effect/service"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Global } from "@xall-ai/util/global"
+import { Service } from "@aperfold/client/effect/service"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Global } from "@aperfold/util/global"
 import { XALL_ARTIFACT, XALL_CHANNEL, XALL_VERSION } from "./version"
-import { AppProcess } from "@xall-ai/util/process"
+import { AppProcess } from "@aperfold/util/process"
 import { randomBytes, randomUUID } from "node:crypto"
 import { Effect, Option, Redacted, Schema } from "effect"
-import { PersistentPty } from "@xall-ai/schema/persistent-pty"
+import { PersistentPty } from "@aperfold/schema/persistent-pty"
 import { HttpServer } from "effect/http"
 import { NetAddress } from "effect/net"
 import { Env } from "./env"
@@ -81,7 +81,7 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
       // Keep a package-manager or curl install replaceable while the service runs; Desktop updates its own copy.
       if (options.mode === "service" && process.platform === "win32" && RetainedImage.installed(global.home))
         yield* RetainedImage.retain(global.cache, "service")
-      const { start } = yield* Effect.promise(() => import("@xall-ai/server/process"))
+      const { start } = yield* Effect.promise(() => import("@aperfold/server/process"))
       const environmentPassword = yield* Env.password
       // Keep the lease credential out of the environment inherited by tools.
       if (options.mode === "stdio") {
@@ -179,7 +179,7 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
             return yield* Effect.fail(
               new Error(
                 `Managed service port ${port} on ${hostname} is already in use by ${owner ?? "another process"}. ` +
-                  "Configure another port with `xall service set port <port>` and start the service again.",
+                  "Configure another port with `tavi service set port <port>` and start the service again.",
                 { cause: error },
               ),
             )

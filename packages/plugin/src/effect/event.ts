@@ -1,4 +1,4 @@
-import type { EventSubscribeInput, EventSubscribeOutput, SelectedEvent } from "@xall-ai/client/effect/api"
+import type { EventSubscribeInput, EventSubscribeOutput, SelectedEvent } from "@aperfold/client/effect/api"
 import type { Stream } from "effect"
 
 type EventType = NonNullable<EventSubscribeInput["types"]>[number]

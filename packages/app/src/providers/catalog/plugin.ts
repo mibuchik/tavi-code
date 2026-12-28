@@ -1,4 +1,4 @@
-import type { PluginInfo } from "@xall-ai/client"
+import type { PluginInfo } from "@aperfold/client"
 
 export function pluginLabel(plugin: PluginInfo) {
   if (plugin.id) return plugin.id

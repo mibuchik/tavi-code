@@ -3,15 +3,15 @@ import type { LegalDocumentContent } from "~/lib/legal"
 export const termsOfService: LegalDocumentContent = {
   path: "/legal/terms-of-service",
   title: "Terms of Use",
-  metaTitle: "XaLL Code | Terms of Use for the website and hosted services",
+  metaTitle: "Tavi Code | Terms of Use for the website and hosted services",
   effective: "Effective date: Nov 8, 2026",
   description:
-    "The rules that govern your use of the XaLL Code website, inference product and hosted software, including your account, payments and acceptable use.",
+    "The rules that govern your use of the Tavi Code website, inference product and hosted software, including your account, payments and acceptable use.",
   body: [
     [
       "p",
       {},
-      'Welcome to XaLL Code. Please read on to learn the rules and restrictions that govern your use of XaLL Code\'s website, inference product and hosted software offering (the "Services"). If you have any questions, comments, or concerns regarding these terms or the Services, please contact us at:',
+      'Welcome to Tavi Code. Please read on to learn the rules and restrictions that govern your use of Tavi Code\'s website, inference product and hosted software offering (the "Services"). If you have any questions, comments, or concerns regarding these terms or the Services, please contact us at:',
     ],
     ["p", {}, "Email: ", ["a", { href: "mailto:help@anoma.ly" }, "help@anoma.ly"]],
     [
@@ -19,7 +19,7 @@ export const termsOfService: LegalDocumentContent = {
       {},
       'These Terms of Use (the "Terms") are a binding contract between you and ',
       ["strong", {}, "ANOMALY INNOVATIONS, INC."],
-      ' ("XaLL Code," "we" and "us"). Your use of the Services in any way means that you agree to all of these Terms, and these Terms will remain in effect while you use the Services. These Terms include the provisions in this document as well as those in the Privacy Policy ',
+      ' ("Tavi Code," "we" and "us"). Your use of the Services in any way means that you agree to all of these Terms, and these Terms will remain in effect while you use the Services. These Terms include the provisions in this document as well as those in the Privacy Policy ',
       ["a", { href: "/legal/privacy-policy" }, "https://xall.local/legal/privacy-policy"],
       ". ",
       [
@@ -57,11 +57,11 @@ export const termsOfService: LegalDocumentContent = {
       ["a", { href: "#arbitration-agreement" }, "ARBITRATION AGREEMENT SECTION BELOW"],
       ", YOU AGREE THAT DISPUTES BETWEEN YOU AND US WILL BE RESOLVED BY BINDING, INDIVIDUAL ARBITRATION AND YOU WAIVE YOUR RIGHT TO PARTICIPATE IN A CLASS ACTION LAWSUIT OR CLASS-WIDE ARBITRATION.",
     ],
-    ["h2", { id: "what-is-opencode" }, "What is XaLL Code?"],
+    ["h2", { id: "what-is-opencode" }, "What is Tavi Code?"],
     [
       "p",
       {},
-      'XaLL Code is an AI-powered coding agent that helps you write, understand, and modify code using large language models. Certain of these large language models are provided by third parties ("Third Party Models") and certain of these models are provided directly by us if you use the XaLL Code Models paid offering ("XaLL Code Models"). Regardless of whether you use Third Party Models or XaLL Code Models, XaLL Code enables you to access the functionality of models through a coding agent running within your terminal.',
+      'Tavi Code is an AI-powered coding agent that helps you write, understand, and modify code using large language models. Certain of these large language models are provided by third parties ("Third Party Models") and certain of these models are provided directly by us if you use the Tavi Code Models paid offering ("Tavi Code Models"). Regardless of whether you use Third Party Models or Tavi Code Models, Tavi Code enables you to access the functionality of models through a coding agent running within your terminal.',
     ],
     ["h2", { id: "will-these-terms-ever-change" }, "Will these Terms ever change?"],
     [
@@ -83,7 +83,7 @@ export const termsOfService: LegalDocumentContent = {
     [
       "p",
       {},
-      "XaLL Code takes the privacy of its users very seriously. For the current XaLL Code Privacy Policy, please click here ",
+      "Tavi Code takes the privacy of its users very seriously. For the current Tavi Code Privacy Policy, please click here ",
       ["a", { href: "https://xall.local/legal/privacy-policy" }, "https://xall.local/legal/privacy-policy"],
       ".",
     ],
@@ -95,7 +95,7 @@ export const termsOfService: LegalDocumentContent = {
       ["a", { href: "mailto:help@anoma.ly" }, "help@anoma.ly"],
       ".",
     ],
-    ["h2", { id: "what-are-the-basics" }, "What are the basics of using XaLL Code?"],
+    ["h2", { id: "what-are-the-basics" }, "What are the basics of using Tavi Code?"],
     [
       "p",
       {},
@@ -118,12 +118,12 @@ export const termsOfService: LegalDocumentContent = {
       [
         "li",
         {},
-        "infringes or violates the intellectual property rights or any other rights of anyone else (including XaLL Code);",
+        "infringes or violates the intellectual property rights or any other rights of anyone else (including Tavi Code);",
       ],
       [
         "li",
         {},
-        "violates any law or regulation, including, without limitation, any applicable export control laws, privacy laws or any other purpose not reasonably intended by XaLL Code;",
+        "violates any law or regulation, including, without limitation, any applicable export control laws, privacy laws or any other purpose not reasonably intended by Tavi Code;",
       ],
       [
         "li",
@@ -205,20 +205,20 @@ export const termsOfService: LegalDocumentContent = {
     [
       "p",
       {},
-      "If you use XaLL Code with Third Party Models, then your Content will be subject to the data retention policies of the providers of such Third Party Models. Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers. You should review the terms and conditions applicable to any Third Party Model for more information about the data use and retention policies applicable to such Third Party Models.",
+      "If you use Tavi Code with Third Party Models, then your Content will be subject to the data retention policies of the providers of such Third Party Models. Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers. You should review the terms and conditions applicable to any Third Party Model for more information about the data use and retention policies applicable to such Third Party Models.",
     ],
     ["h2", { id: "what-about-third-party-models" }, "What about Third Party Models?"],
     [
       "p",
       {},
-      "The Services enable you to access and use Third Party Models, which are not owned or controlled by XaLL Code. Your ability to access Third Party Models is contingent on you having API keys or otherwise having the right to access such Third Party Models.",
+      "The Services enable you to access and use Third Party Models, which are not owned or controlled by Tavi Code. Your ability to access Third Party Models is contingent on you having API keys or otherwise having the right to access such Third Party Models.",
     ],
     [
       "p",
       {},
-      "XaLL Code has no control over, and assumes no responsibility for, the content, accuracy, privacy policies, or practices of any providers of Third Party Models. We encourage you to read the terms and conditions and privacy policy of each provider of a Third Party Model that you choose to utilize. By using the Services, you release and hold us harmless from any and all liability arising from your use of any Third Party Model.",
+      "Tavi Code has no control over, and assumes no responsibility for, the content, accuracy, privacy policies, or practices of any providers of Third Party Models. We encourage you to read the terms and conditions and privacy policy of each provider of a Third Party Model that you choose to utilize. By using the Services, you release and hold us harmless from any and all liability arising from your use of any Third Party Model.",
     ],
-    ["h2", { id: "will-opencode-ever-change-the-services" }, "Will XaLL Code ever change the Services?"],
+    ["h2", { id: "will-opencode-ever-change-the-services" }, "Will Tavi Code ever change the Services?"],
     [
       "p",
       {},
@@ -234,7 +234,7 @@ export const termsOfService: LegalDocumentContent = {
     [
       "p",
       {},
-      'Certain of our Services, including XaLL Code Models, may be subject to payments now or in the future (the "Paid Services"). Please see our Paid Services page ',
+      'Certain of our Services, including Tavi Code Models, may be subject to payments now or in the future (the "Paid Services"). Please see our Paid Services page ',
       ["a", { href: "https://xall.local/console/models" }, "https://xall.local/console/models"],
       " for a description of the current Paid Services. Please note that any payment terms presented to you in the process of using or signing up for a Paid Service are deemed part of these Terms.",
     ],
@@ -281,7 +281,7 @@ export const termsOfService: LegalDocumentContent = {
     [
       "p",
       {},
-      "XaLL Code is also free to terminate (or suspend access to) your use of the Services for any reason in our discretion, including your breach of these Terms. XaLL Code has the sole right to decide whether you are in violation of any of the restrictions set forth in these Terms.",
+      "Tavi Code is also free to terminate (or suspend access to) your use of the Services for any reason in our discretion, including your breach of these Terms. Tavi Code has the sole right to decide whether you are in violation of any of the restrictions set forth in these Terms.",
     ],
     [
       "p",
@@ -293,7 +293,7 @@ export const termsOfService: LegalDocumentContent = {
     [
       "p",
       {},
-      'XaLL Code and its licensors, suppliers, partners, parent, subsidiaries or affiliated entities, and each of their respective officers, directors, members, employees, consultants, contract employees, representatives and agents, and each of their respective successors and assigns (XaLL Code and all such parties together, the "XaLL Code Parties") make no representations or warranties concerning the Services, including without limitation regarding any Content contained in or accessed through the Services, and the XaLL Code Parties will not be responsible or liable for the accuracy, copyright compliance, legality, or decency of material contained in or accessed through the Services or any claims, actions, suits procedures, costs, expenses, damages or liabilities arising out of use of, or in any way related to your participation in, the Services. The XaLL Code Parties make no representations or warranties regarding suggestions or recommendations of services or products offered or purchased through or in connection with the Services. THE SERVICES AND CONTENT ARE PROVIDED BY OPENCODE (AND ITS LICENSORS AND SUPPLIERS) ON AN "AS-IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT USE OF THE SERVICES WILL BE UNINTERRUPTED OR ERROR-FREE. SOME STATES DO NOT ALLOW LIMITATIONS ON HOW LONG AN IMPLIED WARRANTY LASTS, SO THE ABOVE LIMITATIONS MAY NOT APPLY TO YOU.',
+      'Tavi Code and its licensors, suppliers, partners, parent, subsidiaries or affiliated entities, and each of their respective officers, directors, members, employees, consultants, contract employees, representatives and agents, and each of their respective successors and assigns (Tavi Code and all such parties together, the "Tavi Code Parties") make no representations or warranties concerning the Services, including without limitation regarding any Content contained in or accessed through the Services, and the Tavi Code Parties will not be responsible or liable for the accuracy, copyright compliance, legality, or decency of material contained in or accessed through the Services or any claims, actions, suits procedures, costs, expenses, damages or liabilities arising out of use of, or in any way related to your participation in, the Services. The Tavi Code Parties make no representations or warranties regarding suggestions or recommendations of services or products offered or purchased through or in connection with the Services. THE SERVICES AND CONTENT ARE PROVIDED BY OPENCODE (AND ITS LICENSORS AND SUPPLIERS) ON AN "AS-IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT USE OF THE SERVICES WILL BE UNINTERRUPTED OR ERROR-FREE. SOME STATES DO NOT ALLOW LIMITATIONS ON HOW LONG AN IMPLIED WARRANTY LASTS, SO THE ABOVE LIMITATIONS MAY NOT APPLY TO YOU.',
     ],
     ["h3", { id: "limitation-of-liability" }, "Limitation of Liability"],
     [
@@ -305,13 +305,13 @@ export const termsOfService: LegalDocumentContent = {
     [
       "p",
       {},
-      'You agree to indemnify and hold the XaLL Code Parties harmless from and against any and all claims, liabilities, damages (actual and consequential), losses and expenses (including attorneys\' fees) arising from or in any way related to any claims relating to (a) your use of the Services, and (b) your violation of these Terms. In the event of such a claim, suit, or action ("Claim"), we will attempt to provide notice of the Claim to the contact information we have for your account (provided that failure to deliver such notice shall not eliminate or reduce your indemnification obligations hereunder).',
+      'You agree to indemnify and hold the Tavi Code Parties harmless from and against any and all claims, liabilities, damages (actual and consequential), losses and expenses (including attorneys\' fees) arising from or in any way related to any claims relating to (a) your use of the Services, and (b) your violation of these Terms. In the event of such a claim, suit, or action ("Claim"), we will attempt to provide notice of the Claim to the contact information we have for your account (provided that failure to deliver such notice shall not eliminate or reduce your indemnification obligations hereunder).',
     ],
     ["h3", { id: "assignment" }, "Assignment"],
     [
       "p",
       {},
-      "You may not assign, delegate or transfer these Terms or your rights or obligations hereunder, or your Services account, in any way (by operation of law or otherwise) without XaLL Code's prior written consent. We may transfer, assign, or delegate these Terms and our rights and obligations without consent.",
+      "You may not assign, delegate or transfer these Terms or your rights or obligations hereunder, or your Services account, in any way (by operation of law or otherwise) without Tavi Code's prior written consent. We may transfer, assign, or delegate these Terms and our rights and obligations without consent.",
     ],
     ["h3", { id: "choice-of-law" }, "Choice of Law"],
     [
@@ -323,7 +323,7 @@ export const termsOfService: LegalDocumentContent = {
     [
       "p",
       {},
-      'Please read the following ARBITRATION AGREEMENT carefully because it requires you to arbitrate certain disputes and claims with XaLL Code and limits the manner in which you can seek relief from XaLL Code. Both you and XaLL Code acknowledge and agree that for the purposes of any dispute arising out of or relating to the subject matter of these Terms, XaLL Code\'s officers, directors, employees and independent contractors ("Personnel") are third-party beneficiaries of these Terms, and that upon your acceptance of these Terms, Personnel will have the right (and will be deemed to have accepted the right) to enforce these Terms against you as the third-party beneficiary hereof.',
+      'Please read the following ARBITRATION AGREEMENT carefully because it requires you to arbitrate certain disputes and claims with Tavi Code and limits the manner in which you can seek relief from Tavi Code. Both you and Tavi Code acknowledge and agree that for the purposes of any dispute arising out of or relating to the subject matter of these Terms, Tavi Code\'s officers, directors, employees and independent contractors ("Personnel") are third-party beneficiaries of these Terms, and that upon your acceptance of these Terms, Personnel will have the right (and will be deemed to have accepted the right) to enforce these Terms against you as the third-party beneficiary hereof.',
     ],
     ["h4", {}, "Arbitration Rules; Applicability of Arbitration Agreement"],
     [
@@ -335,25 +335,25 @@ export const termsOfService: LegalDocumentContent = {
     [
       "p",
       {},
-      "The Rules will govern payment of all arbitration fees. XaLL Code will pay all arbitration fees for claims less than seventy-five thousand ($75,000) dollars. XaLL Code will not seek its attorneys' fees and costs in arbitration unless the arbitrator determines that your claim is frivolous.",
+      "The Rules will govern payment of all arbitration fees. Tavi Code will pay all arbitration fees for claims less than seventy-five thousand ($75,000) dollars. Tavi Code will not seek its attorneys' fees and costs in arbitration unless the arbitrator determines that your claim is frivolous.",
     ],
     ["h4", {}, "Small Claims Court; Infringement"],
     [
       "p",
       {},
-      "Either you or XaLL Code may assert claims, if they qualify, in small claims court in New Castle County, Delaware or any United States county where you live or work. Furthermore, notwithstanding the foregoing obligation to arbitrate disputes, each party shall have the right to pursue injunctive or other equitable relief at any time, from any court of competent jurisdiction, to prevent the actual or threatened infringement, misappropriation or violation of a party's copyrights, trademarks, trade secrets, patents or other intellectual property rights.",
+      "Either you or Tavi Code may assert claims, if they qualify, in small claims court in New Castle County, Delaware or any United States county where you live or work. Furthermore, notwithstanding the foregoing obligation to arbitrate disputes, each party shall have the right to pursue injunctive or other equitable relief at any time, from any court of competent jurisdiction, to prevent the actual or threatened infringement, misappropriation or violation of a party's copyrights, trademarks, trade secrets, patents or other intellectual property rights.",
     ],
     ["h4", {}, "Waiver of Jury Trial"],
     [
       "p",
       {},
-      "YOU AND OPENCODE WAIVE ANY CONSTITUTIONAL AND STATUTORY RIGHTS TO GO TO COURT AND HAVE A TRIAL IN FRONT OF A JUDGE OR JURY. You and XaLL Code are instead choosing to have claims and disputes resolved by arbitration. Arbitration procedures are typically more limited, more efficient, and less costly than rules applicable in court and are subject to very limited review by a court. In any litigation between you and XaLL Code over whether to vacate or enforce an arbitration award, YOU AND OPENCODE WAIVE ALL RIGHTS TO A JURY TRIAL, and elect instead to have the dispute be resolved by a judge.",
+      "YOU AND OPENCODE WAIVE ANY CONSTITUTIONAL AND STATUTORY RIGHTS TO GO TO COURT AND HAVE A TRIAL IN FRONT OF A JUDGE OR JURY. You and Tavi Code are instead choosing to have claims and disputes resolved by arbitration. Arbitration procedures are typically more limited, more efficient, and less costly than rules applicable in court and are subject to very limited review by a court. In any litigation between you and Tavi Code over whether to vacate or enforce an arbitration award, YOU AND OPENCODE WAIVE ALL RIGHTS TO A JURY TRIAL, and elect instead to have the dispute be resolved by a judge.",
     ],
     ["h4", { id: "waiver-of-class" }, "Waiver of Class or Consolidated Actions"],
     [
       "p",
       {},
-      "ALL CLAIMS AND DISPUTES WITHIN THE SCOPE OF THIS ARBITRATION AGREEMENT MUST BE ARBITRATED OR LITIGATED ON AN INDIVIDUAL BASIS AND NOT ON A CLASS BASIS. CLAIMS OF MORE THAN ONE CUSTOMER OR USER CANNOT BE ARBITRATED OR LITIGATED JOINTLY OR CONSOLIDATED WITH THOSE OF ANY OTHER CUSTOMER OR USER. If however, this waiver of class or consolidated actions is deemed invalid or unenforceable, neither you nor XaLL Code is entitled to arbitration; instead all claims and disputes will be resolved in a court as set forth in (g) below.",
+      "ALL CLAIMS AND DISPUTES WITHIN THE SCOPE OF THIS ARBITRATION AGREEMENT MUST BE ARBITRATED OR LITIGATED ON AN INDIVIDUAL BASIS AND NOT ON A CLASS BASIS. CLAIMS OF MORE THAN ONE CUSTOMER OR USER CANNOT BE ARBITRATED OR LITIGATED JOINTLY OR CONSOLIDATED WITH THOSE OF ANY OTHER CUSTOMER OR USER. If however, this waiver of class or consolidated actions is deemed invalid or unenforceable, neither you nor Tavi Code is entitled to arbitration; instead all claims and disputes will be resolved in a court as set forth in (g) below.",
     ],
     ["h4", {}, "Opt-out"],
     [
@@ -365,24 +365,24 @@ export const termsOfService: LegalDocumentContent = {
     [
       "p",
       {},
-      "If you send the opt-out notice in (f), and/or in any circumstances where the foregoing arbitration agreement permits either you or XaLL Code to litigate any dispute arising out of or relating to the subject matter of these Terms in court, then the foregoing arbitration agreement will not apply to either party, and both you and XaLL Code agree that any judicial proceeding (other than small claims actions) will be brought in the state or federal courts located in, respectively, New Castle County, Delaware, or the federal district in which that county falls.",
+      "If you send the opt-out notice in (f), and/or in any circumstances where the foregoing arbitration agreement permits either you or Tavi Code to litigate any dispute arising out of or relating to the subject matter of these Terms in court, then the foregoing arbitration agreement will not apply to either party, and both you and Tavi Code agree that any judicial proceeding (other than small claims actions) will be brought in the state or federal courts located in, respectively, New Castle County, Delaware, or the federal district in which that county falls.",
     ],
     ["h4", {}, "Severability"],
     [
       "p",
       {},
-      "If the prohibition against class actions and other claims brought on behalf of third parties contained above is found to be unenforceable, then all of the preceding language in this Arbitration Agreement section will be null and void. This arbitration agreement will survive the termination of your relationship with XaLL Code.",
+      "If the prohibition against class actions and other claims brought on behalf of third parties contained above is found to be unenforceable, then all of the preceding language in this Arbitration Agreement section will be null and void. This arbitration agreement will survive the termination of your relationship with Tavi Code.",
     ],
     ["h3", { id: "miscellaneous" }, "Miscellaneous"],
     [
       "p",
       {},
-      "You will be responsible for paying, withholding, filing, and reporting all taxes, duties, and other governmental assessments associated with your activity in connection with the Services, provided that the XaLL Code may, in its sole discretion, do any of the foregoing on your behalf or for itself as it sees fit. The failure of either you or us to exercise, in any way, any right herein shall not be deemed a waiver of any further rights hereunder. If any provision of these Terms are found to be unenforceable or invalid, that provision will be limited or eliminated, to the minimum extent necessary, so that these Terms shall otherwise remain in full force and effect and enforceable. You and XaLL Code agree that these Terms are the complete and exclusive statement of the mutual understanding between you and XaLL Code, and that these Terms supersede and cancel all previous written and oral agreements, communications and other understandings relating to the subject matter of these Terms. You hereby acknowledge and agree that you are not an employee, agent, partner, or joint venture of XaLL Code, and you do not have any authority of any kind to bind XaLL Code in any respect whatsoever.",
+      "You will be responsible for paying, withholding, filing, and reporting all taxes, duties, and other governmental assessments associated with your activity in connection with the Services, provided that the Tavi Code may, in its sole discretion, do any of the foregoing on your behalf or for itself as it sees fit. The failure of either you or us to exercise, in any way, any right herein shall not be deemed a waiver of any further rights hereunder. If any provision of these Terms are found to be unenforceable or invalid, that provision will be limited or eliminated, to the minimum extent necessary, so that these Terms shall otherwise remain in full force and effect and enforceable. You and Tavi Code agree that these Terms are the complete and exclusive statement of the mutual understanding between you and Tavi Code, and that these Terms supersede and cancel all previous written and oral agreements, communications and other understandings relating to the subject matter of these Terms. You hereby acknowledge and agree that you are not an employee, agent, partner, or joint venture of Tavi Code, and you do not have any authority of any kind to bind Tavi Code in any respect whatsoever.",
     ],
     [
       "p",
       {},
-      "Except as expressly set forth in the section above regarding the arbitration agreement, you and XaLL Code agree there are no third-party beneficiaries intended under these Terms.",
+      "Except as expressly set forth in the section above regarding the arbitration agreement, you and Tavi Code agree there are no third-party beneficiaries intended under these Terms.",
     ],
   ],
 }

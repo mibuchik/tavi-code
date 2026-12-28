@@ -1,6 +1,6 @@
 import { createMemo, createSignal, onCleanup, runWithOwner, untrack } from "solid-js"
-import type { FormInfo, LocationRef } from "@xall-ai/client/promise"
-import type { Data } from "@xall-ai/client/solid"
+import type { FormInfo, LocationRef } from "@aperfold/client/promise"
+import type { Data } from "@aperfold/client/solid"
 import type { ServerSDK } from "@/runtime/server/client"
 import { ScopedKey } from "@/runtime/server/scope"
 import { showToast } from "@/shell/notifications/toast"

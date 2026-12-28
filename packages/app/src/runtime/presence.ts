@@ -1,4 +1,4 @@
-import { observeReducedMotion, prefersReducedMotion } from "@xall-ai/ui/motion"
+import { observeReducedMotion, prefersReducedMotion } from "@aperfold/ui/motion"
 import { createEffect, createSignal, onCleanup, untrack, type Accessor } from "solid-js"
 import {
   createPresenceState,

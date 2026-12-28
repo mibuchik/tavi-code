@@ -8,7 +8,7 @@ import {
   type SessionInboxListOutput,
   type SessionMessageAssistantTool,
   type SessionMessageInfo,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import { runNonInteractivePrompt } from "../../src/run/noninteractive"
 
 type V2Event = EventSubscribeOutput
@@ -60,7 +60,7 @@ function settled(outcome: "success" | "interrupted" = "success"): V2Event {
   }
 }
 
-function stepStarted(): V2Event {
+function stepStarted(model = { providerID: "test", id: "test-model" }): V2Event {
   return {
     id: "evt_step_started",
     created: 1,
@@ -71,7 +71,7 @@ function stepStarted(): V2Event {
       sessionID: "ses_1",
       assistantMessageID: "msg_assistant",
       agent: "build",
-      model: { providerID: "test", id: "test-model" },
+      model,
     },
   }
 }
@@ -390,6 +390,13 @@ const subagentJob: ExperimentalJobListOutput[number] = {
 }
 
 describe("runNonInteractivePrompt", () => {
+  test("prints Tavi and the public model name in human-readable step headers", async () => {
+    const output = await capture({
+      turn: (id) => [prompted(id), stepStarted({ providerID: "xall-api", id: "xallbi-nam" }), settled()],
+    })
+    expect(output.stderr).toContain("> Tavi · Thread 1")
+  })
+
   test("keeps formatted tool output and compact tool metadata in JSON", async () => {
     const output = await capture({ format: "json", turn: successfulGrep })
     const events = output.stdout

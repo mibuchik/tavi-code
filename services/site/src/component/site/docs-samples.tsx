@@ -27,13 +27,13 @@ export function DocsSamples(props: {
     <>
       <props.Section id="typography">
         <props.Sample variant="typography">
-          <h1>Heading 1 · Configure XaLL Code</h1>
+          <h1>Heading 1 · Configure Tavi Code</h1>
           <h2>Heading 2 · Providers</h2>
           <h3>Heading 3 · Local models</h3>
           <h4>Heading 4 · Ollama</h4>
           <h5>Heading 5 · Context limits</h5>
           <h6>Heading 6 · Notes</h6>
-          <p data-slot="lead">Lead · XaLL Code is an open source coding agent for the terminal, desktop and web.</p>
+          <p data-slot="lead">Lead · Tavi Code is an open source coding agent for the terminal, desktop and web.</p>
           <p>
             Body · Run <code>opencode</code> in a project to open the terminal interface. See{" "}
             <a href="#config">Config</a> for every option, or read the{" "}
@@ -43,7 +43,7 @@ export function DocsSamples(props: {
             .
           </p>
           <p>
-            <small>Small · Requires XaLL Code 2.0 or later.</small> The <abbr title="Agent Client Protocol">ACP</abbr>{" "}
+            <small>Small · Requires Tavi Code 2.0 or later.</small> The <abbr title="Agent Client Protocol">ACP</abbr>{" "}
             server speaks JSON-RPC.
           </p>
         </props.Sample>
@@ -78,7 +78,7 @@ export function DocsSamples(props: {
             <li>Sessions are saved, so you can come back to them.</li>
           </ul>
           <ol>
-            <li>Install XaLL Code.</li>
+            <li>Install Tavi Code.</li>
             <li>
               Connect a provider with <code>/connect</code>.
             </li>
@@ -107,7 +107,7 @@ export function DocsSamples(props: {
         <props.Sample variant="blockquote">
           <blockquote>
             <p>
-              Homebrew's own <code>brew install opencode</code> formula also installs XaLL Code 2. Each release publishes
+              Homebrew's own <code>brew install opencode</code> formula also installs Tavi Code 2. Each release publishes
               first to the <code>anomalyco/tap/opencode-v2</code> formula.
             </p>
           </blockquote>
@@ -178,7 +178,7 @@ export function DocsSamples(props: {
         <props.Sample variant="tabs">
           <div data-component="code-tabs">
             <div data-slot="tabs" role="tablist" aria-label="Install method">
-              <For each={["curl", "npm", "brew"]}>
+              <For each={["Linux", "Windows", "Source"]}>
                 {(label, index) => (
                   <button
                     type="button"
@@ -196,9 +196,9 @@ export function DocsSamples(props: {
               <code>
                 {
                   [
-                    "curl -fsSL https://xall.local/v2/install | bash",
-                    "npm install -g @xall-ai/cli",
-                    "brew install anomalyco/tap/opencode-v2",
+                    "curl -fsSL https://raw.githubusercontent.com/mibuchik/tavi-code/main/scripts/install.sh | bash",
+                    "Invoke-WebRequest https://raw.githubusercontent.com/mibuchik/tavi-code/main/scripts/install.ps1 -OutFile install.ps1; .\\install.ps1",
+                    "git clone https://github.com/mibuchik/tavi-code.git && cd tavi-code && bun install --frozen-lockfile && bun run --cwd packages/cli script/build.ts --single --skip-install --skip-web-ui",
                   ][tab()]
                 }
               </code>
@@ -206,9 +206,9 @@ export function DocsSamples(props: {
                 slot="copy"
                 text={
                   [
-                    "curl -fsSL https://xall.local/v2/install | bash",
-                    "npm install -g @xall-ai/cli",
-                    "brew install anomalyco/tap/opencode-v2",
+                    "curl -fsSL https://raw.githubusercontent.com/mibuchik/tavi-code/main/scripts/install.sh | bash",
+                    "Invoke-WebRequest https://raw.githubusercontent.com/mibuchik/tavi-code/main/scripts/install.ps1 -OutFile install.ps1; .\\install.ps1",
+                    "git clone https://github.com/mibuchik/tavi-code.git && cd tavi-code && bun install --frozen-lockfile && bun run --cwd packages/cli script/build.ts --single --skip-install --skip-web-ui",
                   ][tab()]
                 }
               />
@@ -413,7 +413,7 @@ export function DocsSamples(props: {
             </li>
             <li>
               <p>
-                <strong>Restart XaLL Code.</strong> Plugins load on start.
+                <strong>Restart Tavi Code.</strong> Plugins load on start.
               </p>
               <CodeFrame variant="terminal" kind="terminal" label="Terminal" copy="$ opencode service restart">
                 <pre data-component="code-block">
@@ -434,8 +434,8 @@ export function DocsSamples(props: {
             <For
               each={[
                 ["Plugins", "Hook into sessions, tools and events."],
-                ["Client", "Talk to a running XaLL Code server from JavaScript."],
-                ["SDK", "Embed XaLL Code in your own app."],
+                ["Client", "Talk to a running Tavi Code server from JavaScript."],
+                ["SDK", "Embed Tavi Code in your own app."],
               ]}
             >
               {([title, body]) => (
@@ -528,7 +528,7 @@ export function DocsSamples(props: {
       <props.Section id="details">
         <props.Sample variant="details">
           <details>
-            <summary>Why does XaLL Code ask before running commands?</summary>
+            <summary>Why does Tavi Code ask before running commands?</summary>
             <p>
               The default <code>bash</code> permission is <code>ask</code>, so nothing runs without your approval.
             </p>
@@ -543,8 +543,8 @@ export function DocsSamples(props: {
       <props.Section id="media">
         <props.Sample variant="media" label="image and video">
           <figure>
-            <img src={ogImage("/docs").src} alt="The XaLL Code docs" width="1200" height="630" />
-            <figcaption>The XaLL Code terminal interface.</figcaption>
+            <img src={ogImage("/docs").src} alt="The Tavi Code docs" width="1200" height="630" />
+            <figcaption>The Tavi Code terminal interface.</figcaption>
           </figure>
           <figure>
             <video controls muted playsinline preload="none" poster={ogImage("/docs").src} width="1200" height="630" />
@@ -586,7 +586,7 @@ export function DocsSamples(props: {
                 <code>opencode run [message..]</code>
               </pre>
             </CodeFrame>
-            <p>Run XaLL Code with a message, without the terminal interface.</p>
+            <p>Run Tavi Code with a message, without the terminal interface.</p>
             <table>
               <thead>
                 <tr>

@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
-import { Generate } from "@xall-ai/core/generate"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { Generate } from "@aperfold/core/generate"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Effect, Layer } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"

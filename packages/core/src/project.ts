@@ -7,12 +7,12 @@ import path from "path"
 import { AbsolutePath } from "./schema.js"
 import { Bus } from "./bus.js"
 import { Database } from "./database/database.js"
-import { Worktree } from "@xall-ai/schema/worktree"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { Worktree } from "@aperfold/schema/worktree"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Git } from "./git.js"
-import { AppProcess } from "@xall-ai/util/process"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { Hash } from "@xall-ai/util/hash"
+import { AppProcess } from "@aperfold/util/process"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { Hash } from "@aperfold/util/hash"
 import { ProjectSchema } from "./project/schema.js"
 import { ProjectTable, upsertProject } from "./project/sql.js"
 import { ProjectIcon } from "./project/icon.js"
@@ -70,7 +70,7 @@ export interface Options {
   readonly now?: () => number
 }
 
-const Now = Context.Reference<() => number>("@xall-ai/Project/Now", { defaultValue: () => Date.now })
+const Now = Context.Reference<() => number>("@aperfold/Project/Now", { defaultValue: () => Date.now })
 
 export interface ListInput {
   /** Includes archived Projects when true. */
@@ -98,7 +98,7 @@ export interface Interface {
   readonly sweep: () => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Project") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Project") {}
 
 function fromRow(row: typeof ProjectTable.$inferSelect): Info {
   const icon =

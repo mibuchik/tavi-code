@@ -4,22 +4,22 @@ import {
   mainOnlyModule,
   type PluginModule,
   type Entry,
-} from "@xall-ai/plugin/gui/host"
+} from "@aperfold/plugin/gui/host"
 
 // Plugin bundles share the host's module instances, so tokens, contexts and schemas they import are the same objects
 // the host checks against. In a window, the main SDK's name resolves to the window SDK.
 const modules = {
   effect: () => import("effect"),
-  "@xall-ai/plugin/gui": () => import("@xall-ai/plugin/gui"),
-  "@xall-ai/plugin/gui/main": () => import("@xall-ai/plugin/gui"),
-  "@xall-ai/plugin/gui/file": () => import("@xall-ai/plugin/gui/file"),
-  "@xall-ai/plugin/gui/review": () => import("@xall-ai/plugin/gui/review"),
-  "@xall-ai/plugin/gui/browser": () => import("@xall-ai/plugin/gui/browser"),
-  "@xall-ai/plugin/rpc": () => import("@xall-ai/plugin/rpc"),
-  "@xall-ai/schema/rpc": () => import("@xall-ai/schema/rpc"),
-  "@xall-ai/client": () => import("@xall-ai/client"),
-  "@xall-ai/client/effect": () => import("@xall-ai/client/effect"),
-  "@xall-ai/client/solid": () => import("@xall-ai/client/solid"),
+  "@aperfold/plugin/gui": () => import("@aperfold/plugin/gui"),
+  "@aperfold/plugin/gui/main": () => import("@aperfold/plugin/gui"),
+  "@aperfold/plugin/gui/file": () => import("@aperfold/plugin/gui/file"),
+  "@aperfold/plugin/gui/review": () => import("@aperfold/plugin/gui/review"),
+  "@aperfold/plugin/gui/browser": () => import("@aperfold/plugin/gui/browser"),
+  "@aperfold/plugin/rpc": () => import("@aperfold/plugin/rpc"),
+  "@aperfold/schema/rpc": () => import("@aperfold/schema/rpc"),
+  "@aperfold/client": () => import("@aperfold/client"),
+  "@aperfold/client/effect": () => import("@aperfold/client/effect"),
+  "@aperfold/client/solid": () => import("@aperfold/client/solid"),
   "solid-js": () => import("solid-js"),
   "solid-js/web": () => import("solid-js/web"),
   "solid-js/store": () => import("solid-js/store"),

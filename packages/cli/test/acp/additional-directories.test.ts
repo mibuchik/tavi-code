@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
-import type { Permission } from "@xall-ai/schema/permission"
+import type { Permission } from "@aperfold/schema/permission"
 import { makeSession, rpcError, startWire, type Wire } from "./wire-fixture"
 
 const key = "xall.acp.additionalDirectories"

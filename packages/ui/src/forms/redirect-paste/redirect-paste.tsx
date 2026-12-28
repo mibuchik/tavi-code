@@ -1,7 +1,7 @@
 import { createUniqueId, onMount, Show } from "solid-js"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { TextInput } from "@xall-ai/ui/text-input"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { TextInput } from "@aperfold/ui/text-input"
 import { useI18n } from "../../context/i18n"
 
 /** Why the last paste was not taken: the field was empty, or the server rejected the URL with `message`. */

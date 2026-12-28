@@ -13,12 +13,12 @@ import {
 } from "solid-js"
 import { createStore, produce, type Store } from "solid-js/store"
 import type { Schema } from "effect"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { useTheme } from "@xall-ai/ui/theme/context"
-import { toaster } from "@xall-ai/ui/toast"
-import { writeClipboard } from "@xall-ai/session-ui/copy"
-import { base64Encode } from "@xall-ai/util/encode"
-import { uuid } from "@xall-ai/util/uuid"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { useTheme } from "@aperfold/ui/theme/context"
+import { toaster } from "@aperfold/ui/toast"
+import { writeClipboard } from "@aperfold/session-ui/copy"
+import { base64Encode } from "@aperfold/util/encode"
+import { uuid } from "@aperfold/util/uuid"
 import {
   type App,
   type Layout,
@@ -35,8 +35,8 @@ import {
   type Storage,
   type StorageScope,
   type Tabs,
-} from "@xall-ai/plugin/gui"
-import { BuiltinPanel, type BuiltinStoreFrom, type BuiltinStoreOptions } from "@xall-ai/plugin/gui/builtin"
+} from "@aperfold/plugin/gui"
+import { BuiltinPanel, type BuiltinStoreFrom, type BuiltinStoreOptions } from "@aperfold/plugin/gui/builtin"
 import { usePlatform } from "@/runtime/platform/platform"
 import { same } from "@/runtime/persistence/equality"
 import { Persist, persisted, removePersisted } from "@/runtime/persistence/storage"

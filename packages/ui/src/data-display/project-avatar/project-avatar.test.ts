@@ -11,10 +11,10 @@ describe("getProjectAvatarSource", () => {
     expect(getProjectAvatarSource("abc", { url: "data:auto" })).toBe("data:auto")
   })
 
-  test("recognizes the XaLL Code repository by its remote-derived project ID", () => {
+  test("recognizes the Tavi Code repository by its remote-derived project ID", () => {
     const id = createHash("sha1").update("git-remote:github.com/anomalyco/opencode").digest("hex")
 
-    expect(getProjectAvatarSource(id)).toBe("https://xall.local/favicon.svg")
+    expect(getProjectAvatarSource(id)).toBe("https://aperfold.vercel.app/brand/favicon.svg")
     expect(getProjectAvatarSource(id, { override: "data:custom" })).toBe("data:custom")
     expect(getProjectAvatarSource(id, { color: "blue" })).toBeUndefined()
   })

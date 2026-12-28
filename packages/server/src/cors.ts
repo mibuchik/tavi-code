@@ -2,7 +2,7 @@ import { Context } from "effect"
 
 export type CorsOptions = { readonly cors?: ReadonlyArray<string> }
 
-export const CorsConfig = Context.Reference<CorsOptions | undefined>("@xall-ai/ServerCorsConfig", {
+export const CorsConfig = Context.Reference<CorsOptions | undefined>("@aperfold/ServerCorsConfig", {
   defaultValue: () => undefined,
 })
 

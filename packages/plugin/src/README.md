@@ -1,8 +1,8 @@
-# XaLL Code V2 Promise Plugin API
+# Tavi Code V2 Promise Plugin API
 
-The Promise plugin API at `@xall-ai/plugin` is the async/await equivalent of `@xall-ai/plugin/effect`. It grants plugins the same two in-process capabilities:
+The Promise plugin API at `@aperfold/plugin` is the async/await equivalent of `@aperfold/plugin/effect`. It grants plugins the same two in-process capabilities:
 
-- `hook` installs behavior at an XaLL Code extension point.
+- `hook` installs behavior at a Tavi Code extension point.
 - `reload` reruns every transform hook for a stateful domain.
 
 The Promise API uses Promises instead of Effects for setup, runtime hook
@@ -12,7 +12,7 @@ editor callbacks remain synchronous.
 ## Defining A Plugin
 
 ```ts
-import { Plugin } from "@xall-ai/plugin"
+import { Plugin } from "@aperfold/plugin"
 
 export default Plugin.define({
   id: "example",
@@ -27,7 +27,7 @@ export default Plugin.define({
 ```
 
 Plugin setup registers hooks imperatively through each domain's `hook` method.
-It may return a synchronous or asynchronous cleanup function. XaLL Code awaits
+It may return a synchronous or asynchronous cleanup function. Tavi Code awaits
 the cleanup when the plugin is unloaded or replaced:
 
 ```ts

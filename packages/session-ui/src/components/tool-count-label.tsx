@@ -1,6 +1,6 @@
 import { createMemo } from "solid-js"
-import { AnimatedNumber } from "@xall-ai/ui/animated-number"
-import { pluralCategory, pluralKey, useI18n, type UiI18nPluralKey } from "@xall-ai/ui/context/i18n"
+import { AnimatedNumber } from "@aperfold/ui/animated-number"
+import { pluralCategory, pluralKey, useI18n, type UiI18nPluralKey } from "@aperfold/ui/context/i18n"
 
 function split(text: string) {
   const match = /{{\s*count\s*}}/.exec(text)

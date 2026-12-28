@@ -12,7 +12,7 @@ import {
 } from "solid-js"
 import { reconcile } from "solid-js/store"
 import { Schema } from "effect"
-import { MenuItem, Server, type ServerEntry } from "@xall-ai/plugin/gui"
+import { MenuItem, Server, type ServerEntry } from "@aperfold/plugin/gui"
 import { Persistence } from "@/runtime/persistence/schema"
 import { Persist, persisted } from "@/runtime/persistence/storage"
 import {

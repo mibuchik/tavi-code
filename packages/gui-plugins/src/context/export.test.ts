@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { XallClient } from "@xall-ai/client/promise"
+import type { XallClient } from "@aperfold/client/promise"
 import { fetchSessionExport, sessionExportFilename } from "./export"
 
 /* oxlint-disable anti-slop/require-safety-comment-for-type-assertion, anti-slop/no-chained-type-assertions -- partial fixtures stand in for the client methods the export calls */

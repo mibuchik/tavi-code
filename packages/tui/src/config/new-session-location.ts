@@ -1,4 +1,4 @@
-import type { LocationRef } from "@xall-ai/client/promise"
+import type { LocationRef } from "@aperfold/client/promise"
 
 export function newSessionLocation(
   mode: "launch" | "inherit",

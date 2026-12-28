@@ -4,11 +4,11 @@ import { Context, Effect, Layer, Stream } from "effect"
 import { HttpClient, HttpClientRequest } from "effect/http"
 import { ChildProcess } from "effect/process"
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
-import { CrossSpawnSpawner } from "@xall-ai/util/cross-spawn-spawner"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { httpClient } from "@xall-ai/util/effect/app-node-platform"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Global } from "@xall-ai/util/global"
+import { CrossSpawnSpawner } from "@aperfold/util/cross-spawn-spawner"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { httpClient } from "@aperfold/util/effect/app-node-platform"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Global } from "@aperfold/util/global"
 import { which } from "../util/which.js"
 
 export namespace RipgrepBinary {
@@ -57,7 +57,7 @@ export namespace RipgrepBinary {
     readonly filepath: Effect.Effect<string, Error>
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@xall-ai/RipgrepBinary") {}
+  export class Service extends Context.Service<Service, Interface>()("@aperfold/RipgrepBinary") {}
 
   const layer = Layer.effect(
     Service,

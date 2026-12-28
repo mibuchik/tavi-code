@@ -17,8 +17,8 @@ copy provenance.
 
 ## Local Boundary
 
-The supported local entrypoint is `@xall-ai/core/database/drizzle`, exposed
-as the `EffectDrizzleSqlite` namespace. XaLL Code's database service consumes that
+The supported local entrypoint is `@aperfold/core/database/drizzle`, exposed
+as the `EffectDrizzleSqlite` namespace. Tavi Code's database service consumes that
 facade from `database/database.ts`.
 
 Material local adaptations include:

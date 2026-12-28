@@ -1,1 +1,1 @@
-export { createPluginSources } from "@xall-ai/plugin/source"
+export { createPluginSources } from "@aperfold/plugin/source"

@@ -1,21 +1,21 @@
 import { describe, expect } from "bun:test"
-import { Document, Event, Info, type Entry } from "@xall-ai/schema/config"
-import { ConfigPolicy } from "@xall-ai/schema/config/policy"
-import { Permission } from "@xall-ai/schema/permission"
-import { Config } from "@xall-ai/core/config"
-import { Integration } from "@xall-ai/core/integration"
-import { ConfigPolicyPlugin } from "@xall-ai/core/config/plugin/policy"
-import { Bus } from "@xall-ai/core/bus"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHooks } from "@xall-ai/core/plugin/hooks"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { Provider } from "@xall-ai/core/provider"
-import { Session } from "@xall-ai/core/session"
-import { Credential } from "@xall-ai/core/credential"
-import { ConfigIntegration } from "@xall-ai/core/config/integration"
-import { WebSearch } from "@xall-ai/core/websearch"
-import { WebSearchExa } from "@xall-ai/core/plugin/websearch/exa"
-import { WebSearchTinyFish } from "@xall-ai/core/plugin/websearch/tinyfish"
+import { Document, Event, Info, type Entry } from "@aperfold/schema/config"
+import { ConfigPolicy } from "@aperfold/schema/config/policy"
+import { Permission } from "@aperfold/schema/permission"
+import { Config } from "@aperfold/core/config"
+import { Integration } from "@aperfold/core/integration"
+import { ConfigPolicyPlugin } from "@aperfold/core/config/plugin/policy"
+import { Bus } from "@aperfold/core/bus"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHooks } from "@aperfold/core/plugin/hooks"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { Provider } from "@aperfold/core/provider"
+import { Session } from "@aperfold/core/session"
+import { Credential } from "@aperfold/core/credential"
+import { ConfigIntegration } from "@aperfold/core/config/integration"
+import { WebSearch } from "@aperfold/core/websearch"
+import { WebSearchExa } from "@aperfold/core/plugin/websearch/exa"
+import { WebSearchTinyFish } from "@aperfold/core/plugin/websearch/tinyfish"
 import { Effect, Schema } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { waitUntil } from "../lib/eventually"
@@ -273,7 +273,7 @@ describe("integration policy", () => {
         execute: () => Effect.succeed([]),
       })
       yield* catalog.transform((catalog) => {
-        // The signed-out free tier enables XaLL Code without any connection.
+        // The signed-out free tier enables Tavi Code without any connection.
         catalog.update(Provider.ID.opencode, (provider) => {
           provider.activation = "enabled"
         })
@@ -371,13 +371,13 @@ describe("integration policy", () => {
             type: "document",
             integrationID: origin,
             info: decode({
-              providers: { "acme-gateway": { package: "@xall-ai/ai/providers/openai-compatible", models: {} } },
+              providers: { "acme-gateway": { package: "@aperfold/ai/providers/openai-compatible", models: {} } },
             }),
           }),
           new Document({
             type: "document",
             info: decode({
-              providers: { "my-llm": { package: "@xall-ai/ai/providers/openai-compatible", models: {} } },
+              providers: { "my-llm": { package: "@aperfold/ai/providers/openai-compatible", models: {} } },
             }),
           }),
         ])

@@ -1,4 +1,4 @@
-import { mediaHashFromUri, type XallClient } from "@xall-ai/client"
+import { mediaHashFromUri, type XallClient } from "@aperfold/client"
 
 export type MediaCache = ReturnType<typeof createMediaCache>
 

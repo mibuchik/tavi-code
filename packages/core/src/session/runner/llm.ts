@@ -1,6 +1,6 @@
 export * as SessionRunnerLLM from "./llm.js"
 
-import { Message } from "@xall-ai/ai/effect"
+import { Message } from "@aperfold/ai/effect"
 import { and, desc, eq, inArray, sql } from "drizzle-orm"
 import { Cause, Effect, Exit, FiberMap, Layer } from "effect"
 import { Database } from "../../database/database.js"
@@ -24,7 +24,7 @@ import { SessionTitle } from "../title.js"
 import { toSessionError } from "../to-session-error.js"
 import { DrainResult, Service, type Interface } from "./index.js"
 import { Snapshot } from "../../snapshot.js"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { llmClient } from "../../effect/app-node-platform.js"
 import { effectiveStepLimit, readMegaThinkEnabled } from "../../effort-budget.js"
 import { StepFailedError } from "../error.js"
@@ -53,7 +53,7 @@ const DOOM_LOOP_STOP_PROMPT =
 
 const PSEUDO_TOOL_CALL_RE = /<(?:tool_call|function=|invoke\b|\/tool_call>)|<\|tool_calls?_begin\|>/i
 const THINK_BLOCK_RE = /<think>[\s\S]*?(?:<\/think>|$)/gi
-const LOCAL_RECOVERY_PROVIDERS = new Set(["ollama", "xall-turbo", "lmstudio", "llama.cpp", "vllm"])
+const LOCAL_RECOVERY_PROVIDERS = new Set(["ollama", "tavi-turbo", "xall-turbo", "lmstudio", "llama.cpp", "vllm"])
 
 function canonicalJson(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`

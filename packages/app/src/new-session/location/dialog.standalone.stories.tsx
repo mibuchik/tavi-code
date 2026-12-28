@@ -1,4 +1,4 @@
-import { Button } from "@xall-ai/ui/button"
+import { Button } from "@aperfold/ui/button"
 import { onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import {

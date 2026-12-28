@@ -1,3 +1,3 @@
-# @xall-ai/core
+# @aperfold/core
 
-Core runtime services for XaLL Code.
+Core runtime services for Tavi Code.

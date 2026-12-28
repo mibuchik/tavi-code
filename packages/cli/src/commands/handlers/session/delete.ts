@@ -1,5 +1,5 @@
-import { Xall } from "@xall-ai/client"
-import { Service } from "@xall-ai/client/effect/service"
+import { Xall } from "@aperfold/client"
+import { Service } from "@aperfold/client/effect/service"
 import { Effect } from "effect"
 import { EOL } from "node:os"
 import { Commands } from "../../commands"

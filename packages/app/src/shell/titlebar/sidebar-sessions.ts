@@ -1,4 +1,4 @@
-import type { XallEvent } from "@xall-ai/client/promise"
+import type { XallEvent } from "@aperfold/client/promise"
 import { mergeHomeSessionIndex } from "@/home/sessions/index"
 
 // Events that keep a preview tab. This is deliberately separate from recency: opening or passively updating a

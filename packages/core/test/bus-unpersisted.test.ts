@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect, Schema, SchemaTransformation } from "effect"
-import { Bus } from "@xall-ai/core/bus"
-import { Database } from "@xall-ai/core/database/database"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { Event } from "@xall-ai/schema/event"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { Bus } from "@aperfold/core/bus"
+import { Database } from "@aperfold/core/database/database"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { Event } from "@aperfold/schema/event"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
 import { testEffect } from "./lib/effect"
 
 // Default Bus configuration: durable payloads are not persisted.

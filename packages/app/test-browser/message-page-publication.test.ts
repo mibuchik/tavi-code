@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createComputed, createRoot } from "solid-js"
-import { Xall } from "@xall-ai/client/promise"
-import { createData } from "@xall-ai/client/solid"
+import { Xall } from "@aperfold/client/promise"
+import { createData } from "@aperfold/client/solid"
 
 test("publishes an initial message page, its index, and its cursor together", async () => {
   const observed: { ids: string[]; more: boolean; text: string | undefined }[] = []

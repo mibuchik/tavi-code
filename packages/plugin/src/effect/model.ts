@@ -1,5 +1,5 @@
-import type { ModelApi } from "@xall-ai/client/effect/api"
-import type { Model } from "@xall-ai/schema/model"
+import type { ModelApi } from "@aperfold/client/effect/api"
+import type { Model } from "@aperfold/schema/model"
 import type { Effect, Types } from "effect"
 import type { ProviderRecord } from "./provider.js"
 import type { Transform } from "./registration.js"

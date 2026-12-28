@@ -1,8 +1,8 @@
 import { Effect, Layer } from "effect"
-import { Config } from "@xall-ai/core/config"
-import { Location } from "@xall-ai/core/location"
-import { Mcp } from "@xall-ai/core/mcp/index"
-import { AbsolutePath } from "@xall-ai/core/schema"
+import { Config } from "@aperfold/core/config"
+import { Location } from "@aperfold/core/location"
+import { Mcp } from "@aperfold/core/mcp/index"
+import { AbsolutePath } from "@aperfold/core/schema"
 import { location } from "./location"
 
 // Plugins may register MCP transforms at startup; with no servers there is nothing to rebuild.

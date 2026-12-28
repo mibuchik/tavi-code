@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { WebSocketTransport } from "@xall-ai/ai/route"
-import { WebSocketConstructor } from "@xall-ai/core/effect/websocket-constructor"
+import { WebSocketTransport } from "@aperfold/ai/route"
+import { WebSocketConstructor } from "@aperfold/core/effect/websocket-constructor"
 import { Effect } from "effect"
 import { Headers } from "effect/http"
 import { Socket } from "effect/socket"

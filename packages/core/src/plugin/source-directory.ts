@@ -1,6 +1,6 @@
 export * as PluginSourceDirectory from "./source-directory.js"
 
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Effect, Option } from "effect"
 import path from "path"
 

@@ -1,12 +1,12 @@
 export * as ConfigIntegration from "./integration.js"
 
 import { Option, Schema, SchemaGetter } from "effect"
-import { Config, type Entry } from "@xall-ai/schema/config"
-import { ConfigMCP } from "@xall-ai/schema/config/mcp"
-import { ConfigPolicy } from "@xall-ai/schema/config/policy"
-import { ConfigProvider } from "@xall-ai/schema/config/provider"
-import { Connection } from "@xall-ai/schema/connection"
-import { IntegrationID } from "@xall-ai/schema/integration-id"
+import { Config, type Entry } from "@aperfold/schema/config"
+import { ConfigMCP } from "@aperfold/schema/config/mcp"
+import { ConfigPolicy } from "@aperfold/schema/config/policy"
+import { ConfigProvider } from "@aperfold/schema/config/provider"
+import { Connection } from "@aperfold/schema/connection"
+import { IntegrationID } from "@aperfold/schema/integration-id"
 
 // Drop statements whose action or effect is a value this version does not know, so a newer remote source can
 // extend either enum. Malformed statements still fail validation.
@@ -38,7 +38,7 @@ export const Remote = Schema.Struct({
 export type Remote = typeof Remote.Type
 
 /**
- * A config document delivered by an integration connection, such as the XaLL Code Console's config. Config loads it
+ * A config document delivered by an integration connection, such as the Tavi Code Console's config. Config loads it
  * right after managed policies, so user and project config override its settings while its policies outrank theirs.
  * Its providers authenticate with, and only exist for, that connection.
  */

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { Browser } from "@xall-ai/plugin-browser/rpc"
-import { SessionNotFoundError } from "@xall-ai/protocol/errors"
+import { Browser } from "@aperfold/plugin-browser/rpc"
+import { SessionNotFoundError } from "@aperfold/protocol/errors"
 import {
   attachmentFailure,
   createPaneState,

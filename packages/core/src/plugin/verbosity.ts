@@ -1,21 +1,21 @@
 export * as VerbosityPlugin from "./verbosity.js"
 
-import { define } from "@xall-ai/plugin/effect/plugin"
-import type { SessionRequest } from "@xall-ai/plugin/effect/session"
+import { define } from "@aperfold/plugin/effect/plugin"
+import type { SessionRequest } from "@aperfold/plugin/effect/session"
 import { Effect } from "effect"
 import { Model } from "../model.js"
 import { Provider } from "../provider.js"
 import type { PluginInternal } from "./internal.js"
 
 const direct = new Set([
-  "@xall-ai/ai/providers/openai",
-  "@xall-ai/ai/providers/openai/responses",
-  "@xall-ai/ai/providers/azure",
-  "@xall-ai/ai/providers/azure/responses",
+  "@aperfold/ai/providers/openai",
+  "@aperfold/ai/providers/openai/responses",
+  "@aperfold/ai/providers/azure",
+  "@aperfold/ai/providers/azure/responses",
 ])
 const gateways = new Set([
-  "@xall-ai/ai/providers/cloudflare-ai-gateway",
-  "@xall-ai/ai/providers/vercel-ai-gateway",
+  "@aperfold/ai/providers/cloudflare-ai-gateway",
+  "@aperfold/ai/providers/vercel-ai-gateway",
   Provider.aisdk("@ai-sdk/gateway"),
 ])
 
@@ -52,7 +52,7 @@ function supportsVerbosity(id: string) {
 function openAIModelID(model: Model.Info) {
   const id = model.modelID.toLowerCase()
   if (direct.has(model.package ?? "")) return id
-  if (model.package === "@xall-ai/ai/providers/amazon-bedrock/mantle/responses" && id.startsWith("openai."))
+  if (model.package === "@aperfold/ai/providers/amazon-bedrock/mantle/responses" && id.startsWith("openai."))
     return id.slice("openai.".length)
   if (gateways.has(model.package ?? "") && id.startsWith("openai/")) return id.slice("openai/".length)
 }

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionMessageAssistantTool, SessionMessageInfo } from "@xall-ai/client/promise"
+import type { SessionMessageAssistantTool, SessionMessageInfo } from "@aperfold/client/promise"
 import { timelinePresets, type TimelineDetail } from "../timeline/detail"
 import { toolEvent } from "./events"
 import {

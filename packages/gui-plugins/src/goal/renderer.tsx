@@ -1,8 +1,8 @@
 import { createSignal, onCleanup, Show, untrack } from "solid-js"
-import { ComposerPill, createKeyed, type ComposerPillProps, type Plugin } from "@xall-ai/plugin/gui"
-import { Goal } from "@xall-ai/schema/goal"
-import { Button } from "@xall-ai/ui/button"
-import { showToast } from "@xall-ai/ui/toast"
+import { ComposerPill, createKeyed, type ComposerPillProps, type Plugin } from "@aperfold/plugin/gui"
+import { Goal } from "@aperfold/schema/goal"
+import { Button } from "@aperfold/ui/button"
+import { showToast } from "@aperfold/ui/toast"
 import type GoalDefinition from "./index"
 import {
   createGoalState,

@@ -41,9 +41,9 @@ import type {
   XallClient,
   WebSearchProvider,
 } from "../promise"
-import { Worktree } from "@xall-ai/schema/worktree"
-import { SessionID } from "@xall-ai/schema/session-id"
-import { SessionMessage } from "@xall-ai/schema/session-message"
+import { Worktree } from "@aperfold/schema/worktree"
+import { SessionID } from "@aperfold/schema/session-id"
+import { SessionMessage } from "@aperfold/schema/session-message"
 import {
   isFormAlreadySettledError,
   isFormNotFoundError,
@@ -53,7 +53,7 @@ import {
   type SessionPromptInput,
 } from "../promise"
 import { createStore, produce, reconcile } from "solid-js/store"
-import type { SessionInbox } from "@xall-ai/schema/session-inbox"
+import type { SessionInbox } from "@aperfold/schema/session-inbox"
 import { batch, createEffect, createMemo, createSignal, onCleanup } from "solid-js"
 
 export type DataSessionStatus = "idle" | "running"
@@ -113,7 +113,7 @@ type LocationData = {
   provider?: ProviderInfo[]
   reference?: ReferenceInfo[]
   websearch?: WebSearchProvider[]
-  // The Go allowance and Console budgets of the XaLL Code Console workspace the location is signed in to; null when it
+  // The Go allowance and Console budgets of the Tavi Code Console workspace the location is signed in to; null when it
   // isn't signed in.
   usageLimits?: UsageLimitsInfo | null
   // Currently running shell commands for this location, keyed by shell id. Entries are removed
@@ -1494,7 +1494,7 @@ export function createData(config: CreateDataInput) {
   // A cached per-location catalog. `sync` loads once per invalidation, keyed by the
   // effective location, and publishes under the server's canonical location; `alias`
   // also publishes under the requested key when the two differ.
-  // Reloads usage limits only where something has read them, since each load asks XaLL Code Console.
+  // Reloads usage limits only where something has read them, since each load asks Tavi Code Console.
   function refreshUsageLimits(location: LocationRef) {
     const loaded =
       store.location[locationKey(location)]?.usageLimits !== undefined ||

@@ -1,4 +1,4 @@
-import { mediaHashFromUri, type XallClient } from "@xall-ai/client/promise"
+import { mediaHashFromUri, type XallClient } from "@aperfold/client/promise"
 
 export { mediaHashFromUri }
 

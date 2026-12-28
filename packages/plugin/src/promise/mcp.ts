@@ -1,5 +1,5 @@
-import type { McpApi } from "@xall-ai/client/promise/api"
-import type { Mcp } from "@xall-ai/schema/mcp"
+import type { McpApi } from "@aperfold/client/promise/api"
+import type { Mcp } from "@aperfold/schema/mcp"
 import type { Types } from "effect"
 import type { Transform } from "./registration.js"
 

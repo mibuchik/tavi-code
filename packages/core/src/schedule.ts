@@ -3,8 +3,8 @@ export * as Schedule from "./schedule.js"
 import { randomUUID } from "node:crypto"
 import { and, asc, eq, gt, isNull, lte, min, or, sql } from "drizzle-orm"
 import { Cause, Clock, Context, Cron, DateTime, Effect, Latch, Layer, Option, Result, Schedule as EffectSchedule, Schema } from "effect"
-import { Node, makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { Node, makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
 import {
   Condition,
   ConditionInput,
@@ -19,7 +19,7 @@ import {
   type StoredCheck,
   toCreateInput,
   When,
-} from "@xall-ai/schema/schedule"
+} from "@aperfold/schema/schedule"
 import { Config } from "./config.js"
 import { Database } from "./database/database.js"
 import { FileSystem } from "./filesystem.js"
@@ -80,7 +80,7 @@ export interface Interface {
   readonly run: Effect.Effect<never>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Schedule") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Schedule") {}
 
 type Row = typeof ScheduleTable.$inferSelect
 

@@ -1,9 +1,9 @@
 export * as SkillTool from "./skill.js"
 
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import { ToolFailure } from "@xall-ai/ai/effect"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import { ToolFailure } from "@aperfold/ai/effect"
 import { Effect, Schema } from "effect"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Skill } from "../../skill.js"
 import { Permission } from "../../permission.js"
 

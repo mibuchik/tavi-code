@@ -1,7 +1,7 @@
-import type { SessionMessageUser } from "@xall-ai/client/promise"
+import type { SessionMessageUser } from "@aperfold/client/promise"
 import { Option, Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
-import { uuid } from "@xall-ai/util/uuid"
+import { uuid } from "@aperfold/util/uuid"
 import { FileSelection } from "@/workspaces/files/types"
 import { durableNote, LegacyBrowserNote, NoteComment, QuoteComment, type ContextItem } from "./schema"
 

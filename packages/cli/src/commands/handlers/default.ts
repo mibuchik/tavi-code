@@ -1,6 +1,6 @@
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Global } from "@xall-ai/util/global"
-import { run } from "@xall-ai/tui"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Global } from "@aperfold/util/global"
+import { run } from "@aperfold/tui"
 import { Commands } from "../commands"
 import { Runtime } from "../../framework/runtime"
 import { Config } from "../../config"
@@ -8,13 +8,13 @@ import { Context, Effect, FileSystem, Option, Queue, Schedule, Semaphore } from 
 import { ServerConnection } from "../../services/server-connection"
 import { Updater } from "../../services/updater"
 import { UpdatePreflight } from "../../services/update-preflight"
-import { Npm } from "@xall-ai/util/npm"
+import { Npm } from "@aperfold/util/npm"
 import { XALL_ARTIFACT, XALL_CHANNEL, XALL_HIGHLIGHTS, XALL_VERSION } from "../../version"
 import { Env } from "../../env"
-import { Service } from "@xall-ai/client/effect/service"
-import { Xall } from "@xall-ai/client/promise"
-import { Effort } from "@xall-ai/schema/effort"
-import { MegaThink } from "@xall-ai/schema/mega-think"
+import { Service } from "@aperfold/client/effect/service"
+import { Xall } from "@aperfold/client/promise"
+import { Effort } from "@aperfold/schema/effort"
+import { MegaThink } from "@aperfold/schema/mega-think"
 import { findSession } from "../../session-target"
 import { errorMessage } from "../../util/error"
 
@@ -56,7 +56,7 @@ export default Runtime.handler(Commands, (input) =>
       },
     }).pipe(
       Effect.tapError(() =>
-        Effect.promise(() => preflight.fail("XaLL Code update could not start the new background service")),
+        Effect.promise(() => preflight.fail("Tavi Code update could not start the new background service")),
       ),
     )
     const session = Option.getOrUndefined(input.session)

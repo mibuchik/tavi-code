@@ -1,12 +1,12 @@
 {
   "name": "@opencode/pty",
   "version": "0.5.2",
-  "description": "Persistent PTY service for XaLL Code",
+  "description": "Persistent PTY service for Tavi Code",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/mibuchik/tavi-code.git",
     "directory": "packages/process-daemon/npm"
   },
   "exports": {

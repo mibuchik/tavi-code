@@ -1,16 +1,16 @@
-import { PersistentPty } from "@xall-ai/core/persistent-pty"
-import { PtyTicket } from "@xall-ai/core/pty/ticket"
+import { PersistentPty } from "@aperfold/core/persistent-pty"
+import { PtyTicket } from "@aperfold/core/pty/ticket"
 import {
   ForbiddenError,
   InvalidRequestError,
   PtyNotFoundError,
   ServiceUnavailableError,
-} from "@xall-ai/protocol/errors"
+} from "@aperfold/protocol/errors"
 import {
   PTY_CONNECT_TICKET_QUERY,
   PTY_CONNECT_TOKEN_HEADER,
   PTY_CONNECT_TOKEN_HEADER_VALUE,
-} from "@xall-ai/protocol/groups/persistent-pty"
+} from "@aperfold/protocol/groups/persistent-pty"
 import { Effect, Queue } from "effect"
 import { HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"

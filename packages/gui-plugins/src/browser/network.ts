@@ -1,8 +1,8 @@
 import { net, session, type WebContents } from "electron"
-import type { RpcClient } from "@xall-ai/client/effect/api"
-import type { Session } from "@xall-ai/schema/session"
-import { Browser } from "@xall-ai/plugin-browser/rpc"
-import { BrowserProxy } from "@xall-ai/plugin-browser/proxy"
+import type { RpcClient } from "@aperfold/client/effect/api"
+import type { Session } from "@aperfold/schema/session"
+import { Browser } from "@aperfold/plugin-browser/rpc"
+import { BrowserProxy } from "@aperfold/plugin-browser/proxy"
 import { Effect } from "effect"
 import { Base64 } from "effect/encoding"
 
@@ -59,7 +59,7 @@ export const createBrowserNetwork = Effect.fn("BrowserNetwork.create")(function*
           auth.scheme !== "basic" ||
           auth.host !== proxy.host ||
           auth.port !== proxy.port ||
-          auth.realm !== "XaLL Code Browser Proxy"
+          auth.realm !== "Tavi Code Browser Proxy"
         )
           return
         event.preventDefault()

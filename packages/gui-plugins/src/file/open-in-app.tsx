@@ -1,11 +1,11 @@
 import { createMemo, createSignal, For, onCleanup, Show, type JSX, type ParentProps } from "solid-js"
-import { AppIcon } from "@xall-ai/ui/app-icon"
-import { Icon } from "@xall-ai/ui/icon"
-import { Menu } from "@xall-ai/ui/menu"
-import { Loader } from "@xall-ai/ui/loader"
-import { SplitButton, SplitButtonAction, SplitButtonMenuTrigger } from "@xall-ai/ui/split-button"
-import { showToast } from "@xall-ai/ui/toast"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { AppIcon } from "@aperfold/ui/app-icon"
+import { Icon } from "@aperfold/ui/icon"
+import { Menu } from "@aperfold/ui/menu"
+import { Loader } from "@aperfold/ui/loader"
+import { SplitButton, SplitButtonAction, SplitButtonMenuTrigger } from "@aperfold/ui/split-button"
+import { showToast } from "@aperfold/ui/toast"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import {
   createKeyed,
   usePlugin,
@@ -13,7 +13,7 @@ import {
   type OS,
   type MountedSession,
   type SessionScreen,
-} from "@xall-ai/plugin/gui"
+} from "@aperfold/plugin/gui"
 import type { OpenApp } from "./apps"
 import { useShared } from "./context"
 

@@ -1,5 +1,5 @@
-import type { ModelInfo, SessionMessageInfo } from "@xall-ai/client"
-import { lastAssistantWithUsage } from "@xall-ai/client/solid"
+import type { ModelInfo, SessionMessageInfo } from "@aperfold/client"
+import { lastAssistantWithUsage } from "@aperfold/client/solid"
 import { Locale } from "./locale"
 
 type SessionNode = {

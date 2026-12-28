@@ -92,7 +92,7 @@ flowchart TD
   repo[Organization profile repo] --> build[Build]
   build --> worker[Isolated organization Worker]
   worker --> sessions[SessionDOs]
-  sessions --> opencode[XaLL Code + native plugins]
+  sessions --> opencode[Tavi Code + native plugins]
   opencode --> modal[Modal workspaces]
 \`\`\``,
     syntaxStyle,

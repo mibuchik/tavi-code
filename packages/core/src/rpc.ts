@@ -1,13 +1,13 @@
 export * as Rpc from "./rpc.js"
-export { define } from "@xall-ai/schema/rpc"
-export type { Definition, EventPayload, Failure } from "@xall-ai/schema/rpc"
+export { define } from "@aperfold/schema/rpc"
+export type { Definition, EventPayload, Failure } from "@aperfold/schema/rpc"
 
-import type { RpcClient, RpcDomain, RpcHandlers } from "@xall-ai/plugin/effect/rpc"
-import type { Rpc } from "@xall-ai/schema/rpc"
-import { Event } from "@xall-ai/schema/event"
-import type { Tool } from "@xall-ai/schema/tool"
+import type { RpcClient, RpcDomain, RpcHandlers } from "@aperfold/plugin/effect/rpc"
+import type { Rpc } from "@aperfold/schema/rpc"
+import { Event } from "@aperfold/schema/event"
+import type { Tool } from "@aperfold/schema/tool"
 import type { StandardSchemaV1 } from "@standard-schema/spec"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, Deferred, Effect, JsonSchema, Layer, Schema, SchemaRepresentation, Stream } from "effect"
 import { Bus } from "./bus.js"
 import { Location } from "./location.js"
@@ -20,7 +20,7 @@ export interface Interface {
   readonly close: Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Rpc") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Rpc") {}
 
 class DeclaredError extends Error {
   constructor(

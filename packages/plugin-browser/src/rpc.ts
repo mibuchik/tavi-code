@@ -1,9 +1,9 @@
 export * as Browser from "./rpc.js"
 
 import { Schema } from "effect"
-import { Rpc } from "@xall-ai/schema/rpc"
-import { Session } from "@xall-ai/schema/session"
-import { optional } from "@xall-ai/schema/schema"
+import { Rpc } from "@aperfold/schema/rpc"
+import { Session } from "@aperfold/schema/session"
+import { optional } from "@aperfold/schema/schema"
 
 export const MAX_FILE_BYTES = 5 * 1024 * 1024
 export const TUNNEL_CHUNK_BYTES = 64 * 1024

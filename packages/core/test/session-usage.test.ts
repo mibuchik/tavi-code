@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
-import { Usage } from "@xall-ai/ai/effect"
-import { Money } from "@xall-ai/schema/money"
-import { SessionUsage } from "@xall-ai/core/session/usage"
+import { Usage } from "@aperfold/ai/effect"
+import { Money } from "@aperfold/schema/money"
+import { SessionUsage } from "@aperfold/core/session/usage"
 
 // $1 per million fresh input tokens, so a million of them price at $1 from the catalog.
 const costs = [

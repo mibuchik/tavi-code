@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
-import { PermissionSaved } from "@xall-ai/schema/permission-saved"
-import { Session } from "@xall-ai/schema/session"
+import { PermissionSaved } from "@aperfold/schema/permission-saved"
+import { Session } from "@aperfold/schema/session"
 import { Effect, Schema } from "effect"
 import { it } from "../../core/test/lib/effect"
 import { ServerFetch } from "../src/fetch"

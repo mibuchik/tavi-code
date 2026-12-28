@@ -14,15 +14,15 @@ import {
   UnknownProviderError,
   ToolFailure,
   HttpContext,
-} from "@xall-ai/ai/effect"
-import { RequestExecutor } from "@xall-ai/ai/route"
-import { Permission } from "@xall-ai/core/permission"
-import { ID } from "@xall-ai/core/model"
-import { ModelResolver } from "@xall-ai/core/model-resolver"
-import { Provider } from "@xall-ai/core/provider"
-import { Tool } from "@xall-ai/schema/tool"
-import { toSessionError } from "@xall-ai/core/session/to-session-error"
-import { SessionRunnerRetry } from "@xall-ai/core/session/runner/retry"
+} from "@aperfold/ai/effect"
+import { RequestExecutor } from "@aperfold/ai/route"
+import { Permission } from "@aperfold/core/permission"
+import { ID } from "@aperfold/core/model"
+import { ModelResolver } from "@aperfold/core/model-resolver"
+import { Provider } from "@aperfold/core/provider"
+import { Tool } from "@aperfold/schema/tool"
+import { toSessionError } from "@aperfold/core/session/to-session-error"
+import { SessionRunnerRetry } from "@aperfold/core/session/runner/retry"
 
 const llm = (reason: AIError["reason"]) => new AIError({ reason })
 
@@ -85,7 +85,7 @@ describe("toSessionError", () => {
     expect(SessionRunnerRetry.isRetryable(free)).toBe(false)
     expect(toSessionError(free)).toEqual({
       type: "provider.free-limit",
-      message: "Free usage limit reached. Connect a provider or subscribe to XaLL Code Go to keep going, or switch models.",
+      message: "Free usage limit reached. Connect a provider or subscribe to Tavi Code Go to keep going, or switch models.",
       status: 429,
       response: { body: JSON.stringify(freeBody) },
       retryAfterMs: 3_600_000,
@@ -109,7 +109,7 @@ describe("toSessionError", () => {
     expect(toSessionError(go)).toEqual({
       type: "provider.go-limit",
       message:
-        "XaLL Code Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in XaLL Code Console to keep going.",
+        "Tavi Code Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in Tavi Code Console to keep going.",
       status: 429,
       response: { body: JSON.stringify(goBody) },
       retryAfterMs: 120_000,
@@ -300,7 +300,7 @@ describe("toSessionError", () => {
     const configuration = new ModelResolver.ModelConfigurationError({
       providerID: Provider.ID.make("azure"),
       modelID: ID.make("gpt-5.4-nano"),
-      package: "@xall-ai/ai/providers/azure/responses",
+      package: "@aperfold/ai/providers/azure/responses",
       detail: "Azure requires resourceName or baseURL",
     })
     expect(toSessionError(configuration)).toEqual({
@@ -310,13 +310,13 @@ describe("toSessionError", () => {
     const initialization = new ModelResolver.ModelInitializationError({
       providerID: Provider.ID.make("custom"),
       modelID: ID.make("model"),
-      package: "@xall-ai/ai/providers/custom",
+      package: "@aperfold/ai/providers/custom",
       phase: "load",
-      detail: "Provider package @xall-ai/ai/providers/custom is broken",
+      detail: "Provider package @aperfold/ai/providers/custom is broken",
     })
     expect(toSessionError(initialization)).toEqual({
       type: "provider.no-route",
-      message: "Cannot initialize custom/model: Provider package @xall-ai/ai/providers/custom is broken",
+      message: "Cannot initialize custom/model: Provider package @aperfold/ai/providers/custom is broken",
     })
   })
 

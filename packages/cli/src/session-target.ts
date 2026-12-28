@@ -1,5 +1,5 @@
-import type { LocationGetOutput, ModelRef, XallClient, SessionInfo } from "@xall-ai/client/promise"
-import { Model } from "@xall-ai/schema/model"
+import type { LocationGetOutput, ModelRef, XallClient, SessionInfo } from "@aperfold/client/promise"
+import { Model } from "@aperfold/schema/model"
 import path from "node:path"
 import { errorMessage } from "./util/error"
 

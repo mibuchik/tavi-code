@@ -1,6 +1,6 @@
 export * as ReferenceInstructions from "./instructions.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import { Reference } from "../reference.js"
 import { Instructions } from "../instructions/index.js"
@@ -46,7 +46,7 @@ export interface Interface {
   readonly load: () => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/ReferenceInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/ReferenceInstructions") {}
 
 const layer = Layer.effect(
   Service,

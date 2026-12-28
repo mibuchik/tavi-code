@@ -1,4 +1,4 @@
-import type { Plugin } from "@xall-ai/plugin/tui"
+import type { Plugin } from "@aperfold/plugin/tui"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createMemo, createSignal, Show } from "solid-js"
 import { useTheme, useThemes } from "../../../context/theme"
@@ -11,10 +11,10 @@ const fixtures = [
     id: "deployment",
     title: "Deployment architecture",
     source: `flowchart LR
-  Client[XaLL Code client]
+  Client[Tavi Code client]
 
   subgraph CF[Cloudflare]
-    DNS[xall.local]
+    DNS[aperfold.vercel.app]
     Web[Console frontend Worker]
     Proxy[Console API proxy Worker]
     Infer[inference-next Worker]

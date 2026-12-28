@@ -1,6 +1,6 @@
 import type { JSX } from "solid-js"
-import { FileIcon } from "@xall-ai/ui/file-icon"
-import { getFilename } from "@xall-ai/util/path"
+import { FileIcon } from "@aperfold/ui/file-icon"
+import { getFilename } from "@aperfold/util/path"
 
 /** A file tab's trigger content. The selected tab's icon colour comes from the tab CSS. */
 export function FileVisual(props: { path: string; temporary?: boolean; notFound?: boolean }): JSX.Element {

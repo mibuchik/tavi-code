@@ -1,7 +1,7 @@
-import { Database } from "@xall-ai/core/database/database"
-import { Project } from "@xall-ai/core/project"
-import { upsertProject } from "@xall-ai/core/project/sql"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { Database } from "@aperfold/core/database/database"
+import { Project } from "@aperfold/core/project"
+import { upsertProject } from "@aperfold/core/project/sql"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 import { Effect, Layer } from "effect"
 
 export const globalProjectNode = makeGlobalNode({

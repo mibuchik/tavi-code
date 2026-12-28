@@ -1,4 +1,4 @@
-import type { SessionInfo } from "@xall-ai/client/promise"
+import type { SessionInfo } from "@aperfold/client/promise"
 import type { ServerConnection } from "@/runtime/server/registry"
 
 export const HOME_SESSION_LONG_PRESS_MS = 500

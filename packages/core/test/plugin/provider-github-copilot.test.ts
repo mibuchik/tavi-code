@@ -1,28 +1,28 @@
-import { App } from "@xall-ai/core/app"
-import { Agent } from "@xall-ai/schema/agent"
-import { Session } from "@xall-ai/core/session"
-import { Location } from "@xall-ai/core/location"
+import { App } from "@aperfold/core/app"
+import { Agent } from "@aperfold/schema/agent"
+import { Session } from "@aperfold/core/session"
+import { Location } from "@aperfold/core/location"
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http"
 import { TestClock } from "effect/testing"
-import { Model } from "@xall-ai/core/model"
-import { ModelResolver } from "@xall-ai/core/model-resolver"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { PluginHooks } from "@xall-ai/core/plugin/hooks"
+import { Model } from "@aperfold/core/model"
+import { ModelResolver } from "@aperfold/core/model-resolver"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { PluginHooks } from "@aperfold/core/plugin/hooks"
 import {
   copilotBaseURL,
   copilotEntitlementError,
   GithubCopilotPlugin,
   utilityTitle,
-} from "@xall-ai/core/plugin/provider/github-copilot"
-import { Message, SystemPart } from "@xall-ai/ai/effect"
-import { Provider } from "@xall-ai/core/provider"
-import { Integration } from "@xall-ai/core/integration"
-import { Credential } from "@xall-ai/core/credential"
+} from "@aperfold/core/plugin/provider/github-copilot"
+import { Message, SystemPart } from "@aperfold/ai/effect"
+import { Provider } from "@aperfold/core/provider"
+import { Integration } from "@aperfold/core/integration"
+import { Credential } from "@aperfold/core/credential"
 import { advance, drain } from "../lib/clock"
-import type { SessionRequestKind } from "@xall-ai/plugin/effect/session"
+import type { SessionRequestKind } from "@aperfold/plugin/effect/session"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -205,7 +205,7 @@ describe("GithubCopilotPlugin", () => {
     const requests: string[] = []
     yield* providers.transform((editor) => {
       editor.models.update(Provider.ID.githubCopilot, Model.ID.make("gpt-4o"), (model) => {
-        model.package = "@xall-ai/ai/providers/openai-compatible"
+        model.package = "@aperfold/ai/providers/openai-compatible"
       })
     })
     yield* connect(metadata)
@@ -607,15 +607,15 @@ describe("GithubCopilotPlugin", () => {
       const providers = yield* Provider.Service
       const models = yield* Model.Service
       const fallback = {
-        "claude-sonnet-4.5": "@xall-ai/ai/providers/anthropic",
-        "gpt-4.1": "@xall-ai/ai/providers/openai",
-        "gpt-5": "@xall-ai/ai/providers/openai-compatible",
-        "gpt-5.1-codex": "@xall-ai/ai/providers/openai-compatible",
-        "gpt-5-mini": "@xall-ai/ai/providers/openai-compatible",
-        "gpt-4o": "@xall-ai/ai/providers/openai-compatible",
-        "grok-4.5": "@xall-ai/ai/providers/openai-compatible",
-        "mai-code-1.1-flash": "@xall-ai/ai/providers/openai-compatible",
-        "gemini-3.8-flash": "@xall-ai/ai/providers/openai-compatible",
+        "claude-sonnet-4.5": "@aperfold/ai/providers/anthropic",
+        "gpt-4.1": "@aperfold/ai/providers/openai",
+        "gpt-5": "@aperfold/ai/providers/openai-compatible",
+        "gpt-5.1-codex": "@aperfold/ai/providers/openai-compatible",
+        "gpt-5-mini": "@aperfold/ai/providers/openai-compatible",
+        "gpt-4o": "@aperfold/ai/providers/openai-compatible",
+        "grok-4.5": "@aperfold/ai/providers/openai-compatible",
+        "mai-code-1.1-flash": "@aperfold/ai/providers/openai-compatible",
+        "gemini-3.8-flash": "@aperfold/ai/providers/openai-compatible",
       }
       yield* providers.transform((editor) => {
         editor.update(Provider.ID.githubCopilot, (provider) => {
@@ -627,7 +627,7 @@ describe("GithubCopilotPlugin", () => {
           })
         editor.models.update(Provider.ID.githubCopilot, Model.ID.make("small"), (model) => {
           model.modelID = Model.ID.make("gpt-5-mini")
-          model.package = "@xall-ai/ai/providers/openai-compatible"
+          model.package = "@aperfold/ai/providers/openai-compatible"
         })
       })
       yield* addPlugin()
@@ -635,12 +635,12 @@ describe("GithubCopilotPlugin", () => {
         const model = required(yield* models.get(Provider.ID.githubCopilot, Model.ID.make(id)))
         return { package: model.package, baseURL: model.settings?.baseURL }
       })
-      const messages = { package: "@xall-ai/ai/providers/anthropic", baseURL: "https://api.githubcopilot.com/v1" }
+      const messages = { package: "@aperfold/ai/providers/anthropic", baseURL: "https://api.githubcopilot.com/v1" }
       const responses = {
-        package: "@xall-ai/ai/providers/openai-compatible-responses",
+        package: "@aperfold/ai/providers/openai-compatible-responses",
         baseURL: "https://api.githubcopilot.com",
       }
-      const chat = { package: "@xall-ai/ai/providers/openai-compatible", baseURL: "https://api.githubcopilot.com" }
+      const chat = { package: "@aperfold/ai/providers/openai-compatible", baseURL: "https://api.githubcopilot.com" }
       expect(yield* route("claude-sonnet-4.5")).toEqual(messages)
       expect(yield* route("gpt-4.1")).toEqual(responses)
       expect(yield* route("gpt-5")).toEqual(responses)

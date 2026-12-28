@@ -1,5 +1,5 @@
 import type { Accessor } from "solid-js"
-import type { SessionUserActions } from "@xall-ai/session-ui/actions"
+import type { SessionUserActions } from "@aperfold/session-ui/actions"
 
 type PendingActions = NonNullable<SessionUserActions["pending"]>
 

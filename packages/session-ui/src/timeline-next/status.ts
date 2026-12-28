@@ -1,4 +1,4 @@
-import type { SessionMessageAssistant } from "@xall-ai/client/promise"
+import type { SessionMessageAssistant } from "@aperfold/client/promise"
 import type { TimelineDetail } from "../timeline/detail"
 import { liveThinkingShows, toolRule } from "./rules"
 

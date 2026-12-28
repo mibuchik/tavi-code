@@ -1,8 +1,8 @@
 export * as SubagentJob from "./subagent-job.js"
 
 import { Context, Effect, Layer } from "effect"
-import { Node } from "@xall-ai/util/effect/app-node"
-import type { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { Node } from "@aperfold/util/effect/app-node"
+import type { LayerNode } from "@aperfold/util/effect/layer-node"
 import { Job } from "../job.js"
 import { SessionExecution } from "./execution.js"
 
@@ -12,7 +12,7 @@ export interface Interface {
   readonly start: (recovery: Recovery) => Effect.Effect<Job.Info>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/SubagentJob") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/SubagentJob") {}
 
 export function start(
   jobs: Job.Interface,

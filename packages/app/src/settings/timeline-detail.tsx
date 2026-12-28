@@ -1,10 +1,10 @@
 import { For, Show, createMemo, createUniqueId } from "solid-js"
 import { createStore } from "solid-js/store"
-import { Collapsible } from "@xall-ai/ui/collapsible"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Switch } from "@xall-ai/ui/switch"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { Collapsible } from "@aperfold/ui/collapsible"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Switch } from "@aperfold/ui/switch"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import {
   timelineCategories,
   timelinePreset,
@@ -12,7 +12,7 @@ import {
   type TimelineCategory,
   type TimelineDetail,
   type TimelinePlacement,
-} from "@xall-ai/session-ui/timeline/detail"
+} from "@aperfold/session-ui/timeline/detail"
 import { useLanguage } from "@/runtime/i18n/language"
 import "./timeline-detail.css"
 

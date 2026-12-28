@@ -1,17 +1,17 @@
 import { EOL } from "node:os"
 import path from "node:path"
 import { Effect } from "effect"
-import { Xall, type PluginInfo } from "@xall-ai/client"
-import { Service } from "@xall-ai/client/effect/service"
+import { Xall, type PluginInfo } from "@aperfold/client"
+import { Service } from "@aperfold/client/effect/service"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
 import { ServerConnection } from "../../../services/server-connection"
 import { Config } from "../../../config"
-import { Global } from "@xall-ai/util/global"
-import { Npm } from "@xall-ai/util/npm"
-import { Host } from "@xall-ai/plugin/host"
+import { Global } from "@aperfold/util/global"
+import { Npm } from "@aperfold/util/npm"
+import { Host } from "@aperfold/plugin/host"
 import { fileURLToPath } from "node:url"
-import { discoverPluginTargets, localPluginDirectories, localSource } from "@xall-ai/tui/plugin/discovery"
+import { discoverPluginTargets, localPluginDirectories, localSource } from "@aperfold/tui/plugin/discovery"
 
 export default Runtime.handler(
   Commands.commands.plugin.commands.list,

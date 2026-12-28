@@ -1,4 +1,4 @@
-import { sameDirectory } from "@xall-ai/util/path"
+import { sameDirectory } from "@aperfold/util/path"
 
 /** The parts of a project that name its checkouts. */
 export type WorkspaceProject = {

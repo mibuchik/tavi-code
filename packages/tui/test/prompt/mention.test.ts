@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { measureEditText } from "@opentui/core"
-import type { PromptInput } from "@xall-ai/schema"
+import type { PromptInput } from "@aperfold/schema"
 import {
   expandPromptInputPastedText,
   realignPromptInputMentions,

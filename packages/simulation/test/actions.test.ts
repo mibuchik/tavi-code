@@ -6,11 +6,11 @@ import { SimulationRenderer } from "../src/frontend/renderer"
 import { SimulationSemantics } from "../src/frontend/semantics"
 
 test("matches literal screen text", () => {
-  const harness = { screen: () => "XaLL Code [ready].*" }
+  const harness = { screen: () => "Tavi Code [ready].*" }
 
-  expect(matches(harness, "XaLL Code")).toBe(true)
+  expect(matches(harness, "Tavi Code")).toBe(true)
   expect(matches(harness, "[ready].*")).toBe(true)
-  expect(matches(harness, "XaLL Code.*ready")).toBe(false)
+  expect(matches(harness, "Tavi Code.*ready")).toBe(false)
   expect(matches(harness, "opencode")).toBe(false)
 })
 

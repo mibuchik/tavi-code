@@ -1,8 +1,8 @@
 // Fails the typecheck when the GUI SDK's icon names drift from the app's icon catalog. Nothing imports this file. Run
 // `bun run generate` in packages/plugin to update them.
 
-import type { IconName } from "@xall-ai/plugin/gui"
-import type { iconNames } from "@xall-ai/ui/icons/catalog"
+import type { IconName } from "@aperfold/plugin/gui"
+import type { iconNames } from "@aperfold/ui/icons/catalog"
 
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false
 

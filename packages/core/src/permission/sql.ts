@@ -1,8 +1,8 @@
 import { sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core"
-import type { Project } from "@xall-ai/schema/project"
+import type { Project } from "@aperfold/schema/project"
 import { Timestamps } from "../database/schema.sql.js"
 import { ProjectTable } from "../project/sql.js"
-import type { PermissionSaved } from "@xall-ai/schema/permission-saved"
+import type { PermissionSaved } from "@aperfold/schema/permission-saved"
 
 export const PermissionTable = sqliteTable(
   "permission",

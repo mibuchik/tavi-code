@@ -1,4 +1,4 @@
-import { isUnauthorizedError, Xall } from "@xall-ai/client/promise"
+import { isUnauthorizedError, Xall } from "@aperfold/client/promise"
 import { Option, Schema } from "effect"
 import { checkServerHealth } from "@/runtime/server/health"
 import { normalizeServerUrl } from "@/runtime/server/registry"

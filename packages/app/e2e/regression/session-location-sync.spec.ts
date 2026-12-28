@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { base64Encode } from "@xall-ai/util/encode"
+import { base64Encode } from "@aperfold/util/encode"
 import { fixture } from "../utils/session-fixture"
 import { mockXallServer } from "../utils/mock-server"
 import { installSseTransport } from "../utils/sse-transport"

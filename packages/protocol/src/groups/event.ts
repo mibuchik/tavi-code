@@ -1,7 +1,7 @@
-import { Event } from "@xall-ai/schema/event"
-import { EventManifest } from "@xall-ai/schema/event-manifest"
-import { Location } from "@xall-ai/schema/location"
-import type { Definition } from "@xall-ai/schema/event"
+import { Event } from "@aperfold/schema/event"
+import { EventManifest } from "@aperfold/schema/event-manifest"
+import { Location } from "@aperfold/schema/location"
+import type { Definition } from "@aperfold/schema/event"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 
@@ -81,6 +81,7 @@ const event = make(EventManifest.ServerDefinitions)
 export const EventGroup = event.group
 export const XallEvent = event.schema
 export type XallEvent = typeof XallEvent.Type
+export { XallEvent as TaviEvent }
 export type XallEventEncoded = typeof XallEvent.Encoded
 export const isXallEvent = (event: { readonly type: string }): event is XallEvent =>
   event.type === "server.connected" || EventManifest.isServer(event) || event.type.startsWith("rpc.")

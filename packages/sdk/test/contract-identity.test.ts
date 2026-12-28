@@ -1,34 +1,34 @@
 import { expect, test } from "bun:test"
-import { EnvironmentDriver } from "@xall-ai/core/environment/driver"
-import { EnvironmentFiles } from "@xall-ai/core/environment/files"
-import { Location as CoreLocation } from "@xall-ai/core/location"
-import { WorkspaceDriver } from "@xall-ai/core/workspace/driver"
-import { SessionInbox as CoreSessionInbox } from "@xall-ai/core/session/inbox"
-import { SessionMessage as CoreSessionMessage } from "@xall-ai/core/session/message"
-import { Agent } from "@xall-ai/schema/agent"
-import { Config } from "@xall-ai/schema/config"
-import { Event } from "@xall-ai/schema/event"
-import { Location } from "@xall-ai/schema/location"
-import { Model } from "@xall-ai/schema/model"
-import { Project } from "@xall-ai/schema/project"
-import { Provider } from "@xall-ai/schema/provider"
-import { WebSearch } from "@xall-ai/schema/websearch"
-import { Session } from "@xall-ai/schema/session"
-import { SessionInbox } from "@xall-ai/schema/session-inbox"
-import { SessionMessage } from "@xall-ai/schema/session-message"
-import { Workspace } from "@xall-ai/schema/workspace"
-import { Worktree } from "@xall-ai/schema/worktree"
-import { Api } from "@xall-ai/server/api"
-import { ClientApi, clientNamespace, groupNames, promiseOmitEndpoints } from "@xall-ai/protocol/client"
-import { compile, emitPromise } from "@xall-ai/httpapi-codegen"
+import { EnvironmentDriver } from "@aperfold/core/environment/driver"
+import { EnvironmentFiles } from "@aperfold/core/environment/files"
+import { Location as CoreLocation } from "@aperfold/core/location"
+import { WorkspaceDriver } from "@aperfold/core/workspace/driver"
+import { SessionInbox as CoreSessionInbox } from "@aperfold/core/session/inbox"
+import { SessionMessage as CoreSessionMessage } from "@aperfold/core/session/message"
+import { Agent } from "@aperfold/schema/agent"
+import { Config } from "@aperfold/schema/config"
+import { Event } from "@aperfold/schema/event"
+import { Location } from "@aperfold/schema/location"
+import { Model } from "@aperfold/schema/model"
+import { Project } from "@aperfold/schema/project"
+import { Provider } from "@aperfold/schema/provider"
+import { WebSearch } from "@aperfold/schema/websearch"
+import { Session } from "@aperfold/schema/session"
+import { SessionInbox } from "@aperfold/schema/session-inbox"
+import { SessionMessage } from "@aperfold/schema/session-message"
+import { Workspace } from "@aperfold/schema/workspace"
+import { Worktree } from "@aperfold/schema/worktree"
+import { Api } from "@aperfold/server/api"
+import { ClientApi, clientNamespace, groupNames, promiseOmitEndpoints } from "@aperfold/protocol/client"
+import { compile, emitPromise } from "@aperfold/httpapi-codegen"
 
 const SDK = await import("../src/index")
 const SDKEffect = await import("../src/effect")
-const CoreAgent = await import("@xall-ai/core/agent")
-const CoreModel = await import("@xall-ai/core/model")
-const CoreProject = await import("@xall-ai/core/project")
-const CoreSession = await import("@xall-ai/core/session")
-const CoreWorktree = await import("@xall-ai/core/worktree")
+const CoreAgent = await import("@aperfold/core/agent")
+const CoreModel = await import("@aperfold/core/model")
+const CoreProject = await import("@aperfold/core/project")
+const CoreSession = await import("@aperfold/core/session")
+const CoreWorktree = await import("@aperfold/core/worktree")
 
 test("re-exports canonical contracts directly from Schema", () => {
   expect(SDK.Agent).toBe(Agent)
@@ -51,7 +51,7 @@ test("re-exports canonical contracts directly from Schema", () => {
     "Integration",
     "Location",
     "Model",
-    "XaLL Code",
+    "Tavi Code",
     "Permission",
     "PermissionSaved",
     "Project",
@@ -103,7 +103,7 @@ test("client and Server contracts generate identically", () => {
   expect(emitPromise(client)).toEqual(emitPromise(server))
 })
 
-test("re-exports workspace and environment driver contracts from @xall-ai/sdk/effect", () => {
+test("re-exports workspace and environment driver contracts from @aperfold/sdk/effect", () => {
   expect(SDKEffect.WorkspaceDriver).toBe(WorkspaceDriver)
   expect(SDKEffect.EnvironmentDriver).toBe(EnvironmentDriver)
   expect(SDKEffect.EnvironmentFiles).toBe(EnvironmentFiles)

@@ -1,7 +1,7 @@
 export * as App from "./app.js"
 
 import { Context, Layer } from "effect"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 
 export interface Info {
   readonly name: string
@@ -9,7 +9,7 @@ export interface Info {
   readonly channel: string
 }
 
-export class Service extends Context.Service<Service, Info>()("@xall-ai/App") {}
+export class Service extends Context.Service<Service, Info>()("@aperfold/App") {}
 
 export function make(input: Partial<Info> = {}): Info {
   return {

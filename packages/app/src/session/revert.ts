@@ -1,5 +1,5 @@
-import type { SessionMessageUser } from "@xall-ai/client/promise"
-import { toaster } from "@xall-ai/ui/toast"
+import type { SessionMessageUser } from "@aperfold/client/promise"
+import { toaster } from "@aperfold/ui/toast"
 import { createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { useComposerState } from "@/composer/persistence"
 import { useData } from "@/runtime/server/current"

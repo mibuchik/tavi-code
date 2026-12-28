@@ -1,4 +1,4 @@
-import type { ServerRef } from "@xall-ai/plugin/gui"
+import type { ServerRef } from "@aperfold/plugin/gui"
 import type { TerminalModel } from "./model"
 import type { TerminalQuoteTarget } from "./quote"
 

@@ -1,4 +1,4 @@
-import type { XallEvent } from "@xall-ai/client/promise"
+import type { XallEvent } from "@aperfold/client/promise"
 import { expect, test, type Page } from "@playwright/test"
 import {
   expectPath,
@@ -262,13 +262,13 @@ test("the Home shortcut focuses session search, and the Home button leaves focus
 const entry = (name: string, active: number, id = `proj_${name}`) =>
   project({
     id,
-    directory: `C:/XaLL Code/${name}`,
+    directory: `C:/Tavi Code/${name}`,
     name,
     time: { created: T0, updated: T0, active: T0 + active },
   })
 
 async function homeProjects(page: Page, projects: unknown[]) {
-  const directory = "C:/XaLL Code/home"
+  const directory = "C:/Tavi Code/home"
 
   const server = await mockXallServer(page, {
     directory,
@@ -327,7 +327,7 @@ test("Home lists the used server projects by recent activity, hides them, and li
   await expect(options.locator(".command-palette-title")).toHaveText(["oldest", "Other projects", "Add project"])
   await options.filter({ hasText: "Other projects" }).click()
   await expect(options.locator(".command-palette-title")).toHaveText(["fresh", "unused", "recent"])
-  await options.filter({ hasText: "C:/XaLL Code/recent" }).click()
+  await options.filter({ hasText: "C:/Tavi Code/recent" }).click()
   await expect(newSessionLocation(page)).toContainText("recent")
   await page.getByRole("button", { name: "Home", exact: true }).click()
   await expect(view.rows).toHaveText(["oldest", "recent"])
@@ -344,9 +344,9 @@ test("Home migrates the directories an older build listed to the server's curren
   await seed(page, {
     legacyProjects: {
       local: [
-        { worktree: "C:/XaLL Code/api", expanded: true },
-        { worktree: "C:/XaLL Code/web/packages/app" },
-        { worktree: "C:/XaLL Code/gone" },
+        { worktree: "C:/Tavi Code/api", expanded: true },
+        { worktree: "C:/Tavi Code/web/packages/app" },
+        { worktree: "C:/Tavi Code/gone" },
       ],
     },
   })
@@ -545,10 +545,10 @@ test("a server whose saved password changes works with the new password", async 
   await expect(picker.getByText("Unable to read this folder")).toHaveCount(0)
 })
 
-const recovery = "C:/XaLL Code/Worktrees/project-menu-recovery"
+const recovery = "C:/Tavi Code/Worktrees/project-menu-recovery"
 
 const worktree =
-  "C:/XaLL Code/Worktrees/project-42/long-folder-name-for-checking-wrapped-worktree-paths/another-long-folder-name"
+  "C:/Tavi Code/Worktrees/project-42/long-folder-name-for-checking-wrapped-worktree-paths/another-long-folder-name"
 
 for (const state of [
   { name: "local", directory: fixture.directory },

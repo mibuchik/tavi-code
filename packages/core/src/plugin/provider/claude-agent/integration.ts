@@ -1,6 +1,6 @@
 export * as ClaudeIntegration from "./integration.js"
 
-import type { Context } from "@xall-ai/plugin/effect/plugin"
+import type { Context } from "@aperfold/plugin/effect/plugin"
 import { Effect, Stream, SubscriptionRef } from "effect"
 import type { IntegrationConnection } from "../../../integration/connection.js"
 import { ProviderRefresh } from "../refresh.js"

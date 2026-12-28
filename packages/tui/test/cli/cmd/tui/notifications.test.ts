@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import Notifications from "../../../../src/feature-plugins/system/notifications"
-import type { XallEvent, PermissionAsked } from "@xall-ai/client"
-import type { AttentionNotifyOptions, Context, Route, ToastOptions } from "@xall-ai/plugin/tui/context"
+import type { XallEvent, PermissionAsked } from "@aperfold/client"
+import type { AttentionNotifyOptions, Context, Route, ToastOptions } from "@aperfold/plugin/tui/context"
 
 type Session = { id: string; title: string; parentID?: string }
 
@@ -183,7 +183,7 @@ describe("internal notifications TUI plugin", () => {
       type: "session.execution.failed",
       data: {
         sessionID: "session",
-        error: { type: "provider.go-limit", message: "XaLL Code Go usage limit reached." },
+        error: { type: "provider.go-limit", message: "Tavi Code Go usage limit reached." },
       },
     } as XallEvent)
     expect(harness.toasts).toHaveLength(2)

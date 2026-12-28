@@ -9,7 +9,7 @@ export async function githubFetch(url: string, init?: RequestInit) {
     ...init,
     headers: {
       Accept: "application/vnd.github+json",
-      "User-Agent": "XaLL Code-Website",
+      "User-Agent": "Tavi Code-Website",
     },
     signal: AbortSignal.timeout(8000),
   }).catch(() => undefined)

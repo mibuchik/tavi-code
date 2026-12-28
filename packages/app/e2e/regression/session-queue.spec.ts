@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test"
-import type { XallEvent, SessionInboxInfo, SessionMessageInfo, ShellInfo } from "@xall-ai/client/promise"
-import { PromptInput } from "@xall-ai/schema/prompt-input"
-import { SessionInbox } from "@xall-ai/schema/session-inbox"
-import { SessionMessage } from "@xall-ai/schema/session-message"
-import { timelinePresets } from "@xall-ai/session-ui/timeline/detail"
+import type { XallEvent, SessionInboxInfo, SessionMessageInfo, ShellInfo } from "@aperfold/client/promise"
+import { PromptInput } from "@aperfold/schema/prompt-input"
+import { SessionInbox } from "@aperfold/schema/session-inbox"
+import { SessionMessage } from "@aperfold/schema/session-message"
+import { timelinePresets } from "@aperfold/session-ui/timeline/detail"
 import { Schema } from "effect"
 import { holdRoute, provider, seed, SERVER } from "../utils/app"
 import type { MockServerConfig } from "../utils/mock-server"
@@ -1611,7 +1611,7 @@ test("a steer moves a blocking shell to the background after its admission, so t
     id: "sh_steer_background",
     status: "running",
     command: "bun test --timeout 600000",
-    cwd: "C:/XaLL Code/SessionQueueRegression",
+    cwd: "C:/Tavi Code/SessionQueueRegression",
     shell: "bash",
     file: "/tmp/steer-background.out",
     metadata: { sessionID },

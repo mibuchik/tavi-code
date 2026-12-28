@@ -1,13 +1,13 @@
 import type { FileAttachmentPart, ImageAttachmentPart, PathAttachmentPart, Prompt } from "@/composer/state"
 import { createLegacyBlobReference } from "@/runtime/persistence/drafts"
-import type { PromptAttachment, SessionMessageUser } from "@xall-ai/client/promise"
+import type { PromptAttachment, SessionMessageUser } from "@aperfold/client/promise"
 import { commentContextItem, readPromptPresentation } from "./comment-note"
 import { buildPromptRequest } from "./request"
 import { contextItemKey, type FileContextItem } from "./schema"
 import { createPathHelpers, decodeFilePath, stripFileProtocol, stripQueryAndHash } from "@/workspaces/files/path"
-import { Skill } from "@xall-ai/schema/skill"
-import { Session } from "@xall-ai/schema/session"
-import { sessionMentions } from "@xall-ai/util/session-mention"
+import { Skill } from "@aperfold/schema/skill"
+import { Session } from "@aperfold/schema/session"
+import { sessionMentions } from "@aperfold/util/session-mention"
 
 type Inline =
   | { type: "session"; start: number; end: number; value: string; id: Session.ID; title?: string }

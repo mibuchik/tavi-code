@@ -1,6 +1,6 @@
-import type { XallEvent, SessionMessageInfo } from "@xall-ai/client/promise"
+import type { XallEvent, SessionMessageInfo } from "@aperfold/client/promise"
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import { base64Encode } from "@xall-ai/util/encode"
+import { base64Encode } from "@aperfold/util/encode"
 import { SERVER, holdRoute, project, provider, session } from "../utils/app"
 import { browseFiles, openFileLauncher, openReviewLauncher, reviewTabs } from "../utils/side-panel"
 import { mockXallServer } from "../utils/mock-server"
@@ -77,7 +77,7 @@ test("Git initialization belongs to its session and refreshes after a session sw
     ],
     seed: {
       panes: { ses_init_a: { review: true }, ses_init_b: { review: true } },
-      storage: reviewTabs("C:/XaLL Code/ReviewInitSwitch", "ses_init_a", "ses_init_b"),
+      storage: reviewTabs("C:/Tavi Code/ReviewInitSwitch", "ses_init_a", "ses_init_b"),
     },
   })
 
@@ -132,7 +132,7 @@ test("a rejected Git init releases its session's button without showing an error
     ],
     seed: {
       panes: { ses_init_failure_a: { review: true }, ses_init_failure_b: { review: true } },
-      storage: reviewTabs("C:/XaLL Code/ReviewInitFailure", "ses_init_failure_a", "ses_init_failure_b"),
+      storage: reviewTabs("C:/Tavi Code/ReviewInitFailure", "ses_init_failure_a", "ses_init_failure_b"),
     },
   })
   const request = await holdRoute(page, (url) => url.pathname === "/api/vcs/init", { method: "POST" })
@@ -161,7 +161,7 @@ test("a created Git repository whose project refresh fails still refreshes the s
     sessions: [{ id: "ses_init_refresh", title: "Initialize Refresh" }],
     seed: {
       panes: { ses_init_refresh: { review: true } },
-      storage: reviewTabs("C:/XaLL Code/ReviewInitRefresh", "ses_init_refresh"),
+      storage: reviewTabs("C:/Tavi Code/ReviewInitRefresh", "ses_init_refresh"),
     },
   })
   const panel = page.locator("#review-panel")
@@ -206,7 +206,7 @@ test("opens file picker launchers when randomUUID is unavailable on insecure HTT
 
 test("open file tab browses, searches, and tracks missing files", async ({ page }) => {
   const searches: { query: string; dirs?: string; limit?: number; directory: string }[] = []
-  const directory = "C:/XaLL Code/ReviewOpenFile"
+  const directory = "C:/Tavi Code/ReviewOpenFile"
   const files = Array.from({ length: 80 }, (_, index) => `file-${String(index).padStart(2, "0")}.ts`)
 
   const workspace = await openSession(page, {
@@ -229,7 +229,7 @@ test("open file tab browses, searches, and tracks missing files", async ({ page 
     seed: {
       panes: { ses_reviewopenfile: { review: true } },
       storage: {
-        ...reviewTabs("C:/XaLL Code/ReviewOpenFile", "ses_reviewopenfile"),
+        ...reviewTabs("C:/Tavi Code/ReviewOpenFile", "ses_reviewopenfile"),
         "xall.global.dat:review-panel-v2": { sidebarOpened: false },
       },
     },
@@ -372,7 +372,7 @@ for (const listed of [false, true]) {
   test(`the open file heading names a subfolder session ${listed ? "after its sidebar project" : "after its folder"}`, async ({
     page,
   }) => {
-    const root = "C:/XaLL Code/BrowserRepo"
+    const root = "C:/Tavi Code/BrowserRepo"
     const directory = `${root}/packages/app`
     await openSession(page, {
       name: "BrowserRepo",
@@ -404,7 +404,7 @@ test("context closes the side region only when its button opened it", async ({ p
       storage: {
         "xall.global.dat:layout": {
           sessionTabs: {
-            [`local\u0000${base64Encode("C:/XaLL Code/ReviewContextOpener")}/ses_reviewcontextopener`]: {
+            [`local\u0000${base64Encode("C:/Tavi Code/ReviewContextOpener")}/ses_reviewcontextopener`]: {
               all: ["btw"],
               active: "btw",
             },
@@ -502,7 +502,7 @@ test("context hides zero cost for Go and free models but keeps paid-model cost",
     name: "ContextPricing",
     provider: {
       ...catalog,
-      all: [...catalog.all, { ...catalog.all[0], id: "opencode-go", name: "XaLL Code Go" }],
+      all: [...catalog.all, { ...catalog.all[0], id: "opencode-go", name: "Tavi Code Go" }],
       connected: [...catalog.connected, "opencode-go"],
     },
     sessions: [
@@ -562,7 +562,7 @@ test("context hides zero cost for Go and free models but keeps paid-model cost",
       await button.click()
       const panel = page.locator('[data-slot="session-usage-content"]')
 
-      await expect(panel.getByText("XaLL Code Go", { exact: true })).toBeVisible()
+      await expect(panel.getByText("Tavi Code Go", { exact: true })).toBeVisible()
       await expect(panel.getByText("Total Cost", { exact: true })).toBeVisible({ visible: item.cost > 0 })
       await button.click()
     }
@@ -570,7 +570,7 @@ test("context hides zero cost for Go and free models but keeps paid-model cost",
 })
 
 test("file tree expands Windows paths and scrolls long names in both directions", async ({ page }) => {
-  const directory = "C:/XaLL Code/OpenFileExpand"
+  const directory = "C:/Tavi Code/OpenFileExpand"
   const longFilename = "a-very-long-file-name-that-must-overflow-the-file-sidebar-instead-of-being-truncated.ts"
   const longPath = `frontend/${longFilename}`
   await openSession(page, {
@@ -738,7 +738,7 @@ test("file tree expands Windows paths and scrolls long names in both directions"
 })
 
 test("the file tree follows a folder the review closes and lists a recreated folder's files", async ({ page }) => {
-  const directory = "C:/XaLL Code/TreeFollow"
+  const directory = "C:/Tavi Code/TreeFollow"
   const disk = { src: true }
 
   const workspace = await openSession(page, {
@@ -1462,7 +1462,7 @@ test("image gestures anchor zoom, pan, and reset independently of the pane", asy
 
 test("image files load into the review panel and keep it painted while loading", async ({ page }) => {
   await page.setViewportSize({ width: 960, height: 900 })
-  const directory = "C:/XaLL Code/ReviewImage"
+  const directory = "C:/Tavi Code/ReviewImage"
   const image = "assets/preview.png"
   const read = Promise.withResolvers<void>()
   const release = Promise.withResolvers<void>()
@@ -1557,7 +1557,7 @@ test("image files load into the review panel and keep it painted while loading",
 test("video files stream into the viewer behind a loading state, open into the preview, and come back on Escape without remounting", async ({
   page,
 }) => {
-  const directory = "C:/XaLL Code/ReviewVideo"
+  const directory = "C:/Tavi Code/ReviewVideo"
   const file = "arcade-update-draft.mp4"
 
   const head = Buffer.from(
@@ -1670,7 +1670,7 @@ test("review file navigation focuses the arrow for the keyboard direction", asyn
     seed: {
       panes: { ses_reviewarrowfocus: { review: true } },
       storage: {
-        ...reviewTabs("C:/XaLL Code/ReviewArrowFocus", "ses_reviewarrowfocus"),
+        ...reviewTabs("C:/Tavi Code/ReviewArrowFocus", "ses_reviewarrowfocus"),
         "xall.global.dat:review-panel-v2": { sidebarOpened: false },
       },
     },
@@ -1713,7 +1713,7 @@ test("restores review state and the side-panel tab per session", async ({ page }
     { id: "ses_review_state_c", title: "Gamma review state" },
   ]
 
-  const directory = "C:/XaLL Code/ReviewState"
+  const directory = "C:/Tavi Code/ReviewState"
   await openSession(page, {
     name: "ReviewState",
     sessions,
@@ -1836,7 +1836,7 @@ test("shows and restores last turn changes from the session diff", async ({ page
 })
 
 test("keeps the review state a session stored before plugins", async ({ page }) => {
-  const directory = "C:/XaLL Code/ReviewLegacy"
+  const directory = "C:/Tavi Code/ReviewLegacy"
   await openSession(page, {
     name: "ReviewLegacy",
     vcs: { current: "feature", default: "dev" },
@@ -1886,7 +1886,7 @@ test("keeps the review state a session stored before plugins", async ({ page }) 
 })
 
 test("desktop review waits for the session's stored mode before it loads changes", async ({ page }) => {
-  const directory = "C:/XaLL Code/ReviewDesktop"
+  const directory = "C:/Tavi Code/ReviewDesktop"
   const id = "ses_review_desktop"
   const title = "Desktop review"
   await mockXallServer(page, {
@@ -2001,7 +2001,7 @@ test("a large file whose full diff fails to load says so, and loads on Try again
 
 // A failed search used to read "No results found", as if the workspace had no such file.
 test("a failed file search offers a retry instead of no results", async ({ page }) => {
-  const directory = "C:/XaLL Code/ReviewSearchFailure"
+  const directory = "C:/Tavi Code/ReviewSearchFailure"
   await openSession(page, {
     name: "ReviewSearchFailure",
     fileList: () => [fileNode(directory, "README.md")],
@@ -2155,7 +2155,7 @@ test("names a single change source and keeps the review header rows at 48px", as
 })
 
 test("Review from a new tab keeps the file browser and preview open", async ({ page }) => {
-  const directory = "C:/XaLL Code/ReviewNewTabFile"
+  const directory = "C:/Tavi Code/ReviewNewTabFile"
   await openSession(page, {
     name: "ReviewNewTabFile",
     fileList: (path) => (path ? [] : [fileNode(directory, "README.md")]),

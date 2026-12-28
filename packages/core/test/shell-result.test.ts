@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { ShellResult } from "@xall-ai/core/shell/result"
-import { Shell } from "@xall-ai/schema/shell"
+import { ShellResult } from "@aperfold/core/shell/result"
+import { Shell } from "@aperfold/schema/shell"
 
 const info = (status: Shell.Status): Shell.Info => ({
   id: Shell.ID.make("sh_result"),

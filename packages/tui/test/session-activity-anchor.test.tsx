@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
 import { createTestRenderer, TestRecorder } from "@opentui/core/testing"
 import { Effect, FileSystem } from "effect"
-import { Global } from "@xall-ai/util/global"
-import type { SessionMessageInfo } from "@xall-ai/client"
+import { Global } from "@aperfold/util/global"
+import type { SessionMessageInfo } from "@aperfold/client"
 import { createEventStream, createFetch, directory, json } from "./fixture/tui-client"
 import { tmpdir } from "./fixture/fixture"
 

@@ -1,8 +1,8 @@
 export * as ConfigEntryObserver from "./entry-observer.js"
 
-import type { EventDomain } from "@xall-ai/plugin/effect/event"
-import type { Entry } from "@xall-ai/schema/config"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import type { EventDomain } from "@aperfold/plugin/effect/event"
+import type { Entry } from "@aperfold/schema/config"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Effect, PubSub, Stream } from "effect"
 import path from "path"
 import { Config } from "../../config.js"

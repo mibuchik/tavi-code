@@ -1,9 +1,9 @@
-import { Artifact } from "@xall-ai/core/artifact"
-import { KV } from "@xall-ai/core/kv"
-import { Location } from "@xall-ai/core/location"
-import { LocationServiceMap } from "@xall-ai/core/location-service-map"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { Session } from "@xall-ai/core/session"
+import { Artifact } from "@aperfold/core/artifact"
+import { KV } from "@aperfold/core/kv"
+import { Location } from "@aperfold/core/location"
+import { LocationServiceMap } from "@aperfold/core/location-service-map"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { Session } from "@aperfold/core/session"
 import {
   ArtifactNotFoundError,
   FileNotFoundError,
@@ -11,7 +11,7 @@ import {
   InvalidRequestError,
   ProviderNotFoundError,
   ServiceUnavailableError,
-} from "@xall-ai/protocol/errors"
+} from "@aperfold/protocol/errors"
 import { Effect } from "effect"
 import { type HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiSchema } from "effect/http-api"

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { IntegrationInfo } from "@xall-ai/client"
+import type { IntegrationInfo } from "@aperfold/client"
 import {
   connectionSummary,
   connectMethods,

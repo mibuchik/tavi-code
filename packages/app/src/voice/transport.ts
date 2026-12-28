@@ -1,5 +1,5 @@
-import type { XallClient } from "@xall-ai/client/promise"
-import { uuid } from "@xall-ai/util/uuid"
+import type { XallClient } from "@aperfold/client/promise"
+import { uuid } from "@aperfold/util/uuid"
 import { decodeEvent, type VoiceEvent } from "./protocol"
 import { delegatorInstructions, liveInstructions, tools } from "./spec"
 import {

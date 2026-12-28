@@ -18,8 +18,8 @@ if (!semver.satisfies(process.versions.bun, expectedBunVersionRange)) {
 }
 
 const env = {
-  XALL_CHANNEL: process.env["XALL_CHANNEL"],
-  XALL_VERSION: process.env["XALL_VERSION"],
+  XALL_CHANNEL: process.env["TAVI_CHANNEL"] ?? process.env["XALL_CHANNEL"],
+  XALL_VERSION: process.env["TAVI_VERSION"] ?? process.env["XALL_VERSION"],
 }
 const CHANNEL = await (async () => {
   if (env.XALL_CHANNEL) return env.XALL_CHANNEL
@@ -64,4 +64,4 @@ export const Script = {
     return team
   },
 }
-console.log(`xall script`, JSON.stringify(Script, null, 2))
+console.log(`Tavi Code ${Script.version} (${Script.channel})`)

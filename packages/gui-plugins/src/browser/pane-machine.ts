@@ -1,4 +1,4 @@
-import { Browser } from "@xall-ai/plugin-browser/rpc"
+import { Browser } from "@aperfold/plugin-browser/rpc"
 import { Option, Predicate, Schema } from "effect"
 import type { PaneCloseReason, PaneEvent } from "./ipc"
 

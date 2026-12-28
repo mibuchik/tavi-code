@@ -1,4 +1,4 @@
-import { comparablePath } from "@xall-ai/util/path"
+import { comparablePath } from "@aperfold/util/path"
 
 export type PathKey = string & { _brand: "PathKey" }
 

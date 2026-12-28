@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { ConfigProviderOptionsV1 } from "@xall-ai/core/v1/config/provider-options"
+import { ConfigProviderOptionsV1 } from "@aperfold/core/v1/config/provider-options"
 
 describe("ConfigProviderOptionsV1", () => {
   test("splits provider overlays without changing package settings", () => {

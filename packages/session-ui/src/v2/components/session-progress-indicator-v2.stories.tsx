@@ -21,7 +21,7 @@ Derived from Figma \`_sessionProgressIndicator\` with 8-frame rotation.
 `
 
 export default {
-  title: "XaLL Code/Status/Session progress",
+  title: "Tavi Code/Status/Session progress",
   id: "components-session-progress-indicator-v2",
   component: SessionProgressIndicatorV2,
   tags: ["autodocs"],

@@ -1,4 +1,4 @@
-import { TimelineRow } from "@xall-ai/session-ui/timeline/projection"
+import { TimelineRow } from "@aperfold/session-ui/timeline/projection"
 import { onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { render } from "solid-js/web"

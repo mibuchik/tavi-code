@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@xall-ai/data",
+  "name": "@aperfold/data",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -16,8 +16,8 @@
   "devDependencies": {
     "@cloudflare/build-output-utils": "0.8.5",
     "@cloudflare/config": "0.23.0",
-    "@xall-ai/data-app": "workspace:*",
-    "@xall-ai/data-server": "workspace:*",
+    "@aperfold/data-app": "workspace:*",
+    "@aperfold/data-server": "workspace:*",
     "@types/bun": "catalog:",
     "@typescript/native": "catalog:",
     "cf": "1.0.0-beta.12",

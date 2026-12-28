@@ -1,5 +1,5 @@
 import { createMemo } from "solid-js"
-import { MenuItem, type SessionPanelMenuItem } from "@xall-ai/plugin/gui"
+import { MenuItem, type SessionPanelMenuItem } from "@aperfold/plugin/gui"
 import { usePluginHost } from "./host"
 
 export type SessionPanelMenuEntry = {

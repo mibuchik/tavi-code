@@ -1,4 +1,4 @@
-import { pluginEnabled } from "@xall-ai/plugin/gui/host"
+import { pluginEnabled } from "@aperfold/plugin/gui/host"
 import type { Database } from "../storage/database"
 import { plugin } from "../storage/schema"
 import { readEnableState } from "./enable-state"

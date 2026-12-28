@@ -1,4 +1,4 @@
-import type { NavMenusOptions } from "@xall-ai/nav-menus"
+import type { NavMenusOptions } from "@aperfold/nav-menus"
 
 const events = "contextmenu keydown focusin pointerdown pointerup pointercancel pointerover pointerout".split(" ")
 
@@ -35,7 +35,7 @@ export function navMenusOnIntent(options: NavMenusOptions) {
       : event.type === "pointerdown" && (event as PointerEvent).pointerType === "touch"
     if (!opens && !hint) return
     early = replay ? [event] : []
-    void import("@xall-ai/nav-menus").then(
+    void import("@aperfold/nav-menus").then(
       (module) => {
         if (stopped) return
         listen(false)

@@ -1,5 +1,5 @@
-import type { SkillApi } from "@xall-ai/client/effect/api"
-import { Skill } from "@xall-ai/schema/skill"
+import type { SkillApi } from "@aperfold/client/effect/api"
+import { Skill } from "@aperfold/schema/skill"
 import type { Effect, Types } from "effect"
 import type { Transform } from "./registration.js"
 

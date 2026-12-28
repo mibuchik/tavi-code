@@ -1,5 +1,5 @@
 import type { Locator } from "@playwright/test"
-import type { MotionKnob } from "@xall-ai/ui/motion-tuning"
+import type { MotionKnob } from "@aperfold/ui/motion-tuning"
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 
 for (const variant of ["classic", "experimental"] as const) {

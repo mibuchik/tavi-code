@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionMessage } from "@xall-ai/schema/session-message"
+import type { SessionMessage } from "@aperfold/schema/session-message"
 import path from "node:path"
 import { tmpdir } from "../fixture/tmpdir"
 import { assistantMessage, fileDiff, makeSession, startWire } from "./wire-fixture"

@@ -1,12 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@xall-ai/simulation",
+  "name": "@aperfold/simulation",
   "version": "2.4.1",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/mibuchik/tavi-code.git",
     "directory": "packages/simulation"
   },
   "publishConfig": {
@@ -31,11 +31,11 @@
     "typecheck:tsc": "tsc -b"
   },
   "dependencies": {
-    "@xall-ai/core": "workspace:*",
-    "@xall-ai/ai": "workspace:*",
-    "@xall-ai/plugin": "workspace:*",
-    "@xall-ai/protocol": "workspace:*",
-    "@xall-ai/util": "workspace:*",
+    "@aperfold/core": "workspace:*",
+    "@aperfold/ai": "workspace:*",
+    "@aperfold/plugin": "workspace:*",
+    "@aperfold/protocol": "workspace:*",
+    "@aperfold/util": "workspace:*",
     "@opentui/core": "catalog:",
     "effect": "catalog:",
     "ws": "8.21.0"

@@ -6,8 +6,8 @@
  */
 export * as WriteTool from "./write.js"
 
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import { ToolFailure } from "@xall-ai/ai/effect"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import { ToolFailure } from "@aperfold/ai/effect"
 import { Effect, Schema } from "effect"
 import { FileWrite } from "../../file-write.js"
 

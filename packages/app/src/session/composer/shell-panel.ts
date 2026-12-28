@@ -1,5 +1,5 @@
-import type { ShellOutputInput, ShellOutputOutput } from "@xall-ai/client/promise"
-import { createShellFollower } from "@xall-ai/session-ui/tools/shell-output"
+import type { ShellOutputInput, ShellOutputOutput } from "@aperfold/client/promise"
+import { createShellFollower } from "@aperfold/session-ui/tools/shell-output"
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import type { SessionActivityItem } from "./activity-chips"
 import {

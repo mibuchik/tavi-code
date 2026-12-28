@@ -1,7 +1,7 @@
-import { Job } from "@xall-ai/core/job"
-import { Session } from "@xall-ai/core/session"
-import { SessionBackground } from "@xall-ai/core/session/background"
-import type { ListQuery } from "@xall-ai/protocol/groups/job"
+import { Job } from "@aperfold/core/job"
+import { Session } from "@aperfold/core/session"
+import { SessionBackground } from "@aperfold/core/session/background"
+import type { ListQuery } from "@aperfold/protocol/groups/job"
 import { Effect, Option } from "effect"
 import { missingSession } from "./session-error"
 

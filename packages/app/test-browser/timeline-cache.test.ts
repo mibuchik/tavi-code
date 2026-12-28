@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
-import type { SessionMessageInfo } from "@xall-ai/client/promise"
-import { DataContext, useData, type TurnDiffSource } from "@xall-ai/session-ui/context"
-import { MarkdownContext, useMarkdown, type ReadMarkdownImage } from "@xall-ai/session-ui/context/markdown"
+import type { SessionMessageInfo } from "@aperfold/client/promise"
+import { DataContext, useData, type TurnDiffSource } from "@aperfold/session-ui/context"
+import { MarkdownContext, useMarkdown, type ReadMarkdownImage } from "@aperfold/session-ui/context/markdown"
 import {
   batch,
   createComponent,

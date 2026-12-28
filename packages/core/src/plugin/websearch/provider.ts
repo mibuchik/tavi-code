@@ -1,8 +1,8 @@
 export * as WebSearchProvider from "./provider.js"
 
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import type { Credential } from "@xall-ai/schema/credential"
-import type { WebSearch } from "@xall-ai/schema/websearch"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import type { Credential } from "@aperfold/schema/credential"
+import type { WebSearch } from "@aperfold/schema/websearch"
 import { Effect } from "effect"
 
 /** Registers a web search provider backed by an API key integration with the same ID and name. */

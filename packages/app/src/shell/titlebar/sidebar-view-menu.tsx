@@ -1,8 +1,8 @@
 import { For, Show, type JSX } from "solid-js"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Menu } from "@xall-ai/ui/menu"
-import { MenuScroll } from "@xall-ai/ui/menu-scroll"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Menu } from "@aperfold/ui/menu"
+import { MenuScroll } from "@aperfold/ui/menu-scroll"
 import { useLanguage } from "@/runtime/i18n/language"
 import {
   SIDEBAR_GROUPINGS,

@@ -1,19 +1,19 @@
 import { Popover } from "@kobalte/core/popover"
-import { Button } from "@xall-ai/ui/button"
-import { Icon, newIcons } from "@xall-ai/ui/icon"
-import type { IconName } from "@xall-ai/ui/icons/catalog"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { LineCommentEditor } from "@xall-ai/ui/line-comment"
-import { Loader } from "@xall-ai/ui/loader"
-import { Keybind } from "@xall-ai/ui/keybind"
-import { Menu } from "@xall-ai/ui/menu"
-import { MenuScroll } from "@xall-ai/ui/menu-scroll"
-import { showToast } from "@xall-ai/ui/toast"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { Button } from "@aperfold/ui/button"
+import { Icon, newIcons } from "@aperfold/ui/icon"
+import type { IconName } from "@aperfold/ui/icons/catalog"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { LineCommentEditor } from "@aperfold/ui/line-comment"
+import { Loader } from "@aperfold/ui/loader"
+import { Keybind } from "@aperfold/ui/keybind"
+import { Menu } from "@aperfold/ui/menu"
+import { MenuScroll } from "@aperfold/ui/menu-scroll"
+import { showToast } from "@aperfold/ui/toast"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import { createEventListener } from "@solid-primitives/event-listener"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
 import { createMemo, createSignal, For, onCleanup, Show, untrack, type Accessor, type JSX } from "solid-js"
-import type { Browser } from "@xall-ai/plugin-browser/rpc"
+import type { Browser } from "@aperfold/plugin-browser/rpc"
 import {
   createKeyed,
   usePlugin,
@@ -21,7 +21,7 @@ import {
   type PanelTab,
   type MountedSession,
   type SessionScreen,
-} from "@xall-ai/plugin/gui"
+} from "@aperfold/plugin/gui"
 import { addressParts, connection, loopback } from "./address"
 import {
   ADDRESS_HINT_MAX_LENGTH,

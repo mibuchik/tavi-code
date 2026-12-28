@@ -1,7 +1,7 @@
 export * as ConfigCompatibilityPlugin from "./compatibility.js"
 
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { FSUtil } from "@aperfold/util/fs-util"
 import path from "path"
 import { Effect, FiberMap, PubSub, Semaphore, Stream } from "effect"
 import { Config } from "../../config.js"

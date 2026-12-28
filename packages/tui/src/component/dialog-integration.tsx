@@ -11,8 +11,8 @@ import type {
   FormFields,
   FormValue,
   LocationRef,
-} from "@xall-ai/client"
-import { openUrl } from "@xall-ai/util/open"
+} from "@aperfold/client"
+import { openUrl } from "@aperfold/util/open"
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useNewDesigns } from "../config"

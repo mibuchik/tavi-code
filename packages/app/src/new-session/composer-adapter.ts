@@ -1,6 +1,6 @@
 import { Predicate } from "effect"
-import { base64Encode } from "@xall-ai/util/encode"
-import { Session } from "@xall-ai/schema/session"
+import { base64Encode } from "@aperfold/util/encode"
+import { Session } from "@aperfold/schema/session"
 import { createMemo, createSignal, onCleanup, startTransition, untrack } from "solid-js"
 import type { ComposerSession, NewSessionComposerAdapter } from "@/composer/adapter"
 import { useComposerState } from "@/composer/persistence"

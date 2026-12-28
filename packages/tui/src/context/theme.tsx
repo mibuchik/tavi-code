@@ -6,10 +6,10 @@ import {
   themeModes,
   type ResolvedTheme,
   type SurfaceName,
-} from "@xall-ai/theme/tui"
+} from "@aperfold/theme/tui"
 import {
   allThemes,
-  getXallAltTheme,
+  getTaviAltTheme,
   hasTheme,
   parseTheme,
   setCustomThemes,
@@ -113,7 +113,7 @@ type ThemeContextValue = {
 const [store, setStore] = createStore<State>({
   mode: "dark",
   lock: undefined,
-  active: "xall",
+  active: "tavi",
   ready: false,
 })
 const [themeSources, setThemeSources] = createSignal(allThemes())
@@ -136,7 +136,7 @@ const themeContext = createSimpleContext({
         const mode = lock ?? renderer.themeMode ?? props.mode
         draft.mode = mode
         draft.lock = lock
-        draft.active = config.theme?.name ?? "xall"
+        draft.active = config.theme?.name ?? "tavi"
         draft.ready = false
       }),
     )
@@ -163,7 +163,7 @@ const themeContext = createSimpleContext({
         .then((themes) => {
           setCustomThemes(themes)
         })
-        .catch(() => setStore("active", "xall"))
+        .catch(() => setStore("active", "tavi"))
     }
 
     onMount(() => {
@@ -290,21 +290,29 @@ const themeContext = createSimpleContext({
 
     const available = createMemo(
       (): Record<string, ThemeDocumentSource> =>
-        newDesigns() ? { "xall-alt": getXallAltTheme(), ...themeSources() } : themeSources(),
+        newDesigns() ? { "tavi-alt": getTaviAltTheme(), ...themeSources() } : themeSources(),
     )
     const has = (name: string) => Boolean(name) && available()[name] !== undefined
 
     const initStarted = performance.now()
+    // A custom theme that uses a previous built-in name still takes precedence.
+    const activeName = createMemo(() => {
+      const name = store.active
+      if (available()[name]) return name
+      if (name === "xall") return "tavi"
+      if (name === "xall-alt") return "tavi-alt"
+      return name
+    })
     const selected = createMemo(() => {
       const sources = available()
-      const name = sources[store.active] ? store.active : "xall"
+      const name = sources[activeName()] ? activeName() : "tavi"
       try {
         return loadTheme(sources[name], name, store.mode, newDesigns())
       } catch (error) {
-        if (name === "xall") throw error
+        if (name === "tavi") throw error
         themeErrors.emit(name, error)
-        setStore("active", "xall")
-        return loadTheme(sources.xall, "xall", store.mode, newDesigns())
+        setStore("active", "tavi")
+        return loadTheme(sources.tavi, "tavi", store.mode, newDesigns())
       }
     })
     const modes = () => selected().modes
@@ -322,7 +330,7 @@ const themeContext = createSimpleContext({
       currentTokens: tokens,
       currentSyntax,
       get selected() {
-        return store.active
+        return activeName()
       },
       all: available,
       has,

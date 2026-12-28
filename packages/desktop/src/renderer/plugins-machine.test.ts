@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { BridgeMenubarItem } from "@xall-ai/plugin/gui/host"
+import type { BridgeMenubarItem } from "@aperfold/plugin/gui/host"
 import {
   createPluginBridgeState,
   selectPluginSubscriptions,

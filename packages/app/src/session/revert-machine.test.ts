@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionMessageUser } from "@xall-ai/client/promise"
+import type { SessionMessageUser } from "@aperfold/client/promise"
 import {
   createSessionRevertState,
   selectCursorAfterRevert,

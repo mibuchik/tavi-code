@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@xall-ai/plugin-figma",
+  "name": "@aperfold/plugin-figma",
   "version": "2.4.0",
-  "description": "Figma MCP integration and official Figma skills for XaLL Code",
+  "description": "Figma MCP integration and official Figma skills for Tavi Code",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/mibuchik/tavi-code.git",
     "directory": "packages/plugins/figma"
   },
   "publishConfig": {
@@ -31,7 +31,7 @@
     "gray-matter": "4.0.3"
   },
   "peerDependencies": {
-    "@xall-ai/plugin": "^2.0.27 || ^0.0.0-dev"
+    "@aperfold/plugin": "^2.0.27 || ^0.0.0-dev"
   },
   "devDependencies": {
     "@tsconfig/bun": "1.0.9",

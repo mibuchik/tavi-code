@@ -1,7 +1,7 @@
 export * as BrowserTools from "./tools.js"
 
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import { Tool } from "@xall-ai/schema/tool"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import { Tool } from "@aperfold/schema/tool"
 import { Effect, Result, Schema } from "effect"
 import { Base64 } from "effect/encoding"
 import type { BrowserConnection } from "./connection.js"

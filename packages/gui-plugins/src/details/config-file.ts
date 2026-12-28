@@ -1,4 +1,4 @@
-import type { ConfigEntry } from "@xall-ai/client"
+import type { ConfigEntry } from "@aperfold/client"
 
 type ConfigInfo = Extract<ConfigEntry, { type: "document" }>["info"]
 

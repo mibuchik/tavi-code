@@ -1,10 +1,10 @@
 import "@/index.css"
 import { VoiceProvider } from "@/voice/context"
 import { VoiceOverlay } from "@/voice/composer"
-import { DialogProvider } from "@xall-ai/ui/context/dialog"
-import { FileComponentProvider } from "@xall-ai/ui/context/file"
-import { Font } from "@xall-ai/ui/font"
-import { ThemeProvider } from "@xall-ai/ui/theme/context"
+import { DialogProvider } from "@aperfold/ui/context/dialog"
+import { FileComponentProvider } from "@aperfold/ui/context/file"
+import { Font } from "@aperfold/ui/font"
+import { ThemeProvider } from "@aperfold/ui/theme/context"
 import { MetaProvider, Title } from "@solidjs/meta"
 import { type BaseRouterProps, Router } from "@solidjs/router"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
@@ -57,7 +57,7 @@ export function AppBaseProviders(
 ) {
   return (
     <MetaProvider>
-      <Title>XaLL Code</Title>
+      <Title>Tavi Code</Title>
       <Font />
       <ThemeProvider onThemeApplied={(mode, scheme) => props.onThemeApplied?.(mode, scheme)}>
         <LanguageProvider locale={props.locale} onNativeTranslations={props.onNativeTranslations}>

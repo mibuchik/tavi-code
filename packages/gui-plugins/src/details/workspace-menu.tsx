@@ -1,11 +1,11 @@
-import { Button } from "@xall-ai/ui/button"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@xall-ai/ui/dialog"
-import { ErrorDetails } from "@xall-ai/ui/error-details"
-import { Icon } from "@xall-ai/ui/icon"
-import { Loader } from "@xall-ai/ui/loader"
-import { Menu } from "@xall-ai/ui/menu"
-import { MenuScroll } from "@xall-ai/ui/menu-scroll"
-import { getFilename } from "@xall-ai/util/path"
+import { Button } from "@aperfold/ui/button"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@aperfold/ui/dialog"
+import { ErrorDetails } from "@aperfold/ui/error-details"
+import { Icon } from "@aperfold/ui/icon"
+import { Loader } from "@aperfold/ui/loader"
+import { Menu } from "@aperfold/ui/menu"
+import { MenuScroll } from "@aperfold/ui/menu-scroll"
+import { getFilename } from "@aperfold/util/path"
 import {
   createMemo,
   createRoot,
@@ -24,7 +24,7 @@ import {
   type MountedSession,
   type Project,
   type ServerRef,
-} from "@xall-ai/plugin/gui"
+} from "@aperfold/plugin/gui"
 import {
   createWorkspaceMoveState,
   transitionWorkspaceMove,

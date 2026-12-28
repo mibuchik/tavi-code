@@ -1,21 +1,16 @@
-# opencode VS Code Extension
+# Tavi Code for Visual Studio Code
 
-A Visual Studio Code extension that integrates [opencode](https://xall.local) directly into your development workflow.
+Install [Tavi Code](https://github.com/mibuchik/tavi-code#build-the-current-version) and make sure `tavi --help` works in a VS Code terminal.
 
-## Prerequisites
+## Shortcuts
 
-This extension requires the [opencode CLI](https://xall.local) to be installed on your system. Visit [xall.local](https://xall.local) for installation instructions.
+| Action | macOS | Linux and Windows |
+| --- | --- | --- |
+| Open Tavi Code or focus the current session | Cmd+Esc | Ctrl+Esc |
+| Start another session | Cmd+Shift+Esc | Ctrl+Shift+Esc |
+| Insert a reference to a file or selection | Cmd+Option+K | Ctrl+Alt+K |
 
-## Features
-
-- **Quick Launch**: Use `Cmd+Esc` (Mac) or `Ctrl+Esc` (Windows/Linux) to open opencode in a split terminal view, or focus an existing terminal session if one is already running.
-- **New Session**: Use `Cmd+Shift+Esc` (Mac) or `Ctrl+Shift+Esc` (Windows/Linux) to start a new opencode terminal session, even if one is already open. You can also click the opencode button in the UI.
-- **Context Awareness**: Automatically share your current selection or tab with opencode.
-- **File Reference Shortcuts**: Use `Cmd+Option+K` (Mac) or `Alt+Ctrl+K` (Linux/Windows) to insert file references. For example, `@File#37-42`.
-
-## Support
-
-This is an early release. If you encounter issues or have feedback, please create an issue at https://github.com/anomalyco/opencode/issues.
+[Report an issue](https://github.com/mibuchik/tavi-code/issues).
 
 ## Development
 

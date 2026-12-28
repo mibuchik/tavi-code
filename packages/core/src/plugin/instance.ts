@@ -1,8 +1,8 @@
 export * as InstancePlugins from "./instance.js"
 
-import type { Plugin } from "@xall-ai/plugin/effect/plugin"
+import type { Plugin } from "@aperfold/plugin/effect/plugin"
 import { Context, Layer } from "effect"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import type { Generation } from "../plugin.js"
 
 /**
@@ -22,7 +22,7 @@ export interface Interface {
   readonly all: () => readonly Generation[]
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/InstancePlugins") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/InstancePlugins") {}
 
 export const node = makeLocationNode({
   service: Service,

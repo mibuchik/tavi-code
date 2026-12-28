@@ -9,7 +9,7 @@ const directory = "/projects/opencode"
 
 test.use({ viewport: { width: 1280, height: 900 }, serviceWorkers: "block" })
 
-// `count` replaces the single "XaLL Code" project with "XaLL Code 00".."XaLL Code NN".
+// `count` replaces the single "Tavi Code" project with "Tavi Code 00".."Tavi Code NN".
 async function open(page: Page, input: { count?: number; seed?: SeedInput } = {}) {
   const projects =
     input.count === undefined
@@ -18,14 +18,14 @@ async function open(page: Page, input: { count?: number; seed?: SeedInput } = {}
           project({
             id: `proj_search_${index}`,
             directory: `${directory}-${index}`,
-            name: `XaLL Code ${String(index).padStart(2, "0")}`,
+            name: `Tavi Code ${String(index).padStart(2, "0")}`,
           }),
         )
 
   await page.route("https://api.github.com/**", (route) => route.fulfill({ json: [] }))
 
   const { settings } = await openSettings(page, {
-    name: "XaLL Code",
+    name: "Tavi Code",
     directory,
     project: { icon: { color: "orange" } },
     provider: NO_PROVIDER,
@@ -42,7 +42,7 @@ async function open(page: Page, input: { count?: number; seed?: SeedInput } = {}
 
   // Readiness includes the server-backed project inventory, not just the settings shell.
   if (input.count === 0) return view
-  await view.search.fill("XaLL Code")
+  await view.search.fill("Tavi Code")
   // Only the selected server's projects are indexed.
   await expect(view.results.getByRole("option")).toHaveCount(input.count ?? 1)
   await view.search.clear()
@@ -319,7 +319,7 @@ for (const count of [0, 7, 8]) {
 
     await view.settings.getByRole("tab", { name: "Projects", exact: true }).click()
     const search = view.settings.getByRole("searchbox", { name: "Search projects", exact: true })
-    const projects = view.settings.getByRole("button", { name: /^XaLL Code / })
+    const projects = view.settings.getByRole("button", { name: /^Tavi Code / })
 
     if (count === 0) {
       await expect(view.settings.getByText("No projects yet", { exact: true })).toBeVisible()
@@ -342,14 +342,14 @@ for (const count of [0, 7, 8]) {
 
     await search.fill("  CODE 06  ")
     await expect(projects).toHaveCount(1)
-    await expect(projects).toHaveAccessibleName("XaLL Code 06")
+    await expect(projects).toHaveAccessibleName("Tavi Code 06")
     await search.fill("missing-project")
     await expect(projects).toHaveCount(0)
     await view.settings.getByRole("button", { name: "Clear", exact: true }).click()
     await expect(projects).toHaveCount(count)
-    await search.fill("XaLL Code 06")
+    await search.fill("Tavi Code 06")
     await projects.click()
-    await expect(view.settings.getByRole("heading", { name: "XaLL Code 06", exact: true })).toBeVisible()
+    await expect(view.settings.getByRole("heading", { name: "Tavi Code 06", exact: true })).toBeVisible()
   })
 }
 
@@ -368,25 +368,25 @@ test("all indexed client controls resolve to visible production controls", async
 
 test("project results keep the query, selection, and scroll position on return", async ({ page }) => {
   const view = await open(page, { count: 30 })
-  await view.search.fill("XaLL Code 25 name")
+  await view.search.fill("Tavi Code 25 name")
   const name = view.results.getByRole("option")
   await expect(name).toHaveText("Project nameGeneral")
   await name.click()
   await expect(view.search).toHaveCount(0)
-  await expect(view.settings.getByRole("textbox", { name: "Project name", exact: true })).toHaveValue("XaLL Code 25")
+  await expect(view.settings.getByRole("textbox", { name: "Project name", exact: true })).toHaveValue("Tavi Code 25")
   await page.keyboard.press("Escape")
   await expect(view.search).toBeFocused()
-  await expect(view.search).toHaveValue("XaLL Code 25 name")
+  await expect(view.search).toHaveValue("Tavi Code 25 name")
   await expect(name).toHaveAttribute("aria-selected", "true")
 
-  await view.search.fill("XaLL Code")
+  await view.search.fill("Tavi Code")
   await expect(view.results.getByRole("option")).toHaveCount(30)
-  const target = view.results.getByRole("option", { name: /^XaLL Code 25,/ })
+  const target = view.results.getByRole("option", { name: /^Tavi Code 25,/ })
   await target.scrollIntoViewIfNeeded()
   await expect.poll(() => view.viewport.evaluate((list) => list.scrollTop)).toBeGreaterThan(0)
   const scroll = await view.viewport.evaluate((list) => list.scrollTop)
   await target.click()
-  await expect(view.settings.getByRole("heading", { name: "XaLL Code 25", exact: true })).toBeVisible()
+  await expect(view.settings.getByRole("heading", { name: "Tavi Code 25", exact: true })).toBeVisible()
   await view.settings.getByRole("button", { name: "Back to settings", exact: true }).click()
   await expect(view.search).toBeFocused()
   await expect(target).toHaveAttribute("aria-selected", "true")
@@ -398,8 +398,8 @@ test("a page reached through an opened result keeps its own way back", async ({ 
   await view.search.fill("Projects")
   await view.results.getByRole("option", { name: "Projects, This computer", exact: true }).click()
   await expect(view.settings.getByRole("heading", { name: "Projects", exact: true })).toBeVisible()
-  await view.settings.getByRole("button", { name: "XaLL Code", exact: true }).click()
-  await expect(view.settings.getByRole("heading", { name: "XaLL Code", exact: true })).toBeVisible()
+  await view.settings.getByRole("button", { name: "Tavi Code", exact: true }).click()
+  await expect(view.settings.getByRole("heading", { name: "Tavi Code", exact: true })).toBeVisible()
   await expect(view.settings.getByRole("button", { name: "Back to projects", exact: true })).toBeVisible()
   // Escape leaves the project for its own parent, not for the page the search started on.
   await page.keyboard.press("Escape")
@@ -413,19 +413,19 @@ test("a page reached through an opened result keeps its own way back", async ({ 
 
   await page.keyboard.press(key)
   const palette = page.getByRole("dialog")
-  await palette.getByRole("combobox").fill("XaLL Code name")
+  await palette.getByRole("combobox").fill("Tavi Code name")
   await palette.getByRole("option", { name: /^Project name/ }).click()
-  await expect(view.settings.getByRole("textbox", { name: "Project name", exact: true })).toHaveValue("XaLL Code")
+  await expect(view.settings.getByRole("textbox", { name: "Project name", exact: true })).toHaveValue("Tavi Code")
   await expect(view.settings.locator('[data-search-target="row"]')).toContainText("Project name")
   await expect(view.settings.getByRole("button", { name: "Back to projects", exact: true })).toBeVisible()
 })
 
 test("project edits queued behind a save reach their project in order across jumps away and back", async ({ page }) => {
   const view = await open(page, { count: 2 })
-  await view.search.fill("XaLL Code 00 name")
+  await view.search.fill("Tavi Code 00 name")
   await view.results.getByRole("option").click()
   const name = view.settings.getByRole("textbox", { name: "Project name", exact: true })
-  await expect(name).toHaveValue("XaLL Code 00")
+  await expect(name).toHaveValue("Tavi Code 00")
   const hold = await holdRoute(page, /\/api\/project\/proj_search_\d+(\?|$)/, { method: "PATCH" })
 
   await name.fill("Renamed")
@@ -452,7 +452,7 @@ test("project edits queued behind a save reach their project in order across jum
       .filter((request) => new URL(request.url()).pathname === `/api/project/${projectID}`)
       .map((request) => request.postDataJSON())
 
-  await jump("XaLL Code 01 name", "XaLL Code 01")
+  await jump("Tavi Code 01 name", "Tavi Code 01")
 
   // Another project's save does not wait behind the first project's held one.
   await name.fill("Bravo")
@@ -460,7 +460,7 @@ test("project edits queued behind a save reach their project in order across jum
   await expect.poll(() => sent("proj_search_1")).toEqual([{ name: "Bravo" }])
 
   // Back on the first project before its queued edit went out, a new save must not overtake it.
-  await jump("XaLL Code 00 name", "XaLL Code 00")
+  await jump("Tavi Code 00 name", "Tavi Code 00")
   await startup.fill("bun start")
   await startup.blur()
   hold.release()

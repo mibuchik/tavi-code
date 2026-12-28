@@ -1,6 +1,6 @@
-import { Browser } from "@xall-ai/plugin-browser/rpc"
+import { Browser } from "@aperfold/plugin-browser/rpc"
 import { Schema } from "effect"
-import type { BuiltinMainStorage, MainStoreFrom } from "@xall-ai/plugin/gui/builtin"
+import type { BuiltinMainStorage, MainStoreFrom } from "@aperfold/plugin/gui/builtin"
 
 const Stored = Schema.Struct({
   tabs: Schema.Array(Schema.Struct({ id: Browser.TabID, url: Browser.Tab.fields.url })),

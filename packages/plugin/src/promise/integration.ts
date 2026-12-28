@@ -1,8 +1,8 @@
-import type { ConnectionInfo } from "@xall-ai/client"
-import type { IntegrationApi } from "@xall-ai/client/promise/api"
-import { Connection } from "@xall-ai/schema/connection"
-import { Credential } from "@xall-ai/schema/credential"
-import { Form } from "@xall-ai/schema/form"
+import type { ConnectionInfo } from "@aperfold/client"
+import type { IntegrationApi } from "@aperfold/client/promise/api"
+import { Connection } from "@aperfold/schema/connection"
+import { Credential } from "@aperfold/schema/credential"
+import { Form } from "@aperfold/schema/form"
 import type { Transform } from "./registration.js"
 
 type IntegrationRef = { id: string; name: string }

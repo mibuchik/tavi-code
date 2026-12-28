@@ -1,9 +1,9 @@
-import { activeQuestionRequest, questionPendingDocument } from "@xall-ai/session-ui/storybook"
+import { activeQuestionRequest, questionPendingDocument } from "@aperfold/session-ui/storybook"
 import { SessionPreview } from "./story-model"
 import { SettingsExperimental } from "@/settings/experimental/experimental"
 
 export default {
-  title: "XaLL Code/Session/Question switch",
+  title: "Tavi Code/Session/Question switch",
   id: "session-question-switch",
   component: SessionPreview,
   parameters: {

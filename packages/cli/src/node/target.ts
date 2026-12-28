@@ -34,9 +34,9 @@ export const photonWasmAsset = "@silvia-odwyer/photon-node/photon_rs_bg.wasm"
 export const nodeExecArgv = ["--experimental-ffi", "--use-system-ca", "--disable-warning=ExperimentalWarning"] as const
 
 export const attentionSoundAssets = [
-  "@xall-ai/ui/audio/bip-bop-01.mp3",
-  "@xall-ai/ui/audio/bip-bop-03.mp3",
-  "@xall-ai/ui/audio/staplebops-06.mp3",
-  "@xall-ai/ui/audio/nope-03.mp3",
-  "@xall-ai/ui/audio/yup-01.mp3",
+  "@aperfold/ui/audio/bip-bop-01.mp3",
+  "@aperfold/ui/audio/bip-bop-03.mp3",
+  "@aperfold/ui/audio/staplebops-06.mp3",
+  "@aperfold/ui/audio/nope-03.mp3",
+  "@aperfold/ui/audio/yup-01.mp3",
 ] as const

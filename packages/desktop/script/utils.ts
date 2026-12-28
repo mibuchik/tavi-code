@@ -22,37 +22,37 @@ export function resolveChannel(): Channel {
 export const CLI_BINARIES: Array<{ target: string; package: string; os: string; cpu: string }> = [
   {
     target: "darwin-arm64",
-    package: "@xall-ai/cli-darwin-arm64",
+    package: "@aperfold/cli-darwin-arm64",
     os: "darwin",
     cpu: "arm64",
   },
   {
     target: "darwin-x64",
-    package: "@xall-ai/cli-darwin-x64-baseline",
+    package: "@aperfold/cli-darwin-x64-baseline",
     os: "darwin",
     cpu: "x64",
   },
   {
     target: "windows-arm64",
-    package: "@xall-ai/cli-windows-arm64",
+    package: "@aperfold/cli-windows-arm64",
     os: "win32",
     cpu: "arm64",
   },
   {
     target: "windows-x64",
-    package: "@xall-ai/cli-windows-x64-baseline",
+    package: "@aperfold/cli-windows-x64-baseline",
     os: "win32",
     cpu: "x64",
   },
   {
     target: "linux-x64",
-    package: "@xall-ai/cli-linux-x64-baseline",
+    package: "@aperfold/cli-linux-x64-baseline",
     os: "linux",
     cpu: "x64",
   },
   {
     target: "linux-arm64",
-    package: "@xall-ai/cli-linux-arm64",
+    package: "@aperfold/cli-linux-arm64",
     os: "linux",
     cpu: "arm64",
   },
@@ -100,7 +100,7 @@ export async function downloadCliToResources(version = CLI_VERSION, dest = windo
 
 export async function copyBuiltCliToResources(root: string, dest = windowsify("resources/opencode-cli")) {
   const cli = getCurrentCli()
-  const directory = cli.package.replace("@xall-ai/", "")
+  const directory = cli.package.replace("@aperfold/", "")
   await copyCliToResources(join(root, directory), dest)
 }
 

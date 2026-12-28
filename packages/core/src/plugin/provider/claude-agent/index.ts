@@ -1,4 +1,4 @@
-import { define } from "@xall-ai/plugin/effect/plugin"
+import { define } from "@aperfold/plugin/effect/plugin"
 import { Effect, Option, Stream } from "effect"
 import { ClaudeIO } from "./claude/io.js"
 import { ClaudeSessions } from "./claude/sessions.js"

@@ -3,7 +3,7 @@ import { EmbeddedTerminalRenderable } from "@opentui/core"
 import { createTestRenderer } from "@opentui/core/testing"
 import type { ServerWebSocket } from "bun"
 import { Effect, FileSystem } from "effect"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { createEventStream, createFetch, directory, json } from "./fixture/tui-client"
 import { tmpdir } from "./fixture/fixture"
 

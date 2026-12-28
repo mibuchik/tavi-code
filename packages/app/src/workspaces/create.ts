@@ -1,5 +1,5 @@
-import type { LocationGetOutput, XallClient } from "@xall-ai/client/promise"
-import type { Data } from "@xall-ai/client/solid"
+import type { LocationGetOutput, XallClient } from "@aperfold/client/promise"
+import type { Data } from "@aperfold/client/solid"
 
 export async function createWorktree(input: {
   api: Pick<XallClient, "location" | "worktree">

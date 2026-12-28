@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { CodeModeCatalog } from "@xall-ai/core/codemode/catalog"
-import { CodeModeInstructions } from "@xall-ai/core/codemode/instructions"
+import { CodeModeCatalog } from "@aperfold/core/codemode/catalog"
+import { CodeModeInstructions } from "@aperfold/core/codemode/instructions"
 
 const entry = (path: string, description: string, signature?: string, pinned = false): CodeModeCatalog.Tool => ({
   type: "tool",

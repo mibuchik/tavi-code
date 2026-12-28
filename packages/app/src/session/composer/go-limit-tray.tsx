@@ -1,9 +1,9 @@
 import { createEffect, createMemo, createSignal, on, onCleanup, Show } from "solid-js"
 import { Option, Schema } from "effect"
-import type { SessionStepFailed } from "@xall-ai/client/promise"
-import { Button } from "@xall-ai/ui/button"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
+import type { SessionStepFailed } from "@aperfold/client/promise"
+import { Button } from "@aperfold/ui/button"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { useWorkspaceLocation } from "@/workspaces/location"
@@ -12,7 +12,7 @@ import type { ModelSelection } from "@/providers/models/selection"
 import { formatLimitReset } from "../usage-exceeded-dialogs"
 import { Grow } from "./spring-height"
 
-// XaLL Code Console names the workspace and the limit (5 hour, weekly or monthly) in its Go usage limit refusal.
+// Tavi Code Console names the workspace and the limit (5 hour, weekly or monthly) in its Go usage limit refusal.
 const decodeGoLimitBody = Schema.decodeUnknownOption(
   Schema.fromJsonString(
     Schema.Struct({
@@ -35,7 +35,7 @@ function goLimit(locale: string, event: SessionStepFailed): GoLimit {
   }
 }
 
-// A tray that grows out from under the composer, like the queue panel, when an XaLL Code Go subscriber reaches a usage
+// A tray that grows out from under the composer, like the queue panel, when an Tavi Code Go subscriber reaches a usage
 // limit: when Go is back, and how to keep going now.
 export function SessionGoLimitTray(props: {
   sessionID: string | undefined

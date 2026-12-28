@@ -1,9 +1,9 @@
 export * as ScheduleCheck from "./check.js"
 
-import { CodeMode } from "@xall-ai/codemode"
-import { isRecord } from "@xall-ai/util/record"
-import { collectStream } from "@xall-ai/util/process"
-import type { Schedule as ScheduleSchema } from "@xall-ai/schema/schedule"
+import { CodeMode } from "@aperfold/codemode"
+import { isRecord } from "@aperfold/util/record"
+import { collectStream } from "@aperfold/util/process"
+import type { Schedule as ScheduleSchema } from "@aperfold/schema/schedule"
 import { Array, Duration, Effect, Option, Result, Schema } from "effect"
 import { ChildProcess } from "effect/process"
 import { Agent } from "../agent.js"

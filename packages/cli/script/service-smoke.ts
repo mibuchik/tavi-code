@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
 
 import { NodeFileSystem } from "@effect/platform-node"
-import { Service } from "@xall-ai/client/effect/service"
-import { MCP_CLIENT_PATH } from "@xall-ai/protocol/groups/mcp"
-import { ServerInfo } from "@xall-ai/protocol/groups/server"
+import { Service } from "@aperfold/client/effect/service"
+import { MCP_CLIENT_PATH } from "@aperfold/protocol/groups/mcp"
+import { ServerInfo } from "@aperfold/protocol/groups/server"
 import { Effect, Schema } from "effect"
 import fs from "node:fs/promises"
 import os from "node:os"

@@ -37,7 +37,7 @@ export default {
   "site.insecure": "Yhteys ei ole suojattu",
   "site.insecure.description": "Älä anna salasanoja tai muita yksityisiä tietoja tällä sivulla.",
   "site.local": "Paikallinen palvelin",
-  "site.local.description": "Paikalliset osoitteet avautuvat koneella, jolla XaLL Code-palvelin on käynnissä.",
+  "site.local.description": "Paikalliset osoitteet avautuvat koneella, jolla Tavi Code-palvelin on käynnissä.",
   "site.file": "Työtilan tiedosto",
   "site.file.description": "Täällä voi avata vain tämän istunnon työtilan tiedostoja.",
   "site.network": "Sivut ladataan palvelimen {{server}} verkon kautta.",

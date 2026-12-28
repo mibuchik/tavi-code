@@ -135,7 +135,7 @@ test.each([
     shortenPickerRecentPath("/srv/clients/acme/services/payments-gateway", "/home/luke"),
     "/srv/…/services/payments-gateway",
   ],
-  ["recent short Windows", shortenPickerRecentPath("C:/XaLL Code/NewProject", ""), "C:\\XaLL Code\\NewProject"],
+  ["recent short Windows", shortenPickerRecentPath("C:/Tavi Code/NewProject", ""), "C:\\Tavi Code\\NewProject"],
   [
     "recent deep Windows",
     shortenPickerRecentPath("C:/Users/luke/work/acme/repo", "C:/Users/luke"),

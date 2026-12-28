@@ -7,10 +7,10 @@ import type {
   SessionMessageUser,
   SessionStatus,
   SessionStructuredError,
-} from "@xall-ai/client/promise"
-import { EventManifest } from "@xall-ai/schema/event-manifest"
-import { SessionMessage } from "@xall-ai/schema/session-message"
-import type { TimelineDetail } from "@xall-ai/session-ui/timeline/detail"
+} from "@aperfold/client/promise"
+import { EventManifest } from "@aperfold/schema/event-manifest"
+import { SessionMessage } from "@aperfold/schema/session-message"
+import type { TimelineDetail } from "@aperfold/session-ui/timeline/detail"
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test"
 import { Schema } from "effect"
 import { SERVER, seed, sessionHref } from "./app"
@@ -18,7 +18,7 @@ import { mockXallServer, type MockServerConfig } from "./mock-server"
 import { installSseTransport } from "./sse-transport"
 import { expectSessionReady } from "./waits"
 
-export const directory = "C:/XaLL Code/TimelineStability"
+export const directory = "C:/Tavi Code/TimelineStability"
 
 export const projectID = "proj_timeline_stability"
 
@@ -1091,7 +1091,7 @@ function provider() {
     all: [
       {
         id: "opencode",
-        name: "XaLL Code",
+        name: "Tavi Code",
         models: { "claude-opus-4-6": { id: "claude-opus-4-6", name: "Claude Opus 4.6", limit: { context: 200_000 } } },
       },
       {

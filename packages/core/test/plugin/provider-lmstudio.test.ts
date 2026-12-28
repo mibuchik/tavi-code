@@ -1,14 +1,14 @@
-import { Bus } from "@xall-ai/core/bus"
-import { Config } from "@xall-ai/core/config"
-import { Credential } from "@xall-ai/core/credential"
-import { Integration } from "@xall-ai/core/integration"
-import { Model } from "@xall-ai/core/model"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { LMStudioPlugin, make } from "@xall-ai/core/plugin/provider/lmstudio"
-import { ProviderPlugins } from "@xall-ai/core/plugin/provider"
-import { Provider } from "@xall-ai/core/provider"
-import { Document, Event, Info } from "@xall-ai/schema/config"
+import { Bus } from "@aperfold/core/bus"
+import { Config } from "@aperfold/core/config"
+import { Credential } from "@aperfold/core/credential"
+import { Integration } from "@aperfold/core/integration"
+import { Model } from "@aperfold/core/model"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { LMStudioPlugin, make } from "@aperfold/core/plugin/provider/lmstudio"
+import { ProviderPlugins } from "@aperfold/core/plugin/provider"
+import { Provider } from "@aperfold/core/provider"
+import { Document, Event, Info } from "@aperfold/schema/config"
 import { describe, expect, test } from "bun:test"
 import { Duration, Effect, Layer, Schema } from "effect"
 import { eventually } from "../lib/eventually"
@@ -97,7 +97,7 @@ describe("LMStudioPlugin", () => {
             id: providerID,
             name: "LM Studio",
             activation: "enabled",
-            package: "@xall-ai/ai/providers/openai-compatible",
+            package: "@aperfold/ai/providers/openai-compatible",
             settings: { baseURL: `${server.url.origin}/v1`, provider: "lmstudio", apiKey: "" },
           })
           expect((yield* providers.available()).map((provider) => provider.id)).toContain(providerID)
@@ -122,7 +122,7 @@ describe("LMStudioPlugin", () => {
             id: "clef-flash",
             type: "decision",
             name: "Clef Flash",
-            package: "@xall-ai/ai/providers/openai-compatible/decisions",
+            package: "@aperfold/ai/providers/openai-compatible/decisions",
             capabilities: { tools: false, input: ["text", "image"], output: ["decision"] },
             limit: { context: 200_000 },
           })
@@ -438,7 +438,7 @@ describe("LMStudioPlugin", () => {
           yield* providers.transform((editor) => {
             editor.update(providerID, (provider) => {
               provider.name = "LMStudio"
-              provider.package = "@xall-ai/ai/providers/openai-compatible"
+              provider.package = "@aperfold/ai/providers/openai-compatible"
               provider.integrationID = Integration.ID.make("lmstudio")
             })
             editor.models.update(providerID, Model.ID.make("static-model"), () => {})

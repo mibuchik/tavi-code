@@ -1,8 +1,8 @@
 import { EOL } from "node:os"
 import { Cause, Effect, Exit } from "effect"
-import { Xall } from "@xall-ai/client"
-import { Service } from "@xall-ai/client/effect/service"
-import { Npm } from "@xall-ai/util/npm"
+import { Xall } from "@aperfold/client"
+import { Service } from "@aperfold/client/effect/service"
+import { Npm } from "@aperfold/util/npm"
 import { Config } from "../../../config"
 import { ServerConnection } from "../../../services/server-connection"
 

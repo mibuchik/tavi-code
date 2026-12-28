@@ -1,5 +1,5 @@
 import type { FileNode } from "@/runtime/server/types"
-import type { XallEvent } from "@xall-ai/client/promise"
+import type { XallEvent } from "@aperfold/client/promise"
 
 type WatcherEvent = Extract<XallEvent, { type: "filesystem.changed" }>
 

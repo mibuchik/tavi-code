@@ -1,6 +1,6 @@
 # Third-Party Notices & Upstream Attribution
 
-`xall-code` as a combined work and all XaLL AI modifications are distributed under the **GNU Affero General Public License v3.0 or later** ([`LICENSE`](LICENSE)).
+Tavi Code as a combined work and all Aperfold modifications are distributed under the **GNU Affero General Public License v3.0 or later** ([`LICENSE`](LICENSE)).
 
 Portions of this codebase are derived from **opencode**, originally distributed under the MIT License. In compliance with the MIT License, the original copyright and permission notice are preserved verbatim below:
 

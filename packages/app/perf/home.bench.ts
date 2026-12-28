@@ -17,7 +17,7 @@ export default bench({
 
   targets: {
     web: web({
-      expect: { title: "XaLL Code" },
+      expect: { title: "Tavi Code" },
       viewport: { width: 1440, height: 900 },
       async prepare(ctx) {
         const { params, url } = ctx

@@ -1,6 +1,6 @@
 import { Option, Schema } from "effect"
-import { builtinMainContext } from "@xall-ai/plugin/gui/builtin"
-import type { Plugin } from "@xall-ai/plugin/gui/main"
+import { builtinMainContext } from "@aperfold/plugin/gui/builtin"
+import type { Plugin } from "@aperfold/plugin/gui/main"
 import { Wsl } from "./contract"
 import { createWslRuntime } from "./runtime"
 import { createWslServersController, wslServerIdForDistro } from "./servers"

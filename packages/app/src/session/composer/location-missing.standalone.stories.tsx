@@ -1,5 +1,5 @@
-import type { SessionInfo, SessionMoveInput, WorktreeDirectory } from "@xall-ai/client/promise"
-import { Button } from "@xall-ai/ui/button"
+import type { SessionInfo, SessionMoveInput, WorktreeDirectory } from "@aperfold/client/promise"
+import { Button } from "@aperfold/ui/button"
 import { createSignal, onMount, Show } from "solid-js"
 import {
   createMemoryStorage,
@@ -126,7 +126,7 @@ function Replay(props: Args) {
 }
 
 export default {
-  title: "XaLL Code/Session/Missing location",
+  title: "Tavi Code/Session/Missing location",
   id: "session-missing-location",
   args: { directory: `${STORY_DIRECTORY}-old`, git: true, worktrees: "available", failFirstMove: false } satisfies Args,
   argTypes: { worktrees: { options: ["available", "none"] } },

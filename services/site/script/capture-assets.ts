@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // Captures the official product screenshots from the real product with demo data, in light and dark,
-// at 2x, and writes a manifest (XaLL Code version, date, size and hash of each file) next to them.
+// at 2x, and writes a manifest (Tavi Code version, date, size and hash of each file) next to them.
 // See script/assets/README.md. Run from packages/console/app:
 //   bun script/capture-assets.ts [--out ../../../../fresh-assets] [--surface terminal] [--surface terminal-film]
 // Needs: opencode (or XALL_BIN), vhs, bun, git, zip. Only the terminal surfaces are automated so far.
@@ -97,7 +97,7 @@ await Promise.all(
     await $`zip -q -X -j opencode-${surface}-screenshots.zip ${surface}/*.png manifest.json`.cwd(out)
   }),
 )
-console.log(`Captured ${manifest.assets.length} files from XaLL Code ${manifest.opencodeVersion} into ${out}`)
+console.log(`Captured ${manifest.assets.length} files from Tavi Code ${manifest.opencodeVersion} into ${out}`)
 
 // Terminal: the real TUI in VHS (ttyd + headless Chrome), with an isolated HOME, a fixture repo and the
 // scripted model. Three beats per mode: the home screen with the prompt typed, the diff with the
@@ -272,8 +272,8 @@ async function writeTerminalFixture(home: string, mode: string, port: number) {
         model: "demo/claude-opus-5-5",
         providers: {
           demo: {
-            name: "XaLL Code",
-            package: "@xall-ai/ai/providers/openai-compatible",
+            name: "Tavi Code",
+            package: "@aperfold/ai/providers/openai-compatible",
             settings: { baseURL: `http://127.0.0.1:${port}/v1`, apiKey: "demo" },
             models: { "claude-opus-5-5": { name: "Claude Opus 5.5" } },
           },

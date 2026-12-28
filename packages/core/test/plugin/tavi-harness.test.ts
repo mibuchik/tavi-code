@@ -1,11 +1,11 @@
 import { describe, expect } from "bun:test"
-import { Agent } from "@xall-ai/core/agent"
-import { Environment } from "@xall-ai/core/environment/index"
-import { XallHarnessPlugin } from "@xall-ai/core/plugin/xall-harness"
-import { Session } from "@xall-ai/core/session"
-import { SessionMessage } from "@xall-ai/core/session/message"
-import type { ToolHooks } from "@xall-ai/plugin/effect/tool"
-import { Tool } from "@xall-ai/schema/tool"
+import { Agent } from "@aperfold/core/agent"
+import { Environment } from "@aperfold/core/environment/index"
+import { TaviHarnessPlugin } from "@aperfold/core/plugin/tavi-harness"
+import { Session } from "@aperfold/core/session"
+import { SessionMessage } from "@aperfold/core/session/message"
+import type { ToolHooks } from "@aperfold/plugin/effect/tool"
+import { Tool } from "@aperfold/schema/tool"
 import { Effect } from "effect"
 import fs from "node:fs/promises"
 import path from "node:path"
@@ -21,7 +21,7 @@ function setupHarness(directory: string) {
     const beforeHooks: Array<(event: ToolHooks["execute.before"]) => Effect.Effect<void, Tool.Error>> = []
     const afterHooks: Array<(event: ToolHooks["execute.after"]) => Effect.Effect<void, never>> = []
     const base = host()
-    yield* XallHarnessPlugin.Plugin.effect(
+    yield* TaviHarnessPlugin.Plugin.effect(
       host({
         location: { ...base.location, directory: directory as any },
         session: {
@@ -78,7 +78,7 @@ function setupHarness(directory: string) {
   })
 }
 
-describe("xall harness plugin", () => {
+describe("Tavi harness plugin", () => {
   it.live("blocks editing an existing file until it has been read in the session", () =>
     Effect.gen(function* () {
       yield* Environment.Service

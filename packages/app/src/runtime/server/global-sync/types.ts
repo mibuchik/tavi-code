@@ -7,8 +7,8 @@ import type {
   ProviderListResponse,
   VcsInfo,
 } from "@/runtime/server/types"
-import type { ReferenceInfo } from "@xall-ai/client/promise"
-import type { CommandInfo, McpResource } from "@xall-ai/client/promise"
+import type { ReferenceInfo } from "@aperfold/client/promise"
+import type { CommandInfo, McpResource } from "@aperfold/client/promise"
 import { ProjectState } from "../persistence"
 
 export type ProjectMeta = NonNullable<typeof ProjectState.Type.value>

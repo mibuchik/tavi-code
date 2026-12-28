@@ -1,8 +1,8 @@
 export * as Agent from "./agent.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Array, Context, Effect, Layer, Types } from "effect"
-import { Agent } from "@xall-ai/schema/agent"
+import { Agent } from "@aperfold/schema/agent"
 import { Bus } from "./bus.js"
 import { State } from "./state.js"
 
@@ -17,7 +17,7 @@ export const Color = Agent.Color
 export const Info = Agent.Info
 export type Info = Agent.Info
 
-export { Event } from "@xall-ai/schema/agent"
+export { Event } from "@aperfold/schema/agent"
 
 export interface Selection {
   readonly id: ID
@@ -44,7 +44,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly list: () => Effect.Effect<Info[]>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Agent") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Agent") {}
 
 const layer = Layer.effect(
   Service,

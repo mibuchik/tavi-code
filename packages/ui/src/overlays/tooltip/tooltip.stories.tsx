@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js"
 import { Tooltip } from "./tooltip"
-import { Button } from "@xall-ai/ui/button"
-import { Keybind } from "@xall-ai/ui/keybind"
-import { Menu } from "@xall-ai/ui/menu"
+import { Button } from "@aperfold/ui/button"
+import { Keybind } from "@aperfold/ui/keybind"
+import { Menu } from "@aperfold/ui/menu"
 
 const docs = `### Overview
 Floating tooltip built on Kobalte's tooltip primitive.

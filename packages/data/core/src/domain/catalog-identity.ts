@@ -70,7 +70,7 @@ export function catalogIdentity(value: unknown): CatalogIdentity {
       })
     })
   })
-  if (offerings.size === 0) throw new Error("Model catalog has no canonical XaLL Code offerings")
+  if (offerings.size === 0) throw new Error("Model catalog has no canonical Tavi Code offerings")
 
   return {
     offerings,

@@ -1,7 +1,7 @@
-import { Xall } from "@xall-ai/client/promise"
-import { useLanguage } from "@xall-ai/app/desktop"
-import { Loader } from "@xall-ai/ui/loader"
-import { showToast, toaster, Toast } from "@xall-ai/ui/toast"
+import { Xall } from "@aperfold/client/promise"
+import { useLanguage } from "@aperfold/app/desktop"
+import { Loader } from "@aperfold/ui/loader"
+import { showToast, toaster, Toast } from "@aperfold/ui/toast"
 import { createEffect, createRoot, createSignal, onCleanup, onMount } from "solid-js"
 import type { ServerReadyData } from "../shared/ipc-contract"
 import {

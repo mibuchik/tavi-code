@@ -80,8 +80,8 @@ export function DocsLayout(props: {
   const previous = at > 0 ? pages[at - 1] : undefined
   const next = at >= 0 ? pages[at + 1] : undefined
   const current = pages[at]
-  const description = props.description ?? `${props.title} documentation for XaLL Code.`
-  const title = `${props.title} | XaLL Code${props.set.id === "v1" ? " V1" : ""}`
+  const description = props.description ?? `${props.title} documentation for Tavi Code.`
+  const title = `${props.title} | Tavi Code${props.set.id === "v1" ? " V1" : ""}`
   const canonical = new URL(docsHref(props.currentSlug, props.set), "https://xall.local").href
   const contents = props.headings
     .filter((heading) => heading.depth === 2 || heading.depth === 3)

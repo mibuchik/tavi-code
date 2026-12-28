@@ -1,4 +1,4 @@
-import type { SessionInfo } from "@xall-ai/client/promise"
+import type { SessionInfo } from "@aperfold/client/promise"
 import type { ContextItem, Prompt } from "@/composer/schema"
 
 export const FORK_TIMEOUT_MS = 30_000

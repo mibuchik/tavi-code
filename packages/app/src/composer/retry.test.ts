@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { SessionMessage } from "@xall-ai/schema/session-message"
+import { SessionMessage } from "@aperfold/schema/session-message"
 import { claimRetry, retryFingerprint, type ComposerRetryPayload } from "./retry"
 import { contextItemKey, durableNote, type ContextItem, type ImageAttachmentPart } from "./schema"
 

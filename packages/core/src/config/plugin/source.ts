@@ -1,10 +1,10 @@
 export * as ConfigPluginSource from "./source.js"
 
-import { Directory, Document, type Entry } from "@xall-ai/schema/config"
-import { ConfigPlugin } from "@xall-ai/schema/config/plugin"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Host } from "@xall-ai/plugin/host"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { Directory, Document, type Entry } from "@aperfold/schema/config"
+import { ConfigPlugin } from "@aperfold/schema/config/plugin"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Host } from "@aperfold/plugin/host"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, Effect, Layer, Option, PubSub, Scope, Stream } from "effect"
 import path from "path"
 import { fileURLToPath, pathToFileURL } from "url"
@@ -31,7 +31,7 @@ export interface Interface {
   readonly changes: () => Stream.Stream<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/ConfigPluginSource") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/ConfigPluginSource") {}
 
 export const layer = Layer.effect(
   Service,

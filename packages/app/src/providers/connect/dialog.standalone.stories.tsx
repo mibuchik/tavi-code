@@ -1,7 +1,7 @@
-import { Button } from "@xall-ai/ui/button"
-import { useDialog } from "@xall-ai/ui/context/dialog"
+import { Button } from "@aperfold/ui/button"
+import { useDialog } from "@aperfold/ui/context/dialog"
 import { onMount } from "solid-js"
-import type { IntegrationInfo } from "@xall-ai/client/promise"
+import type { IntegrationInfo } from "@aperfold/client/promise"
 import type { ServerConnection } from "@/runtime/server/registry"
 import { DialogStoryRuntime, STORY_DIRECTORY, STORY_LOCKED_SERVER } from "@/components-lab/dialog-story-runtime"
 import { DialogConnectProvider, useProviderConnectController } from "./dialog"
@@ -92,15 +92,15 @@ export const ChooseMethod = {
   render: renderConnection("opencode"),
 }
 
-/** XaLL Code Console through a remote server: pick "API key (service account)" to see the note on a form. */
+/** Tavi Code Console through a remote server: pick "API key (service account)" to see the note on a form. */
 export const ConsoleRemote = { render: renderConnection("opencode", { servers: [REMOTE_SERVER] }) }
 
 // Console with only its browser sign-in, so the story starts on the device code.
 const consoleAccountOnly: IntegrationInfo[] = [
   {
     id: "opencode",
-    name: "XaLL Code Console",
-    methods: [{ type: "oauth", id: "console", label: "XaLL Code Console account" }],
+    name: "Tavi Code Console",
+    methods: [{ type: "oauth", id: "console", label: "Tavi Code Console account" }],
     connections: [],
   },
 ]

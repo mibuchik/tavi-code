@@ -1,5 +1,5 @@
-import type { CredentialApi, ExperimentalApi, ExperimentalGenerateApi, PluginApi } from "@xall-ai/client/effect/api"
-import type { Location } from "@xall-ai/schema/location"
+import type { CredentialApi, ExperimentalApi, ExperimentalGenerateApi, PluginApi } from "@aperfold/client/effect/api"
+import type { Location } from "@aperfold/schema/location"
 import type { Effect, Scope } from "effect"
 import type { PluginOptions } from "../options.js"
 import type { App } from "../app.js"

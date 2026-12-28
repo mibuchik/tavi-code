@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Pty } from "@xall-ai/core/pty"
-import { PtyTicket } from "@xall-ai/core/pty/ticket"
-import { Workspace } from "@xall-ai/core/workspace"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Pty } from "@aperfold/core/pty"
+import { PtyTicket } from "@aperfold/core/pty/ticket"
+import { Workspace } from "@aperfold/core/workspace"
 import { testEffect } from "../lib/effect"
 
 const it = testEffect(LayerNode.compile(PtyTicket.node))

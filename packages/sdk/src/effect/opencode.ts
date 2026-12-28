@@ -1,8 +1,8 @@
 export * as Xall from "./opencode"
 
-import { Xall, type XallClient } from "@xall-ai/client/effect"
-import type { Session } from "@xall-ai/core/session"
-import type { Workspace } from "@xall-ai/core/workspace"
+import { Xall, type XallClient } from "@aperfold/client/effect"
+import type { Session } from "@aperfold/core/session"
+import type { Workspace } from "@aperfold/core/workspace"
 import { Context, Effect, Layer } from "effect"
 import type { Config, Scope } from "effect"
 import { FetchHttpClient, HttpClient } from "effect/http"
@@ -67,7 +67,7 @@ export const create: <R = never>(
   }
 })
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/sdk/XaLL Code") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/sdk/Tavi Code") {}
 
 export const layer = <R = never>(
   options: CreateOptions<R> = {},

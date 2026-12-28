@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { FileNode } from "@xall-ai/plugin/gui"
+import type { FileNode } from "@aperfold/plugin/gui"
 import {
   buildAllowedTreeInput,
   buildKindsStatus,

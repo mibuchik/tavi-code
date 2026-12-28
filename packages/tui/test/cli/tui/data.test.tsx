@@ -1,9 +1,9 @@
 /** @jsxImportSource @opentui/solid */
 import { expect, test } from "bun:test"
 import { testRender } from "@opentui/solid"
-import type { XallEvent } from "@xall-ai/client"
-import { SessionMessage } from "@xall-ai/core/session/message"
-import { Event } from "@xall-ai/schema/event"
+import type { XallEvent } from "@aperfold/client"
+import { SessionMessage } from "@aperfold/core/session/message"
+import { Event } from "@aperfold/schema/event"
 import { Expected } from "../../../../core/test/lib/session-message"
 import { createEffect, onMount, type ParentProps } from "solid-js"
 import { ConfigProvider } from "../../../src/config"
@@ -173,7 +173,7 @@ test("proactively syncs project metadata most recently active first", async () =
       {
         id: "proj_test",
         canonical: worktree,
-        name: "XaLL Code",
+        name: "Tavi Code",
         time: { created: 1, updated: 2, active: 2 },
         sandboxes: [],
       },
@@ -211,7 +211,7 @@ test("proactively syncs project metadata most recently active first", async () =
       {
         id: "proj_test",
         canonical: worktree,
-        name: "XaLL Code",
+        name: "Tavi Code",
         time: { created: 1, updated: 2, active: 2 },
         sandboxes: [],
       },

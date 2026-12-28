@@ -1,10 +1,10 @@
 export * as PluginHost from "./host.js"
 
-import { Plugin } from "@xall-ai/plugin/effect"
-import type { IntegrationMethodRegistration } from "@xall-ai/plugin/effect/integration"
-import { EventManifest } from "@xall-ai/schema/event-manifest"
-import type { Event } from "@xall-ai/schema/event"
-import { ServerConfig } from "@xall-ai/schema/mcp"
+import { Plugin } from "@aperfold/plugin/effect"
+import type { IntegrationMethodRegistration } from "@aperfold/plugin/effect/integration"
+import { EventManifest } from "@aperfold/schema/event-manifest"
+import type { Event } from "@aperfold/schema/event"
+import { ServerConfig } from "@aperfold/schema/mcp"
 import { App } from "../app.js"
 import { Effect, Schema, Stream } from "effect"
 import { Agent } from "../agent.js"
@@ -38,7 +38,7 @@ import { Generate } from "../generate.js"
 import { Permission } from "../permission.js"
 import { PluginHooks } from "./hooks.js"
 import type { Interface } from "../plugin.js"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
 
 const mutable = <T>(value: T) => value as DeepMutable<T>
 type RpcEvent = Event.Payload & {

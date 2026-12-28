@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createSignal, onCleanup, untrack, type Accessor } from "solid-js"
-import type { PromptAttachment } from "@xall-ai/client/promise"
-import { SessionMessage } from "@xall-ai/schema/session-message"
+import type { PromptAttachment } from "@aperfold/client/promise"
+import { SessionMessage } from "@aperfold/schema/session-message"
 import type { ComposerDelivery, ComposerSession } from "@/composer/adapter"
 import type { ComposerStateTarget } from "@/composer/submission-state"
 import type { ImageAttachmentPart, Prompt } from "@/composer/state"

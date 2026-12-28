@@ -1,7 +1,7 @@
-import { Icon } from "@xall-ai/ui/icon"
-import { Menu } from "@xall-ai/ui/menu"
+import { Icon } from "@aperfold/ui/icon"
+import { Menu } from "@aperfold/ui/menu"
 import { Show } from "solid-js"
-import type { BuiltinSlotMap } from "@xall-ai/plugin/gui/builtin"
+import type { BuiltinSlotMap } from "@aperfold/plugin/gui/builtin"
 import { SessionWorkspaceMenu, type WorkspaceMoveControllers } from "./workspace-menu"
 
 export default function SessionLocationWorkspace(

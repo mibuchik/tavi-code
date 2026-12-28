@@ -1,9 +1,9 @@
 export * as BrowserConnection from "./connection.js"
 
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import type { RpcRegistration } from "@xall-ai/plugin/effect/rpc"
-import type { Session } from "@xall-ai/schema/session"
-import { Tool } from "@xall-ai/schema/tool"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import type { RpcRegistration } from "@aperfold/plugin/effect/rpc"
+import type { Session } from "@aperfold/schema/session"
+import { Tool } from "@aperfold/schema/tool"
 import { Cause, Deferred, Duration, Effect, Exit, Option, Schema, Scope, Semaphore, Stream } from "effect"
 import { BrowserMachine } from "./machine.js"
 import { Browser } from "./rpc.js"

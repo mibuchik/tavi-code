@@ -11,13 +11,13 @@ import {
   type Accessor,
 } from "solid-js"
 import { createStore } from "solid-js/store"
-import { Button } from "@xall-ai/ui/button"
-import { Icon } from "@xall-ai/ui/icon"
-import { SessionFilePanelV2, SessionFilePanelV2Empty } from "@xall-ai/session-ui/v2/session-file-panel-v2"
-import { SessionReviewV2Sidebar, SessionReviewV2SidebarToggle } from "@xall-ai/session-ui/v2/session-review-v2"
-import { getFilename } from "@xall-ai/util/path"
-import { artifactKind } from "@xall-ai/util/artifact"
-import type { ChangeKind } from "@xall-ai/plugin/gui/review"
+import { Button } from "@aperfold/ui/button"
+import { Icon } from "@aperfold/ui/icon"
+import { SessionFilePanelV2, SessionFilePanelV2Empty } from "@aperfold/session-ui/v2/session-file-panel-v2"
+import { SessionReviewV2Sidebar, SessionReviewV2SidebarToggle } from "@aperfold/session-ui/v2/session-review-v2"
+import { getFilename } from "@aperfold/util/path"
+import { artifactKind } from "@aperfold/util/artifact"
+import type { ChangeKind } from "@aperfold/plugin/gui/review"
 import {
   createKeyed,
   usePlugin,
@@ -26,7 +26,7 @@ import {
   type PanelSidebar,
   type PanelTab,
   type SessionScreen,
-} from "@xall-ai/plugin/gui"
+} from "@aperfold/plugin/gui"
 import { current, useShared } from "./context"
 import SessionFileList, { applyFileListKeyDown } from "./list"
 import OpenInAppButton, { useOpenInApp } from "./open-in-app"

@@ -1,5 +1,5 @@
-import type { AgentApi } from "@xall-ai/client/promise/api"
-import type { Agent } from "@xall-ai/schema/agent"
+import type { AgentApi } from "@aperfold/client/promise/api"
+import type { Agent } from "@aperfold/schema/agent"
 import type { Types } from "effect"
 import type { Transform } from "./registration.js"
 

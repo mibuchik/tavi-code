@@ -1,5 +1,5 @@
-import type { ProjectUpdateInput } from "@xall-ai/client/promise"
-import { getFilename } from "@xall-ai/util/path"
+import type { ProjectUpdateInput } from "@aperfold/client/promise"
+import { getFilename } from "@aperfold/util/path"
 
 /** How long one save may take before its request is aborted and the queue moves on. */
 export const PROJECT_SAVE_TIMEOUT_MS = 15_000

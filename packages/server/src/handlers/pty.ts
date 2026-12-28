@@ -1,20 +1,20 @@
-import { Pty } from "@xall-ai/core/pty"
-import { PtyProtocol } from "@xall-ai/core/pty/protocol"
-import { PtyTicket } from "@xall-ai/core/pty/ticket"
-import { Location } from "@xall-ai/core/location"
-import { LocationServiceMap } from "@xall-ai/core/location-service-map"
+import { Pty } from "@aperfold/core/pty"
+import { PtyProtocol } from "@aperfold/core/pty/protocol"
+import { PtyTicket } from "@aperfold/core/pty/ticket"
+import { Location } from "@aperfold/core/location"
+import { LocationServiceMap } from "@aperfold/core/location-service-map"
 import { Effect, Queue } from "effect"
 import { HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
 import { Socket } from "effect/socket"
 import { Api } from "../api"
 import { CorsConfig, isAllowedRequestOrigin } from "../cors"
-import { ForbiddenError, PtyNotFoundError } from "@xall-ai/protocol/errors"
+import { ForbiddenError, PtyNotFoundError } from "@aperfold/protocol/errors"
 import {
   PTY_CONNECT_TICKET_QUERY,
   PTY_CONNECT_TOKEN_HEADER,
   PTY_CONNECT_TOKEN_HEADER_VALUE,
-} from "@xall-ai/protocol/groups/pty"
+} from "@aperfold/protocol/groups/pty"
 import { locationErrors, requestRef, response } from "../location"
 import { holdLocation, type Outbound, runPtySocket } from "./pty-socket"
 

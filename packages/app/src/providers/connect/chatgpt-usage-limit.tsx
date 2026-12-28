@@ -1,7 +1,7 @@
-import { Button } from "@xall-ai/ui/button"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { Dialog, DialogTitle } from "@xall-ai/ui/dialog"
-import { ProviderIcon } from "@xall-ai/ui/provider-icon"
+import { Button } from "@aperfold/ui/button"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { Dialog, DialogTitle } from "@aperfold/ui/dialog"
+import { ProviderIcon } from "@aperfold/ui/provider-icon"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 

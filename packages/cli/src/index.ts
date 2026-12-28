@@ -1,20 +1,21 @@
 #!/usr/bin/env bun
 
-import { ensurePluginRuntime } from "@xall-ai/plugin/runtime"
+import "./environment"
+import { ensurePluginRuntime } from "@aperfold/plugin/runtime"
 import { NodeRuntime, NodeServices } from "@effect/platform-node"
 import { Cause, Effect } from "effect"
 import { defaultTeardown, getErrorReported } from "effect/Runtime"
 import { Commands } from "./commands/commands"
 import { Runtime } from "./framework/runtime"
-import { Observability } from "@xall-ai/util/observability"
+import { Observability } from "@aperfold/util/observability"
 import { Updater } from "./services/updater"
 import { XALL_ARTIFACT, XALL_CHANNEL, XALL_LOCAL, XALL_VERSION } from "./version"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Global } from "@xall-ai/util/global"
-import { AppProcess } from "@xall-ai/util/process"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Global } from "@aperfold/util/global"
+import { AppProcess } from "@aperfold/util/process"
 import { Config } from "./config"
-import { Npm } from "@xall-ai/util/npm"
-import { EffectFlock } from "@xall-ai/util/effect-flock"
+import { Npm } from "@aperfold/util/npm"
+import { EffectFlock } from "@aperfold/util/effect-flock"
 import { Heap } from "./heap"
 import { CpuProfile } from "./cpu-profile"
 import { ShutdownDeadline } from "./shutdown-deadline"
@@ -41,6 +42,10 @@ if (process.env.XALL_SSH_ASKPASS_PORT) {
 
 let terminated = false
 
+function marketplace<K extends keyof typeof import("./commands/handlers/marketplace")>(name: K) {
+  return async () => ({ default: (await import("./commands/handlers/marketplace"))[name] })
+}
+
 const Handlers = Runtime.handlers(Commands, {
   $: () => import("./commands/handlers/default"),
   upgrade: () => import("./commands/handlers/upgrade"),
@@ -66,6 +71,18 @@ const Handlers = Runtime.handlers(Commands, {
     add: () => import("./commands/handlers/mcp/add"),
     auth: () => import("./commands/handlers/mcp/auth"),
     logout: () => import("./commands/handlers/mcp/logout"),
+  },
+  marketplace: {
+    search: marketplace("search"),
+    preview: marketplace("preview"),
+    install: marketplace("install"),
+    list: marketplace("list"),
+    show: marketplace("show"),
+    enable: marketplace("enable"),
+    disable: marketplace("disable"),
+    connect: marketplace("connect"),
+    disconnect: marketplace("disconnect"),
+    remove: marketplace("remove"),
   },
   plugin: {
     list: () => import("./commands/handlers/plugin/list"),

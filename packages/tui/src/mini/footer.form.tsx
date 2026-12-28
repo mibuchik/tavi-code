@@ -229,7 +229,7 @@ export function RunFormBody(props: {
     try {
       if (props.openExternal) await props.openExternal(field.url)
       else {
-        const { openUrl } = await import("@xall-ai/util/open")
+        const { openUrl } = await import("@aperfold/util/open")
         await openUrl(field.url)
       }
       setState((previous) => formSetExternalReady(previous, field.key))

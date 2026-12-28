@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { Xall } from "@xall-ai/client/promise"
-import { createData } from "@xall-ai/client/solid"
+import { Xall } from "@aperfold/client/promise"
+import { createData } from "@aperfold/client/solid"
 import { createRoot } from "solid-js"
 import { createWorktree } from "./create"
 

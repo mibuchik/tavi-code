@@ -1,7 +1,7 @@
-import type { PermissionApi } from "@xall-ai/client/promise/api"
-import type { Agent } from "@xall-ai/schema/agent"
-import type { Permission } from "@xall-ai/schema/permission"
-import type { Session } from "@xall-ai/schema/session"
+import type { PermissionApi } from "@aperfold/client/promise/api"
+import type { Agent } from "@aperfold/schema/agent"
+import type { Permission } from "@aperfold/schema/permission"
+import type { Session } from "@aperfold/schema/session"
 import type { AssertInput } from "../permission.js"
 import type { Hooks } from "./registration.js"
 

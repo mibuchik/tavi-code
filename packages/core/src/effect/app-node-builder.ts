@@ -1,7 +1,7 @@
 import { buildLocationServiceMap } from "../location-services.js"
 import { LocationServiceMap } from "../location-service-map.js"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 import { Effect, Layer, RcMap } from "effect"
 import { Instance } from "../instance/service.js"
 

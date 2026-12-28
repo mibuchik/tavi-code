@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import type { SessionMessageInfo } from "@xall-ai/client/promise"
+import type { SessionMessageInfo } from "@aperfold/client/promise"
 import {
   createTimelineSearchState,
   extractSearchableParts,

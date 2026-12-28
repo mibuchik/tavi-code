@@ -1,8 +1,8 @@
 export * as WebSearchTool from "./websearch.js"
 
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import type { SessionHooks } from "@xall-ai/plugin/effect/session"
-import { ToolFailure } from "@xall-ai/ai/effect"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import type { SessionHooks } from "@aperfold/plugin/effect/session"
+import { ToolFailure } from "@aperfold/ai/effect"
 import { Effect, Schema, Semaphore } from "effect"
 import { HttpClientError } from "effect/http"
 import { Form } from "../../form.js"
@@ -77,7 +77,7 @@ export const Plugin = {
                           fields: [
                             {
                               key: "choice",
-                              description: "Allow XaLL Code to search the web for up-to-date information?",
+                              description: "Allow Tavi Code to search the web for up-to-date information?",
                               type: "string",
                               required: true,
                               custom: false,

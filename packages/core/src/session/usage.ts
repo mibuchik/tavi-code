@@ -1,9 +1,9 @@
 export * as SessionUsage from "./usage.js"
 
-import type { Usage } from "@xall-ai/ai/effect"
-import { Money } from "@xall-ai/schema/money"
-import type { TokenUsage } from "@xall-ai/schema/token-usage"
-import type { Model } from "@xall-ai/schema/model"
+import type { Usage } from "@aperfold/ai/effect"
+import { Money } from "@aperfold/schema/money"
+import type { TokenUsage } from "@aperfold/schema/token-usage"
+import type { Model } from "@aperfold/schema/model"
 
 const finite = (value: number) => (Number.isFinite(value) ? value : 0)
 const safe = (value: number | undefined) => Math.max(0, finite(value ?? 0))

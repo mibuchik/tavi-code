@@ -1,8 +1,8 @@
-import { showToast } from "@xall-ai/ui/toast"
+import { showToast } from "@aperfold/ui/toast"
 import { createSignal, lazy, onCleanup, Suspense, untrack } from "solid-js"
-import { Command, createKeyed, SettingsPage, TitlebarItem, type SetupContext, type Plugin } from "@xall-ai/plugin/gui"
-import { onIdle } from "@xall-ai/plugin/gui/builtin"
-import { Updater } from "@xall-ai/plugin/gui/updater"
+import { Command, createKeyed, SettingsPage, TitlebarItem, type SetupContext, type Plugin } from "@aperfold/plugin/gui"
+import { onIdle } from "@aperfold/plugin/gui/builtin"
+import { Updater } from "@aperfold/plugin/gui/updater"
 import { updaterAction } from "./action"
 import {
   ACTION_CHUNK_TIMEOUT_MS,

@@ -1,7 +1,7 @@
-import { builtinCatalog } from "@xall-ai/plugin/gui/builtin"
+import { builtinCatalog } from "@aperfold/plugin/gui/builtin"
 import { Schema } from "effect"
-import { Plugin } from "@xall-ai/plugin/gui"
-import { BuiltinStore } from "@xall-ai/plugin/gui/builtin"
+import { Plugin } from "@aperfold/plugin/gui"
+import { BuiltinStore } from "@aperfold/plugin/gui/builtin"
 import en from "./i18n/en"
 
 const DiffState = Schema.Struct({ diffStyle: Schema.Literals(["unified", "split"]) })

@@ -1,4 +1,4 @@
-import { Xall, type XallEvent } from "@xall-ai/client"
+import { Xall, type XallEvent } from "@aperfold/client"
 
 export const worktree = "/tmp/opencode"
 export const directory = `${worktree}/packages/tui`

@@ -1,6 +1,6 @@
-import { Location } from "@xall-ai/core/location"
-import { Project } from "@xall-ai/core/project"
-import { AbsolutePath } from "@xall-ai/core/schema"
+import { Location } from "@aperfold/core/location"
+import { Project } from "@aperfold/core/project"
+import { AbsolutePath } from "@aperfold/core/schema"
 import { Effect, Layer } from "effect"
 import { tmpdir } from "./tmpdir"
 

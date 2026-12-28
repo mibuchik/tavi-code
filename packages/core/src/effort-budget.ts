@@ -1,5 +1,5 @@
-import { Effort } from "@xall-ai/schema/effort"
-import { MegaThink } from "@xall-ai/schema/mega-think"
+import { Effort } from "@aperfold/schema/effort"
+import { MegaThink } from "@aperfold/schema/mega-think"
 import { eq } from "drizzle-orm"
 import { Effect, Option, Schema } from "effect"
 import type { Database } from "./database/database.js"

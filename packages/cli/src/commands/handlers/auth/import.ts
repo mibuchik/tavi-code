@@ -1,6 +1,6 @@
 import { EOL } from "node:os"
-import { isConflictError, type CredentialCreateInput } from "@xall-ai/client"
-import { CredentialLegacy } from "@xall-ai/schema/credential-legacy"
+import { isConflictError, type CredentialCreateInput } from "@aperfold/client"
+import { CredentialLegacy } from "@aperfold/schema/credential-legacy"
 import { Effect, Option, Schema } from "effect"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"

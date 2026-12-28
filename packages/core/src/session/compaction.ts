@@ -13,11 +13,11 @@ import {
   type ToolEntry,
   UnknownProviderError,
   type Usage,
-} from "@xall-ai/ai/effect"
-import type { StreamOptions } from "@xall-ai/ai/route"
-import type { SessionCompactionResult } from "@xall-ai/plugin/effect/session"
-import type { SessionError } from "@xall-ai/schema/session-error"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+} from "@aperfold/ai/effect"
+import type { StreamOptions } from "@aperfold/ai/route"
+import type { SessionCompactionResult } from "@aperfold/plugin/effect/session"
+import type { SessionError } from "@aperfold/schema/session-error"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Clock, Context, DateTime, Effect, Exit, Fiber, Layer, Result, Scope, Stream } from "effect"
 import { Agent } from "../agent.js"
 import { Bus } from "../bus.js"
@@ -80,7 +80,7 @@ export interface Interface extends State.Transformable<Editor> {
   ) => Effect.Effect<void, E>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/SessionCompaction") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/SessionCompaction") {}
 
 /**
  * A summary fills `text`, and references the messages it keeps verbatim with `metadata.keepID`; history

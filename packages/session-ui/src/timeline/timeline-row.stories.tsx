@@ -3,7 +3,7 @@ import type {
   SessionMessageAssistant,
   SessionMessageInfo,
   SessionMessageUser,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import { createEffect, createMemo, For, onCleanup, onMount } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { createStore } from "solid-js/store"
@@ -35,7 +35,7 @@ import {
 } from "../storybook/current-session-fixtures"
 
 export default {
-  title: "XaLL Code/Conversation/Message states",
+  title: "Tavi Code/Conversation/Message states",
   id: "current-session-timeline-rows",
   component: SessionTimeline,
   parameters: {
@@ -731,7 +731,7 @@ const MovedLocation = {
           {
             id: "msg_story_location",
             type: "location-switched",
-            location: { directory: `/Users/usrnk1/Developer/opencode/${"nested-directory/".repeat(24)}session` },
+            location: { directory: `/Users/example/Developer/opencode/${"nested-directory/".repeat(24)}session` },
             time: { created: 1_735_689_633_000 },
           },
         ],

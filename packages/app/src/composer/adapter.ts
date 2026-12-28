@@ -1,5 +1,5 @@
-import type { Data } from "@xall-ai/client/solid"
-import type { SessionMessageUser } from "@xall-ai/client/promise"
+import type { Data } from "@aperfold/client/solid"
+import type { SessionMessageUser } from "@aperfold/client/promise"
 import type { Accessor } from "solid-js"
 import type { ModelSelection } from "@/providers/models/selection"
 import type { ServerSDK } from "@/runtime/server/client"

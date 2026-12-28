@@ -1,5 +1,5 @@
-import { Schedule } from "@xall-ai/schema/schedule"
-import { Session } from "@xall-ai/schema/session"
+import { Schedule } from "@aperfold/schema/schedule"
+import { Session } from "@aperfold/schema/session"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"
 import { ForbiddenError, InvalidRequestError, ScheduleNotFoundError, SessionNotFoundError } from "../errors.js"

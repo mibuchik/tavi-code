@@ -16,68 +16,68 @@ import {
   RateLimitError,
   UnknownProviderError,
   type UserMessage,
-} from "@xall-ai/ai/effect"
-import { OpenAIChat } from "@xall-ai/ai/protocols/openai-chat"
-import { AnthropicMessages, OpenAIResponses } from "@xall-ai/ai/protocols"
-import { TestLLM, compileRequest } from "@xall-ai/ai/testing"
-import { RequestExecutor } from "@xall-ai/ai/route"
-import type { SessionHooks } from "@xall-ai/plugin/effect/session"
-import { Database } from "@xall-ai/core/database/database"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@xall-ai/core/effect/app-node-platform"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Bus } from "@xall-ai/core/bus"
-import { Event } from "@xall-ai/schema/event"
-import { App } from "@xall-ai/core/app"
-import { Permission } from "@xall-ai/core/permission"
-import { EventTable } from "@xall-ai/core/event/sql"
-import { Project } from "@xall-ai/core/project"
-import { ProjectTable } from "@xall-ai/core/project/sql"
-import { Form } from "@xall-ai/core/form"
-import { Job } from "@xall-ai/core/job"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { Session } from "@xall-ai/core/session"
-import { Snapshot } from "@xall-ai/core/snapshot"
-import { SessionEvent } from "@xall-ai/core/session/event"
-import { SessionCompaction } from "@xall-ai/core/session/compaction"
-import { SessionInbox } from "@xall-ai/core/session/inbox"
-import { SessionMessage } from "@xall-ai/core/session/message"
-import { SessionModelTransport } from "@xall-ai/core/session/model-transport"
-import { Money } from "@xall-ai/schema/money"
-import { SessionProjector } from "@xall-ai/core/session/projector"
-import { SessionExecution } from "@xall-ai/core/session/execution"
-import { SessionRunCoordinator } from "@xall-ai/core/session/run-coordinator"
-import { SessionRunner } from "@xall-ai/core/session/runner/index"
-import { SessionRunnerLLM } from "@xall-ai/core/session/runner/llm"
-import { SessionRunnerModel } from "@xall-ai/core/session/runner/model"
-import { SessionUsage } from "@xall-ai/core/session/usage"
-import { PluginSupervisor } from "@xall-ai/core/plugin/supervisor"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHooks } from "@xall-ai/core/plugin/hooks"
-import { PluginPromise } from "@xall-ai/core/plugin/promise"
-import { OptimizePlugin } from "@xall-ai/core/plugin/optimize"
-import { IdentityPlugin } from "@xall-ai/core/plugin/identity"
-import { QuestionTool } from "@xall-ai/core/tool/plugin/question"
-import { Agent } from "@xall-ai/core/agent"
-import { Config } from "@xall-ai/core/config"
-import { Document, Info } from "@xall-ai/schema/config"
-import { ConfigCompaction } from "@xall-ai/schema/config/compaction"
-import { Tool } from "@xall-ai/core/tool"
-import type { Info as ToolInfo } from "@xall-ai/schema/tool"
-import { InstructionStateTable, SessionInboxTable, SessionMessageTable, SessionTable } from "@xall-ai/core/session/sql"
-import { InstructionEntry } from "@xall-ai/core/session/instruction-entry"
-import { SessionStore } from "@xall-ai/core/session/store"
-import { Instructions } from "@xall-ai/core/instructions/index"
-import { InstructionBuiltIns } from "@xall-ai/core/instructions/builtins"
-import { InstructionDiscovery } from "@xall-ai/core/instruction-discovery"
-import { SkillInstructions } from "@xall-ai/core/skill/instructions"
-import { ReferenceInstructions } from "@xall-ai/core/reference/instructions"
-import { McpInstructions } from "@xall-ai/core/mcp/instructions"
-import { SessionSystemPrompt } from "@xall-ai/core/session/system-prompt"
-import { ID, Model } from "@xall-ai/core/model"
-import { Location } from "@xall-ai/core/location"
-import { Provider } from "@xall-ai/core/provider"
+} from "@aperfold/ai/effect"
+import { OpenAIChat } from "@aperfold/ai/protocols/openai-chat"
+import { AnthropicMessages, OpenAIResponses } from "@aperfold/ai/protocols"
+import { TestLLM, compileRequest } from "@aperfold/ai/testing"
+import { RequestExecutor } from "@aperfold/ai/route"
+import type { SessionHooks } from "@aperfold/plugin/effect/session"
+import { Database } from "@aperfold/core/database/database"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@aperfold/core/effect/app-node-platform"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Bus } from "@aperfold/core/bus"
+import { Event } from "@aperfold/schema/event"
+import { App } from "@aperfold/core/app"
+import { Permission } from "@aperfold/core/permission"
+import { EventTable } from "@aperfold/core/event/sql"
+import { Project } from "@aperfold/core/project"
+import { ProjectTable } from "@aperfold/core/project/sql"
+import { Form } from "@aperfold/core/form"
+import { Job } from "@aperfold/core/job"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { Session } from "@aperfold/core/session"
+import { Snapshot } from "@aperfold/core/snapshot"
+import { SessionEvent } from "@aperfold/core/session/event"
+import { SessionCompaction } from "@aperfold/core/session/compaction"
+import { SessionInbox } from "@aperfold/core/session/inbox"
+import { SessionMessage } from "@aperfold/core/session/message"
+import { SessionModelTransport } from "@aperfold/core/session/model-transport"
+import { Money } from "@aperfold/schema/money"
+import { SessionProjector } from "@aperfold/core/session/projector"
+import { SessionExecution } from "@aperfold/core/session/execution"
+import { SessionRunCoordinator } from "@aperfold/core/session/run-coordinator"
+import { SessionRunner } from "@aperfold/core/session/runner/index"
+import { SessionRunnerLLM } from "@aperfold/core/session/runner/llm"
+import { SessionRunnerModel } from "@aperfold/core/session/runner/model"
+import { SessionUsage } from "@aperfold/core/session/usage"
+import { PluginSupervisor } from "@aperfold/core/plugin/supervisor"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHooks } from "@aperfold/core/plugin/hooks"
+import { PluginPromise } from "@aperfold/core/plugin/promise"
+import { OptimizePlugin } from "@aperfold/core/plugin/optimize"
+import { IdentityPlugin } from "@aperfold/core/plugin/identity"
+import { QuestionTool } from "@aperfold/core/tool/plugin/question"
+import { Agent } from "@aperfold/core/agent"
+import { Config } from "@aperfold/core/config"
+import { Document, Info } from "@aperfold/schema/config"
+import { ConfigCompaction } from "@aperfold/schema/config/compaction"
+import { Tool } from "@aperfold/core/tool"
+import type { Info as ToolInfo } from "@aperfold/schema/tool"
+import { InstructionStateTable, SessionInboxTable, SessionMessageTable, SessionTable } from "@aperfold/core/session/sql"
+import { InstructionEntry } from "@aperfold/core/session/instruction-entry"
+import { SessionStore } from "@aperfold/core/session/store"
+import { Instructions } from "@aperfold/core/instructions/index"
+import { InstructionBuiltIns } from "@aperfold/core/instructions/builtins"
+import { InstructionDiscovery } from "@aperfold/core/instruction-discovery"
+import { SkillInstructions } from "@aperfold/core/skill/instructions"
+import { ReferenceInstructions } from "@aperfold/core/reference/instructions"
+import { McpInstructions } from "@aperfold/core/mcp/instructions"
+import { SessionSystemPrompt } from "@aperfold/core/session/system-prompt"
+import { ID, Model } from "@aperfold/core/model"
+import { Location } from "@aperfold/core/location"
+import { Provider } from "@aperfold/core/provider"
 import {
   Cause,
   Context,
@@ -97,11 +97,11 @@ import { TestClock } from "effect/testing"
 import { and, asc, desc, eq, sql } from "drizzle-orm"
 import { testEffect } from "./lib/effect"
 import { promptLocationNode } from "./fixture/prompt-location"
-import { LocationServiceMap } from "@xall-ai/core/location-service-map"
+import { LocationServiceMap } from "@aperfold/core/location-service-map"
 import { Expected } from "./lib/session-message"
 import { permissionLayer } from "./lib/permission"
 import { agentHost, modelHost, host, noProviders } from "./plugin/host"
-import { CodeModeInstructions } from "@xall-ai/core/codemode/instructions"
+import { CodeModeInstructions } from "@aperfold/core/codemode/instructions"
 
 const emptyCodeMode = `${CodeModeInstructions.render({ total: 0, namespaces: [] })}\n\n`
 type ToolBarrier = {
@@ -142,7 +142,14 @@ const testModel = (id: string, limit: ModelLimit = defaultModelLimit) => {
 const model = testModel("fake-model")
 const defaultSystem = SessionSystemPrompt.make([])
 const identity = (providerID: string, id: string) =>
-  ["# Runtime Identity", "- Product: XaLL Code by XaLL AI", `- Model: ${id}`, `- Provider ID: ${providerID}`, `- Model ID: ${id}`].join("\n")
+  [
+    "# Runtime Identity",
+    "- Product: Tavi Code by Aperfold",
+    "- Assistant: Tavi",
+    `- Model: ${id}`,
+    `- Provider ID: ${providerID}`,
+    `- Model ID: ${id}`,
+  ].join("\n")
 const fakeIdentity = identity("fake", "fake-model")
 const replacementIdentity = identity("fake", "replacement")
 const gptIdentity = identity("openai", "gpt-5")
@@ -6916,7 +6923,7 @@ describe("SessionRunnerLLM", () => {
     expect(yield* recordedEventTypes(sessionID)).not.toContain("session.retry.scheduled.1")
   })
 
-  scenario("records XaLL Code Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
+  scenario("records Tavi Code Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
     // The exact refusal Console sends a Go subscriber at a limit.
     const body = JSON.stringify({
       type: "error",
@@ -6944,7 +6951,7 @@ describe("SessionRunnerLLM", () => {
           error: {
             type: "provider.go-limit",
             message:
-              "XaLL Code Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in XaLL Code Console to keep going.",
+              "Tavi Code Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in Tavi Code Console to keep going.",
             status: 429,
             response: { body },
             retryAfterMs: 3_600_000,

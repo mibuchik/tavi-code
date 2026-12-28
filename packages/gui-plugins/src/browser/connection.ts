@@ -1,6 +1,6 @@
-import type { Browser } from "@xall-ai/plugin-browser/rpc"
-import type { IpcClient } from "@xall-ai/plugin/gui"
-import { uuid } from "@xall-ai/util/uuid"
+import type { Browser } from "@aperfold/plugin-browser/rpc"
+import type { IpcClient } from "@aperfold/plugin/gui"
+import { uuid } from "@aperfold/util/uuid"
 import type { BrowserPane, PaneEvent } from "./ipc"
 
 type Client = IpcClient<(typeof BrowserPane)["spec"]>

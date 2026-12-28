@@ -1,5 +1,5 @@
-import { Provider } from "@xall-ai/schema/provider"
-import { Location } from "@xall-ai/schema/location"
+import { Provider } from "@aperfold/schema/provider"
+import { Location } from "@aperfold/schema/location"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import { ProviderNotFoundError, ServiceUnavailableError } from "../errors.js"

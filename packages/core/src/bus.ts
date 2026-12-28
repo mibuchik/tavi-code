@@ -1,20 +1,20 @@
 export * as Bus from "./bus.js"
 
 import { Cause, Clock, Context, Effect, Layer, Option, PubSub, Schema, Stream } from "effect"
-import { Event } from "@xall-ai/schema/event"
-import type { EventLog } from "@xall-ai/schema/event-log"
+import { Event } from "@aperfold/schema/event"
+import type { EventLog } from "@aperfold/schema/event-log"
 import { and, asc, eq, gt, lte, sql } from "drizzle-orm"
 import { Database } from "./database/database.js"
 import { EventSequenceTable, EventTable } from "./event/sql.js"
-import type { Location } from "@xall-ai/schema/location"
+import type { Location } from "@aperfold/schema/location"
 import { KeyedMutex } from "./effect/keyed-mutex.js"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 import { isDeepStrictEqual } from "node:util"
-import { Durable } from "@xall-ai/schema/durable-event-manifest"
-import { SessionEvent } from "@xall-ai/schema/session-event"
-import { SessionLegacy } from "@xall-ai/schema/session-legacy"
-import type { SessionID } from "@xall-ai/schema/session-id"
-import { AbsolutePath } from "@xall-ai/schema/schema"
+import { Durable } from "@aperfold/schema/durable-event-manifest"
+import { SessionEvent } from "@aperfold/schema/session-event"
+import { SessionLegacy } from "@aperfold/schema/session-legacy"
+import type { SessionID } from "@aperfold/schema/session-id"
+import { AbsolutePath } from "@aperfold/schema/schema"
 
 export type Subscriber<D extends Event.Definition = Event.Definition> = (event: Event.Payload<D>) => Effect.Effect<void>
 export type Unsubscribe = Effect.Effect<void>
@@ -180,7 +180,7 @@ export interface Interface {
   readonly claim: (aggregateID: string, ownerID: string) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Bus") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Bus") {}
 
 interface Options {
   readonly beforeAggregateRead?: (aggregateID: string) => Effect.Effect<void>

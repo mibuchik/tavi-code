@@ -1,4 +1,4 @@
-import { Plugin } from "@xall-ai/plugin/tui"
+import { Plugin } from "@aperfold/plugin/tui"
 import { SyntaxStyle, Yoga, type BoxRenderable } from "@opentui/core"
 import { createSignal, onMount } from "solid-js"
 

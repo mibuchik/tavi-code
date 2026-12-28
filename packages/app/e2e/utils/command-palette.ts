@@ -6,7 +6,7 @@ import { APP_READY_TIMEOUT } from "./waits"
 export const paletteSession = {
   id: "ses_command_palette",
   projectID: "proj_command_palette",
-  directory: "C:/XaLL Code/CommandPalette",
+  directory: "C:/Tavi Code/CommandPalette",
   title: "Palette fixture session",
   time: { created: 1700000000000, updated: 1700000000000 },
 }

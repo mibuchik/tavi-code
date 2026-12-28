@@ -1,24 +1,24 @@
 import { describe, expect, test } from "bun:test"
-import { LanguageModel, type LLMRequest } from "@xall-ai/ai/effect"
-import { OpenAIChat } from "@xall-ai/ai/protocols/openai-chat"
-import { TestLLM } from "@xall-ai/ai/testing"
-import { Agent } from "@xall-ai/core/agent"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@xall-ai/core/effect/app-node-platform"
-import { effectiveStepLimit, megaThinkKey } from "@xall-ai/core/effort-budget"
-import { Watcher } from "@xall-ai/core/filesystem/watcher"
-import { Job } from "@xall-ai/core/job"
-import { KV } from "@xall-ai/core/kv"
-import { LocationServiceMap } from "@xall-ai/core/location-service-map"
-import { Model } from "@xall-ai/core/model"
-import { Provider } from "@xall-ai/core/provider"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { Session } from "@xall-ai/core/session"
-import { SessionRunnerModel } from "@xall-ai/core/session/runner/model"
-import { Effort } from "@xall-ai/schema/effort"
-import { MegaThink } from "@xall-ai/schema/mega-think"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Global } from "@xall-ai/util/global"
+import { LanguageModel, type LLMRequest } from "@aperfold/ai/effect"
+import { OpenAIChat } from "@aperfold/ai/protocols/openai-chat"
+import { TestLLM } from "@aperfold/ai/testing"
+import { Agent } from "@aperfold/core/agent"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@aperfold/core/effect/app-node-platform"
+import { effectiveStepLimit, megaThinkKey } from "@aperfold/core/effort-budget"
+import { Watcher } from "@aperfold/core/filesystem/watcher"
+import { Job } from "@aperfold/core/job"
+import { KV } from "@aperfold/core/kv"
+import { LocationServiceMap } from "@aperfold/core/location-service-map"
+import { Model } from "@aperfold/core/model"
+import { Provider } from "@aperfold/core/provider"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { Session } from "@aperfold/core/session"
+import { SessionRunnerModel } from "@aperfold/core/session/runner/model"
+import { Effort } from "@aperfold/schema/effort"
+import { MegaThink } from "@aperfold/schema/mega-think"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Global } from "@aperfold/util/global"
 import { Effect, Layer, Option, Schema } from "effect"
 import { tempGlobalLayer } from "../fixture/global"
 import { offlineModels } from "../fixture/models"
@@ -98,6 +98,8 @@ describe("Effort profiles schema & step budgets", () => {
     const lemOverUltra = Effort.resolveEffective({ variant: "over_ultra", modelID: "xallmi-lem:latest" })
     const ionOverUltra = Effort.resolveEffective({ variant: "over_ultra", modelID: "xallbi-ion:latest" })
     const ionUltraLow = Effort.resolveEffective({ variant: "ultra_low", modelID: "xallbi-ion:latest" })
+    expect(Effort.resolveEffective({ variant: "over_ultra", modelID: "vision" })).toEqual(lemOverUltra)
+    expect(Effort.resolveEffective({ variant: "over_ultra", modelID: "dabl-1" })).toEqual(ionOverUltra)
     expect(lemOverUltra).toMatchObject({
       id: "over_ultra",
       reasoningEffort: "xhigh",
@@ -138,6 +140,30 @@ describe("Effort profiles schema & step budgets", () => {
 })
 
 describe("EffortPlugin & /mega-think integration", () => {
+  it.live("uses the current identity without an effort override and ignores unrelated Ollama names", () =>
+    Effect.gen(function* () {
+      const seen: string[] = []
+      yield* TestLLM.Test.use((llm) =>
+        llm.serve((request) => {
+          seen.push(request.system.map((part) => part.text).join("\n"))
+          return TestLLM.text("Ready", "done")
+        }),
+      )
+      const sessions = yield* Session.Service
+      for (const id of ["xallbi-nam:latest", "xallbi-nam-extra", "ion"]) {
+        const session = yield* createSession(undefined, id)
+        yield* sessions.prompt({ sessionID: session.id, text: "Who are you?" })
+        yield* sessions.wait(session.id)
+      }
+      expect(seen).toHaveLength(3)
+      expect(seen[0]).toContain("Ты — Tavi, ИИ-ассистент компании Aperfold. Текущая модель — Thread 1 (73B)")
+      expect(seen[0]).toContain("Aperfold")
+      expect(seen[0]).not.toContain("Reasoning depth")
+      expect(seen[1]).not.toContain("Thread 1 (73B)")
+      expect(seen[2]).not.toContain("Dabl 1 (35B)")
+    }),
+  )
+
   it.live("applies ultra_low options cleanly without Pre-Plan or Self-Review", () =>
     Effect.gen(function* () {
       const seen: LLMRequest[] = []
@@ -157,20 +183,20 @@ describe("EffortPlugin & /mega-think integration", () => {
       expect(seen[0]?.temperature).toBe(0.1)
       expect(seen[0]?.maxTokens).toBe(1024)
       const systemText = seen[0]?.system.map((part) => part.text).join("\n") ?? ""
-      expect(systemText).toContain("XaLLmi LeM (9B)")
+      expect(systemText).toContain("Fimno 1 (9B)")
       expect(systemText).toContain("Reasoning depth (none)")
       expect(systemText).not.toContain("Execution Phase: Pre-Plan")
       expect(systemText).not.toContain("Verification Gate:")
     }),
   )
 
-  it.live("injects XaLLbi IoN identity, web-grounding, and humanizer system anchor on IoN sessions", () =>
+  it.live("injects Dabl 1 identity, web-grounding, and humanizer system anchor on Dabl 1 sessions", () =>
     Effect.gen(function* () {
       const seen: LLMRequest[] = []
       yield* TestLLM.Test.use((llm) =>
         llm.serve((request) => {
           seen.push(request)
-          return TestLLM.text("IoN ready", "ion")
+          return TestLLM.text("Dabl 1 ready", "ion")
         }),
       )
       const sessions = yield* Session.Service
@@ -183,39 +209,9 @@ describe("EffortPlugin & /mega-think integration", () => {
       expect(seen[0]?.temperature).toBe(0.25)
       expect(seen[0]?.maxTokens).toBe(8192)
       const systemText = seen[0]?.system.map((part) => part.text).join("\n") ?? ""
-      expect(systemText).toContain("XaLLbi IoN (35B)")
+      expect(systemText).toContain("Dabl 1 (35B)")
       expect(systemText).toContain("websearch")
       expect(systemText).toContain("давайте разберёмся")
-    }),
-  )
-
-  it.live("injects distinct personas for XaLLbi NaM (73B), XaLLbi CoM, and XaLLmi HoM (never LeM)", () =>
-    Effect.gen(function* () {
-      const seen: LLMRequest[] = []
-      yield* TestLLM.Test.use((llm) =>
-        llm.serve((request) => {
-          seen.push(request)
-          return TestLLM.text("Model ready", "multi")
-        }),
-      )
-      const sessions = yield* Session.Service
-      for (const spec of ["xallbi-nam:latest", "xallbi-com:latest", "xallmi-hom:latest"]) {
-        const session = yield* createSession("high", spec)
-        yield* sessions.prompt({ sessionID: session.id, text: "Who are you?" })
-        yield* sessions.wait(session.id)
-      }
-
-      expect(seen).toHaveLength(3)
-      const namSys = seen[0]?.system.map((part) => part.text).join("\n") ?? ""
-      const comSys = seen[1]?.system.map((part) => part.text).join("\n") ?? ""
-      const homSys = seen[2]?.system.map((part) => part.text).join("\n") ?? ""
-
-      expect(namSys).toContain("XaLLbi NaM (73B)")
-      expect(namSys).not.toContain("XaLLmi LeM")
-      expect(comSys).toContain("XaLLbi CoM")
-      expect(comSys).not.toContain("XaLLmi LeM")
-      expect(homSys).toContain("XaLLmi HoM (9B Compact)")
-      expect(homSys).not.toContain("XaLLmi LeM")
     }),
   )
 

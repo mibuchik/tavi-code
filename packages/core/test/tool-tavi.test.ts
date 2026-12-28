@@ -1,20 +1,20 @@
 import { expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { Database } from "@xall-ai/core/database/database"
-import { Location } from "@xall-ai/core/location"
-import { Permission } from "@xall-ai/core/permission"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { ProjectTable } from "@xall-ai/core/project/sql"
-import { Provider } from "@xall-ai/core/provider"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { Session } from "@xall-ai/core/session"
-import { Tool } from "@xall-ai/core/tool"
-import { XallTools } from "@xall-ai/core/tool/plugin/xall"
-import { WorktreeTable } from "@xall-ai/core/worktree/sql"
-import { WorktreeStrategies } from "@xall-ai/core/worktree/strategies"
-import { Model } from "@xall-ai/schema/model"
+import { Database } from "@aperfold/core/database/database"
+import { Location } from "@aperfold/core/location"
+import { Permission } from "@aperfold/core/permission"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { ProjectTable } from "@aperfold/core/project/sql"
+import { Provider } from "@aperfold/core/provider"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { Session } from "@aperfold/core/session"
+import { Tool } from "@aperfold/core/tool"
+import { TaviTools } from "@aperfold/core/tool/plugin/tavi"
+import { WorktreeTable } from "@aperfold/core/worktree/sql"
+import { WorktreeStrategies } from "@aperfold/core/worktree/strategies"
+import { Model } from "@aperfold/schema/model"
 import { Effect } from "effect"
 import { initRepo } from "./fixture/git"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -73,7 +73,7 @@ it.effect("groups available models by provider with paging", () =>
         model.enabled = false
       })
     })
-    yield* XallTools.Plugin.effect(pluginHost)
+    yield* TaviTools.Plugin.effect(pluginHost)
     // The caller runs on `test`, which sorts first despite `other` coming earlier alphabetically.
     const session = yield* sessions.create({
       location: Location.Ref.make({ directory: location.directory }),
@@ -188,7 +188,7 @@ worktreeIt.live("creates, lists, and removes worktrees for the plugin's project"
       .run()
       .pipe(Effect.orDie)
     yield* strategies.transform((editor) => editor.configure({ directory: AbsolutePath.make(parent.path) }))
-    yield* XallTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
+    yield* TaviTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
     const session = yield* sessions.create({ location: Location.Ref.make({ directory: location.directory }) })
     const registry = yield* Tool.Service
     const program = (code: string) =>

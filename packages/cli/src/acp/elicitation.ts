@@ -4,8 +4,8 @@ import type {
   ElicitationSchema,
   EnumOption,
 } from "@agentclientprotocol/sdk"
-import type { XallClient } from "@xall-ai/client/effect"
-import { Form } from "@xall-ai/schema/form"
+import type { XallClient } from "@aperfold/client/effect"
+import { Form } from "@aperfold/schema/form"
 import { Effect, Option, Schema } from "effect"
 import type { Capabilities } from "./capabilities"
 import { ACPChild } from "./child"

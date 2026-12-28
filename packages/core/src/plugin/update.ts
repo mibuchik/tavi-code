@@ -1,9 +1,9 @@
 export * as PluginUpdate from "./update.js"
 
 import { Clock, Context, Effect, Exit, Layer, Option, PubSub, Stream } from "effect"
-import { Npm } from "@xall-ai/util/npm"
-import { EffectFlock } from "@xall-ai/util/effect-flock"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { Npm } from "@aperfold/util/npm"
+import { EffectFlock } from "@aperfold/util/effect-flock"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 import { KeyedMutex } from "../effect/keyed-mutex.js"
 
 const interval = 24 * 60 * 60 * 1_000
@@ -20,7 +20,7 @@ export interface Interface {
   readonly changes: () => Stream.Stream<Change>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/PluginUpdate") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/PluginUpdate") {}
 
 const layer = Layer.effect(
   Service,

@@ -1,8 +1,8 @@
 import { createSignal, Show, type ParentProps } from "solid-js"
 import { Field } from "./field"
-import { InlineInput } from "@xall-ai/ui/inline-input"
-import { TextInput } from "@xall-ai/ui/text-input"
-import { Textarea } from "@xall-ai/ui/textarea"
+import { InlineInput } from "@aperfold/ui/inline-input"
+import { TextInput } from "@aperfold/ui/text-input"
+import { Textarea } from "@aperfold/ui/textarea"
 
 const docs = `### Overview
 Composable field layout for TextInput, Textarea, and InlineInput.

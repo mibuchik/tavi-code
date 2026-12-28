@@ -1,5 +1,5 @@
-import { getDirectory, getFilename } from "@xall-ai/util/path"
-import type { XallClient } from "@xall-ai/client/promise"
+import { getDirectory, getFilename } from "@aperfold/util/path"
+import type { XallClient } from "@aperfold/client/promise"
 
 const types = new Map([
   ["png", "image/png"],

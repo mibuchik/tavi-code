@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { SessionMessage } from "@xall-ai/schema/session-message"
+import { SessionMessage } from "@aperfold/schema/session-message"
 import type { ComposerSession } from "./adapter"
 import {
   composerSubmitView,

@@ -1,4 +1,4 @@
-import type { Scope } from "@xall-ai/plugin/gui/host"
+import type { Scope } from "@aperfold/plugin/gui/host"
 
 /** One running copy of a plugin's main code; the machine only compares its scope. */
 export type Managed = { readonly instance: { readonly scope: Scope } }

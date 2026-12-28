@@ -19,10 +19,10 @@ import {
   SESSION_REVIEW_V2_SIDEBAR_WIDTH_DEFAULT,
   SESSION_REVIEW_V2_SIDEBAR_WIDTH_MAX,
   SESSION_REVIEW_V2_SIDEBAR_WIDTH_MIN,
-} from "@xall-ai/session-ui/v2/session-review-v2"
-import type { PanelFrame, PanelSidebar, MountedSession, SessionScreen } from "@xall-ai/plugin/gui"
-import { BuiltinPanel, type BuiltinPanelTab } from "@xall-ai/plugin/gui/builtin"
-import { PanelContext } from "@xall-ai/plugin/gui/host"
+} from "@aperfold/session-ui/v2/session-review-v2"
+import type { PanelFrame, PanelSidebar, MountedSession, SessionScreen } from "@aperfold/plugin/gui"
+import { BuiltinPanel, type BuiltinPanelTab } from "@aperfold/plugin/gui/builtin"
+import { PanelContext } from "@aperfold/plugin/gui/host"
 import { same } from "@/runtime/persistence/equality"
 import { sessionTabPane, type SessionPane, type SessionTabs } from "@/shell/state/session-tabs"
 import { Persist, persisted } from "@/runtime/persistence/storage"

@@ -1,6 +1,6 @@
 import { Show, createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
-import { TextShimmer } from "@xall-ai/ui/text-shimmer"
-import { prefersReducedMotion } from "@xall-ai/ui/motion"
+import { TextShimmer } from "@aperfold/ui/text-shimmer"
+import { prefersReducedMotion } from "@aperfold/ui/motion"
 import {
   createToolStatusTitleState,
   DISPOSED_TOOL_STATUS_TITLE_EVENT,

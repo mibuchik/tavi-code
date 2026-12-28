@@ -1,7 +1,7 @@
 import { Show } from "solid-js"
-import { Icon } from "@xall-ai/ui/icon"
-import { Keybind } from "@xall-ai/ui/keybind"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { Icon } from "@aperfold/ui/icon"
+import { Keybind } from "@aperfold/ui/keybind"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useCommand } from "@/shell/commands/command"
 

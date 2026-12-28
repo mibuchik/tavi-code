@@ -1,4 +1,4 @@
-import { Model } from "@xall-ai/core/model"
+import { Model } from "@aperfold/core/model"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

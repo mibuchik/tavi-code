@@ -1,6 +1,6 @@
 export * as ConfigManaged from "./managed.js"
 
-import { Config } from "@xall-ai/schema/config"
+import { Config } from "@aperfold/schema/config"
 
 /** A document from managed configuration: the system config directory or MDM managed preferences. */
 export class Document extends Config.Document.extend<Document>("Config.ManagedDocument")({}) {}

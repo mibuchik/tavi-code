@@ -1,6 +1,6 @@
-import { Button } from "@xall-ai/ui/button"
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { Keybind } from "@xall-ai/ui/keybind"
+import { Button } from "@aperfold/ui/button"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { Keybind } from "@aperfold/ui/keybind"
 import { createEffect, createSignal, For, on, onMount, Show } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import { formatKeybindParts, matchKeybind, parseKeybind } from "@/shell/commands/command"
@@ -205,7 +205,7 @@ function SessionStory(props: Args) {
 }
 
 export default {
-  title: "XaLL Code/Session/Jump to message",
+  title: "Tavi Code/Session/Jump to message",
   id: "session-jump-to-message",
   render: (args: Args) => <SessionStory {...args} />,
   args: { scene: "browse", query: "" },

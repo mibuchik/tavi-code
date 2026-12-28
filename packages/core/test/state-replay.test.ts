@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { State } from "@xall-ai/core/state"
+import { State } from "@aperfold/core/state"
 import { Effect } from "effect"
 import FastCheck from "fast-check"
 

@@ -1,17 +1,17 @@
 export * as Command from "./command.js"
 
-import { Command } from "@xall-ai/schema/command"
-import type { PromptInput } from "@xall-ai/schema/prompt-input"
-import type { Session } from "@xall-ai/schema/session"
-import type { SessionInbox } from "@xall-ai/schema/session-inbox"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { Command } from "@aperfold/schema/command"
+import type { PromptInput } from "@aperfold/schema/prompt-input"
+import type { Session } from "@aperfold/schema/session"
+import type { SessionInbox } from "@aperfold/schema/session-inbox"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import { Bus } from "./bus.js"
 import { State } from "./state.js"
 
 export const Info = Command.Info
 export type Info = Command.Info
-export { Event } from "@xall-ai/schema/command"
+export { Event } from "@aperfold/schema/command"
 
 export interface Invocation {
   readonly sessionID: Session.ID
@@ -48,7 +48,7 @@ export interface Interface extends State.Transformable<Editor> {
   }) => Effect.Effect<void, NotFoundError | ExecutionError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Command") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Command") {}
 
 export const layer = Layer.effect(
   Service,

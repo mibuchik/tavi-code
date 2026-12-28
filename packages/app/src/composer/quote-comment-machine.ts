@@ -1,5 +1,5 @@
 import { createSignal, getOwner, onCleanup, untrack } from "solid-js"
-import type { ComposerQuoteAnchor } from "@xall-ai/plugin/gui"
+import type { ComposerQuoteAnchor } from "@aperfold/plugin/gui"
 import type { QuoteSource } from "./quote-source"
 
 /**

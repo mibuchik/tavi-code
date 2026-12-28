@@ -1,4 +1,4 @@
-import type { PromptAttachment } from "@xall-ai/client/promise"
+import type { PromptAttachment } from "@aperfold/client/promise"
 
 export type SessionUserComment =
   | {

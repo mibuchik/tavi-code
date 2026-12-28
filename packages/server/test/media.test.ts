@@ -3,8 +3,8 @@ import { createHash } from "node:crypto"
 import fs from "node:fs/promises"
 import path from "node:path"
 import { expect } from "bun:test"
-import { Xall, type SessionMessageInfo } from "@xall-ai/client"
-import { Session } from "@xall-ai/schema/session"
+import { Xall, type SessionMessageInfo } from "@aperfold/client"
+import { Session } from "@aperfold/schema/session"
 import { Effect } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
@@ -76,7 +76,7 @@ const serve = (database: string, mediaBlob: boolean) =>
 const client = (handler: (request: Request) => Promise<Response>, capabilities?: string) =>
   Xall.make({
     baseUrl: "http://opencode.local",
-    ...(capabilities === undefined ? {} : { headers: { "X-XaLL Code-Capabilities": capabilities } }),
+    ...(capabilities === undefined ? {} : { headers: { "X-Tavi Code-Capabilities": capabilities } }),
     fetch: Object.assign((input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)), {
       preconnect: fetch.preconnect,
     }),

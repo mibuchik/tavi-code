@@ -1,5 +1,5 @@
 import { Effect } from "effect"
-import { define } from "@xall-ai/plugin/effect/plugin"
+import { define } from "@aperfold/plugin/effect/plugin"
 
 export const DatabricksPlugin = define({
   id: "xall.provider.databricks",

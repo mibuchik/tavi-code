@@ -1,7 +1,7 @@
 export * as CodeModeFetch from "./fetch.js"
 
-import { Extension } from "@xall-ai/codemode"
-import { isRecord } from "@xall-ai/util/record"
+import { Extension } from "@aperfold/codemode"
+import { isRecord } from "@aperfold/util/record"
 import { Effect } from "effect"
 import { Permission } from "../permission.js"
 import { CodeModeExecution } from "./execution.js"

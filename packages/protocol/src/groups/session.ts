@@ -1,15 +1,15 @@
-import { SessionMessage } from "@xall-ai/schema/session-message"
-import { SessionInbox } from "@xall-ai/schema/session-inbox"
-import { PromptInput } from "@xall-ai/schema/prompt-input"
-import { Session } from "@xall-ai/schema/session"
-import { SessionStats } from "@xall-ai/schema/session-stats"
-import { TokenUsage } from "@xall-ai/schema/token-usage"
-import { Money } from "@xall-ai/schema/money"
-import { InstructionEntry } from "@xall-ai/schema/instruction-entry"
-import { Project } from "@xall-ai/schema/project"
-import { DateTimeUtcFromMillis, NonNegativeInt, PositiveInt } from "@xall-ai/schema/schema"
-import { Event } from "@xall-ai/schema/event"
-import { SessionLegacy } from "@xall-ai/schema/session-legacy"
+import { SessionMessage } from "@aperfold/schema/session-message"
+import { SessionInbox } from "@aperfold/schema/session-inbox"
+import { PromptInput } from "@aperfold/schema/prompt-input"
+import { Session } from "@aperfold/schema/session"
+import { SessionStats } from "@aperfold/schema/session-stats"
+import { TokenUsage } from "@aperfold/schema/token-usage"
+import { Money } from "@aperfold/schema/money"
+import { InstructionEntry } from "@aperfold/schema/instruction-entry"
+import { Project } from "@aperfold/schema/project"
+import { DateTimeUtcFromMillis, NonNegativeInt, PositiveInt } from "@aperfold/schema/schema"
+import { Event } from "@aperfold/schema/event"
+import { SessionLegacy } from "@aperfold/schema/session-legacy"
 import { Context, Schema, SchemaGetter, Struct } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/http-api"
 import {
@@ -29,15 +29,15 @@ import {
   SkillNotFoundError,
   UnknownError,
 } from "../errors.js"
-import { Agent } from "@xall-ai/schema/agent"
-import { Skill } from "@xall-ai/schema/skill"
-import { Model } from "@xall-ai/schema/model"
-import { Permission } from "@xall-ai/schema/permission"
-import { Location } from "@xall-ai/schema/location"
-import { SessionEvent } from "@xall-ai/schema/session-event"
-import { EventLog } from "@xall-ai/schema/event-log"
-import { FileDiff } from "@xall-ai/schema/file-diff"
-import { Form } from "@xall-ai/schema/form"
+import { Agent } from "@aperfold/schema/agent"
+import { Skill } from "@aperfold/schema/skill"
+import { Model } from "@aperfold/schema/model"
+import { Permission } from "@aperfold/schema/permission"
+import { Location } from "@aperfold/schema/location"
+import { SessionEvent } from "@aperfold/schema/session-event"
+import { EventLog } from "@aperfold/schema/event-log"
+import { FileDiff } from "@aperfold/schema/file-diff"
+import { Form } from "@aperfold/schema/form"
 import { PublicSessionMessage } from "./message.js"
 
 const SessionActive = Schema.Struct({
@@ -229,7 +229,7 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
           identifier: "session.active",
           summary: "List active sessions",
           description:
-            "Retrieve foreground Session drains currently owned by this XaLL Code process. Sessions absent from the result are inactive.",
+            "Retrieve foreground Session drains currently owned by this Tavi Code process. Sessions absent from the result are inactive.",
         }),
       ),
     )
@@ -681,7 +681,7 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
         query: { resume: BooleanFromString.pipe(Schema.optional) },
         success: Schema.Struct({
           interrupted: Schema.Boolean.annotate({
-            description: "Whether an active execution owned by this XaLL Code process was interrupted.",
+            description: "Whether an active execution owned by this Tavi Code process was interrupted.",
           }),
         }).annotate({ identifier: "SessionInterruptResponse" }),
         error: SessionNotFoundError,
@@ -690,7 +690,7 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
           identifier: "session.interrupt",
           summary: "Interrupt session execution",
           description:
-            "Interrupt active execution owned by this XaLL Code process. Returns interrupted=true when an active execution was interrupted and false for the idle no-op. When resume=true, execution resumes pending steering input and next-in-line control items (manual compaction, moves) while queued prompts remain parked.",
+            "Interrupt active execution owned by this Tavi Code process. Returns interrupted=true when an active execution was interrupted and false for the idle no-op. When resume=true, execution resumes pending steering input and next-in-line control items (manual compaction, moves) while queued prompts remain parked.",
         }),
       ),
     )

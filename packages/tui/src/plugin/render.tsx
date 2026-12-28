@@ -11,7 +11,7 @@ import {
   type ParentProps,
 } from "solid-js"
 import { isShallowEqual } from "remeda"
-import type { SlotMap, SlotPath } from "@xall-ai/plugin/tui/context"
+import type { SlotMap, SlotPath } from "@aperfold/plugin/tui/context"
 import { PluginBoundary, type SlotRender } from "./api"
 import { contains, emptySlotted, type Claim } from "./structure"
 import { useRoute } from "../context/route"

@@ -1,6 +1,6 @@
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import { useI18n } from "../context/i18n"
 import "./preview-controls.css"
 

@@ -1,6 +1,6 @@
 import { createSignal, onCleanup, Show, untrack } from "solid-js"
-import { Loader } from "@xall-ai/ui/loader"
-import { usePlugin } from "@xall-ai/plugin/gui"
+import { Loader } from "@aperfold/ui/loader"
+import { usePlugin } from "@aperfold/plugin/gui"
 import { createOfficeWorker, type WorkerClient } from "./office-worker"
 import { OfficePages, type PaintPage } from "./pages"
 import { paper } from "./paper"
@@ -20,7 +20,7 @@ import {
   type VectorRequest,
 } from "./slide-protocol"
 import { SupersededError, WorkerClosedError } from "./worker-rpc"
-import type { FileViewerProps } from "@xall-ai/plugin/gui/file"
+import type { FileViewerProps } from "@aperfold/plugin/gui/file"
 
 type Client = WorkerClient<SlideMethods>
 

@@ -5,11 +5,11 @@ export const config = {
   consoleMarketingEnabled: import.meta.env.VITE_CONSOLE_MARKETING_ENABLED === "true",
 
   // Base URL
-  baseUrl: "https://xall.local",
+  baseUrl: "https://aperfold.vercel.app",
 
   // GitHub
   github: {
-    repoUrl: "https://github.com/anomalyco/opencode",
+    repoUrl: "https://github.com/mibuchik/tavi-code",
     starsFormatted: {
       compact: "220K",
       full: "220,000",

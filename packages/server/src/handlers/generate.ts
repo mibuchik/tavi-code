@@ -1,17 +1,17 @@
-import { Generate } from "@xall-ai/core/generate"
-import { Location } from "@xall-ai/core/location"
-import { LocationServiceMap } from "@xall-ai/core/location-services"
-import { AbsolutePath } from "@xall-ai/core/schema"
+import { Generate } from "@aperfold/core/generate"
+import { Location } from "@aperfold/core/location"
+import { LocationServiceMap } from "@aperfold/core/location-services"
+import { AbsolutePath } from "@aperfold/core/schema"
 import {
   InvalidRequestError,
   ModelNotFoundError,
   ProviderRequestError,
   ServiceUnavailableError,
   UnsupportedModelError,
-} from "@xall-ai/protocol/errors"
-import type { DecisionRequest, ImageRequest } from "@xall-ai/schema/generate"
-import { Global } from "@xall-ai/util/global"
-import { Model } from "@xall-ai/schema/model"
+} from "@aperfold/protocol/errors"
+import type { DecisionRequest, ImageRequest } from "@aperfold/schema/generate"
+import { Global } from "@aperfold/util/global"
+import { Model } from "@aperfold/schema/model"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

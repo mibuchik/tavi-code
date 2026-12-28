@@ -17,6 +17,8 @@ import { ThemeContextProvider, useTheme } from "../context/theme"
 import { InputRenderable, MouseButton, Renderable, RGBA, TextAttributes } from "@opentui/core"
 import { createStore } from "solid-js/store"
 import { useToast } from "./toast"
+import { glow, illuminate, timing, useMotion, useSelectionPulse } from "./motion"
+import { SweepText } from "../component/sweep-text"
 import { useClipboard } from "../context/clipboard"
 import { useConfig, useNewDesigns } from "../config"
 import { copy, copyOnSelectRelease } from "../util/selection"
@@ -43,6 +45,7 @@ export function Dialog(
   const dimensions = useTerminalDimensions()
   const theme = useTheme().surface("dialog")
   const renderer = useRenderer()
+  const backdrop = useMotion(timing.touch)
 
   let dismiss = false
   return (
@@ -67,7 +70,7 @@ export function Dialog(
         paddingTop={props.centered ? 0 : dimensions().height / 4}
         left={0}
         top={0}
-        backgroundColor={RGBA.fromInts(0, 0, 0, 150)}
+        backgroundColor={RGBA.fromInts(0, 0, 0, 150 - Math.round(70 * (1 - backdrop.progress()) ** 2))}
       >
         <box
           onMouseUp={(e: { stopPropagation(): void }) => {
@@ -103,15 +106,25 @@ export function DialogHeader(
   const dialog = useDialog()
   const theme = useTheme().surface("dialog")
   const newDesigns = useNewDesigns()
+  const entrance = useMotion(timing.focus)
   const row = () => (
     <box flexDirection="row" justifyContent="space-between" gap={props.gap}>
       {props.titleView ?? (
-        <text attributes={newDesigns() ? undefined : TextAttributes.BOLD} fg={theme.text.base}>
+        <SweepText
+          sweep={entrance.progress()}
+          light={theme.text.action.primary.selected}
+          attributes={newDesigns() ? undefined : TextAttributes.BOLD}
+          fg={theme.text.base}
+        >
           {props.title}
-        </text>
+        </SweepText>
       )}
       {props.children}
-      <text fg={theme.text.muted} flexShrink={0} onMouseUp={() => (props.onClose ?? dialog.clear)()}>
+      <text
+        fg={illuminate(theme.text.muted, theme.text.base, glow(entrance.progress()) * 0.55)}
+        flexShrink={0}
+        onMouseUp={() => (props.onClose ?? dialog.clear)()}
+      >
         {props.closeLabel ?? "esc"}
       </text>
     </box>
@@ -181,6 +194,7 @@ export type DialogButton = { label: string; run: () => void }
 /** A right-aligned row of buttons; the active one is highlighted. Arrow keys and Enter are bound by the dialog. */
 export function DialogButtons(props: { buttons: DialogButton[]; active: number; onActive?: (index: number) => void }) {
   const theme = useTheme().surface("dialog")
+  const selected = useSelectionPulse(theme, () => props.active)
   return (
     <box flexDirection="row" justifyContent="flex-end">
       <For each={props.buttons}>
@@ -188,7 +202,7 @@ export function DialogButtons(props: { buttons: DialogButton[]; active: number; 
           <box
             paddingLeft={1}
             paddingRight={1}
-            backgroundColor={props.active === index() ? theme.background.action.primary.focused : undefined}
+            backgroundColor={props.active === index() ? selected() : undefined}
             onMouseOver={() => props.onActive?.(index())}
             onMouseUp={() => button.run()}
           >

@@ -21,14 +21,14 @@ export function renderLlmsTxt(site: URL, set: DocsSet = latestDocs, navigation: 
   return [
     ...(set.id === "latest"
       ? [
-          "# XaLL Code V2 Documentation",
+          "# Tavi Code V2 Documentation",
           "",
-          "> Official documentation for using, configuring, and building with XaLL Code V2.",
+          "> Official documentation for using, configuring, and building with Tavi Code V2.",
         ]
       : [
-          "# XaLL Code V1 Documentation",
+          "# Tavi Code V1 Documentation",
           "",
-          "> Documentation for XaLL Code V1. The latest docs, for XaLL Code V2, are at https://xall.local/docs/llms.txt.",
+          "> Documentation for Tavi Code V1. The latest docs, for Tavi Code V2, are at https://xall.local/docs/llms.txt.",
         ]),
     "",
     ...sections,

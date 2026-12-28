@@ -1,6 +1,7 @@
-import { Plugin } from "@xall-ai/plugin/tui"
+import { Plugin } from "@aperfold/plugin/tui"
 import { createMemo, Show } from "solid-js"
 import { contextUsage } from "../../util/session"
+import { ContextBar } from "../../component/context-bar"
 
 const money = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -28,7 +29,7 @@ export function SidebarContext(props: { context: Plugin.Context; sessionID: stri
             <>
               <text fg={theme.text.muted}>{value().tokens.toLocaleString()} tokens</text>
               <Show when={value().percent !== undefined}>
-                <text fg={theme.text.muted}>{value().percent}% used</text>
+                <ContextBar used={value().percent!} width={16} />
               </Show>
             </>
           )}

@@ -1,9 +1,10 @@
+import { configNames, projectDirectories } from "@aperfold/util/config-names"
 import { EOL } from "node:os"
 import path from "node:path"
 import { readFile, stat, writeFile } from "node:fs/promises"
 import { Effect, Option } from "effect"
 import { applyEdits, modify } from "jsonc-parser"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
 
@@ -38,12 +39,9 @@ export default Runtime.handler(
 )
 
 export async function resolveConfigPath(directory: string) {
-  const candidates = [
-    path.join(directory, "xall.json"),
-    path.join(directory, "xall.jsonc"),
-    path.join(directory, ".xall", "xall.json"),
-    path.join(directory, ".xall", "xall.jsonc"),
-  ]
+  const candidates = ["", ...projectDirectories]
+    .flatMap((folder) => configNames.map((name) => path.join(directory, folder, name)))
+    .toReversed()
   for (const candidate of candidates) {
     if (
       await stat(candidate).then(
@@ -53,7 +51,7 @@ export async function resolveConfigPath(directory: string) {
     )
       return candidate
   }
-  return candidates[0]
+  return path.join(directory, "tavi.json")
 }
 
 async function write(configPath: string, name: string, server: unknown) {

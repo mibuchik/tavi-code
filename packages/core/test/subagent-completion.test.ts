@@ -1,8 +1,8 @@
 import { describe, expect } from "bun:test"
-import type { Job } from "@xall-ai/core/job"
-import { SessionMessage } from "@xall-ai/core/session/message"
-import { SessionSchema } from "@xall-ai/core/session/schema"
-import { SubagentCompletion } from "@xall-ai/core/session/subagent-completion"
+import type { Job } from "@aperfold/core/job"
+import { SessionMessage } from "@aperfold/core/session/message"
+import { SessionSchema } from "@aperfold/core/session/schema"
+import { SubagentCompletion } from "@aperfold/core/session/subagent-completion"
 import { Effect } from "effect"
 import { it } from "./lib/effect"
 

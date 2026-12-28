@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { Duration, Schema } from "effect"
-import { Info } from "@xall-ai/schema/config"
+import { Info } from "@aperfold/schema/config"
 
 const decode = Schema.decodeUnknownSync(Info)
 

@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionInboxInfo, SessionMessageInfo } from "@xall-ai/client/promise"
+import type { SessionInboxInfo, SessionMessageInfo } from "@aperfold/client/promise"
 import { createRoot } from "solid-js"
 import { applyTimelineMessageHandoff, visibleTimelineMessages } from "./controller-projection"
 import { createTimelineProjection } from "./projection"
-import { timelinePresets } from "@xall-ai/session-ui/timeline/detail"
+import { timelinePresets } from "@aperfold/session-ui/timeline/detail"
 
 const messages = [
   { id: "msg_1", type: "user", text: "first", time: { created: 1 } },

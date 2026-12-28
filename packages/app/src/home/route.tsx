@@ -1,4 +1,4 @@
-import { ScrollView } from "@xall-ai/ui/scroll-view"
+import { ScrollView } from "@aperfold/ui/scroll-view"
 import { createMediaQuery } from "@solid-primitives/media"
 import { onMount, Show } from "solid-js"
 import { useLayout } from "@/shell/state/layout"

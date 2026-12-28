@@ -44,7 +44,7 @@
   },
   "opencode": {
     "id": "opencode",
-    "name": "XaLL Code",
+    "name": "Tavi Code",
     "env": [],
     "models": {
       "gpt-5.5": {

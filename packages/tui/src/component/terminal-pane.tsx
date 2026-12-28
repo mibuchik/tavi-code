@@ -1,6 +1,6 @@
 import { EmbeddedTerminalRenderable, type RGBA } from "@opentui/core"
-import { decodePersistentPtyMessage, persistentPtyFrame } from "@xall-ai/client/solid"
-import { rgbToOklch, type ResolvedThemeTokens } from "@xall-ai/theme/tui"
+import { decodePersistentPtyMessage, persistentPtyFrame } from "@aperfold/client/solid"
+import { rgbToOklch, type ResolvedThemeTokens } from "@aperfold/theme/tui"
 import { extend, useRenderer } from "@opentui/solid"
 import { Option } from "effect"
 import { createEffect, createSignal, onCleanup, onMount, Show } from "solid-js"
@@ -235,7 +235,7 @@ export function TerminalPane(props: {
       }
       if (message.type !== "attached") return
       if (message.inputProtocol !== 1) {
-        setFailure("Persistent terminal server is out of date; restart XaLL Code")
+        setFailure("Persistent terminal server is out of date; restart Tavi Code")
         next.close()
         return
       }

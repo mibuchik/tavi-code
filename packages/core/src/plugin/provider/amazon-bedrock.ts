@@ -1,8 +1,8 @@
 import { Effect } from "effect"
 import path from "node:path"
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Global } from "@xall-ai/util/global"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Global } from "@aperfold/util/global"
 import { Provider } from "../../provider.js"
 import { credentialSettings, metadataSettings } from "./credential-settings.js"
 
@@ -18,7 +18,7 @@ const CHAIN_ENV = [
 ]
 
 const isBedrock = (item: { readonly package: string }) =>
-  item.package.startsWith("@xall-ai/ai/providers/amazon-bedrock")
+  item.package.startsWith("@aperfold/ai/providers/amazon-bedrock")
 
 export const AmazonBedrockPlugin = define({
   id: "xall.provider.amazon.bedrock",

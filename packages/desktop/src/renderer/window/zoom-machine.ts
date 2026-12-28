@@ -1,4 +1,4 @@
-import type { DesktopZoomLevel } from "@xall-ai/app/desktop-menu"
+import type { DesktopZoomLevel } from "@aperfold/app/desktop-menu"
 
 const MAX_ZOOM_LEVEL = 10
 

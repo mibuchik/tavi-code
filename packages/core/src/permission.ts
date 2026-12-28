@@ -1,9 +1,9 @@
 export * as Permission from "./permission.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, Deferred, Effect, Layer, Schema } from "effect"
-import { Permission } from "@xall-ai/schema/permission"
-import type { Tool } from "@xall-ai/schema/tool"
+import { Permission } from "@aperfold/schema/permission"
+import type { Tool } from "@aperfold/schema/tool"
 import { Bus } from "./bus.js"
 import { Location } from "./location.js"
 import { Agent } from "./agent.js"
@@ -16,7 +16,7 @@ import { PluginHooks } from "./plugin/hooks.js"
 
 const PermissionEffect = Permission.Effect
 export { PermissionEffect as Effect }
-export { Rule, Ruleset } from "@xall-ai/schema/permission"
+export { Rule, Ruleset } from "@aperfold/schema/permission"
 const missingAgentPermissions: Permission.Ruleset = [{ action: "*", resource: "*", effect: "deny" }]
 
 export const ID = Permission.ID
@@ -54,13 +54,13 @@ export interface AskResult {
   readonly effect: Permission.Effect
 }
 
-export { Event } from "@xall-ai/schema/permission"
+export { Event } from "@aperfold/schema/permission"
 
 /**
  * Rules that settle a request which would otherwise ask, for work nobody is present to answer, such as a schedule's
  * check. A request they do not allow is denied. Configured denies still win, as they are evaluated first.
  */
-export const Unattended = Context.Reference<Permission.Ruleset | undefined>("@xall-ai/Permission/Unattended", {
+export const Unattended = Context.Reference<Permission.Ruleset | undefined>("@aperfold/Permission/Unattended", {
   defaultValue: () => undefined,
 })
 
@@ -121,7 +121,7 @@ export interface Interface {
   readonly list: () => Effect.Effect<ReadonlyArray<Request>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Permission") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Permission") {}
 
 interface Pending {
   readonly request: Request

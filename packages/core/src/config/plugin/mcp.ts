@@ -1,8 +1,8 @@
 export * as ConfigMcpPlugin from "./mcp.js"
 
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { Document, type Entry } from "@xall-ai/schema/config"
-import type { ServerConfig } from "@xall-ai/schema/mcp"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { Document, type Entry } from "@aperfold/schema/config"
+import type { ServerConfig } from "@aperfold/schema/mcp"
 import { Effect, Stream } from "effect"
 import { Config } from "../../config.js"
 import { Mcp } from "../../mcp/index.js"

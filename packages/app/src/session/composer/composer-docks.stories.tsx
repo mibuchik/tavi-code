@@ -3,13 +3,13 @@ import {
   activeQuestionRequest,
   CurrentSessionProviders,
   editThenTestDocument,
-} from "@xall-ai/session-ui/storybook"
-import { SessionTimeline } from "@xall-ai/session-ui/timeline"
-import { motionTuning } from "@xall-ai/ui/motion-tuning"
+} from "@aperfold/session-ui/storybook"
+import { SessionTimeline } from "@aperfold/session-ui/timeline"
+import { motionTuning } from "@aperfold/ui/motion-tuning"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
 import { createEffect, on, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
-import type { FormInfo } from "@xall-ai/client/promise"
+import type { FormInfo } from "@aperfold/client/promise"
 import { Composer } from "@/composer/composer"
 import { createPromptController } from "@/session/story-model"
 import type { WebSearchRequestModel } from "@/session/requests/websearch"
@@ -215,7 +215,7 @@ function ComposerDocksPreview(props: DockArgs) {
 }
 
 export default {
-  title: "XaLL Code/Session/Composer docks",
+  title: "Tavi Code/Session/Composer docks",
   id: "session-composer-docks",
   component: ComposerDocksPreview,
   parameters: {

@@ -285,10 +285,12 @@ export const Definitions = {
   "dialog.plugins.error": keybind("space", "View plugin error"),
   "dialog.plugins.update": keybind("ctrl+u", "Update plugin from plugin dialog"),
   "dialog.plugins.check": keybind("ctrl+r", "Check for plugin updates from plugin dialog"),
+  "dialog.plugins.marketplace": keybind("ctrl+o", "Browse OpenAI and Claude Code plugins"),
 
   "terminal.suspend": keybind("ctrl+z", "Suspend terminal"),
   "terminal.title.toggle": keybind("none", "Toggle terminal title"),
   "plugins.list": keybind("none", "Open plugin manager dialog"),
+  "plugins.marketplace": keybind("none", "Open the Tavi Code plugin marketplace"),
 
   "which-key.toggle": keybind("ctrl+alt+k", "Toggle which-key panel"),
   "which-key.layout.toggle": keybind("ctrl+alt+shift+k", "Switch which-key layout"),

@@ -1,13 +1,13 @@
 import type { install } from "./console-api"
 
-/** Set when a visitor quits XaLL Code Lite: it no longer starts on its own in this browser until opencode.try(). */
+/** Set when a visitor quits Tavi Code Lite: it no longer starts on its own in this browser until opencode.try(). */
 export const liteQuitKey = "opencode-lite-quit"
 
 /**
  * window.opencode before anyone uses it: one line in the console, and a getter that loads the console
  * API (console-api.ts) the first time `opencode` is read there. Until it has loaded, a call on any
  * path (opencode.help(), opencode.install.pick()) waits for it, so the first command typed works.
- * On desktop, Text.js's onConsoleIntent also starts XaLL Code Lite once the visitor shows they want
+ * On desktop, Text.js's onConsoleIntent also starts Tavi Code Lite once the visitor shows they want
  * the console (console-api.ts).
  */
 export function installConsoleStub() {
@@ -45,7 +45,7 @@ export function installConsoleStub() {
       return later([])
     },
   })
-  console.log("Type opencode to install, download or try XaLL Code from here.")
+  console.log("Type opencode to install, download or try Tavi Code from here.")
   if (matchMedia("(hover: none) and (pointer: coarse)").matches || localStorage.getItem(liteQuitKey)) return
   void import("@textjs/core/experimental").then((textjs) =>
     textjs.onConsoleIntent(

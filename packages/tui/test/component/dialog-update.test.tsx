@@ -48,8 +48,8 @@ test("installation progress replaces checking while the update job is still pend
     setState({ type: "installing", version: "2.0.0" })
     await app.waitForFrame(
       (frame) =>
-        frame.includes("Updating XaLL Code") &&
-        frame.includes("Installing XaLL Code 2.0.0") &&
+        frame.includes("Updating Tavi Code") &&
+        frame.includes("Installing Tavi Code 2.0.0") &&
         !frame.includes("Checking"),
     )
     expect(app.captureCharFrame()).not.toContain("Skip")

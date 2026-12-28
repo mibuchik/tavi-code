@@ -1,6 +1,6 @@
-import { Splash } from "@xall-ai/ui/logo"
-import { Wordmark } from "@xall-ai/ui/wordmark"
-import type { Platform } from "@xall-ai/app/desktop"
+import { Splash } from "@aperfold/ui/logo"
+import { Wordmark } from "@aperfold/ui/wordmark"
+import type { Platform } from "@aperfold/app/desktop"
 import { onCleanup, onMount, Show } from "solid-js"
 import "./splash.css"
 

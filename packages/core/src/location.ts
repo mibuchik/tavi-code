@@ -1,9 +1,9 @@
 import { Context, Effect, Layer } from "effect"
-import { Info, Ref, response } from "@xall-ai/schema/location"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { Info, Ref, response } from "@aperfold/schema/location"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Project } from "./project.js"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { makeLocationNode, tags } from "@xall-ai/util/effect/app-node"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { makeLocationNode, tags } from "@aperfold/util/effect/app-node"
 
 export * as Location from "./location.js"
 
@@ -13,7 +13,7 @@ export interface Interface extends Info {
   readonly vcs?: Project.Vcs
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Location") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Location") {}
 
 export const node = LayerNode.unbound(Service, tags.values.location)
 

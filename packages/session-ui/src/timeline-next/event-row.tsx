@@ -1,5 +1,5 @@
-import { Badge } from "@xall-ai/ui/badge"
-import { useI18n } from "@xall-ai/ui/context/i18n"
+import { Badge } from "@aperfold/ui/badge"
+import { useI18n } from "@aperfold/ui/context/i18n"
 import { For, Match, Show, Switch, createMemo } from "solid-js"
 import { BasicTool } from "../components/basic-tool"
 import { useData } from "../context/data"

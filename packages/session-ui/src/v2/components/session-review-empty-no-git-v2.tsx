@@ -1,6 +1,6 @@
-import { FileIcon } from "@xall-ai/ui/file-icon"
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { Button } from "@xall-ai/ui/button"
+import { FileIcon } from "@aperfold/ui/file-icon"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { Button } from "@aperfold/ui/button"
 import "./session-review-v2.css"
 
 export type SessionReviewEmptyNoGitV2Props = {

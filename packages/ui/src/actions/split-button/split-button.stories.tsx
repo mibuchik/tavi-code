@@ -1,7 +1,7 @@
 import { createEffect, createSignal, Show } from "solid-js"
-import { AppIcon } from "@xall-ai/ui/app-icon"
-import { Icon } from "@xall-ai/ui/icon"
-import { Menu } from "@xall-ai/ui/menu"
+import { AppIcon } from "@aperfold/ui/app-icon"
+import { Icon } from "@aperfold/ui/icon"
+import { Menu } from "@aperfold/ui/menu"
 import { SplitButton, SplitButtonAction, SplitButtonMenuTrigger } from "./split-button"
 
 const defaults = { label: "Open", finder: false, actionDisabled: false, menuDisabled: false, open: false }

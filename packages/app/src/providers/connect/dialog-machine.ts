@@ -9,7 +9,7 @@ import {
   type ProviderConnectTransition,
 } from "./machine"
 
-// The XaLL Code Console account is the `opencode` integration. XaLL Code Go is its own integration
+// The Tavi Code Console account is the `opencode` integration. Tavi Code Go is its own integration
 // and connects with its own methods, the same as the TUI.
 export const CONSOLE_INTEGRATION = "opencode"
 

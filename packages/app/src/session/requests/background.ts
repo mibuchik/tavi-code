@@ -4,7 +4,7 @@ import type {
   SessionMessageAssistant,
   SessionMessageInfo,
   ShellInfo,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import { Option, Schema } from "effect"
 import { createMemo } from "solid-js"
 

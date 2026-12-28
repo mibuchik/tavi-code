@@ -1,9 +1,9 @@
 import { createMemo, For, Match, Show, Switch, type Accessor, type JSX } from "solid-js"
 import { Option, Schema } from "effect"
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { Collapsible } from "@xall-ai/ui/collapsible"
-import type { IconProps } from "@xall-ai/ui/icon"
-import { TextShimmer } from "@xall-ai/ui/text-shimmer"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { Collapsible } from "@aperfold/ui/collapsible"
+import type { IconProps } from "@aperfold/ui/icon"
+import { TextShimmer } from "@aperfold/ui/text-shimmer"
 import { createDisclosure } from "./disclosure"
 
 export type TriggerTitle = {

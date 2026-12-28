@@ -1,21 +1,21 @@
 import path from "path"
 import { describe, expect } from "bun:test"
-import { Money } from "@xall-ai/schema/money"
+import { Money } from "@aperfold/schema/money"
 import { Context, Effect, Exit, Layer, Scope } from "effect"
 import { TestClock } from "effect/testing"
-import { Integration } from "@xall-ai/core/integration"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Bus } from "@xall-ai/core/bus"
-import { Location } from "@xall-ai/core/location"
-import { Model } from "@xall-ai/core/model"
-import { ModelsDev } from "@xall-ai/core/models-dev"
-import { ModelsDevPlugin } from "@xall-ai/core/plugin/models-dev"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { ProviderPlugins } from "@xall-ai/core/plugin/provider"
-import { Provider } from "@xall-ai/core/provider"
-import { AbsolutePath } from "@xall-ai/core/schema"
+import { Integration } from "@aperfold/core/integration"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Bus } from "@aperfold/core/bus"
+import { Location } from "@aperfold/core/location"
+import { Model } from "@aperfold/core/model"
+import { ModelsDev } from "@aperfold/core/models-dev"
+import { ModelsDevPlugin } from "@aperfold/core/plugin/models-dev"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { ProviderPlugins } from "@aperfold/core/plugin/provider"
+import { Provider } from "@aperfold/core/provider"
+import { AbsolutePath } from "@aperfold/core/schema"
 import { withEnv } from "../fixture/env"
 import { location } from "../fixture/location"
 import { testEffect } from "../lib/effect"
@@ -75,7 +75,7 @@ const richSnapshot = (name = "Acme") => {
         id: providerID,
         name,
         activation: "auto",
-        package: "@xall-ai/ai/providers/openai-compatible",
+        package: "@aperfold/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.acme.test/v1", thinking: { type: "adaptive", display: "summarized" } },
         headers: { "x-acme": "provider" },
         body: { service_tier: "default", tags: ["stable"] },
@@ -336,7 +336,7 @@ describe("ModelsDevPlugin", () => {
                 id: providerID,
                 name: "Acme",
                 activation: "auto",
-                package: "@xall-ai/ai/providers/openai-compatible",
+                package: "@aperfold/ai/providers/openai-compatible",
               },
               environment: [],
               models: [
@@ -393,7 +393,7 @@ describe("ModelsDevPlugin", () => {
             id: providerID,
             name: "Acme",
             activation: "auto",
-            package: "@xall-ai/ai/providers/openai-compatible",
+            package: "@aperfold/ai/providers/openai-compatible",
             settings: { baseURL: "https://api.acme.test/v1" },
             headers: { "x-acme": "provider" },
           },
@@ -472,7 +472,7 @@ describe("ModelsDevPlugin", () => {
                 id: providerID,
                 name: "Acme",
                 activation: "auto",
-                package: "@xall-ai/ai/providers/openai-compatible",
+                package: "@aperfold/ai/providers/openai-compatible",
                 settings: { baseURL: "https://api.acme.test/v1" },
               },
               environment: [],
@@ -524,7 +524,7 @@ describe("ModelsDevPlugin", () => {
                   providerID,
                   name: "GPT-5.4 Fast",
                   family: Model.Family.make("gpt"),
-                  package: "@xall-ai/ai/providers/openai-compatible",
+                  package: "@aperfold/ai/providers/openai-compatible",
                   settings: { baseURL: "https://api.acme.test/v1" },
                   headers: { "x-mode": "fast" },
                   body: { service_tier: "priority" },
@@ -587,7 +587,7 @@ describe("ModelsDevPlugin", () => {
         modelID: "gpt-5.4",
         providerID: "acme",
         name: "GPT-5.4 Fast",
-        package: "@xall-ai/ai/providers/openai-compatible",
+        package: "@aperfold/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.acme.test/v1" },
         headers: { "x-mode": "fast" },
         body: { service_tier: "priority" },
@@ -652,7 +652,7 @@ describe("ModelsDevPlugin", () => {
             id: providerID,
             name: "Acme",
             activation: "auto",
-            package: "@xall-ai/ai/providers/openai-compatible",
+            package: "@aperfold/ai/providers/openai-compatible",
           },
           environment: [],
           models: [
@@ -729,7 +729,7 @@ describe("ModelsDevPlugin", () => {
           id: providerID,
           name: "Acme",
           activation: "auto",
-          package: "@xall-ai/ai/providers/openai-compatible",
+          package: "@aperfold/ai/providers/openai-compatible",
         },
         environment: [],
         models: Object.entries(types).map(([id, type]) => ({
@@ -824,7 +824,7 @@ describe("ModelsDevPlugin", () => {
                         id: providerID,
                         name: "Acme",
                         activation: "auto",
-                        package: "@xall-ai/ai/providers/openai-compatible",
+                        package: "@aperfold/ai/providers/openai-compatible",
                         settings: { baseURL: "https://${ACME_HOST}/${UNDECLARED_HOST}/v1" },
                       },
                       environment: ["ACME_HOST", "ACME_MODEL_PATH", "ACME_API_KEY"],
@@ -876,7 +876,7 @@ describe("ModelsDevPlugin", () => {
           id: providerID,
           name: "Acme",
           activation: "auto",
-          package: "@xall-ai/ai/providers/openai-compatible",
+          package: "@aperfold/ai/providers/openai-compatible",
         },
         environment: [],
         models: [
@@ -995,7 +995,7 @@ describe("ModelsDevPlugin", () => {
                     id: Provider.ID.make("cloudflare-workers-ai"),
                     name: "Cloudflare Workers AI",
                     activation: "auto",
-                    package: "@xall-ai/ai/providers/cloudflare-workers-ai",
+                    package: "@aperfold/ai/providers/cloudflare-workers-ai",
                   },
                   environment: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_KEY"],
                   models: [],
@@ -1005,7 +1005,7 @@ describe("ModelsDevPlugin", () => {
                     id: Provider.ID.make("google-vertex"),
                     name: "Google Vertex",
                     activation: "auto",
-                    package: "@xall-ai/ai/providers/google-vertex",
+                    package: "@aperfold/ai/providers/google-vertex",
                   },
                   environment: ["GOOGLE_VERTEX_PROJECT", "GOOGLE_VERTEX_LOCATION", "GOOGLE_APPLICATION_CREDENTIALS"],
                   models: [],

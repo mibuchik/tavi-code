@@ -9,13 +9,13 @@ import {
   themeModes,
   type HueScale,
   type ResolvedTheme,
-} from "@xall-ai/theme/tui"
-import { DEFAULT_THEMES, getXallTheme, resolveTheme as resolveV1 } from "../../../src/theme"
+} from "@aperfold/theme/tui"
+import { DEFAULT_THEMES, getTaviTheme, resolveTheme as resolveV1 } from "../../../src/theme"
 import opencodeSource from "../../../src/theme/assets/opencode.json" with { type: "json" }
-import type { ThemeV1Json } from "@xall-ai/theme/tui/v1"
+import type { ThemeV1Json } from "@aperfold/theme/tui/v1"
 
 const opencodeV1 = opencodeSource as ThemeV1Json
-const opencodeLight = resolveThemeDocument(getXallTheme(), "light")
+const opencodeLight = resolveThemeDocument(getTaviTheme(), "light")
 const opencodeLightHues = allHues(opencodeLight)
 
 test("migrates resolved V1 modes into V2 tokens", () => {

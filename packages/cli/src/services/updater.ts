@@ -1,5 +1,6 @@
-import { Global } from "@xall-ai/util/global"
-import { AppProcess } from "@xall-ai/util/process"
+import { configNames } from "@aperfold/util/config-names"
+import { Global } from "@aperfold/util/global"
+import { AppProcess } from "@aperfold/util/process"
 import { XALL_CHANNEL, XALL_LOCAL, XALL_VERSION } from "../version"
 import { Context, Duration, Effect, FileSystem, Layer, Option, Ref, Schema } from "effect"
 import { ChildProcess } from "effect/process"
@@ -91,7 +92,7 @@ export interface Interface {
   ) => { readonly command: ReadonlyArray<string>; readonly run: Effect.Effect<void, Error> } | undefined
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/cli/Updater") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/cli/Updater") {}
 
 export function decodePolicy(text: string): Policy | undefined {
   // The CLI only projects this host-level preference instead of initializing
@@ -122,7 +123,7 @@ const make = Effect.gen(function* () {
       .readFileString(path.join(directory, "package.json"))
       .pipe(Effect.flatMap((text) => Effect.try(() => JSON.parse(text))))
     // Source invocations run inside Bun or Node, which may themselves be npm packages.
-    if (!/^@xall-ai\/cli(?:-node)?$/.test(manifest.name)) return
+    if (!/^@(?:aperfold|xall-ai)\/cli(?:-node)?$/.test(manifest.name)) return
     if (Object.values(manifest.bin ?? {}).some((bin) => path.resolve(directory, bin) === executable))
       return manifest.name
   }).pipe(Effect.orElseSucceed(() => undefined))
@@ -161,7 +162,7 @@ const make = Effect.gen(function* () {
   const npm = prefixNpm ?? "npm"
 
   const readPolicy = Effect.fnUntraced(function* () {
-    const values = yield* Effect.forEach(["config.json", "xall.json", "xall.jsonc"], (name) =>
+    const values = yield* Effect.forEach(["config.json", ...configNames], (name) =>
       fs.readFileString(path.join(global.config, name)).pipe(
         Effect.map(decodePolicy),
         Effect.orElseSucceed(() => undefined),
@@ -264,9 +265,9 @@ const make = Effect.gen(function* () {
   const release = (_method?: Method): Effect.Effect<{ readonly package: string; readonly version: string }, UpgradeError> =>
     Effect.fail(
       new UpgradeError({
-        title: "Self-update is disabled in XaLL Code",
-        detail: "XaLL Code builds locally from source and does not contact external update servers.",
-        retry: "Pull changes in ~/projects/xall-code and rebuild with `bun run --cwd packages/cli build`.",
+        title: "Self-update is disabled in Tavi Code",
+        detail: "Tavi Code builds locally from source and does not contact external update servers.",
+        retry: "Update your Tavi Code checkout and rebuild with `bun run --cwd packages/cli build`.",
       }),
     )
 
@@ -278,10 +279,10 @@ const make = Effect.gen(function* () {
 
   const managedError = (owner: { name: string; command: string }, target: string) =>
     new UpgradeError({
-      title: `XaLL Code is managed by ${owner.name}`,
-      detail: `This copy was installed with ${owner.name}, which keeps its own record of the installed version, so XaLL Code won't update it directly.`,
+      title: `Tavi Code is managed by ${owner.name}`,
+      detail: `This copy was installed with ${owner.name}, which keeps its own record of the installed version, so Tavi Code won't update it directly.`,
       command: `${owner.command}${target}`,
-      retry: "Run the command above, then restart XaLL Code.",
+      retry: "Run the command above, then restart Tavi Code.",
     })
 
   const managedMessage = (error: UpgradeError) => `${error.title}. Update it with ${error.command}`
@@ -316,9 +317,9 @@ const make = Effect.gen(function* () {
     if (!parseReleaseVersion(input)) return yield* Effect.fail(new Error(`Invalid version: ${input}`))
     return yield* Effect.fail(
       new UpgradeError({
-        title: "Self-update is disabled in XaLL Code",
-        detail: "XaLL Code builds locally from source and does not run external installers.",
-        retry: "Pull changes in ~/projects/xall-code and rebuild with `bun run --cwd packages/cli build`.",
+        title: "Self-update is disabled in Tavi Code",
+        detail: "Tavi Code builds locally from source and does not run external installers.",
+        retry: "Update your Tavi Code checkout and rebuild with `bun run --cwd packages/cli build`.",
       }),
     )
   })
@@ -349,7 +350,7 @@ const make = Effect.gen(function* () {
       yield* Effect.logInfo("update check done", { action: "up-to-date" })
       return undefined
     }
-    yield* Effect.logInfo("XaLL Code update available", { current, latest: version, action: next })
+    yield* Effect.logInfo("Tavi Code update available", { current, latest: version, action: next })
     return { policy, version }
   })
 
@@ -362,7 +363,7 @@ const make = Effect.gen(function* () {
     const current = yield* Ref.get(installedVersion)
     yield* upgrade(detected, version)
     yield* Ref.set(installedVersion, version)
-    yield* Effect.logInfo("updated XaLL Code", { from: current, to: version, method: detected })
+    yield* Effect.logInfo("updated Tavi Code", { from: current, to: version, method: detected })
     return true
   })
 
@@ -382,7 +383,7 @@ const make = Effect.gen(function* () {
     if (XALL_LOCAL)
       return {
         type: "unavailable" as const,
-        message: "This build runs from a source checkout. Use an installed XaLL Code release to check for updates.",
+        message: "This build runs from a source checkout. Use an installed Tavi Code release to check for updates.",
       }
     const detected = yield* method()
     if (!detected && installedOwner) {

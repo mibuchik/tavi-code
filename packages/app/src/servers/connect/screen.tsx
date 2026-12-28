@@ -1,7 +1,7 @@
 import { lazy, Show, Suspense } from "solid-js"
-import { Button } from "@xall-ai/ui/button"
-import { TextInput } from "@xall-ai/ui/text-input"
-import { Wordmark } from "@xall-ai/ui/wordmark"
+import { Button } from "@aperfold/ui/button"
+import { TextInput } from "@aperfold/ui/text-input"
+import { Wordmark } from "@aperfold/ui/wordmark"
 import { useLanguage } from "@/runtime/i18n/language"
 import { createServerConnectController } from "./controller"
 import { ConnectMethodSwitch } from "./method"
@@ -18,7 +18,7 @@ export function ConnectServerScreen(props: { url?: string } = {}) {
   return (
     <main data-component="connect-server" aria-labelledby="server-connect-title">
       <div class="server-connect-content">
-        <div class="server-connect-brand" role="img" aria-label="XaLL Code">
+        <div class="server-connect-brand" role="img" aria-label="Tavi Code">
           <Wordmark />
         </div>
         <header>

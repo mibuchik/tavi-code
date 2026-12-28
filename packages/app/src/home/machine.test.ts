@@ -16,9 +16,9 @@ const REMOTE = ServerConnection.Key.make("https://apollo.example.test")
 
 const REPO = { id: "proj_repo", worktree: "/srv/repo" }
 
-const API = { id: "proj_api", worktree: "C:/XaLL Code/api" }
+const API = { id: "proj_api", worktree: "C:/Tavi Code/api" }
 
-const APP = { id: "proj_app", worktree: "C:/XaLL Code/app" }
+const APP = { id: "proj_app", worktree: "C:/Tavi Code/app" }
 
 const server = (key: ServerConnection.Key, input: Partial<HomeServerSnapshot> = {}): HomeServerSnapshot => ({
   key,
@@ -116,7 +116,7 @@ describe("home selection machine", () => {
     const result = sync(
       INITIAL_HOME_SELECTION_STATE,
       env({
-        stored: { server: SIDECAR, directory: "C:\\XaLL Code\\app\\" },
+        stored: { server: SIDECAR, directory: "C:\\Tavi Code\\app\\" },
         servers: [server(SIDECAR, { usedProjects: [APP] })],
       }),
     )
@@ -215,11 +215,11 @@ describe("home selection machine", () => {
       transitionHomeSelection(state, { type: "project.toggled", server: target, directory })
 
     expect(toggle(ready, REMOTE, REPO.worktree).state).toBe(ready)
-    expect(toggle(ready, SIDECAR, "C:/XaLL Code/unused").state).toBe(ready)
+    expect(toggle(ready, SIDECAR, "C:/Tavi Code/unused").state).toBe(ready)
 
     const on = toggle(ready, SIDECAR, API.worktree)
     expect(on.effects).toEqual([{ type: "selection.persist", selection: { server: SIDECAR, directory: API.worktree } }])
-    const off = toggle(on.state, SIDECAR, "C:\\XaLL Code\\api\\")
+    const off = toggle(on.state, SIDECAR, "C:\\Tavi Code\\api\\")
     expect(off.effects).toEqual([{ type: "selection.persist", selection: { server: SIDECAR } }])
   })
 

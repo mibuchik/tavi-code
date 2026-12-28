@@ -4,20 +4,20 @@
 import { docsUrl } from "~/lib/docs"
 import { isMobile, requestPlatform } from "~/lib/platform"
 
-/** Where the SDK's "Read docs" action leads: the @xall-ai/sdk docs (the in-process host). */
+/** Where the SDK's "Read docs" action leads: the @aperfold/sdk docs (the in-process host). */
 export const sdkDocs = docsUrl("/build/sdk/")
 
 export { installs } from "~/lib/install-commands"
 
-// The real v2 @xall-ai/sdk API (packages/sdk README, xall.local/docs/build/sdk), trimmed from
+// The real v2 @aperfold/sdk API (packages/sdk README, xall.local/docs/build/sdk), trimmed from
 // the script in the SDK video. `sessions.create()` without a location uses the working directory.
 // Lines stay within 32 characters so the card sizes code to its width.
 export const sdkSnippet = [
-  `<span data-k>import</span> <span data-p>{</span> <span data-v>XaLL Code</span> <span data-p>}</span>`,
-  `  <span data-k>from</span> <span data-s>"@xall-ai/sdk"</span>`,
+  `<span data-k>import</span> <span data-p>{</span> <span data-v>Tavi Code</span> <span data-p>}</span>`,
+  `  <span data-k>from</span> <span data-s>"@aperfold/sdk"</span>`,
   ``,
   `<span data-k>await using</span> <span data-v>oc</span> <span data-o>=</span>`,
-  `  <span data-k>await</span> XaLL Code<span data-p>.</span><span data-f>create</span><span data-p>()</span>`,
+  `  <span data-k>await</span> Tavi Code<span data-p>.</span><span data-f>create</span><span data-p>()</span>`,
   `<span data-k>const</span> <span data-v>s</span> <span data-o>=</span>`,
   `  <span data-k>await</span> <span data-v>oc</span><span data-p>.</span>sessions<span data-p>.</span><span data-f>create</span><span data-p>()</span>`,
   `<span data-k>await</span> <span data-v>oc</span><span data-p>.</span>sessions<span data-p>.</span><span data-f>prompt</span><span data-p>({</span>`,
@@ -59,7 +59,7 @@ export const products = [
   {
     slug: "sdk",
     name: "SDK",
-    body: "Drive XaLL Code from your own scripts, CI jobs and tools.",
+    body: "Drive Tavi Code from your own scripts, CI jobs and tools.",
     action: "Read docs",
   },
 ] as const satisfies readonly {
@@ -100,12 +100,12 @@ export const allProductPages = [...products, ...moreProducts]
 export const productPages = allProductPages.filter((product) => product.slug !== "mini")
 
 /**
- * Settings › Extensions card: XaLL Code inside editors. The VS Code extension is sdks/vscode
+ * Settings › Extensions card: Tavi Code inside editors. The VS Code extension is sdks/vscode
  * (publisher sst-dev); Zed and other ACP clients run `opencode acp` (docs: /cli/acp).
  */
 export const extensions = {
   name: "Extensions",
-  body: "Use XaLL Code inside VS Code, or in Zed and other editors through ACP.",
+  body: "Use Tavi Code inside VS Code, or in Zed and other editors through ACP.",
   action: "Install",
   href: "https://marketplace.visualstudio.com/items?itemName=sst-dev.opencode",
 }

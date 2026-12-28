@@ -1,5 +1,5 @@
 import { createEffect, createSignal } from "solid-js"
-import { Accordion } from "@xall-ai/ui/accordion"
+import { Accordion } from "@aperfold/ui/accordion"
 import { StickyAccordionHeader } from "./sticky-accordion-header"
 
 const docs = `### Overview

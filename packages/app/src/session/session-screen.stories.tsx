@@ -13,7 +13,7 @@ import {
   STORY_TIME,
   subagentDocument,
   terminalPassedDocument,
-} from "@xall-ai/session-ui/storybook"
+} from "@aperfold/session-ui/storybook"
 import { SessionPreview } from "./story-model"
 import type { SubagentStatus } from "./composer/subagent-bar"
 
@@ -49,7 +49,7 @@ const implementAndVerify = () => (
 )
 
 export default {
-  title: "XaLL Code/Session/Complete workspace",
+  title: "Tavi Code/Session/Complete workspace",
   id: "app-current-session-surface",
   component: SessionPreview,
   parameters: {

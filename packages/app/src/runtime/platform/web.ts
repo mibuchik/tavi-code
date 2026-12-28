@@ -28,7 +28,7 @@ export function createWebPlatform(version: string) {
 
       const notification = new Notification(title, {
         body: description ?? "",
-        icon: "https://xall.local/favicon-96x96-v3.png",
+        icon: "https://aperfold.vercel.app/brand/favicon.svg",
       })
 
       notification.onclick = () => {

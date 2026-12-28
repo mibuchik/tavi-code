@@ -1,19 +1,19 @@
-import { Message } from "@xall-ai/ai/effect"
-import { LLMClient, RequestExecutor } from "@xall-ai/ai/route"
-import { Agent } from "@xall-ai/core/agent"
-import { Credential } from "@xall-ai/core/credential"
-import { Integration } from "@xall-ai/core/integration"
-import { Location } from "@xall-ai/core/location"
-import { Model } from "@xall-ai/core/model"
-import { ModelResolver } from "@xall-ai/core/model-resolver"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { PluginHooks } from "@xall-ai/core/plugin/hooks"
-import { SnowflakeCortexPlugin } from "@xall-ai/core/plugin/provider/snowflake-cortex"
-import { Provider } from "@xall-ai/core/provider"
-import { Session } from "@xall-ai/core/session"
-import { SessionModelRequest } from "@xall-ai/core/session/model-request"
-import { SessionModelTransport } from "@xall-ai/core/session/model-transport"
+import { Message } from "@aperfold/ai/effect"
+import { LLMClient, RequestExecutor } from "@aperfold/ai/route"
+import { Agent } from "@aperfold/core/agent"
+import { Credential } from "@aperfold/core/credential"
+import { Integration } from "@aperfold/core/integration"
+import { Location } from "@aperfold/core/location"
+import { Model } from "@aperfold/core/model"
+import { ModelResolver } from "@aperfold/core/model-resolver"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { PluginHooks } from "@aperfold/core/plugin/hooks"
+import { SnowflakeCortexPlugin } from "@aperfold/core/plugin/provider/snowflake-cortex"
+import { Provider } from "@aperfold/core/provider"
+import { Session } from "@aperfold/core/session"
+import { SessionModelRequest } from "@aperfold/core/session/model-request"
+import { SessionModelTransport } from "@aperfold/core/session/model-transport"
 import { expect } from "bun:test"
 import { Effect, Layer, Schedule, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
@@ -56,7 +56,7 @@ const fixture = Effect.fn(function* () {
   const host = yield* PluginHost.make(plugin, "test")
   yield* providers.transform((editor) => {
     editor.update(providerID, (provider) => {
-      provider.package = "@xall-ai/ai/providers/openai-compatible"
+      provider.package = "@aperfold/ai/providers/openai-compatible"
       provider.settings = { baseURL: "https://${SNOWFLAKE_ACCOUNT}.snowflakecomputing.com/api/v2/cortex/v1" }
     })
     editor.models.update(providerID, modelID, () => {})
@@ -228,7 +228,7 @@ it.live("uses environment tokens rather than the account identifier and bypasses
           name: "SNOWFLAKE_CORTEX_TOKEN",
         })
         expect((yield* test.providers.get(providerID))?.package).toBe(
-          "@xall-ai/ai/providers/openai-compatible",
+          "@aperfold/ai/providers/openai-compatible",
         )
         expect(yield* test.hooks.has("aisdk", "sdk", providerID)).toBe(false)
 

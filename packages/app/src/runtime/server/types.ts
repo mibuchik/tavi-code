@@ -1,4 +1,4 @@
-import type { ProjectListOutput, WorktreeDirectory } from "@xall-ai/client/promise"
+import type { ProjectListOutput, WorktreeDirectory } from "@aperfold/client/promise"
 
 export type Project = Omit<ProjectListOutput[number], "canonical"> & {
   worktree: string

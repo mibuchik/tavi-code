@@ -118,7 +118,7 @@ export const dict = {
 
   "dialog.usageExceeded.freeTier.title": "Limite gratuito atingido",
   "dialog.usageExceeded.freeTier.description":
-    "Assine o XaLL Code Go por $10/mês para ter acesso confiável aos melhores modelos de código aberto.",
+    "Assine o Tavi Code Go por $10/mês para ter acesso confiável aos melhores modelos de código aberto.",
   "dialog.usageExceeded.freeTier.actionLabel": "Assinar",
 
   "ui.sessionTurn.status.delegating": "Delegando trabalho",
@@ -301,8 +301,8 @@ export const dict = {
     "Orçamento do modelo atingido · este modelo está pausado até a redefinição",
   "ui.sessionTurn.budgetLimit.useFreeModel": "Usar um modelo gratuito",
   "ui.sessionTurn.budgetLimit.switchModel": "Trocar modelo",
-  "ui.sessionTurn.goLimit.title": "Você atingiu o limite de uso do XaLL Code Go.",
-  "ui.sessionTurn.goLimit.lineReset": "Você atingiu o limite de uso do XaLL Code Go. Ele será redefinido às {{time}}.",
+  "ui.sessionTurn.goLimit.title": "Você atingiu o limite de uso do Tavi Code Go.",
+  "ui.sessionTurn.goLimit.lineReset": "Você atingiu o limite de uso do Tavi Code Go. Ele será redefinido às {{time}}.",
   "dialog.usageExceeded.freeTier.reset": "Suas mensagens gratuitas serão redefinidas às {{time}}.",
   "ui.messagePart.compaction.queued": "Compactação da sessão na fila",
   "ui.messagePart.compaction.done": "Compactada",

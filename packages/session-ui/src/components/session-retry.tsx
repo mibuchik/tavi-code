@@ -1,10 +1,10 @@
 import { createEffect, createMemo, createSignal, on, onCleanup, Show } from "solid-js"
-import type { SessionStatus } from "@xall-ai/client/promise"
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { Card } from "@xall-ai/ui/card"
-import { Icon } from "@xall-ai/ui/icon"
-import { TextShimmer } from "@xall-ai/ui/text-shimmer"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import type { SessionStatus } from "@aperfold/client/promise"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { Card } from "@aperfold/ui/card"
+import { Icon } from "@aperfold/ui/icon"
+import { TextShimmer } from "@aperfold/ui/text-shimmer"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import { SessionErrorMessage } from "./session-error"
 
 export function SessionRetry(props: { status: SessionStatus; show?: boolean }) {

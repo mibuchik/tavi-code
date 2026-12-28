@@ -1,5 +1,5 @@
 import { makeEventListener } from "@solid-primitives/event-listener"
-import type { Entry } from "@xall-ai/plugin/gui/host"
+import type { Entry } from "@aperfold/plugin/gui/host"
 import { BUILTINS_UPDATED } from "./builtins"
 import { usePluginHost } from "./host"
 

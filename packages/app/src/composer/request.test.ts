@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { Skill } from "@xall-ai/schema/skill"
-import { Session } from "@xall-ai/schema/session"
+import { Skill } from "@aperfold/schema/skill"
+import { Session } from "@aperfold/schema/session"
 import type { ImageAttachmentPart, Prompt } from "@/composer/state"
 import type { FileSelection } from "@/workspaces/files/model"
 import { buildPromptRequest } from "./request"

@@ -1,5 +1,5 @@
-import { isLocationNotFoundError, type LocationGetOutput, type LocationRef } from "@xall-ai/client"
-import { retry } from "@xall-ai/util/retry"
+import { isLocationNotFoundError, type LocationGetOutput, type LocationRef } from "@aperfold/client"
+import { retry } from "@aperfold/util/retry"
 import { createContext, createMemo, createSignal, onCleanup, useContext, type ParentProps } from "solid-js"
 import { useClient } from "./client"
 import { useData } from "./data"

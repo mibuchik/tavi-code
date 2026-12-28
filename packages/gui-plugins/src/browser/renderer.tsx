@@ -11,10 +11,10 @@ import {
   Switch,
   untrack,
 } from "solid-js"
-import { Button } from "@xall-ai/ui/button"
-import { Command, createKeyed, LinkHandler, MenuItem, Style, type Plugin } from "@xall-ai/plugin/gui"
-import { BuiltinCommand, BuiltinPanel, onIdle, type BuiltinPanelTab } from "@xall-ai/plugin/gui/builtin"
-import { Browser } from "@xall-ai/plugin/gui/browser"
+import { Button } from "@aperfold/ui/button"
+import { Command, createKeyed, LinkHandler, MenuItem, Style, type Plugin } from "@aperfold/plugin/gui"
+import { BuiltinCommand, BuiltinPanel, onIdle, type BuiltinPanelTab } from "@aperfold/plugin/gui/builtin"
+import { Browser } from "@aperfold/plugin/gui/browser"
 import type definition from "./index"
 import type { Model } from "./model"
 import {

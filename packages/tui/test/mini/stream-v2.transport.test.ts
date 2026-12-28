@@ -12,7 +12,7 @@ import {
   type PermissionRequest,
   type SessionInboxInfo,
   type ToolContent,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import { createSessionTransport } from "../../src/mini/stream-v2.transport"
 import { runPromptQueue } from "../../src/mini/runtime.queue"
 import { entryBody } from "../../src/mini/entry.body"

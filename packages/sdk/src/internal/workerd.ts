@@ -1,7 +1,7 @@
 export * as WorkerdProfile from "./workerd"
 
-import type { Config } from "@xall-ai/schema/config"
-import { ServerWorkerd } from "@xall-ai/server/workerd"
+import type { Config } from "@aperfold/schema/config"
+import { ServerWorkerd } from "@aperfold/server/workerd"
 
 export type Configuration = Omit<typeof Config.Info.Encoded, "plugins">
 

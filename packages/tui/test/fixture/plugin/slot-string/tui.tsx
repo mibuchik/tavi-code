@@ -1,4 +1,4 @@
-import { Plugin } from "@xall-ai/plugin/tui"
+import { Plugin } from "@aperfold/plugin/tui"
 
 // A slot that returns bare text next to a well-formed one (anomalyco/opencode#58112).
 export default Plugin.define({

@@ -1,4 +1,4 @@
-name: Release (Linux & Windows)
+name: Release Tavi Code (Linux & Windows)
 
 on:
   push:
@@ -18,11 +18,9 @@ jobs:
           - os: ubuntu-latest
             platform: linux
             target_dir: cli-linux-x64
-            bin_name: xall
           - os: windows-latest
             platform: windows
             target_dir: cli-windows-x64
-            bin_name: xall.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -31,21 +29,28 @@ jobs:
           bun-version: "1.4.4"
       - name: Install workspace dependencies
         run: bun install --frozen-lockfile
+      - name: Set and verify the release version
+        shell: bash
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Tag must match package.json version v$version" >&2
+            exit 1
+          fi
+          echo "TAVI_VERSION=$version" >> "$GITHUB_ENV"
       - name: Compile standalone CLI binary (${{ matrix.platform }})
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: bun run --cwd packages/cli script/build.ts --single --skip-install --skip-web-ui
       - name: Package release archive (${{ matrix.platform }})
         shell: bash
         run: |
-          VER="$(node -p "require('./package.json').version")"
+          VER="$TAVI_VERSION"
           mkdir -p out-artifacts
           BIN_DIR="packages/cli/dist/${{ matrix.target_dir }}/bin"
           ls -la "$BIN_DIR"
           if [ "${{ matrix.platform }}" = "linux" ]; then
-            tar -czf "out-artifacts/xall-code-${VER}-linux-x64.tar.gz" -C "$BIN_DIR" xall
+            tar -czf "out-artifacts/tavi-code-${VER}-linux-x64.tar.gz" -C "$BIN_DIR" tavi
           else
-            powershell.exe -NoProfile -NonInteractive -Command "Compress-Archive -Path '${BIN_DIR}/xall.exe' -DestinationPath 'out-artifacts/xall-code-${VER}-win-x64.zip' -Force"
+            powershell.exe -NoProfile -NonInteractive -Command "Compress-Archive -Path '${BIN_DIR}/tavi.exe' -DestinationPath 'out-artifacts/tavi-code-${VER}-win-x64.zip' -Force"
           fi
           ls -la out-artifacts
       - uses: actions/upload-artifact@v4
@@ -75,6 +80,6 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           gh release create "$TAG" release-bundle/* \
-            --title "XaLL Code $TAG (Linux & Windows)" \
-            --notes "Standalone Linux x64 and Windows x64 binaries for XaLL Code under GNU AGPL-3.0-or-later (upstream opencode MIT notice preserved in NOTICE.md). Verify downloads with \`SHA256SUMS.txt\`." \
-            --latest || gh release upload "$TAG" release-bundle/* --clobber
+            --title "Tavi Code $TAG (Linux & Windows)" \
+            --notes "Standalone Linux x64 and Windows x64 binaries for Tavi Code under GNU AGPL-3.0-or-later (upstream opencode MIT notice preserved in NOTICE.md). Verify downloads with \`SHA256SUMS.txt\`." \
+            --latest

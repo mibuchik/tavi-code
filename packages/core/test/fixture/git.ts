@@ -4,7 +4,7 @@ import fs from "fs/promises"
 import path from "path"
 import { promisify } from "util"
 import { pathToFileURL } from "url"
-import { Repository } from "@xall-ai/core/repository"
+import { Repository } from "@aperfold/core/repository"
 import { Effect } from "effect"
 import { tmpdir } from "./tmpdir"
 

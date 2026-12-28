@@ -2,33 +2,33 @@ import path from "path"
 import fs from "fs/promises"
 import { describe, expect, test } from "bun:test"
 import { Arbitrary, Effect, Fiber, Layer, Logger, Schema, Stream } from "effect"
-import { Config } from "@xall-ai/core/config"
-import { ConfigDiscovery } from "@xall-ai/core/config/discovery"
-import { ConfigIntegration } from "@xall-ai/core/config/integration"
-import { Directory, Document, type Entry, Event, Info } from "@xall-ai/schema/config"
-import { ConfigModel } from "@xall-ai/schema/config/model"
-import { ConfigProvider } from "@xall-ai/schema/config/provider"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Credential } from "@xall-ai/core/credential"
+import { Config } from "@aperfold/core/config"
+import { ConfigDiscovery } from "@aperfold/core/config/discovery"
+import { ConfigIntegration } from "@aperfold/core/config/integration"
+import { Directory, Document, type Entry, Event, Info } from "@aperfold/schema/config"
+import { ConfigModel } from "@aperfold/schema/config/model"
+import { ConfigProvider } from "@aperfold/schema/config/provider"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Credential } from "@aperfold/core/credential"
 import { ConfigV1 } from "../fixture/v1-config/config"
-import { ConfigPermissionV1 } from "@xall-ai/core/v1/config/permission"
-import { ConfigNormalize } from "@xall-ai/core/config/normalize"
-import { ConfigVariable } from "@xall-ai/core/config/variable"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Watcher } from "@xall-ai/core/filesystem/watcher"
-import { Bus } from "@xall-ai/core/bus"
-import { Global } from "@xall-ai/util/global"
-import { Location } from "@xall-ai/core/location"
-import { Project } from "@xall-ai/core/project"
-import { Provider } from "@xall-ai/core/provider"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { WellKnown } from "@xall-ai/core/wellknown"
-import { KV } from "@xall-ai/core/kv"
-import { ManagedPolicy } from "@xall-ai/core/managed-policy"
-import { Wildcard } from "@xall-ai/core/util/wildcard"
-import { Integration } from "@xall-ai/schema/integration"
+import { ConfigPermissionV1 } from "@aperfold/core/v1/config/permission"
+import { ConfigNormalize } from "@aperfold/core/config/normalize"
+import { ConfigVariable } from "@aperfold/core/config/variable"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Watcher } from "@aperfold/core/filesystem/watcher"
+import { Bus } from "@aperfold/core/bus"
+import { Global } from "@aperfold/util/global"
+import { Location } from "@aperfold/core/location"
+import { Project } from "@aperfold/core/project"
+import { Provider } from "@aperfold/core/provider"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { WellKnown } from "@aperfold/core/wellknown"
+import { KV } from "@aperfold/core/kv"
+import { ManagedPolicy } from "@aperfold/core/managed-policy"
+import { Wildcard } from "@aperfold/core/util/wildcard"
+import { Integration } from "@aperfold/schema/integration"
 import { emptyCredentialNode, emptyWellknownNode } from "../fixture/config-nodes"
 import { withEnv } from "../fixture/env"
 import { location } from "../fixture/location"
@@ -376,7 +376,7 @@ describe("Config", () => {
       JSON.parse(
         ConfigDiscovery.stripPreferenceMetadata(
           JSON.stringify({
-            PayloadDisplayName: "XaLL Code",
+            PayloadDisplayName: "Tavi Code",
             PayloadIdentifier: "ai.xall.managed",
             PayloadType: "ai.xall.managed",
             PayloadUUID: "00000000-0000-0000-0000-000000000000",
@@ -1559,7 +1559,7 @@ describe("Config", () => {
               {
                 type: "entries",
                 path: tmp.path,
-                names: [".agents", ".claude", ".xall", "xall.json", "xall.jsonc"],
+                names: [".agents", ".claude", ".tavi", ".xall", "tavi.json", "tavi.jsonc", "xall.json", "xall.jsonc"],
               },
             ])
           }).pipe(Effect.provide(testLayer(tmp.path, undefined, undefined, undefined, Watcher.testLayer)))
@@ -2145,7 +2145,7 @@ describe("Config", () => {
             expect(yield* watcher.subscriptions()).toContainEqual({
               path: tmp.path,
               type: "entries",
-              names: [".agents", ".claude", ".xall", "xall.json", "xall.jsonc"],
+              names: [".agents", ".claude", ".tavi", ".xall", "tavi.json", "tavi.jsonc", "xall.json", "xall.jsonc"],
             })
           }).pipe(Effect.provide(testLayer(tmp.path)))
         }),

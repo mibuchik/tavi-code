@@ -1,5 +1,5 @@
 import { createSignal, onCleanup, untrack } from "solid-js"
-import type { Bridge } from "@xall-ai/plugin/gui/host"
+import type { Bridge } from "@aperfold/plugin/gui/host"
 import {
   createStartupGateState,
   transitionStartupGate,

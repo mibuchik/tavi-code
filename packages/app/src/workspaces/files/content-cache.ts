@@ -1,4 +1,4 @@
-import type { FileContent } from "@xall-ai/plugin/gui"
+import type { FileContent } from "@aperfold/plugin/gui"
 
 const MAX_FILE_CONTENT_ENTRIES = 40
 

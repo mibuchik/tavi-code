@@ -1,5 +1,5 @@
-import { Provider } from "@xall-ai/core/provider"
-import { ProviderNotFoundError } from "@xall-ai/protocol/errors"
+import { Provider } from "@aperfold/core/provider"
+import { ProviderNotFoundError } from "@aperfold/protocol/errors"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

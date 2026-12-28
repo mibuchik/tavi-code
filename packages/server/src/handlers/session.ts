@@ -1,15 +1,15 @@
-import { Instance } from "@xall-ai/core/instance/service"
-import { Session } from "@xall-ai/core/session"
-import { SessionStats } from "@xall-ai/core/session/stats"
-import { SessionTitle } from "@xall-ai/core/session/title"
-import { SessionTransfer } from "@xall-ai/core/session/transfer"
-import { InstructionEntry } from "@xall-ai/core/session/instruction-entry"
-import { Form } from "@xall-ai/core/form"
+import { Instance } from "@aperfold/core/instance/service"
+import { Session } from "@aperfold/core/session"
+import { SessionStats } from "@aperfold/core/session/stats"
+import { SessionTitle } from "@aperfold/core/session/title"
+import { SessionTransfer } from "@aperfold/core/session/transfer"
+import { InstructionEntry } from "@aperfold/core/session/instruction-entry"
+import { Form } from "@aperfold/core/form"
 import { DateTime, Effect, Stream } from "effect"
 import { HttpServerResponse } from "effect/http"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
-import { SessionMediaMessageResponse } from "@xall-ai/protocol/groups/message"
-import { SessionMediaInboxResponse } from "@xall-ai/protocol/groups/session"
+import { SessionMediaMessageResponse } from "@aperfold/protocol/groups/message"
+import { SessionMediaInboxResponse } from "@aperfold/protocol/groups/session"
 import { Api } from "../api"
 import { wantsMediaRefs } from "../media-uri"
 import {
@@ -25,8 +25,8 @@ import {
   ServiceUnavailableError,
   SessionBusyError,
   SkillNotFoundError,
-} from "@xall-ai/protocol/errors"
-import { AbsolutePath } from "@xall-ai/core/schema"
+} from "@aperfold/protocol/errors"
+import { AbsolutePath } from "@aperfold/core/schema"
 import { locationErrors } from "../location"
 import { failedMessageDecode, failedSnapshot, missingMessage, missingSession } from "./session-error"
 

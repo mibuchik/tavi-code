@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
-import { Ipc } from "@xall-ai/plugin/gui"
+import { Ipc } from "@aperfold/plugin/gui"
 import { Schema } from "effect"
-import type { Bridge, BridgeMessage } from "@xall-ai/plugin/gui/host"
+import type { Bridge, BridgeMessage } from "@aperfold/plugin/gui/host"
 import { createIpcClients } from "./ipc"
 
 const token: Ipc = { kind: "ipc", id: "fixture", spec: { id: "fixture", methods: {} } }

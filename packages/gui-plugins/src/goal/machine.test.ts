@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Goal } from "@xall-ai/schema/goal"
+import { Goal } from "@aperfold/schema/goal"
 import {
   createGoalState,
   selectGoal,

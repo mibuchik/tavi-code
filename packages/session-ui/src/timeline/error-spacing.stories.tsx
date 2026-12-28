@@ -5,7 +5,7 @@ import { timelinePresets } from "./detail"
 import { SessionTimeline } from "./session-timeline"
 
 export default {
-  title: "XaLL Code/Conversation/Error spacing",
+  title: "Tavi Code/Conversation/Error spacing",
   id: "current-session-error-spacing",
   component: SessionTimeline,
   parameters: { layout: "fullscreen" },

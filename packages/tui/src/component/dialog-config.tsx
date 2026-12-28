@@ -1,5 +1,6 @@
 import { createMemo, createSignal } from "solid-js"
 import { useConfig, useNewDesigns } from "../config"
+import { themeLabel } from "../theme"
 import { useThemes } from "../context/theme"
 import { useDialog, type DialogContext } from "../ui/dialog"
 import { DialogSelect, DialogSelectChoice } from "../ui/dialog-select"
@@ -30,7 +31,7 @@ export const settings: Setting[] = [
     category: "Appearance",
     path: ["theme", "name"],
     description: "Color theme used across the interface",
-    default: "xall",
+    default: "tavi",
     keywords: ["color scheme", "colors"],
     open: (dialog) =>
       dialog.replace(() => (
@@ -412,6 +413,8 @@ export function DialogConfig(props: { current?: string }) {
       : setting.values
   const display = (setting: Setting) => {
     const current = value(setting)
+    if (settingID(setting) === "theme.name" && typeof current === "string")
+      return themeLabel(current, themes.all()[current])
     if (setting.format) return setting.format(current)
     const index = setting.values?.indexOf(current)
     return index === undefined || index < 0 ? String(current) : (setting.labels?.[index] ?? String(current))

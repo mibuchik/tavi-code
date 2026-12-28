@@ -1,6 +1,6 @@
-import { Session } from "@xall-ai/core/session"
-import type { Snapshot } from "@xall-ai/core/snapshot"
-import { MessageNotFoundError, SessionNotFoundError, UnknownError } from "@xall-ai/protocol/errors"
+import { Session } from "@aperfold/core/session"
+import type { Snapshot } from "@aperfold/core/snapshot"
+import { MessageNotFoundError, SessionNotFoundError, UnknownError } from "@aperfold/protocol/errors"
 import { Effect } from "effect"
 
 export function missingSession(error: Session.NotFoundError) {

@@ -1,4 +1,4 @@
-import type { Plugin } from "@xall-ai/plugin/tui"
+import type { Plugin } from "@aperfold/plugin/tui"
 import { useTerminalDimensions } from "@opentui/solid"
 import { TextAttributes } from "@opentui/core"
 import { createSignal } from "solid-js"

@@ -30,7 +30,7 @@ describe("voice API with voice mode off", () => {
     }) as typeof fetch
     try {
       const responses = await Promise.all([
-        answer(event({ question: "What is XaLL Code?" })),
+        answer(event({ question: "What is Tavi Code?" })),
         speech(event({ text: "Hello" })),
         transcribe(event({})),
         capabilities(),

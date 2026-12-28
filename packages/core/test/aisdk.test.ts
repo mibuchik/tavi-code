@@ -1,12 +1,12 @@
 import { APICallError } from "@ai-sdk/provider"
 import type { LanguageModelV3, LanguageModelV3StreamPart } from "@ai-sdk/provider"
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
-import { AISDK } from "@xall-ai/core/aisdk"
-import { ModelRetry } from "@xall-ai/core/model-retry"
-import { SessionRunnerRetry } from "@xall-ai/core/session/runner/retry"
-import { toSessionError } from "@xall-ai/core/session/to-session-error"
-import { Model } from "@xall-ai/core/model"
-import { Provider } from "@xall-ai/core/provider"
+import { AISDK } from "@aperfold/core/aisdk"
+import { ModelRetry } from "@aperfold/core/model-retry"
+import { SessionRunnerRetry } from "@aperfold/core/session/runner/retry"
+import { toSessionError } from "@aperfold/core/session/to-session-error"
+import { Model } from "@aperfold/core/model"
+import { Provider } from "@aperfold/core/provider"
 import {
   ai,
   AIError,
@@ -21,14 +21,14 @@ import {
   RateLimitError,
   TransportError,
   UnknownProviderError,
-} from "@xall-ai/ai/effect"
-import { LLMClient, RequestExecutor } from "@xall-ai/ai/route"
-import { compileRequest } from "@xall-ai/ai/testing"
+} from "@aperfold/ai/effect"
+import { LLMClient, RequestExecutor } from "@aperfold/ai/route"
+import { compileRequest } from "@aperfold/ai/testing"
 import { expect } from "bun:test"
 import { Effect, Layer } from "effect"
 import { HttpClientRequest, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@xall-ai/util/effect/app-node-platform"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@aperfold/util/effect/app-node-platform"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(AISDK.locationLayer)

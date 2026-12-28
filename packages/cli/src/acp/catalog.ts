@@ -1,8 +1,8 @@
-import type { XallClient, XallEvent } from "@xall-ai/client/effect"
-import type { Agent } from "@xall-ai/schema/agent"
-import type { Command } from "@xall-ai/schema/command"
-import type { Model } from "@xall-ai/schema/model"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import type { XallClient, XallEvent } from "@aperfold/client/effect"
+import type { Agent } from "@aperfold/schema/agent"
+import type { Command } from "@aperfold/schema/command"
+import type { Model } from "@aperfold/schema/model"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { Cause, Deferred, Effect, Exit, Schedule, Semaphore, Stream, SubscriptionRef } from "effect"
 import { ACPError } from "./error"
 

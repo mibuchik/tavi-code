@@ -1,18 +1,18 @@
 import { describe, expect } from "bun:test"
-import { LanguageModel } from "@xall-ai/ai/effect"
-import { OpenAIChat } from "@xall-ai/ai/protocols"
+import { LanguageModel } from "@aperfold/ai/effect"
+import { OpenAIChat } from "@aperfold/ai/protocols"
 import { Effect, Fiber, Layer, Ref, Stream } from "effect"
-import { Integration } from "@xall-ai/core/integration"
-import { Credential } from "@xall-ai/core/credential"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Bus } from "@xall-ai/core/bus"
-import { Location } from "@xall-ai/core/location"
-import { Model } from "@xall-ai/core/model"
-import { ModelResolver } from "@xall-ai/core/model-resolver"
-import { Provider } from "@xall-ai/core/provider"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { Money } from "@xall-ai/schema/money"
+import { Integration } from "@aperfold/core/integration"
+import { Credential } from "@aperfold/core/credential"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Bus } from "@aperfold/core/bus"
+import { Location } from "@aperfold/core/location"
+import { Model } from "@aperfold/core/model"
+import { ModelResolver } from "@aperfold/core/model-resolver"
+import { Provider } from "@aperfold/core/provider"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { Money } from "@aperfold/schema/money"
 import { withEnv } from "./fixture/env"
 import { location } from "./fixture/location"
 import { testEffect } from "./lib/effect"
@@ -43,7 +43,7 @@ describe("Provider and Model", () => {
         yield* providers.transform((editor) => editor.update(providerID, () => {}))
         yield* models.transform((editor) =>
           editor.update(providerID, modelID, (model) => {
-            model.package = path === "aisdk" ? Provider.aisdk("@ai-sdk/fixture") : "@xall-ai/ai/providers/openai"
+            model.package = path === "aisdk" ? Provider.aisdk("@ai-sdk/fixture") : "@aperfold/ai/providers/openai"
             model.settings = {
               apiKey: path === "empty-key" ? "" : "fixture-key",
               baseURL: "https://fixture.example/v1",
@@ -477,12 +477,12 @@ describe("Provider and Model", () => {
       })
 
       expect(required(yield* providers.get(providerID))).toMatchObject({
-        package: "@xall-ai/ai/providers/amazon-bedrock",
+        package: "@aperfold/ai/providers/amazon-bedrock",
         settings: { region: "us-east-1" },
         body: { tag: "provider" },
       })
       const model = required(yield* models.get(providerID, modelID))
-      expect(model.package).toBe("@xall-ai/ai/providers/amazon-bedrock")
+      expect(model.package).toBe("@aperfold/ai/providers/amazon-bedrock")
       expect(model.settings).not.toHaveProperty("reasoningConfig")
       expect(model.body).toMatchObject({
         additionalModelRequestFields: { thinking: { type: "adaptive" }, output_config: { effort: "high" } },
@@ -559,7 +559,7 @@ describe("Provider and Model", () => {
     }),
   )
 
-  it.effect("defaults to big-pickle when only free XaLL Code models are available", () =>
+  it.effect("defaults to big-pickle when only free Tavi Code models are available", () =>
     Effect.gen(function* () {
       const providers = yield* Provider.Service
       const models = yield* Model.Service

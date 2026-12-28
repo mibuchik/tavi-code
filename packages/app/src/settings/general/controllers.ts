@@ -1,7 +1,7 @@
 import { createEffect, createMemo, createSignal, onMount, untrack, type Accessor } from "solid-js"
-import type { ConfigShellOption } from "@xall-ai/client/promise"
-import type { ColorScheme } from "@xall-ai/ui/theme/context"
-import { useTheme } from "@xall-ai/ui/theme/context"
+import type { ConfigShellOption } from "@aperfold/client/promise"
+import type { ColorScheme } from "@aperfold/ui/theme/context"
+import { useTheme } from "@aperfold/ui/theme/context"
 import {
   monoDefault,
   monoFontFamily,

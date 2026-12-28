@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { model } from "@xall-ai/ai/providers/openai"
+import { model } from "@aperfold/ai/providers/openai"
 import { ai } from "../src/effect.js"
 import { Endpoint } from "../src/route/endpoint.js"
 
@@ -9,10 +9,10 @@ const configuration = (provider: string, message: string) =>
 describe("provider package entrypoints", () => {
   test("maps Alibaba API entrypoints onto explicit regional routes", async () => {
     const modules = await Promise.all([
-      import("@xall-ai/ai/providers/alibaba"),
-      import("@xall-ai/ai/providers/alibaba/chat"),
-      import("@xall-ai/ai/providers/alibaba/messages"),
-      import("@xall-ai/ai/providers/alibaba/responses"),
+      import("@aperfold/ai/providers/alibaba"),
+      import("@aperfold/ai/providers/alibaba/chat"),
+      import("@aperfold/ai/providers/alibaba/messages"),
+      import("@aperfold/ai/providers/alibaba/responses"),
     ])
     const settings = {
       region: "eu-central-1",
@@ -36,10 +36,10 @@ describe("provider package entrypoints", () => {
 
   test("maps Moonshot API entrypoints onto provider-owned routes", async () => {
     const modules = await Promise.all([
-      import("@xall-ai/ai/providers/moonshot"),
-      import("@xall-ai/ai/providers/moonshot/chat"),
-      import("@xall-ai/ai/providers/moonshot/messages"),
-      import("@xall-ai/ai/providers/moonshot/responses"),
+      import("@aperfold/ai/providers/moonshot"),
+      import("@aperfold/ai/providers/moonshot/chat"),
+      import("@aperfold/ai/providers/moonshot/messages"),
+      import("@aperfold/ai/providers/moonshot/responses"),
     ])
     const settings = {
       apiKey: "fixture",
@@ -64,19 +64,19 @@ describe("provider package entrypoints", () => {
         "openrouter",
         "https://openrouter.ai/api/v1",
         "openrouter-responses",
-        await import("@xall-ai/ai/providers/openrouter/responses"),
+        await import("@aperfold/ai/providers/openrouter/responses"),
       ],
       [
         "digitalocean",
         "https://inference.do-ai.run/v1",
         "open-responses",
-        await import("@xall-ai/ai/providers/digitalocean/responses"),
+        await import("@aperfold/ai/providers/digitalocean/responses"),
       ],
       [
         "venice",
         "https://api.venice.ai/api/v1",
         "open-responses",
-        await import("@xall-ai/ai/providers/venice/responses"),
+        await import("@aperfold/ai/providers/venice/responses"),
       ],
     ] as const
     const settings = {
@@ -106,8 +106,8 @@ describe("provider package entrypoints", () => {
 
   test("maps Cohere entrypoints onto native and compatibility routes", async () => {
     const modules = await Promise.all([
-      import("@xall-ai/ai/providers/cohere"),
-      import("@xall-ai/ai/providers/cohere/chat"),
+      import("@aperfold/ai/providers/cohere"),
+      import("@aperfold/ai/providers/cohere/chat"),
     ])
     const settings = { apiKey: "fixture", headers: { "x-test": "fixture" }, body: { future_option: true } }
     const routes = [
@@ -125,10 +125,10 @@ describe("provider package entrypoints", () => {
 
   test("maps MiniMax API entrypoints onto provider-owned routes", async () => {
     const modules = await Promise.all([
-      import("@xall-ai/ai/providers/minimax"),
-      import("@xall-ai/ai/providers/minimax/messages"),
-      import("@xall-ai/ai/providers/minimax/chat"),
-      import("@xall-ai/ai/providers/minimax/responses"),
+      import("@aperfold/ai/providers/minimax"),
+      import("@aperfold/ai/providers/minimax/messages"),
+      import("@aperfold/ai/providers/minimax/chat"),
+      import("@aperfold/ai/providers/minimax/responses"),
     ])
     const settings = {
       apiKey: "fixture",
@@ -149,12 +149,12 @@ describe("provider package entrypoints", () => {
 
   test("maps ZAI and Coding Plan entrypoints onto distinct provider-owned routes", async () => {
     const modules = await Promise.all([
-      import("@xall-ai/ai/providers/zai"),
-      import("@xall-ai/ai/providers/zai/chat"),
-      import("@xall-ai/ai/providers/zai-coding-plan"),
-      import("@xall-ai/ai/providers/zai-coding-plan/chat"),
-      import("@xall-ai/ai/providers/zai-coding-plan/messages"),
-      import("@xall-ai/ai/providers/zai-coding-plan/responses"),
+      import("@aperfold/ai/providers/zai"),
+      import("@aperfold/ai/providers/zai/chat"),
+      import("@aperfold/ai/providers/zai-coding-plan"),
+      import("@aperfold/ai/providers/zai-coding-plan/chat"),
+      import("@aperfold/ai/providers/zai-coding-plan/messages"),
+      import("@aperfold/ai/providers/zai-coding-plan/responses"),
     ])
     const routes = [
       "zai-chat",
@@ -181,7 +181,7 @@ describe("provider package entrypoints", () => {
   })
 
   test("maps DeepInfra package settings onto its native executable model", async () => {
-    const DeepInfra = await import("@xall-ai/ai/providers/deepinfra")
+    const DeepInfra = await import("@aperfold/ai/providers/deepinfra")
     const settings = {
       apiKey: "fixture",
       baseURL: "https://provider.example.test/v1/",
@@ -200,8 +200,8 @@ describe("provider package entrypoints", () => {
 
   test("maps Cloudflare package settings onto provider-owned models", async () => {
     const modules = await Promise.all([
-      import("@xall-ai/ai/providers/cloudflare-ai-gateway"),
-      import("@xall-ai/ai/providers/cloudflare-workers-ai"),
+      import("@aperfold/ai/providers/cloudflare-ai-gateway"),
+      import("@aperfold/ai/providers/cloudflare-workers-ai"),
     ])
     for (const provider of modules) {
       const selected = provider.model("provider-model", {
@@ -220,8 +220,8 @@ describe("provider package entrypoints", () => {
   })
 
   test("maps OpenRouter and xAI package settings onto executable models", async () => {
-    const OpenRouter = await import("@xall-ai/ai/providers/openrouter")
-    const XAI = await import("@xall-ai/ai/providers/xai")
+    const OpenRouter = await import("@aperfold/ai/providers/openrouter")
+    const XAI = await import("@aperfold/ai/providers/xai")
     const settings = {
       apiKey: "fixture",
       baseURL: "https://provider.example.test/v1",
@@ -261,7 +261,7 @@ describe("provider package entrypoints", () => {
   })
 
   test("maps OpenAI-compatible Responses settings onto the executable model", async () => {
-    const OpenAICompatibleResponses = await import("@xall-ai/ai/providers/openai-compatible/responses")
+    const OpenAICompatibleResponses = await import("@aperfold/ai/providers/openai-compatible/responses")
     const selected = OpenAICompatibleResponses.model("custom-model", {
       apiKey: "fixture",
       baseURL: "https://responses.example.test/v1",
@@ -288,7 +288,7 @@ describe("provider package entrypoints", () => {
   })
 
   test("maps Anthropic-compatible settings onto the executable model", async () => {
-    const AnthropicCompatible = await import("@xall-ai/ai/providers/anthropic-compatible")
+    const AnthropicCompatible = await import("@aperfold/ai/providers/anthropic-compatible")
     const selected = AnthropicCompatible.model("compatible-model", {
       apiKey: "fixture",
       baseURL: "https://messages.example.test/v1",
@@ -317,7 +317,7 @@ describe("provider package entrypoints", () => {
   })
 
   test("maps Anthropic provider options onto the executable model", async () => {
-    const Anthropic = await import("@xall-ai/ai/providers/anthropic")
+    const Anthropic = await import("@aperfold/ai/providers/anthropic")
     const selected = Anthropic.model("claude-sonnet-4-6", {
       apiKey: "fixture",
       thinking: { type: "adaptive" },
@@ -328,7 +328,7 @@ describe("provider package entrypoints", () => {
   })
 
   test("requires an Anthropic-compatible base URL at runtime", async () => {
-    const AnthropicCompatible = await import("@xall-ai/ai/providers/anthropic-compatible")
+    const AnthropicCompatible = await import("@aperfold/ai/providers/anthropic-compatible")
     expect(() =>
       // oxlint-disable-next-line no-restricted-globals -- This test intentionally bypasses static required-option checks.
       Reflect.apply(AnthropicCompatible.model, undefined, ["compatible-model", { apiKey: "fixture" }]),
@@ -336,8 +336,8 @@ describe("provider package entrypoints", () => {
   })
 
   test("rejects conflicting Anthropic-compatible auth settings at runtime", async () => {
-    const Anthropic = await import("@xall-ai/ai/providers/anthropic")
-    const AnthropicCompatible = await import("@xall-ai/ai/providers/anthropic-compatible")
+    const Anthropic = await import("@aperfold/ai/providers/anthropic")
+    const AnthropicCompatible = await import("@aperfold/ai/providers/anthropic-compatible")
     expect(() =>
       // oxlint-disable-next-line no-restricted-globals -- This test intentionally passes a statically invalid option combination.
       Reflect.apply(AnthropicCompatible.model, undefined, [
@@ -369,9 +369,9 @@ describe("provider package entrypoints", () => {
   })
 
   test("selects Azure API entrypoints with the same model contract", async () => {
-    const Azure = await import("@xall-ai/ai/providers/azure")
-    const AzureChat = await import("@xall-ai/ai/providers/azure/chat")
-    const AzureResponses = await import("@xall-ai/ai/providers/azure/responses")
+    const Azure = await import("@aperfold/ai/providers/azure")
+    const AzureChat = await import("@aperfold/ai/providers/azure/chat")
+    const AzureResponses = await import("@aperfold/ai/providers/azure/responses")
     const settings = {
       apiKey: "fixture",
       resourceName: "opencode-test",
@@ -391,7 +391,7 @@ describe("provider package entrypoints", () => {
   })
 
   test("constructs Azure deployment URLs and preserves custom gateway URLs", async () => {
-    const Azure = await import("@xall-ai/ai/providers/azure")
+    const Azure = await import("@aperfold/ai/providers/azure")
     const deployment = Azure.model("custom-deployment", {
       apiKey: "fixture",
       resourceName: "opencode-test",
@@ -412,8 +412,8 @@ describe("provider package entrypoints", () => {
   })
 
   test("maps Google package settings onto the Gemini model", async () => {
-    const Google = await import("@xall-ai/ai/providers/google")
-    const GoogleInteractions = await import("@xall-ai/ai/providers/google/interactions")
+    const Google = await import("@aperfold/ai/providers/google")
+    const GoogleInteractions = await import("@aperfold/ai/providers/google/interactions")
     const selected = Google.model("gemini-2.5-flash", {
       apiKey: "fixture",
       baseURL: "https://generativelanguage.test/v1beta",
@@ -440,10 +440,10 @@ describe("provider package entrypoints", () => {
   })
 
   test("selects Vertex entrypoints with the same model contract", async () => {
-    const GoogleVertex = await import("@xall-ai/ai/providers/google-vertex")
-    const GoogleVertexChat = await import("@xall-ai/ai/providers/google-vertex/chat")
-    const GoogleVertexResponses = await import("@xall-ai/ai/providers/google-vertex/responses")
-    const GoogleVertexMessages = await import("@xall-ai/ai/providers/google-vertex/messages")
+    const GoogleVertex = await import("@aperfold/ai/providers/google-vertex")
+    const GoogleVertexChat = await import("@aperfold/ai/providers/google-vertex/chat")
+    const GoogleVertexResponses = await import("@aperfold/ai/providers/google-vertex/responses")
+    const GoogleVertexMessages = await import("@aperfold/ai/providers/google-vertex/messages")
     const gemini = GoogleVertex.model("gemini-3.5-flash", {
       apiKey: "fixture",
       headers: { "x-application": "opencode" },
@@ -501,7 +501,7 @@ describe("provider package entrypoints", () => {
   })
 
   test("maps Vertex Interactions package settings onto the shared protocol", async () => {
-    const GoogleVertexInteractions = await import("@xall-ai/ai/providers/google-vertex/interactions")
+    const GoogleVertexInteractions = await import("@aperfold/ai/providers/google-vertex/interactions")
     const selected = GoogleVertexInteractions.model("gemini-3.8-flash", {
       accessToken: "fixture",
       project: "vertex-project",
@@ -524,11 +524,11 @@ describe("provider package entrypoints", () => {
   })
 
   test("rejects conflicting Vertex auth settings at runtime", async () => {
-    const GoogleVertex = await import("@xall-ai/ai/providers/google-vertex")
-    const GoogleVertexChat = await import("@xall-ai/ai/providers/google-vertex/chat")
-    const GoogleVertexMessages = await import("@xall-ai/ai/providers/google-vertex/messages")
-    const GoogleVertexResponses = await import("@xall-ai/ai/providers/google-vertex/responses")
-    const Providers = await import("@xall-ai/ai/providers")
+    const GoogleVertex = await import("@aperfold/ai/providers/google-vertex")
+    const GoogleVertexChat = await import("@aperfold/ai/providers/google-vertex/chat")
+    const GoogleVertexMessages = await import("@aperfold/ai/providers/google-vertex/messages")
+    const GoogleVertexResponses = await import("@aperfold/ai/providers/google-vertex/responses")
+    const Providers = await import("@aperfold/ai/providers")
     expect(() =>
       // oxlint-disable-next-line no-restricted-globals -- This test intentionally passes a statically invalid option combination.
       Reflect.apply(GoogleVertex.model, undefined, [

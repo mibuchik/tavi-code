@@ -2,19 +2,19 @@
 
 /**
  * The modules a plugin's `./gui-experimental` bundle may require that both processes provide, each its own instance.
- * Main maps `@xall-ai/plugin/gui` to the main SDK and a window maps `@xall-ai/plugin/gui/main` to the window SDK:
+ * Main maps `@aperfold/plugin/gui` to the main SDK and a window maps `@aperfold/plugin/gui/main` to the window SDK:
  * both export the same `Plugin`, `Store`, `Ipc`, `Contract` and `Registry`, so one definition and contract serve both
- * processes. `@xall-ai/plugin/rpc` is here because a plugin's `./rpc` contract imports it, and its GUI imports that
+ * processes. `@aperfold/plugin/rpc` is here because a plugin's `./rpc` contract imports it, and its GUI imports that
  * contract.
  */
 export const pluginSharedModules = [
   "effect",
-  "@xall-ai/plugin/gui",
-  "@xall-ai/plugin/gui/main",
-  "@xall-ai/plugin/rpc",
-  "@xall-ai/schema/rpc",
-  "@xall-ai/client",
-  "@xall-ai/client/effect",
+  "@aperfold/plugin/gui",
+  "@aperfold/plugin/gui/main",
+  "@aperfold/plugin/rpc",
+  "@aperfold/schema/rpc",
+  "@aperfold/client",
+  "@aperfold/client/effect",
 ] as const
 
 /**
@@ -25,10 +25,10 @@ export const pluginWindowModules = [
   "solid-js",
   "solid-js/web",
   "solid-js/store",
-  "@xall-ai/plugin/gui/file",
-  "@xall-ai/plugin/gui/review",
-  "@xall-ai/plugin/gui/browser",
-  "@xall-ai/client/solid",
+  "@aperfold/plugin/gui/file",
+  "@aperfold/plugin/gui/review",
+  "@aperfold/plugin/gui/browser",
+  "@aperfold/client/solid",
 ] as const
 
 /** A module name in `pluginSharedModules` or `pluginWindowModules`. */

@@ -1,5 +1,5 @@
 import { createRoot, createSignal, onCleanup, untrack, type Accessor } from "solid-js"
-import { createKeyed, type IpcClient } from "@xall-ai/plugin/gui"
+import { createKeyed, type IpcClient } from "@aperfold/plugin/gui"
 import type { Ssh, SshConfig, SshHttp, SshItem } from "./contract"
 import {
   createSshWindowState,

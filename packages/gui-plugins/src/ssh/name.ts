@@ -1,4 +1,4 @@
-import type { ServerState } from "@xall-ai/plugin/gui"
+import type { ServerState } from "@aperfold/plugin/gui"
 import type { SshConfig, SshItem } from "./contract"
 
 export function sshHostname(target: string) {

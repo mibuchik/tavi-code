@@ -1,5 +1,5 @@
-import type { Cleanup, Messages } from "@xall-ai/plugin/gui"
-import type { Entry } from "@xall-ai/plugin/gui/host"
+import type { Cleanup, Messages } from "@aperfold/plugin/gui"
+import type { Entry } from "@aperfold/plugin/gui/host"
 
 export type PluginStatus = "loading" | "active" | "failed" | "disabled"
 

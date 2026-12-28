@@ -1,5 +1,5 @@
 import { type ComponentProps, type JSX, Show, splitProps } from "solid-js"
-import { Icon } from "@xall-ai/ui/icon"
+import { Icon } from "@aperfold/ui/icon"
 import { useI18n } from "../../context/i18n"
 import "./text-input.css"
 

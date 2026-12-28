@@ -3,7 +3,7 @@ export * as PersistentPty from "./index.js"
 import { stat } from "node:fs/promises"
 import path from "node:path"
 import { Context, Effect, Layer, Schema, Stream } from "effect"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 import {
   Added,
   Handoff,
@@ -12,12 +12,12 @@ import {
   Removed,
   Updated,
   type ReadResult,
-} from "@xall-ai/schema/persistent-pty"
-import { Session } from "@xall-ai/schema/session"
-import { SessionEvent } from "@xall-ai/schema/session-event"
+} from "@aperfold/schema/persistent-pty"
+import { Session } from "@aperfold/schema/session"
+import { SessionEvent } from "@aperfold/schema/session-event"
 import { Bus } from "../bus.js"
-import { Pty } from "@xall-ai/schema/pty"
-import { Global } from "@xall-ai/util/global"
+import { Pty } from "@aperfold/schema/pty"
+import { Global } from "@aperfold/util/global"
 import { ShellSelect } from "../shell/select.js"
 import {
   makeDaemonTransport,
@@ -35,7 +35,7 @@ import {
 import { resolveBinary } from "#persistent-pty-binary"
 
 export type { Metadata, Role, Signal, StreamEvent } from "./daemon.js"
-export { Handoff } from "@xall-ai/schema/persistent-pty"
+export { Handoff } from "@aperfold/schema/persistent-pty"
 export { available } from "#persistent-pty-binary"
 
 export const Options = Schema.Struct({
@@ -193,7 +193,7 @@ export interface Interface {
   readonly listPipes: () => Effect.Effect<PipeInfo[], UnavailableError | RequestError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/PersistentPty") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/PersistentPty") {}
 
 const makeLayer = (options: Options = {}) =>
   Layer.effect(

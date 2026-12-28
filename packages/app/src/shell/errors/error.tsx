@@ -1,14 +1,14 @@
-import { TextField } from "@xall-ai/ui/text-field"
+import { TextField } from "@aperfold/ui/text-field"
 import type { captureException } from "@sentry/solid"
-import { Logo } from "@xall-ai/ui/logo"
-import { Button } from "@xall-ai/ui/button"
+import { Logo } from "@aperfold/ui/logo"
+import { Button } from "@aperfold/ui/button"
 import { Component, createEffect, createSignal, on, onCleanup, onMount, Show, untrack } from "solid-js"
 import { Predicate } from "effect"
-import { Updater } from "@xall-ai/plugin/gui/updater"
+import { Updater } from "@aperfold/plugin/gui/updater"
 import { usePlatform } from "@/runtime/platform/platform"
 import { useLanguage } from "@/runtime/i18n/language"
 import { createIpcClients } from "@/runtime/plugin/ipc"
-import { Icon } from "@xall-ai/ui/icon"
+import { Icon } from "@aperfold/ui/icon"
 import { errorDescriptionKey, errorStatus } from "./description"
 import {
   INITIAL_ERROR_PAGE_STATE,
@@ -497,7 +497,7 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
             <button
               type="button"
               class="flex items-center text-text-interactive-base gap-1"
-              onClick={() => platform.openExternal("https://xall.local/desktop-feedback")}
+              onClick={() => platform.openExternal("https://github.com/mibuchik/tavi-code/issues")}
             >
               <div>{language.t("error.page.report.discord")}</div>
               <Icon name="discord" class="text-text-interactive-base" />

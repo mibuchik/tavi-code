@@ -23,20 +23,20 @@
     "typecheck:tsc": {
       "dependsOn": ["transit"]
     },
-    "@xall-ai/cli#typecheck:tsc": {
-      "dependsOn": ["transit", "@xall-ai/core#typecheck:tsc"]
+    "@aperfold/cli#typecheck:tsc": {
+      "dependsOn": ["transit", "@aperfold/core#typecheck:tsc"]
     },
-    "@xall-ai/sdk#typecheck:tsc": {
-      "dependsOn": ["transit", "@xall-ai/core#typecheck:tsc"]
+    "@aperfold/sdk#typecheck:tsc": {
+      "dependsOn": ["transit", "@aperfold/core#typecheck:tsc"]
     },
-    "@xall-ai/server#typecheck:tsc": {
-      "dependsOn": ["transit", "@xall-ai/core#typecheck:tsc"]
+    "@aperfold/server#typecheck:tsc": {
+      "dependsOn": ["transit", "@aperfold/core#typecheck:tsc"]
     },
-    "@xall-ai/simulation#typecheck:tsc": {
-      "dependsOn": ["transit", "@xall-ai/core#typecheck:tsc"]
+    "@aperfold/simulation#typecheck:tsc": {
+      "dependsOn": ["transit", "@aperfold/core#typecheck:tsc"]
     },
-    "@xall-ai/tui#typecheck:tsc": {
-      "dependsOn": ["transit", "@xall-ai/core#typecheck:tsc"]
+    "@aperfold/tui#typecheck:tsc": {
+      "dependsOn": ["transit", "@aperfold/core#typecheck:tsc"]
     },
     "test:components": {
       "outputs": [],
@@ -57,11 +57,11 @@
       "dependsOn": ["transit"],
       "outputs": []
     },
-    "@xall-ai/desktop#test": {
+    "@aperfold/desktop#test": {
       "outputs": [],
       "cache": false
     },
-    "@xall-ai/sdk#verify:package": {
+    "@aperfold/sdk#verify:package": {
       "outputs": []
     }
   }

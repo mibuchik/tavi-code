@@ -9,7 +9,7 @@ import {
   Provider,
   Reference,
   Skill,
-} from "@xall-ai/plugin"
+} from "@aperfold/plugin"
 
 const key = Symbol.for("xall.plugin.v2.promise")
 ;(globalThis as typeof globalThis & { [key]?: unknown })[key] = {

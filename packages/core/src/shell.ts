@@ -18,20 +18,20 @@ import {
 } from "effect"
 import { ChildProcess } from "effect/process"
 import { produce } from "immer"
-import { Shell } from "@xall-ai/schema/shell"
-import { AppProcess } from "@xall-ai/util/process"
-import { CrossSpawnSpawner } from "@xall-ai/util/cross-spawn-spawner"
-import { makeGlobalNode, makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { TextBoundary } from "@xall-ai/util/text-boundary"
+import { Shell } from "@aperfold/schema/shell"
+import { AppProcess } from "@aperfold/util/process"
+import { CrossSpawnSpawner } from "@aperfold/util/cross-spawn-spawner"
+import { makeGlobalNode, makeLocationNode } from "@aperfold/util/effect/app-node"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { TextBoundary } from "@aperfold/util/text-boundary"
 import { Bus } from "./bus.js"
 import { Environment } from "./environment/index.js"
 import { FileRetention } from "./file-retention.js"
 import { Location } from "./location.js"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { PersistentPty } from "./persistent-pty.js"
 import { ShellSelect } from "./shell/select.js"
-import type { ShellCreateBefore } from "@xall-ai/plugin/effect/shell"
+import type { ShellCreateBefore } from "@aperfold/plugin/effect/shell"
 import { PluginHooks } from "./plugin/hooks.js"
 import { SessionEnvironment } from "./session/environment.js"
 import { SessionSchema } from "./session/schema.js"
@@ -180,7 +180,7 @@ export interface Interface {
   readonly handoffPrepared: () => boolean
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Shell") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Shell") {}
 
 export const cleanup = Effect.fn("Shell.cleanup")(function* () {
   const fs = yield* FSUtil.Service
@@ -268,7 +268,7 @@ export interface DaemonInterface {
 }
 
 /** The process daemon's shell commands, owned by the server and grouped by Location. */
-export class Daemon extends Context.Service<Daemon, DaemonInterface>()("@xall-ai/Shell/Daemon") {}
+export class Daemon extends Context.Service<Daemon, DaemonInterface>()("@aperfold/Shell/Daemon") {}
 
 const daemonLayer = Layer.effect(
   Daemon,

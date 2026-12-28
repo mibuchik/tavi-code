@@ -1,5 +1,5 @@
-@import "@xall-ai/ui/text-input.css";
-@import "@xall-ai/ui/button.css";
+@import "@aperfold/ui/text-input.css";
+@import "@aperfold/ui/button.css";
 
 [data-component="tabs-v2"][data-variant="settings"] {
   height: 100%;

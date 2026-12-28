@@ -1,5 +1,5 @@
-import { base64ToBytes } from "@xall-ai/util/base64"
-import type { FileContent } from "@xall-ai/plugin/gui"
+import { base64ToBytes } from "@aperfold/util/base64"
+import type { FileContent } from "@aperfold/plugin/gui"
 
 /** Approximate on-disk size of loaded content. */
 export function contentBytes(content: FileContent) {

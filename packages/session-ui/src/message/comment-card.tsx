@@ -1,9 +1,9 @@
 import { createSignal, Match, onCleanup, onMount, Show, Switch } from "solid-js"
-import { FileIcon } from "@xall-ai/ui/file-icon"
-import { Icon } from "@xall-ai/ui/icon"
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { getFilenameTruncated } from "@xall-ai/util/path"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+import { FileIcon } from "@aperfold/ui/file-icon"
+import { Icon } from "@aperfold/ui/icon"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { getFilenameTruncated } from "@aperfold/util/path"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import { AttachmentCard } from "./attachment-card"
 
 /**

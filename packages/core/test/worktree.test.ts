@@ -4,28 +4,28 @@ import fs from "fs/promises"
 import path from "path"
 import { and, eq, isNull } from "drizzle-orm"
 import { Context, Effect, Exit, Fiber, Layer, Queue, Scope, Stream } from "effect"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { Git } from "@xall-ai/core/git"
-import { Database } from "@xall-ai/core/database/database"
-import { Bus } from "@xall-ai/core/bus"
-import { Project } from "@xall-ai/core/project"
-import { ProjectTable } from "@xall-ai/core/project/sql"
-import { Worktree } from "@xall-ai/core/worktree"
-import { WorktreeStrategies } from "@xall-ai/core/worktree/strategies"
-import { WorktreeDirectory } from "@xall-ai/core/worktree/directory"
-import { WorktreeTable } from "@xall-ai/core/worktree/sql"
-import { WorktreeGit } from "@xall-ai/core/worktree/git"
-import { Location } from "@xall-ai/core/location"
-import { Global } from "@xall-ai/util/global"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Config } from "@xall-ai/core/config"
-import { ConfigWorktreePlugin } from "@xall-ai/core/config/plugin/worktree"
-import { ConfigNormalize } from "@xall-ai/core/config/normalize"
-import { Document, Event, Info } from "@xall-ai/schema/config"
-import { EventManifest } from "@xall-ai/schema/event-manifest"
-import { Workspace } from "@xall-ai/schema/workspace"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { Git } from "@aperfold/core/git"
+import { Database } from "@aperfold/core/database/database"
+import { Bus } from "@aperfold/core/bus"
+import { Project } from "@aperfold/core/project"
+import { ProjectTable } from "@aperfold/core/project/sql"
+import { Worktree } from "@aperfold/core/worktree"
+import { WorktreeStrategies } from "@aperfold/core/worktree/strategies"
+import { WorktreeDirectory } from "@aperfold/core/worktree/directory"
+import { WorktreeTable } from "@aperfold/core/worktree/sql"
+import { WorktreeGit } from "@aperfold/core/worktree/git"
+import { Location } from "@aperfold/core/location"
+import { Global } from "@aperfold/util/global"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Config } from "@aperfold/core/config"
+import { ConfigWorktreePlugin } from "@aperfold/core/config/plugin/worktree"
+import { ConfigNormalize } from "@aperfold/core/config/normalize"
+import { Document, Event, Info } from "@aperfold/schema/config"
+import { EventManifest } from "@aperfold/schema/event-manifest"
+import { Workspace } from "@aperfold/schema/workspace"
 import { host } from "./plugin/host"
 import { initRepo } from "./fixture/git"
 import { tmpdir, tmpdirScoped } from "./fixture/tmpdir"
@@ -280,7 +280,7 @@ describe("Worktree", () => {
         .set({
           commands: {
             start:
-              "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.XALL_WORKTREE_BASE, process.env.XALL_WORKTREE_PATH, process.cwd()]))\"",
+              "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.TAVI_WORKTREE_BASE, process.env.TAVI_WORKTREE_PATH, process.cwd()]))\"",
           },
         })
         .where(eq(ProjectTable.id, input.projectID))
@@ -335,7 +335,7 @@ describe("Worktree", () => {
         projectID: initial.id,
         commands: {
           start:
-            "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.XALL_WORKTREE_BASE, process.env.XALL_WORKTREE_PATH, process.cwd()]))\"",
+            "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.TAVI_WORKTREE_BASE, process.env.TAVI_WORKTREE_PATH, process.cwd()]))\"",
         },
       })
 

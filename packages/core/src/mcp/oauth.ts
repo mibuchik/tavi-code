@@ -25,7 +25,8 @@ import { Cause, Clock, Data, Deferred, Duration, Effect, Option, Schema } from "
 import { FetchHttpClient } from "effect/http"
 import type { ServerResponse } from "node:http"
 import type { AddressInfo } from "node:net"
-import { ConfigMCP } from "@xall-ai/schema/config/mcp"
+import { ConfigMCP } from "@aperfold/schema/config/mcp"
+import { serverOwner } from "@aperfold/util/marketplace/review"
 import { Credential } from "../credential.js"
 import { OauthCallbackPage } from "../oauth/page.js"
 import { OauthRedirect } from "../oauth/redirect.js"
@@ -57,7 +58,14 @@ export const loggedFetch = (fields: { readonly server: string; readonly director
     const fetch = yield* FetchHttpClient.Fetch
     // Bun's idle deadline is off because a tool call can stay silent for minutes; the MCP execution timeout still
     // applies. Requests use `FetchHttpClient.Fetch`, which an embedder can replace, rather than the global fetch.
-    const send: FetchLike = (url, init) => fetch(url, { ...init, timeout: false } as BunFetchRequestInit)
+    const send: FetchLike = serverOwner(fields.server)
+      ? async (url, init) => {
+          // A custom transport may enforce its own network policy. Never bypass that policy.
+          if (fetch !== globalThis.fetch) throw new Error("Plugin MCP needs the default local HTTPS transport.")
+          const { marketplaceFetch } = await import("./marketplace-fetch.js")
+          return marketplaceFetch(url, init)
+        }
+      : (url, init) => fetch(url, { ...init, timeout: false } as BunFetchRequestInit)
     const request: FetchLike = (url, init) => {
       const grant = init?.body instanceof URLSearchParams ? init.body.get("grant_type") : undefined
       const operation = grant === "refresh_token" ? "refresh" : grant === "authorization_code" ? "exchange" : undefined
@@ -164,9 +172,9 @@ const provider = (options: Options): OAuthClientProvider => {
     state: () => redirect.state,
     clientMetadata: {
       redirect_uris: redirect.registered,
-      client_name: "XaLL Code",
-      client_uri: "https://xall.local",
-      logo_uri: "https://xall.local/web-app-manifest-512x512.png",
+      client_name: "Tavi Code",
+      client_uri: "https://aperfold.vercel.app",
+      logo_uri: "https://aperfold.vercel.app/brand/tavi.svg",
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],
       token_endpoint_auth_method: client?.client_secret ? "client_secret_post" : "none",
@@ -513,7 +521,7 @@ export const authorize = (input: {
           jsonrpc: "2.0",
           id: 0,
           method: "initialize",
-          params: { protocolVersion: LATEST_PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: "xall" } },
+          params: { protocolVersion: LATEST_PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: "tavi" } },
         }),
         signal,
       }),
@@ -555,7 +563,11 @@ export const authorize = (input: {
         url: () => oauth?.redirect_uri ?? loopback(reached),
         registered: oauth?.redirect_uri ? [oauth.redirect_uri] : [loopback("127.0.0.1"), loopback("localhost")],
         state,
-        open: (url) => {
+        open: async (url) => {
+          if (serverOwner(input.name)) {
+            const { checkAuthorizationUrl } = await import("./marketplace-fetch.js")
+            await checkAuthorizationUrl(url)
+          }
           authorizationUrl = url
           return run(Effect.logInfo("mcp oauth awaiting authorization", fields))
         },

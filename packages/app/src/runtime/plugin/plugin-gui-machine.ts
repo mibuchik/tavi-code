@@ -1,5 +1,5 @@
-import type { PluginOptions } from "@xall-ai/plugin/gui"
-import type { BridgePluginGui, BridgePluginGuis, Entry } from "@xall-ai/plugin/gui/host"
+import type { PluginOptions } from "@aperfold/plugin/gui"
+import type { BridgePluginGui, BridgePluginGuis, Entry } from "@aperfold/plugin/gui/host"
 
 /** How long main may take to answer the first request before the window settles with no plugin GUIs. */
 export const PLUGIN_GUI_INITIAL_TIMEOUT_MS = 10_000

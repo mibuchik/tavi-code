@@ -1,5 +1,5 @@
-import type { PluginInfo } from "@xall-ai/client"
-import { Plugin } from "@xall-ai/plugin/tui"
+import type { PluginInfo } from "@aperfold/client"
+import { Plugin } from "@aperfold/plugin/tui"
 import path from "path"
 import { createEffect, createMemo, createResource, createSignal, onCleanup, onMount, Show } from "solid-js"
 import { DialogErrorDetails } from "../../component/dialog-error-details"
@@ -8,6 +8,7 @@ import { usePlugin } from "../../plugin/context"
 import { DialogSelect, type DialogSelectOption } from "../../ui/dialog-select"
 import { useDialog } from "../../ui/dialog"
 import { errorMessage } from "../../util/error"
+import { MarketplaceDialog } from "./marketplace"
 
 const id = "xall.plugins"
 
@@ -218,6 +219,12 @@ export function PluginsDialog(props: { context: Plugin.Context; plugins: ReturnT
             }}
             actions={[
               {
+                title: "marketplace",
+                command: "dialog.plugins.marketplace",
+                selection: "none",
+                onTrigger: () => dialog.replace(() => <MarketplaceDialog />),
+              },
+              {
                 title: checking() ? "checking for updates" : "check for updates",
                 command: "dialog.plugins.check",
                 selection: "none",
@@ -333,6 +340,17 @@ function Commands(props: { context: Plugin.Context }) {
   props.context.keymap.layer(() => ({
     mode: "global",
     commands: [
+      {
+        id: "plugins.marketplace",
+        title: "Plugin marketplace",
+        description: "Browse OpenAI and Claude Code plugins or import a local directory",
+        group: "System",
+        slash: { name: "marketplace" },
+        palette: true,
+        run() {
+          props.context.ui.dialog.show(() => <MarketplaceDialog />)
+        },
+      },
       {
         id: "plugins.list",
         title: "Plugins",

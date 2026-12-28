@@ -1,9 +1,9 @@
-import type { SessionInfo } from "@xall-ai/client/promise"
+import type { SessionInfo } from "@aperfold/client/promise"
 import type { LocalProject } from "@/shell/state/layout"
-import { displayName } from "@xall-ai/ui/project-avatar"
+import { displayName } from "@aperfold/ui/project-avatar"
 import { compareSessionTime } from "@/shell/layout/helpers"
 import { pathKey } from "@/workspaces/path-key"
-import { getFilename } from "@xall-ai/util/path"
+import { getFilename } from "@aperfold/util/path"
 
 export type HomeSessionRecord = {
   session: SessionInfo

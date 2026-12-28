@@ -1,5 +1,5 @@
-import { checksum } from "@xall-ai/util/encode"
-import { parseSmallMarkdown } from "@xall-ai/ui/context/marked-base"
+import { checksum } from "@aperfold/util/encode"
+import { parseSmallMarkdown } from "@aperfold/ui/context/marked-base"
 import DOMPurify from "dompurify"
 import {
   INITIAL_MARKDOWN_CACHE_STATE,

@@ -1,4 +1,4 @@
-import type { EnableState } from "@xall-ai/plugin/gui/host"
+import type { EnableState } from "@aperfold/plugin/gui/host"
 
 export const IpcTransportPort = "desktop-rpc-port"
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { XallEvent } from "@xall-ai/client/promise"
+import type { XallEvent } from "@aperfold/client/promise"
 import { createRoot } from "solid-js"
 import { createXallEventSource, createServerTransport } from "./client"
 

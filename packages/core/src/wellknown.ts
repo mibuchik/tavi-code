@@ -1,11 +1,11 @@
 export * as WellKnown from "./wellknown.js"
 
-import { Integration } from "@xall-ai/schema/integration"
+import { Integration } from "@aperfold/schema/integration"
 import { Context, Effect, Layer, Ref, Schema, Semaphore } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { isDeepStrictEqual } from "node:util"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { httpClient } from "@xall-ai/util/effect/app-node-platform"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { httpClient } from "@aperfold/util/effect/app-node-platform"
 import { Bus } from "./bus.js"
 import { KV } from "./kv.js"
 
@@ -56,7 +56,7 @@ export interface Interface {
   readonly clearCached: (origin: string) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/WellKnown") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/WellKnown") {}
 
 export const Event = {
   Updated: Bus.ephemeral({ type: "wellknown.updated", schema: {} }),

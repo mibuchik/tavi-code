@@ -1,3 +1,4 @@
+export * as TaviWorkerd from "./workerd"
 export * as XallWorkerd from "./workerd"
 
 import { Layer } from "effect"

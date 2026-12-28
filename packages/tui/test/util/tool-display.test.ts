@@ -25,7 +25,7 @@ describe("webSearchProviderLabel", () => {
     expect(webSearchProviderLabel("exa")).toBe("Web Search via Exa")
     expect(webSearchProviderLabel("firecrawl")).toBe("Web Search via Firecrawl")
     expect(webSearchProviderLabel("tavily")).toBe("Web Search via Tavily")
-    expect(webSearchProviderLabel("xall")).toBe("Web Search via XaLL Code")
+    expect(webSearchProviderLabel("xall")).toBe("Web Search via Tavi Code")
   })
 
   test("labels providers dynamically", () => {

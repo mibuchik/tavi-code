@@ -1,6 +1,6 @@
-export * as SessionSchema from "@xall-ai/schema/session"
+export * as SessionSchema from "@aperfold/schema/session"
 
-import { Session } from "@xall-ai/schema/session"
+import { Session } from "@aperfold/schema/session"
 
 export const ID = Session.ID
 export type ID = typeof ID.Type

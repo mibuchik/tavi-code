@@ -2,8 +2,8 @@ export * as SessionRestart from "./restart.js"
 
 import { Cause, Context, Effect, Layer, Option, Schema } from "effect"
 import { isReadonlyArrayNonEmpty } from "effect/Array"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { Shell as ShellSchema } from "@xall-ai/schema/shell"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { Shell as ShellSchema } from "@aperfold/schema/shell"
 import { Bus } from "../../bus.js"
 import { Database } from "../../database/database.js"
 import { Instance } from "../../instance/service.js"
@@ -71,7 +71,7 @@ export interface Interface {
  * — the managed server invokes it at boot; embedders may call it from their
  * own start-up.
  */
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/SessionRestart") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/SessionRestart") {}
 
 export const layer = (options?: Options) =>
   Layer.effect(

@@ -13,9 +13,9 @@ import {
   type WorkspaceMoveTransition,
 } from "./workspace-move-machine"
 
-const root = "C:/XaLL Code/repo"
+const root = "C:/Tavi Code/repo"
 
-const created = "C:/XaLL Code/worktrees/quiet-river"
+const created = "C:/Tavi Code/worktrees/quiet-river"
 
 const project = { id: "proj_repo", worktree: root, sandboxes: [`${root}-feature`] }
 
@@ -461,21 +461,21 @@ describe("workspaceMenuView", () => {
         attempt: 1,
         items: [
           { directory: root },
-          { directory: "C:/XaLL Code/repo-feature" },
+          { directory: "C:/Tavi Code/repo-feature" },
           { directory: "c:/opencode/REPO-FEATURE" },
-          { directory: "C:/XaLL Code/repo-other" },
+          { directory: "C:/Tavi Code/repo-other" },
         ],
       },
     ]).state
 
-    expect(workspaceMenuView(listed, "C:/XaLL Code/repo-feature/packages/app", project, false)).toEqual({
+    expect(workspaceMenuView(listed, "C:/Tavi Code/repo-feature/packages/app", project, false)).toEqual({
       disabled: false,
       showLocal: true,
-      workspaces: ["C:/XaLL Code/repo-other"],
+      workspaces: ["C:/Tavi Code/repo-other"],
     })
     expect(workspaceMenuView(listed, "c:/opencode/repo", project, false)).toMatchObject({
       showLocal: false,
-      workspaces: ["C:/XaLL Code/repo-feature", "C:/XaLL Code/repo-other"],
+      workspaces: ["C:/Tavi Code/repo-feature", "C:/Tavi Code/repo-other"],
     })
     expect(workspaceMenuView(listed, root, project, true).disabled).toBe(true)
   })

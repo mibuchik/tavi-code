@@ -1,4 +1,4 @@
-import { InlineInput } from "@xall-ai/ui/inline-input"
+import { InlineInput } from "@aperfold/ui/inline-input"
 import { useLanguage } from "@/runtime/i18n/language"
 import { showToast } from "@/shell/notifications/toast"
 import { createInlineRename } from "@/settings/rename"

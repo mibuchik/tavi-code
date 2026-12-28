@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test"
-import type { JsonValue, SessionMessageAssistant, SessionMessageInfo } from "@xall-ai/client/promise"
-import { base64Encode } from "@xall-ai/util/encode"
+import type { JsonValue, SessionMessageAssistant, SessionMessageInfo } from "@aperfold/client/promise"
+import { base64Encode } from "@aperfold/util/encode"
 import { createTwoFilesPatch } from "diff"
 import { SERVER, pageMessagesFrom } from "./app"
 import { mockXallServer, type MockServerConfig } from "./mock-server"
@@ -36,7 +36,7 @@ const targetID = "ses_smoke_target"
 
 const childID = "ses_smoke_child"
 
-const directory = "C:/XaLL Code/SmokeProject"
+const directory = "C:/Tavi Code/SmokeProject"
 
 const projectID = "proj_smoke_timeline"
 
@@ -348,7 +348,7 @@ export const fixture = {
     all: [
       {
         id: "opencode",
-        name: "XaLL Code",
+        name: "Tavi Code",
         models: { "claude-opus-4-6": { id: "claude-opus-4-6", name: "Claude Opus 4.6", limit: { context: 200_000 } } },
       },
     ],

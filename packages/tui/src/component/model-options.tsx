@@ -1,4 +1,4 @@
-import type { ModelInfo } from "@xall-ai/client"
+import type { ModelInfo } from "@aperfold/client"
 import { For, Show } from "solid-js"
 import { useTheme } from "../context/theme"
 import { modelPreferenceKey } from "../model-preference"

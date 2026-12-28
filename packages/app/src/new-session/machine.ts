@@ -1,4 +1,4 @@
-import type { Session } from "@xall-ai/schema/session"
+import type { Session } from "@aperfold/schema/session"
 
 type McpStates = Readonly<Record<string, boolean>>
 

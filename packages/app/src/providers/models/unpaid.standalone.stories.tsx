@@ -1,5 +1,5 @@
-import { Button } from "@xall-ai/ui/button"
-import { useDialog } from "@xall-ai/ui/context/dialog"
+import { Button } from "@aperfold/ui/button"
+import { useDialog } from "@aperfold/ui/context/dialog"
 import { createMemo, createSignal, onMount } from "solid-js"
 import { DialogStoryRuntime } from "@/components-lab/dialog-story-runtime"
 import { isFreeModel } from "./models"
@@ -29,7 +29,7 @@ function SelectModelWithoutProviders(props: { count: number }) {
       ...free,
       id: name.toLowerCase().replaceAll(" ", "-"),
       name,
-      provider: { ...free.provider, name: "XaLL Code" },
+      provider: { ...free.provider, name: "Tavi Code" },
       limit: { ...free.limit, context: 128_000 },
       capabilities: {
         ...free.capabilities,

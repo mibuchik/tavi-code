@@ -1,4 +1,4 @@
-import type { SessionMessageAssistantTool } from "@xall-ai/client/promise"
+import type { SessionMessageAssistantTool } from "@aperfold/client/promise"
 
 export function canonicalToolPart(
   name: string,

@@ -5,7 +5,7 @@ import type { TranscriptionEvent, TranscriptionRequest, TranscriptionResponse } 
 export type Interface = MediaClient.Interface<TranscriptionRequest, TranscriptionEvent, TranscriptionResponse>
 
 export class TranscriptionClientService extends Context.Service<TranscriptionClientService, Interface>()(
-  "@xall-ai/TranscriptionClient",
+  "@aperfold/TranscriptionClient",
 ) {}
 export const Service = TranscriptionClientService
 export type Service = TranscriptionClientService

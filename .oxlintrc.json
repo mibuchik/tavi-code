@@ -136,7 +136,7 @@
             ],
             "patterns": [
               {
-                "regex": "^@xall-ai/(app|desktop)(/|$)",
+                "regex": "^@aperfold/(app|desktop)(/|$)",
                 "message": "GUI plugins never import the app or desktop packages. Use the SDK."
               },
               {
@@ -164,11 +164,11 @@
           {
             "patterns": [
               {
-                "regex": "^@xall-ai/(app|desktop)(/|$)",
+                "regex": "^@aperfold/(app|desktop)(/|$)",
                 "message": "The GUI SDK never imports the app or desktop packages; the hosts implement it."
               },
               {
-                "regex": "^@xall-ai/gui-plugins(/|$)",
+                "regex": "^@aperfold/gui-plugins(/|$)",
                 "message": "The GUI SDK never imports the built-in plugins; they import the SDK."
               },
               {

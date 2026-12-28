@@ -2,8 +2,8 @@ import { createEffect, on, onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
-import { Icon } from "@xall-ai/ui/icon"
-import { TextInput } from "@xall-ai/ui/text-input"
+import { Icon } from "@aperfold/ui/icon"
+import { TextInput } from "@aperfold/ui/text-input"
 import "@/settings/search.css"
 
 export function SettingsSearchField(props: {

@@ -1,7 +1,7 @@
 import { readJson, writeJsonAtomic } from "./util/persistence"
 import { isRecord } from "./util/record"
 import { safeWatch } from "./util/watch"
-import { Flock } from "@xall-ai/util/flock"
+import { Flock } from "@aperfold/util/flock"
 import path from "node:path"
 
 export type ModelPreferenceModel = {

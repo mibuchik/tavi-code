@@ -1,5 +1,5 @@
 import { NodeFileSystem } from "@effect/platform-node"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { expect, test } from "bun:test"
 import { Effect } from "effect"
 import { CpuProfile } from "../src/cpu-profile"

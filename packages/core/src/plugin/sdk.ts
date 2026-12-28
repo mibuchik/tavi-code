@@ -1,15 +1,15 @@
 export * as SdkPlugins from "./sdk.js"
 
-import type { Plugin } from "@xall-ai/plugin/effect/plugin"
+import type { Plugin } from "@aperfold/plugin/effect/plugin"
 import { Context, Effect, Layer } from "effect"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
 import { Bus } from "../bus.js"
 import type { Generation } from "../plugin.js"
 
 export const Updated = Bus.ephemeral({ type: "sdk.plugin.updated", schema: {} })
 
 /**
- * Holds the plugins an embedder (the `@xall-ai/sdk` host) contributes,
+ * Holds the plugins an embedder (the `@aperfold/sdk` host) contributes,
  * so the application loader can add them on every Location boot through its
  * ordinary generation path. Registration publishes an unlocated update so every booted Location
  * reloads its plugin generation from the shared store.
@@ -23,7 +23,7 @@ export interface Interface {
   readonly all: () => readonly Generation[]
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/SdkPlugins") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/SdkPlugins") {}
 
 export const layer = Layer.effect(
   Service,

@@ -1,4 +1,4 @@
-import { SessionMessageTable } from "@xall-ai/core/session/sql"
+import { SessionMessageTable } from "@aperfold/core/session/sql"
 
 type MessageData = (typeof SessionMessageTable.$inferInsert)["data"]
 

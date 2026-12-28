@@ -1,5 +1,5 @@
-import type { Artifact } from "@xall-ai/schema/artifact"
-import type { Session } from "@xall-ai/schema/session"
+import type { Artifact } from "@aperfold/schema/artifact"
+import type { Session } from "@aperfold/schema/session"
 import type { Transform } from "./registration.js"
 
 export interface ArtifactProviderCreateInput {

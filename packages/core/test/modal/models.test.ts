@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test"
-import { ModalModels } from "@xall-ai/core/modal/models"
+import { ModalModels } from "@aperfold/core/modal/models"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient } from "effect/http"
-import { Model } from "@xall-ai/core/model"
-import { Provider } from "@xall-ai/core/provider"
-import { ProviderPlugins } from "@xall-ai/core/plugin/provider"
-import { Money } from "@xall-ai/schema/money"
+import { Model } from "@aperfold/core/model"
+import { Provider } from "@aperfold/core/provider"
+import { ProviderPlugins } from "@aperfold/core/plugin/provider"
+import { Money } from "@aperfold/schema/money"
 
 const run = <A, E>(effect: (http: HttpClient.HttpClient) => Effect.Effect<A, E>) =>
   Effect.runPromise(HttpClient.HttpClient.pipe(Effect.flatMap(effect), Effect.provide(FetchHttpClient.layer)))
@@ -70,7 +70,7 @@ test("maps live Modal models onto catalog templates", async () => {
     expect(model?.family).toBe(Model.Family.make("catalog-family"))
     expect(model?.providerID).toBe(providerID)
     expect(model?.modelID).toBe(Model.ID.make("live-model"))
-    expect(model?.package).toBe("@xall-ai/ai/providers/openai-compatible")
+    expect(model?.package).toBe("@aperfold/ai/providers/openai-compatible")
     expect(model?.settings).toMatchObject({ baseURL: `${server.url.origin}/v1` })
     expect(model?.compatibility).toMatchObject({ reasoningField: "reasoning_content" })
     expect(model?.capabilities).toMatchObject({ tools: true, input: ["text", "image"], output: ["text"] })

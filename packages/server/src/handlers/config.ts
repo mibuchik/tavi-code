@@ -1,5 +1,5 @@
-import { Config } from "@xall-ai/core/config"
-import { ShellSelect } from "@xall-ai/core/shell/select"
+import { Config } from "@aperfold/core/config"
+import { ShellSelect } from "@aperfold/core/shell/select"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

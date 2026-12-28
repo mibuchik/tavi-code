@@ -1,18 +1,18 @@
-import { Config } from "@xall-ai/core/config"
-import { ConfigIntegration } from "@xall-ai/core/config/integration"
-import { ConfigPolicyPlugin } from "@xall-ai/core/config/plugin/policy"
-import { Integration } from "@xall-ai/core/integration"
-import { Mcp } from "@xall-ai/core/mcp/index"
-import { Skill } from "@xall-ai/core/skill"
-import { Info } from "@xall-ai/schema/config"
-import { ConfigPolicy } from "@xall-ai/schema/config/policy"
-import { ID } from "@xall-ai/schema/event"
-import { Credential } from "@xall-ai/core/credential"
-import { WebSearch } from "@xall-ai/core/websearch"
+import { Config } from "@aperfold/core/config"
+import { ConfigIntegration } from "@aperfold/core/config/integration"
+import { ConfigPolicyPlugin } from "@aperfold/core/config/plugin/policy"
+import { Integration } from "@aperfold/core/integration"
+import { Mcp } from "@aperfold/core/mcp/index"
+import { Skill } from "@aperfold/core/skill"
+import { Info } from "@aperfold/schema/config"
+import { ConfigPolicy } from "@aperfold/schema/config/policy"
+import { ID } from "@aperfold/schema/event"
+import { Credential } from "@aperfold/core/credential"
+import { WebSearch } from "@aperfold/core/websearch"
 import { Effect, Schema, Stream } from "effect"
 import { host } from "../plugin/host"
 
-/** A connected organization's policy as the XaLL Code Console delivers it: an integration config document. */
+/** A connected organization's policy as the Tavi Code Console delivers it: an integration config document. */
 export function organizationPolicy(policies: ConfigPolicy.Info[], organization?: string) {
   return new ConfigIntegration.Document({
     type: "document",

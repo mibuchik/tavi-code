@@ -1,5 +1,5 @@
-import { getFilename } from "@xall-ai/util/path"
-import type { PromptAttachment } from "@xall-ai/client/promise"
+import { getFilename } from "@aperfold/util/path"
+import type { PromptAttachment } from "@aperfold/client/promise"
 
 export const MIN_IMAGE_PLACEHOLDER_PX = 96
 

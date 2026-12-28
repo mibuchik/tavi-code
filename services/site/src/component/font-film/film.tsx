@@ -80,7 +80,7 @@ const tones = {
 type Tone = keyof typeof tones
 
 /**
- * "XaLL Code. Six letters.": the whole film as a pure function of `time`, in seconds. Every frame is
+ * "Tavi Code. Six letters.": the whole film as a pure function of `time`, in seconds. Every frame is
  * SVG built from the font's own outlines and module maps, so a recorder can step it frame by frame.
  * Wide is 1920 × 1080 letterboxed to 2:1; tall is 1080 × 1350 for social.
  */
@@ -106,7 +106,7 @@ export function Film(props: {
       style={{ width: `${outer}px`, height: `${full}px` }}
     >
       <div data-slot="film-bar">
-        <span>XaLL Code Font — The film</span>
+        <span>Tavi Code Font — The film</span>
         <span>
           {props.poster
             ? "Pl. 00 · The film"
@@ -128,7 +128,7 @@ export function Film(props: {
       </svg>
       <div data-slot="film-bar">
         <span>TC {timecode(props.time())}</span>
-        <span>xall.local/font</span>
+        <span>Tavi Code</span>
       </div>
       {/* The ending: the whole frame, bars included, fades to black under "yours alone" and stays black. */}
       <Show when={!props.poster && ending() > 0}>

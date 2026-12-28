@@ -1,17 +1,17 @@
 import { describe, expect, test } from "bun:test"
-import { Money } from "@xall-ai/schema/money"
+import { Money } from "@aperfold/schema/money"
 import { Effect, Exit, Fiber, Layer, Ref, Scope, Stream, Tracer } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@xall-ai/util/effect/app-node-platform"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Bus } from "@xall-ai/core/bus"
-import { KV } from "@xall-ai/core/kv"
-import { Location } from "@xall-ai/core/location"
-import { Model } from "@xall-ai/core/model"
-import { bodyDigest, ModelsDev } from "@xall-ai/core/models-dev"
-import { Provider } from "@xall-ai/core/provider"
-import { AbsolutePath } from "@xall-ai/core/schema"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@aperfold/util/effect/app-node-platform"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Bus } from "@aperfold/core/bus"
+import { KV } from "@aperfold/core/kv"
+import { Location } from "@aperfold/core/location"
+import { Model } from "@aperfold/core/model"
+import { bodyDigest, ModelsDev } from "@aperfold/core/models-dev"
+import { Provider } from "@aperfold/core/provider"
+import { AbsolutePath } from "@aperfold/core/schema"
 import { location } from "./fixture/location"
 import { it } from "./lib/effect"
 
@@ -38,7 +38,7 @@ const sourceModel = (id: string, input: Record<string, unknown> = {}) => ({
   api: {
     "chat-completions": {
       base_url: "https://api.example.test/v1",
-      sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@xall-ai/ai/providers/openai-compatible" },
+      sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@aperfold/ai/providers/openai-compatible" },
     },
   },
   ...input,
@@ -55,7 +55,7 @@ const fixture = {
         api: {
           "chat-completions": {
             base_url: "https://api.acme.test/v1",
-            sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@xall-ai/ai/providers/openai-compatible" },
+            sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@aperfold/ai/providers/openai-compatible" },
             compatibility: { reasoning_field: "vendor_reasoning" },
           },
         },
@@ -78,7 +78,7 @@ const fixtureSnapshot = [
       id: Provider.ID.make("acme"),
       name: "Acme",
       activation: "auto",
-      package: "@xall-ai/ai/providers/openai-compatible",
+      package: "@aperfold/ai/providers/openai-compatible",
       settings: { baseURL: "https://api.acme.test/v1" },
     },
     models: [
@@ -129,7 +129,7 @@ const fixture2Snapshot = [
       id: Provider.ID.make("beta"),
       name: "Beta",
       activation: "auto",
-      package: "@xall-ai/ai/providers/openai-compatible",
+      package: "@aperfold/ai/providers/openai-compatible",
       settings: { baseURL: "https://api.example.test/v1" },
     },
     models: [
@@ -277,7 +277,7 @@ describe("ModelsDev Service", () => {
               api: {
                 responses: {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { aisdk: "@ai-sdk/openai", opencodeai: "@xall-ai/ai/providers/openai/responses" },
+                  sdk: { aisdk: "@ai-sdk/openai", opencodeai: "@aperfold/ai/providers/openai/responses" },
                   capabilities: { tools: { freeform: ["text", "future-grammar", "lark"] } },
                 },
                 "chat-completions": {
@@ -303,15 +303,15 @@ describe("ModelsDev Service", () => {
           name: "Azure",
           env: ["AZURE_RESOURCE_NAME", "AZURE_API_KEY"],
           models: {
-            "gpt-5": sourceModel("gpt-5", { api: azureAPI("responses", "@xall-ai/ai/providers/azure/responses") }),
+            "gpt-5": sourceModel("gpt-5", { api: azureAPI("responses", "@aperfold/ai/providers/azure/responses") }),
             "custom-chat": sourceModel("custom-chat", {
-              api: azureAPI("chat-completions", "@xall-ai/ai/providers/azure/chat"),
+              api: azureAPI("chat-completions", "@aperfold/ai/providers/azure/chat"),
             }),
             claude: sourceModel("claude", {
               api: {
                 messages: {
                   base_url: "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1",
-                  sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@xall-ai/ai/providers/anthropic-compatible" },
+                  sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@aperfold/ai/providers/anthropic-compatible" },
                 },
               },
             }),
@@ -325,21 +325,21 @@ describe("ModelsDev Service", () => {
         ModelsDev.Service.use((service) => service.get()),
       )
       const acmeModel = (id: string) => acme?.models.find((model) => model.id === id)
-      expect(acmeModel("acme-responses")?.package).toBe("@xall-ai/ai/providers/openai/responses")
+      expect(acmeModel("acme-responses")?.package).toBe("@aperfold/ai/providers/openai/responses")
       expect(acmeModel("acme-responses")?.settings).toBeUndefined()
       expect(acmeModel("acme-responses")?.capabilities.freeform).toEqual(["text", "lark"])
       expect(acmeModel("acme-1")?.capabilities.freeform).toBeUndefined()
       // Without an opencode package, the AI SDK package maps to the native one as before.
-      expect(acmeModel("acme-fallback")?.package).toBe("@xall-ai/ai/providers/anthropic")
+      expect(acmeModel("acme-fallback")?.package).toBe("@aperfold/ai/providers/anthropic")
       expect(acmeModel("acme-fallback")?.capabilities.freeform).toEqual([])
       expect(acmeModel("acme-fallback")?.settings).toEqual({ baseURL: "https://claude.acme.test/v1" })
 
       const azureModel = (id: string) => azure?.models.find((model) => model.id === id)
-      expect(azure?.info.package).toBe("@xall-ai/ai/providers/azure/responses")
+      expect(azure?.info.package).toBe("@aperfold/ai/providers/azure/responses")
       expect(azure?.info.settings).toBeUndefined()
       expect(azureModel("gpt-5")?.package).toBeUndefined()
       expect(azureModel("gpt-5")?.settings).toBeUndefined()
-      expect(azureModel("custom-chat")?.package).toBe("@xall-ai/ai/providers/azure/chat")
+      expect(azureModel("custom-chat")?.package).toBe("@aperfold/ai/providers/azure/chat")
       expect(azureModel("custom-chat")?.settings).toBeUndefined()
       expect(azureModel("claude")?.settings).toEqual({
         baseURL: "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1",
@@ -368,7 +368,7 @@ describe("ModelsDev Service", () => {
                   base_url: "https://api.example.test/v1",
                   sdk: {
                     aisdk: "@acme/ai-sdk-provider",
-                    opencodeai: "@xall-ai/ai/providers/openai-compatible/images",
+                    opencodeai: "@aperfold/ai/providers/openai-compatible/images",
                   },
                 },
               },
@@ -395,7 +395,7 @@ describe("ModelsDev Service", () => {
         ["acme-image-fast", "image"],
       ])
       expect(acme?.models[1]?.capabilities).toMatchObject({ input: ["text", "image", "pdf"], output: ["image"] })
-      expect(acme?.models[1]?.package).toBe("@xall-ai/ai/providers/openai-compatible/images")
+      expect(acme?.models[1]?.package).toBe("@aperfold/ai/providers/openai-compatible/images")
       // Without an opencode package a non-chat model is left out ("acme-sdk-image" above).
     }),
   )
@@ -457,7 +457,7 @@ describe("ModelsDev Service", () => {
     Effect.gen(function* () {
       const unknown = (path: string) => ({
         base_url: "https://new.acme.test/v1",
-        sdk: { opencodeai: `@xall-ai/ai/providers/acme/${path}` },
+        sdk: { opencodeai: `@aperfold/ai/providers/acme/${path}` },
       })
       const image = (id: string, api: Record<string, unknown>) =>
         sourceModel(id, { type: "image", modalities: { input: ["text"], output: ["image/png"] }, api })
@@ -473,7 +473,7 @@ describe("ModelsDev Service", () => {
                 api: {
                   "new-api": {
                     base_url: "https://claude.acme.test/v1",
-                    sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@xall-ai/ai/providers/acme/new-api" },
+                    sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@aperfold/ai/providers/acme/new-api" },
                   },
                 },
               }),
@@ -483,7 +483,7 @@ describe("ModelsDev Service", () => {
                 images: unknown("images"),
                 "openai-images": {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { opencodeai: "@xall-ai/ai/providers/openai-compatible/images" },
+                  sdk: { opencodeai: "@aperfold/ai/providers/openai-compatible/images" },
                 },
               }),
             },
@@ -495,16 +495,16 @@ describe("ModelsDev Service", () => {
         ["next", "sdk-fallback", "image-known"].map((id) => Model.ID.make(id)),
       )
       expect(acme?.info).toMatchObject({
-        package: "@xall-ai/ai/providers/openai-compatible",
+        package: "@aperfold/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.example.test/v1" },
       })
       expect(model("next")).toMatchObject({ package: undefined, settings: { provider: "acme" } })
       expect(model("sdk-fallback")).toMatchObject({
-        package: "@xall-ai/ai/providers/anthropic",
+        package: "@aperfold/ai/providers/anthropic",
         settings: { baseURL: "https://claude.acme.test/v1" },
       })
       expect(model("image-known")).toMatchObject({
-        package: "@xall-ai/ai/providers/openai-compatible/images",
+        package: "@aperfold/ai/providers/openai-compatible/images",
         settings: { baseURL: "https://api.acme.test/v1" },
       })
     }),
@@ -515,7 +515,7 @@ describe("ModelsDev Service", () => {
       const api = (opencodeai: string) => ({
         "chat-completions": { base_url: "https://api.acme.test/v1", sdk: { opencodeai } },
       })
-      const chatPackage = "@xall-ai/ai/providers/openai-compatible"
+      const chatPackage = "@aperfold/ai/providers/openai-compatible"
       const [acme] = yield* ModelsDev.decodeSnapshot(
         JSON.stringify({
           acme: {
@@ -527,17 +527,17 @@ describe("ModelsDev Service", () => {
                 type: "image",
                 api: {
                   ...api(chatPackage),
-                  images: api("@xall-ai/ai/providers/openai-compatible/images")["chat-completions"],
+                  images: api("@aperfold/ai/providers/openai-compatible/images")["chat-completions"],
                 },
               }),
               "decision-chat-only": sourceModel("decision-chat-only", { type: "decision", api: api(chatPackage) }),
               "decision-image-only": sourceModel("decision-image-only", {
                 type: "decision",
-                api: api("@xall-ai/ai/providers/openrouter/images"),
+                api: api("@aperfold/ai/providers/openrouter/images"),
               }),
               decision: sourceModel("decision", {
                 type: "decision",
-                api: api("@xall-ai/ai/providers/openrouter/decisions"),
+                api: api("@aperfold/ai/providers/openrouter/decisions"),
               }),
             },
           },
@@ -545,8 +545,8 @@ describe("ModelsDev Service", () => {
       )
       expect(acme?.models.map((item) => [item.id, item.type, item.package ?? acme.info.package])).toEqual([
         [Model.ID.make("chat"), "chat", chatPackage],
-        [Model.ID.make("image"), "image", "@xall-ai/ai/providers/openai-compatible/images"],
-        [Model.ID.make("decision"), "decision", "@xall-ai/ai/providers/openrouter/decisions"],
+        [Model.ID.make("image"), "image", "@aperfold/ai/providers/openai-compatible/images"],
+        [Model.ID.make("decision"), "decision", "@aperfold/ai/providers/openrouter/decisions"],
       ])
     }),
   )
@@ -555,7 +555,7 @@ describe("ModelsDev Service", () => {
     Effect.gen(function* () {
       const cache = makeCache()
       const api = {
-        images: { base_url: "https://api.acme.test/v1", sdk: { opencodeai: "@xall-ai/ai/providers/openai/images" } },
+        images: { base_url: "https://api.acme.test/v1", sdk: { opencodeai: "@aperfold/ai/providers/openai/images" } },
       }
       const model = (id: string, type: string) => ({
         id,
@@ -604,7 +604,7 @@ describe("ModelsDev Service", () => {
                 future: { url: 42 },
                 "chat-completions": {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { opencodeai: "@xall-ai/ai/providers/openai-compatible" },
+                  sdk: { opencodeai: "@aperfold/ai/providers/openai-compatible" },
                 },
               },
               experimental: {
@@ -621,7 +621,7 @@ describe("ModelsDev Service", () => {
         ModelsDev.Service.use((service) => service.get()),
       )
       expect(acme?.info).toMatchObject({
-        package: "@xall-ai/ai/providers/openai-compatible",
+        package: "@aperfold/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.acme.test/v1" },
       })
       expect(acme?.models.map((model) => model.id)).toEqual([Model.ID.make("acme-1"), Model.ID.make("acme-1-fast")])
@@ -665,7 +665,7 @@ describe("ModelsDev Service", () => {
         ModelsDev.Service.use((service) => service.get()),
       )
       expect(acme?.info).toMatchObject({
-        package: "@xall-ai/ai/providers/openai-compatible",
+        package: "@aperfold/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.acme.test/v1" },
       })
       expect(acme?.models[0]).toMatchObject({

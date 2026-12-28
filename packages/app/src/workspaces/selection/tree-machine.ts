@@ -1,4 +1,4 @@
-import { getFilename } from "@xall-ai/util/path"
+import { getFilename } from "@aperfold/util/path"
 import {
   pickerFileSearchQuery,
   pickerParent,

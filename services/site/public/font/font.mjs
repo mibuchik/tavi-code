@@ -1,7 +1,7 @@
 import { GLYPHS } from './glyphs.mjs';
 
-export const FONT_FAMILY = 'XaLL Code';
-export const FONT_FILENAME = 'XaLL Code.otf';
+export const FONT_FAMILY = 'Tavi Code';
+export const FONT_FILENAME = 'Tavi Code.otf';
 const LETTERS = Object.keys(GLYPHS);
 const INVISIBLE = [0, 9, 10, 13, 0x200b, 0x200c, 0x200d, 0x2060, 0xfe0e, 0xfe0f, 0xfeff];
 const RANGES = [
@@ -71,20 +71,20 @@ export function createLogoFont(opentype, mapCharacter = defaultFontMapping) {
   const font = new opentype.Font({
     familyName: FONT_FAMILY,
     styleName: 'Regular',
-    postScriptName: `XaLL Code-${signature}-Regular`,
+    postScriptName: `Tavi Code-${signature}-Regular`,
     unitsPerEm: 1000,
     ascender: 800,
     descender: -200,
     weightClass: 400,
     version: 'Version 1.001',
-    description: 'A single-color, six-letter XaLL Code logo alphabet. Other characters have fixed substitutions. Original text is preserved.',
+    description: 'A single-color, six-letter Tavi Code logo alphabet. Other characters have fixed substitutions. Original text is preserved.',
     manufacturer: 'OpenType',
-    designer: 'XaLL Code wordmark',
+    designer: 'Tavi Code wordmark',
     designerURL: 'https://xall.local',
     glyphs,
   });
   for (const names of Object.values(font.names)) {
-    names.uniqueID = { en: `XaLL Code-1.001-${signature}` };
+    names.uniqueID = { en: `Tavi Code-1.001-${signature}` };
   }
   return font;
 }

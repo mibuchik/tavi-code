@@ -1,9 +1,9 @@
 import { Effect } from "effect"
 import { HttpServerResponse } from "effect/http"
 import { HttpApiMiddleware } from "effect/http-api"
-import { InvalidRequestError, UnknownError } from "@xall-ai/protocol/errors"
-import { SchemaErrorMiddleware } from "@xall-ai/protocol/middleware/schema-error"
-export { SchemaErrorMiddleware } from "@xall-ai/protocol/middleware/schema-error"
+import { InvalidRequestError, UnknownError } from "@aperfold/protocol/errors"
+import { SchemaErrorMiddleware } from "@aperfold/protocol/middleware/schema-error"
+export { SchemaErrorMiddleware } from "@aperfold/protocol/middleware/schema-error"
 
 const REASON_LIMIT = 1024
 

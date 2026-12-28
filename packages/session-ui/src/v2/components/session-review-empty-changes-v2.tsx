@@ -1,5 +1,5 @@
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { Icon } from "@xall-ai/ui/icon"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { Icon } from "@aperfold/ui/icon"
 import "./session-review-v2.css"
 
 export function SessionReviewEmptyChangesV2() {

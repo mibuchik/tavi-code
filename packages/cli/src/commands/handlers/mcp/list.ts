@@ -1,9 +1,9 @@
 import { EOL } from "node:os"
 import { Effect } from "effect"
-import { Xall, type McpServer } from "@xall-ai/client"
+import { Xall, type McpServer } from "@aperfold/client"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
-import { Service } from "@xall-ai/client/effect/service"
+import { Service } from "@aperfold/client/effect/service"
 import { ServerConnection } from "../../../services/server-connection"
 
 export default Runtime.handler(

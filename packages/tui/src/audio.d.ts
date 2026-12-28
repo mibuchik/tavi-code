@@ -3,7 +3,7 @@ declare module "*.mp3" {
   export default path
 }
 
-declare module "@xall-ai/ui/audio/*.mp3" {
+declare module "@aperfold/ui/audio/*.mp3" {
   const path: string
   export default path
 }

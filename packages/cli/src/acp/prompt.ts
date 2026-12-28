@@ -1,6 +1,6 @@
 import type { ContentBlock } from "@agentclientprotocol/sdk"
-import type { Command } from "@xall-ai/schema/command"
-import { SessionMessage } from "@xall-ai/schema/session-message"
+import type { Command } from "@aperfold/schema/command"
+import { SessionMessage } from "@aperfold/schema/session-message"
 import { Effect } from "effect"
 import { access, constants } from "node:fs/promises"
 import { fileURLToPath } from "node:url"

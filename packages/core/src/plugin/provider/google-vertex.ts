@@ -1,8 +1,8 @@
 import { Effect, Option, Schema, Stream } from "effect"
 import path from "node:path"
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Global } from "@xall-ai/util/global"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Global } from "@aperfold/util/global"
 import { Bus } from "../../bus.js"
 import { Credential } from "../../credential.js"
 import { Provider } from "../../provider.js"
@@ -165,10 +165,10 @@ export const GoogleVertexPlugin = define({
     yield* ctx.provider.transform((evt) => {
       for (const item of evt.list()) {
         if (
-          !item.provider.package.startsWith("@xall-ai/ai/providers/google-vertex") &&
+          !item.provider.package.startsWith("@aperfold/ai/providers/google-vertex") &&
           !(
             item.provider.id === Provider.ID.googleVertex &&
-            item.provider.package === "@xall-ai/ai/providers/openai-compatible"
+            item.provider.package === "@aperfold/ai/providers/openai-compatible"
           )
         )
           continue
@@ -193,10 +193,10 @@ export const GoogleVertexPlugin = define({
     yield* ctx.model.transform((models) => {
       for (const item of models.provider.list()) {
         if (
-          !item.provider.package.startsWith("@xall-ai/ai/providers/google-vertex") &&
+          !item.provider.package.startsWith("@aperfold/ai/providers/google-vertex") &&
           !(
             item.provider.id === Provider.ID.googleVertex &&
-            item.provider.package === "@xall-ai/ai/providers/openai-compatible"
+            item.provider.package === "@aperfold/ai/providers/openai-compatible"
           )
         )
           continue

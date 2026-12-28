@@ -1,4 +1,5 @@
-import { createEffect, createMemo, createSignal, Show } from "solid-js"
+import { createEffect, createMemo, createSignal, Match, Switch, untrack } from "solid-js"
+import { serverIdentity, serverOwner } from "@aperfold/util/marketplace/review"
 import { useData } from "../context/data"
 import { useClient } from "../context/client"
 import { pipe, sortBy } from "remeda"
@@ -6,10 +7,11 @@ import { DialogSelect } from "../ui/dialog-select"
 import { useDialog } from "../ui/dialog"
 import { useTheme } from "../context/theme"
 import { TextAttributes } from "@opentui/core"
-import type { McpServer } from "@xall-ai/client"
+import type { McpServer } from "@aperfold/client"
 import { useToast } from "../ui/toast"
 import { DialogErrorDetails } from "./dialog-error-details"
 import { DialogIntegration } from "./dialog-integration"
+import { DialogMarketplaceMcp } from "./dialog-marketplace-mcp"
 import { useLocation } from "../context/location"
 
 function statusError(status: McpServer["status"]) {
@@ -53,6 +55,18 @@ export function DialogMcp(props: { initialServer?: string; details?: boolean } =
     props.details && initial?.status.status === "failed" ? initial : undefined,
   )
   const [loading, setLoading] = createSignal<ReadonlySet<string>>(new Set())
+  const [approval, setApproval] = createSignal<{
+    name: string
+    status: McpServer["status"]["status"]
+    directory: string
+  }>()
+  const review = (server: McpServer) =>
+    setApproval({ name: server.name, status: server.status.status, directory: current().directory })
+  function back() {
+    setDetail(undefined)
+    setApproval(undefined)
+    dialog.setSize("medium")
+  }
 
   const statusColor = (status: McpServer["status"]) => {
     if (status.status === "connected") return theme.text.feedback.success.base
@@ -71,9 +85,12 @@ export function DialogMcp(props: { initialServer?: string; details?: boolean } =
     const loadingMcp = loading()
     return servers().map((server) => {
       const pending = loadingMcp.has(server.name) || server.status.status === "pending"
+      const plugin = serverIdentity(server.name)
       return {
         value: server.name,
-        title: server.name,
+        title: plugin?.name ?? server.name,
+        description: plugin?.id,
+        searchText: server.name,
         footer: <Status status={server.status} loading={pending} />,
         footerColor: pending ? theme.text.muted : statusColor(server.status),
       }
@@ -97,10 +114,11 @@ export function DialogMcp(props: { initialServer?: string; details?: boolean } =
     return server ? statusError(server.status) : undefined
   })
 
-  const select = (name: string | undefined) => {
+  const select = (name: string | undefined, approved = false) => {
     const server = servers().find((entry) => entry.name === name)
     if (!server) return
     if (server.status.status === "needs_auth" && server.integrationID) {
+      if (!approved && serverOwner(server.name)) return review(server)
       dialog.replace(() => (
         <DialogIntegration
           integrationID={server.integrationID}
@@ -116,18 +134,22 @@ export function DialogMcp(props: { initialServer?: string; details?: boolean } =
 
   // Auth-gated servers enter the integration flow; other inactive states retry the connection.
   // The mcp.status.changed event refreshes the list, so no manual sync is needed.
-  const toggle = (name: string) => {
+  const toggle = (name: string, approved = false) => {
     if (loading().has(name)) return
     const server = servers().find((entry) => entry.name === name)
     if (!server || server.status.status === "pending") return
+    if (!approved && server.status.status !== "connected" && serverOwner(name)) return review(server)
     if (server.status.status === "needs_auth" && server.integrationID) {
-      select(name)
+      select(name, approved)
       return
     }
     setLoading((prev) => new Set(prev).add(name))
     const target = current()
     const input = { server: name, location: { directory: target.directory } }
-    const call = server.status.status === "connected" ? client.api.experimental.mcp.disconnect(input) : client.api.experimental.mcp.connect(input)
+    const call =
+      server.status.status === "connected"
+        ? client.api.experimental.mcp.disconnect(input)
+        : client.api.experimental.mcp.connect(input)
     void call.catch(toast.error).finally(() =>
       setLoading((prev) => {
         const next = new Set(prev)
@@ -139,8 +161,7 @@ export function DialogMcp(props: { initialServer?: string; details?: boolean } =
 
   return (
     <box>
-      <Show
-        when={detail()}
+      <Switch
         fallback={
           <DialogSelect
             title="MCP servers"
@@ -148,7 +169,7 @@ export function DialogMcp(props: { initialServer?: string; details?: boolean } =
             titlePlaceholder="Search MCP servers"
             options={options()}
             preserveSelection
-            focusTarget={props.initialServer}
+            focusTarget={untrack(focused)}
             onMove={(option) => setFocused(option.value as string)}
             onSelect={(option) => select(option.value as string)}
             actions={[
@@ -165,20 +186,36 @@ export function DialogMcp(props: { initialServer?: string; details?: boolean } =
           />
         }
       >
-        {(server) => (
-          <DialogErrorDetails
-            title={`MCP server: ${server().name}`}
-            error={statusError(server().status) ?? "Unknown MCP connection error"}
-            context={`Status: ${server().status.status}\nConfiguration: mcp.servers.${server().name}${
-              server().integrationID ? `\nIntegration: ${server().integrationID}` : ""
-            }`}
-            onBack={() => {
-              setDetail(undefined)
-              dialog.setSize("medium")
-            }}
-          />
-        )}
-      </Show>
+        <Match when={approval()} keyed>
+          {(request) => (
+            <DialogMarketplaceMcp
+              name={request.name}
+              directory={request.directory}
+              local={!current().workspaceID}
+              signIn={request.status === "needs_auth"}
+              back={back}
+              approve={() => {
+                const server = servers().find((entry) => entry.name === request.name)
+                back()
+                if (current().directory !== request.directory || current().workspaceID) return
+                if (server?.status.status === request.status) toggle(server.name, true)
+              }}
+            />
+          )}
+        </Match>
+        <Match when={detail()}>
+          {(server) => (
+            <DialogErrorDetails
+              title={`MCP server: ${server().name}`}
+              error={statusError(server().status) ?? "Unknown MCP connection error"}
+              context={`Status: ${server().status.status}\nConfiguration: mcp.servers.${server().name}${
+                server().integrationID ? `\nIntegration: ${server().integrationID}` : ""
+              }`}
+              onBack={back}
+            />
+          )}
+        </Match>
+      </Switch>
     </box>
   )
 }

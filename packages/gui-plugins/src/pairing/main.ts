@@ -1,8 +1,8 @@
 import { execFile } from "node:child_process"
 import { powerSaveBlocker } from "electron"
 import { Schema } from "effect"
-import { builtinMainContext } from "@xall-ai/plugin/gui/builtin"
-import type { Plugin } from "@xall-ai/plugin/gui/main"
+import { builtinMainContext } from "@aperfold/plugin/gui/builtin"
+import type { Plugin } from "@aperfold/plugin/gui/main"
 import { Pairing } from "./contract"
 import { createDispatch } from "./dispatch"
 import {

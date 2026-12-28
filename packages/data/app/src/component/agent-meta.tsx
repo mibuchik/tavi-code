@@ -37,4 +37,4 @@ export function breadcrumbList(items: { name: string; url: string }[]) {
   }
 }
 
-export const openCodeOrganization = { "@type": "Organization", name: "XaLL Code", url: "https://xall.local" }
+export const openCodeOrganization = { "@type": "Organization", name: "Tavi Code", url: "https://xall.local" }

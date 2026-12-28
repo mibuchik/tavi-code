@@ -1,12 +1,12 @@
 {
   "name": "opencode",
-  "displayName": "opencode",
-  "description": "opencode for VS Code",
+  "displayName": "Tavi Code",
+  "description": "Tavi Code for VS Code",
   "version": "2.3.0",
   "publisher": "sst-dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sst/opencode"
+    "url": "https://github.com/mibuchik/tavi-code"
   },
   "license": "MIT",
   "icon": "images/icon.png",
@@ -26,7 +26,7 @@
     "commands": [
       {
         "command": "xall.openTerminal",
-        "title": "Open opencode",
+        "title": "Open Tavi Code",
         "icon": {
           "light": "images/button-dark.svg",
           "dark": "images/button-light.svg"
@@ -34,7 +34,7 @@
       },
       {
         "command": "xall.openNewTerminal",
-        "title": "Open opencode in new tab",
+        "title": "Open Tavi Code in new tab",
         "icon": {
           "light": "images/button-dark.svg",
           "dark": "images/button-light.svg"
@@ -56,7 +56,7 @@
     "keybindings": [
       {
         "command": "xall.openTerminal",
-        "title": "Run opencode",
+        "title": "Run Tavi Code",
         "key": "cmd+escape",
         "mac": "cmd+escape",
         "win": "ctrl+escape",
@@ -64,7 +64,7 @@
       },
       {
         "command": "xall.openNewTerminal",
-        "title": "Run opencode",
+        "title": "Run Tavi Code",
         "key": "cmd+shift+escape",
         "mac": "cmd+shift+escape",
         "win": "ctrl+shift+escape",

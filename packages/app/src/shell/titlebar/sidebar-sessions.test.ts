@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import type { XallEvent, SessionInfo } from "@xall-ai/client/promise"
+import type { XallEvent, SessionInfo } from "@aperfold/client/promise"
 import { isSidebarSessionActivity, mergeSidebarSessions } from "./sidebar-sessions"
 
 const session: SessionInfo = {

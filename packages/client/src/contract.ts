@@ -1,1 +1,1 @@
-export { ClientApi, clientNamespace, effectOmitEndpoints, groupNames, promiseOmitEndpoints } from "@xall-ai/protocol/client"
+export { ClientApi, clientNamespace, effectOmitEndpoints, groupNames, promiseOmitEndpoints } from "@aperfold/protocol/client"

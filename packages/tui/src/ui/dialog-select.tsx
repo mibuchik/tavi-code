@@ -22,6 +22,7 @@ import { Locale } from "../util/locale"
 import { getScrollAcceleration } from "../util/scroll"
 import { useConfig, useCursorStyle, useNewDesigns } from "../config"
 import { moveSelection, reconcileSelection } from "./select-controller"
+import { useSelectionPulse } from "./motion"
 
 export interface DialogSelectProps<T> {
   title: string
@@ -278,6 +279,7 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
   }
 
   const selected = createMemo(() => flat()[store.selected])
+  const focused = useSelectionPulse(theme, () => (props.locked ? undefined : store.selected))
   const detailView = () => {
     const detail = selected()?.detail
     return typeof detail === "function" ? detail : undefined
@@ -816,7 +818,7 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
                             description={option.description !== category ? option.description : undefined}
                             active={active()}
                             current={current()}
-                            activeBackground={option.bg}
+                            activeBackground={option.bg ?? focused()}
                             activeColor={option.fg}
                             gutter={option.gutter}
                             margin={option.margin}

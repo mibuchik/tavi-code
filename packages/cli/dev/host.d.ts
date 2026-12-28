@@ -1,6 +1,6 @@
 import type { Effect, Fiber, FileSystem } from "effect"
-import type { TuiInput } from "@xall-ai/tui"
-import type { Global } from "@xall-ai/util/global"
+import type { TuiInput } from "@aperfold/tui"
+import type { Global } from "@aperfold/util/global"
 import type { Route } from "../../tui/src/context/route"
 
 export type Run = (input: TuiInput) => Effect.Effect<void, unknown, Global.Service | FileSystem.FileSystem>

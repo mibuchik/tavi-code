@@ -1,7 +1,7 @@
-import type { SessionMessageInfo } from "@xall-ai/client/promise"
-import type { SessionDocument } from "@xall-ai/session-ui/document"
-import { CURRENT_SESSION_ID, STORY_MODEL, STORY_TIME, editThenTestDocument } from "@xall-ai/session-ui/storybook"
-import { timelinePresets } from "@xall-ai/session-ui/timeline/detail"
+import type { SessionMessageInfo } from "@aperfold/client/promise"
+import type { SessionDocument } from "@aperfold/session-ui/document"
+import { CURRENT_SESSION_ID, STORY_MODEL, STORY_TIME, editThenTestDocument } from "@aperfold/session-ui/storybook"
+import { timelinePresets } from "@aperfold/session-ui/timeline/detail"
 import { createMemo, onMount } from "solid-js"
 import { SessionPreview } from "@/session/story-model"
 import type { SessionActivityItem } from "./activity-chips"
@@ -122,7 +122,7 @@ function Preview(props: PreviewArgs) {
 }
 
 export default {
-  title: "XaLL Code/Session/Todo pill",
+  title: "Tavi Code/Session/Todo pill",
   id: "session-todo-pill",
   render: (args: PreviewArgs) => <Preview {...args} />,
   args: { progress: 3, scenario: "plan", open: false, activity: true },

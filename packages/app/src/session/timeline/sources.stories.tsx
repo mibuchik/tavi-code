@@ -1,15 +1,15 @@
-import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageInfo } from "@xall-ai/client/promise"
-import { SourcesProvider } from "@xall-ai/session-ui/context/sources"
-import type { SessionDocument } from "@xall-ai/session-ui/document"
-import { turnMessages, turnSources } from "@xall-ai/session-ui/sources"
-import type { SiteIconMode } from "@xall-ai/session-ui/sources/experiment"
-import { SourcesPanel } from "@xall-ai/session-ui/sources/panel"
-import { SourcesTitle } from "@xall-ai/session-ui/sources/title"
-import { CURRENT_SESSION_ID, STORY_MODEL, STORY_TIME } from "@xall-ai/session-ui/storybook"
-import { timelinePresets } from "@xall-ai/session-ui/timeline/detail"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Tabs } from "@xall-ai/ui/tabs"
+import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageInfo } from "@aperfold/client/promise"
+import { SourcesProvider } from "@aperfold/session-ui/context/sources"
+import type { SessionDocument } from "@aperfold/session-ui/document"
+import { turnMessages, turnSources } from "@aperfold/session-ui/sources"
+import type { SiteIconMode } from "@aperfold/session-ui/sources/experiment"
+import { SourcesPanel } from "@aperfold/session-ui/sources/panel"
+import { SourcesTitle } from "@aperfold/session-ui/sources/title"
+import { CURRENT_SESSION_ID, STORY_MODEL, STORY_TIME } from "@aperfold/session-ui/storybook"
+import { timelinePresets } from "@aperfold/session-ui/timeline/detail"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Tabs } from "@aperfold/ui/tabs"
 import { createEffect, createMemo, on, onCleanup, Show, type ParentProps } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -319,7 +319,7 @@ function Side(props: ParentProps<{ turn: Turn; expand: boolean; count: number; o
 }
 
 export default {
-  title: "XaLL Code/Session/Sources",
+  title: "Tavi Code/Session/Sources",
   id: "session-sources",
   render: (args: SourcesArgs) => <Sources {...args} />,
   args: { turn: "three", icons: "letters", panel: false, expand: false },

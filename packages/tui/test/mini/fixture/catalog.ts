@@ -1,5 +1,5 @@
 import { spyOn } from "bun:test"
-import type { LocationRef, ModelListOutput, XallClient, ProviderListOutput } from "@xall-ai/client/promise"
+import type { LocationRef, ModelListOutput, XallClient, ProviderListOutput } from "@aperfold/client/promise"
 
 export function catalogProvider(id: string, name: string): ProviderListOutput["data"][number] {
   return {

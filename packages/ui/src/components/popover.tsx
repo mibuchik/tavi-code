@@ -15,8 +15,8 @@ import {
   ValidComponent,
 } from "solid-js"
 import { useI18n } from "../context/i18n"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
 import {
   createPopoverState,
   EMPTY_POPOVER_STACK,

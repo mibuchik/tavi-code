@@ -11,8 +11,8 @@ import {
   type ParentProps,
 } from "solid-js"
 import { createStore, produce, unwrap } from "solid-js/store"
-import { Icon } from "@xall-ai/ui/icon"
-import { encodeFilePath, getFilename } from "@xall-ai/util/path"
+import { Icon } from "@aperfold/ui/icon"
+import { encodeFilePath, getFilename } from "@aperfold/util/path"
 import {
   Command,
   createKeyed,
@@ -29,9 +29,9 @@ import {
   type SessionScreen,
   type ServerRef,
   type Plugin,
-} from "@xall-ai/plugin/gui"
-import { artifactKind } from "@xall-ai/util/artifact"
-import { uuid } from "@xall-ai/util/uuid"
+} from "@aperfold/plugin/gui"
+import { artifactKind } from "@aperfold/util/artifact"
+import { uuid } from "@aperfold/util/uuid"
 import { resolveArtifactPath } from "./artifact"
 import { FileContext, type FileShared } from "./context"
 import {
@@ -40,7 +40,7 @@ import {
   type FileListProps,
   type FileTreeProps,
   type OpenInAppProps,
-} from "@xall-ai/plugin/gui/file"
+} from "@aperfold/plugin/gui/file"
 import type File from "./index"
 import { FileVisual } from "./label"
 import {
@@ -76,9 +76,9 @@ import {
   type PickerEvent,
 } from "./picker-machine"
 import tabStyles from "./tabs.css?inline"
-import { onIdle, BuiltinPanel, BuiltinSlot, type BuiltinPanelTab } from "@xall-ai/plugin/gui/builtin"
-import { Browser } from "@xall-ai/plugin/gui/browser"
-import { Changes } from "@xall-ai/plugin/gui/review"
+import { onIdle, BuiltinPanel, BuiltinSlot, type BuiltinPanelTab } from "@aperfold/plugin/gui/builtin"
+import { Browser } from "@aperfold/plugin/gui/browser"
+import { Changes } from "@aperfold/plugin/gui/review"
 
 const OPEN = "open"
 

@@ -1,6 +1,6 @@
-import { showToast, toaster } from "@xall-ai/ui/toast"
+import { showToast, toaster } from "@aperfold/ui/toast"
 import { createMemo, createSignal, lazy, onCleanup, Show, Suspense } from "solid-js"
-import { createKeyed, Command, Slot, type Plugin } from "@xall-ai/plugin/gui"
+import { createKeyed, Command, Slot, type Plugin } from "@aperfold/plugin/gui"
 import type Debug from "./index"
 import { HeapSnapshots, MemoryDiagnostics } from "./contract"
 import {

@@ -1,5 +1,5 @@
-import { Icon } from "@xall-ai/ui/icon"
-import { Loader } from "@xall-ai/ui/loader"
+import { Icon } from "@aperfold/ui/icon"
+import { Loader } from "@aperfold/ui/loader"
 import { useLanguage } from "@/runtime/i18n/language"
 import { Match, Switch } from "solid-js"
 import { selectServerIndicator, type ServerHealth } from "@/runtime/server/health-machine"

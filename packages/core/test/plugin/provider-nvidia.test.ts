@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
-import { Plugin } from "@xall-ai/core/plugin"
-import { PluginHost } from "@xall-ai/core/plugin/host"
-import { ProviderPlugins } from "@xall-ai/core/plugin/provider"
-import { NvidiaPlugin } from "@xall-ai/core/plugin/provider/nvidia"
-import { Provider } from "@xall-ai/core/provider"
+import { Plugin } from "@aperfold/core/plugin"
+import { PluginHost } from "@aperfold/core/plugin/host"
+import { ProviderPlugins } from "@aperfold/core/plugin/provider"
+import { NvidiaPlugin } from "@aperfold/core/plugin/provider/nvidia"
+import { Provider } from "@aperfold/core/provider"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -26,7 +26,7 @@ describe("NvidiaPlugin", () => {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.make("nvidia"), (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.settings = { baseURL: "https://integrate.api.nvidia.com/v1" }
           provider.headers = { Existing: "value" }
         })
@@ -35,9 +35,9 @@ describe("NvidiaPlugin", () => {
       yield* addPlugin()
       expect((yield* catalog.get(Provider.ID.make("nvidia")))?.headers).toEqual({
         Existing: "value",
-        "HTTP-Referer": "https://xall.local/",
-        "X-Title": "opencode",
-        "X-BILLING-INVOKE-ORIGIN": "XaLL Code",
+        "HTTP-Referer": "https://aperfold.vercel.app/",
+        "X-Title": "Tavi Code",
+        "X-BILLING-INVOKE-ORIGIN": "Tavi Code",
       })
       expect((yield* catalog.get(Provider.ID.openrouter))?.headers).toBeUndefined()
     }),
@@ -48,16 +48,16 @@ describe("NvidiaPlugin", () => {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.make("nvidia"), (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.settings = { baseURL: "https://integrate.api.nvidia.com/v1" }
         })
       })
       yield* addPlugin()
 
       expect((yield* catalog.get(Provider.ID.make("nvidia")))?.headers).toEqual({
-        "HTTP-Referer": "https://xall.local/",
-        "X-Title": "opencode",
-        "X-BILLING-INVOKE-ORIGIN": "XaLL Code",
+        "HTTP-Referer": "https://aperfold.vercel.app/",
+        "X-Title": "Tavi Code",
+        "X-BILLING-INVOKE-ORIGIN": "Tavi Code",
       })
     }),
   )
@@ -67,7 +67,7 @@ describe("NvidiaPlugin", () => {
       const catalog = yield* Provider.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.make("nvidia"), (provider) => {
-          provider.package = "@xall-ai/ai/providers/openai-compatible"
+          provider.package = "@aperfold/ai/providers/openai-compatible"
           provider.settings = { baseURL: "https://integrate.api.nvidia.com/v1" }
           provider.headers = { "X-BILLING-INVOKE-ORIGIN": "CustomOrigin" }
         })
@@ -75,8 +75,8 @@ describe("NvidiaPlugin", () => {
       yield* addPlugin()
 
       expect((yield* catalog.get(Provider.ID.make("nvidia")))?.headers).toEqual({
-        "HTTP-Referer": "https://xall.local/",
-        "X-Title": "opencode",
+        "HTTP-Referer": "https://aperfold.vercel.app/",
+        "X-Title": "Tavi Code",
         "X-BILLING-INVOKE-ORIGIN": "CustomOrigin",
       })
     }),

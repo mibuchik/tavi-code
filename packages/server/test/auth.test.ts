@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { ServerAuth } from "@xall-ai/server/auth"
+import { ServerAuth } from "@aperfold/server/auth"
 import { Option, Redacted } from "effect"
 
 test("accepts only the fixed opencode username", () => {

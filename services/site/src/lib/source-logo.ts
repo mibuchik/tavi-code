@@ -60,10 +60,10 @@ ${installRows}
   DEVTOOLS
   ├── Open           Cmd+Opt+J or Ctrl+Shift+J in Chrome
   ├── Run            opencode.help() in the DevTools console
-  └── Try            opencode.try() for XaLL Code Lite, nothing to install
+  └── Try            opencode.try() for Tavi Code Lite, nothing to install
 
   BUGS
-  ├── Report         github.com/anomalyco/opencode/issues/new
+  ├── Report         github.com/mibuchik/tavi-code/issues/new
   ├── Include        what you saw, the steps, your OS and terminal
   ├── Version        opencode -v
   ├── Logs           opencode debug paths log

@@ -8,13 +8,13 @@ import {
   getProjectAvatarSource,
   getProjectAvatarVariant,
   ProjectAvatar,
-} from "@xall-ai/ui/project-avatar"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { Button } from "@xall-ai/ui/button"
-import { Loader } from "@xall-ai/ui/loader"
-import { Menu } from "@xall-ai/ui/menu"
-import { Tooltip } from "@xall-ai/ui/tooltip"
+} from "@aperfold/ui/project-avatar"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { Button } from "@aperfold/ui/button"
+import { Loader } from "@aperfold/ui/loader"
+import { Menu } from "@aperfold/ui/menu"
+import { Tooltip } from "@aperfold/ui/tooltip"
 import type { HomeProjectSelection, LocalProject } from "@/shell/state/layout"
 import { ServerConnection } from "@/runtime/server/registry"
 import { useLanguage } from "@/runtime/i18n/language"

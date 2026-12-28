@@ -1,4 +1,4 @@
-import type { SessionApi, SessionInfo, SessionListInput } from "@xall-ai/client/promise"
+import type { SessionApi, SessionInfo, SessionListInput } from "@aperfold/client/promise"
 
 export async function listAllSessions(
   api: Pick<SessionApi, "list">,

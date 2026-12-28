@@ -1,14 +1,14 @@
 import fs from "fs/promises"
 import path from "path"
 import { expect } from "bun:test"
-import { LanguageModel, LLMClient } from "@xall-ai/ai/effect"
-import { OpenAIChat } from "@xall-ai/ai/protocols"
-import { TestLLM } from "@xall-ai/ai/testing"
-import { llmClient } from "@xall-ai/core/effect/app-node-platform"
-import { makeMemoryDriver } from "@xall-ai/core/environment/index"
-import { SessionRunnerModel } from "@xall-ai/core/session/runner/model"
-import { WorkspaceDriver } from "@xall-ai/core/workspace/driver"
-import { Plugin } from "@xall-ai/plugin/effect"
+import { LanguageModel, LLMClient } from "@aperfold/ai/effect"
+import { OpenAIChat } from "@aperfold/ai/protocols"
+import { TestLLM } from "@aperfold/ai/testing"
+import { llmClient } from "@aperfold/core/effect/app-node-platform"
+import { makeMemoryDriver } from "@aperfold/core/environment/index"
+import { SessionRunnerModel } from "@aperfold/core/session/runner/model"
+import { WorkspaceDriver } from "@aperfold/core/workspace/driver"
+import { Plugin } from "@aperfold/plugin/effect"
 import { makeDurableObjectStorage } from "../../core/test/fixture/durable-object-storage"
 import { XallWorkerd } from "../src/effect/workerd"
 import { Deferred, Effect, Fiber, Latch, Layer, Option, Schedule, Stream } from "effect"
@@ -119,7 +119,7 @@ it.live("seeds host plugins from CreateOptions and loads delayed model plugins w
               providers.update(fixture.sdk.Provider.ID.make("seeded"), (provider) => {
                 provider.name = "Seeded Provider"
                 provider.activation = "enabled"
-                provider.package = "@xall-ai/ai/providers/openai-compatible"
+                provider.package = "@aperfold/ai/providers/openai-compatible"
                 provider.settings = { baseURL: "https://provider.example/v1", apiKey: "secret" }
               })
               providers.models.update(
@@ -184,7 +184,7 @@ it.live("XallWorkerd seeds plugins before cold model resolution", () =>
                   providers.update(fixture.sdk.Provider.ID.make("workerd-seeded"), (provider) => {
                     provider.name = "Workerd Seeded"
                     provider.activation = "enabled"
-                    provider.package = "@xall-ai/ai/providers/openai-compatible"
+                    provider.package = "@aperfold/ai/providers/openai-compatible"
                     provider.settings = { baseURL: "https://provider.example/v1", apiKey: "secret" }
                   })
                   providers.models.update(

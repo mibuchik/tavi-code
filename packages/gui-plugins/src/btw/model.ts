@@ -1,7 +1,7 @@
 import { batch, createSignal, onCleanup, untrack } from "solid-js"
-import { showToast } from "@xall-ai/ui/toast"
-import { uuid } from "@xall-ai/util/uuid"
-import type { MountedSession, SetupContext } from "@xall-ai/plugin/gui"
+import { showToast } from "@aperfold/ui/toast"
+import { uuid } from "@aperfold/util/uuid"
+import type { MountedSession, SetupContext } from "@aperfold/plugin/gui"
 import type Btw from "./index"
 import { btwChatView, btwTabView, createBtwState, transitionBtw, type BtwEffect, type BtwEvent } from "./machine"
 

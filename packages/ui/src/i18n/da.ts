@@ -108,7 +108,7 @@ export const dict = {
 
   "dialog.usageExceeded.freeTier.title": "Gratis grænse nået",
   "dialog.usageExceeded.freeTier.description":
-    "Abonnér på XaLL Code Go for $10/måned, og få pålidelig adgang til de bedste open source-modeller.",
+    "Abonnér på Tavi Code Go for $10/måned, og få pålidelig adgang til de bedste open source-modeller.",
   "dialog.usageExceeded.freeTier.actionLabel": "Abonnér",
 
   "ui.sessionTurn.status.delegating": "Delegerer arbejde",
@@ -285,8 +285,8 @@ export const dict = {
     "Modelbudgettet er nået · denne model er sat på pause, indtil det nulstilles",
   "ui.sessionTurn.budgetLimit.useFreeModel": "Brug en gratis model",
   "ui.sessionTurn.budgetLimit.switchModel": "Skift model",
-  "ui.sessionTurn.goLimit.title": "Du har nået din forbrugsgrænse for XaLL Code Go.",
-  "ui.sessionTurn.goLimit.lineReset": "Du har nået din forbrugsgrænse for XaLL Code Go. Den nulstilles kl. {{time}}.",
+  "ui.sessionTurn.goLimit.title": "Du har nået din forbrugsgrænse for Tavi Code Go.",
+  "ui.sessionTurn.goLimit.lineReset": "Du har nået din forbrugsgrænse for Tavi Code Go. Den nulstilles kl. {{time}}.",
   "dialog.usageExceeded.freeTier.reset": "Dine gratis beskeder nulstilles kl. {{time}}.",
   "ui.messagePart.compaction.queued": "Sessionskomprimering i kø",
   "ui.messagePart.compaction.done": "Komprimeret",

@@ -1,7 +1,7 @@
 import { expect } from "bun:test"
-import { SdkPlugins } from "@xall-ai/core/plugin/sdk"
-import { define } from "@xall-ai/plugin/effect/plugin"
-import { Rpc } from "@xall-ai/schema/rpc"
+import { SdkPlugins } from "@aperfold/core/plugin/sdk"
+import { define } from "@aperfold/plugin/effect/plugin"
+import { Rpc } from "@aperfold/schema/rpc"
 import { Context, Effect, Layer, Schema } from "effect"
 import { HttpEffect, HttpRouter, HttpServer } from "effect/http"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
@@ -113,7 +113,7 @@ it.live("waits for async plugin activation before dispatching RPCs on a cold loc
     const handler = Context.get(context, HttpRouter.HttpRouter)
       .asHttpEffect()
       .pipe(HttpEffect.toWebHandlerWith(context))
-    // Intentionally omit `pluginsLoaded(...)` to reproduce `xall --standalone run --session ... --mega-think`
+    // Intentionally omit `pluginsLoaded(...)` to reproduce `tavi --standalone run --session ... --mega-think`
     // calling `/api/rpc/...` while background plugin activation is still in flight.
     const url = new URL("/api/rpc/slow.rpc/ping", "http://opencode.local")
     url.searchParams.set("location[directory]", directory.path)

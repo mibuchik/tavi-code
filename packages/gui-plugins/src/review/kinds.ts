@@ -1,6 +1,6 @@
-import type { FileDiffInfo } from "@xall-ai/client/promise"
-import type { ChangeKind } from "@xall-ai/plugin/gui/review"
-import { artifactKind } from "@xall-ai/util/artifact"
+import type { FileDiffInfo } from "@aperfold/client/promise"
+import type { ChangeKind } from "@aperfold/plugin/gui/review"
+import { artifactKind } from "@aperfold/util/artifact"
 import { Match, Predicate } from "effect"
 
 export type RenderDiff = FileDiffInfo

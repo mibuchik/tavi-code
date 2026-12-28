@@ -1,5 +1,5 @@
 import { Show } from "solid-js"
-import { usePlugin } from "@xall-ai/plugin/gui"
+import { usePlugin } from "@aperfold/plugin/gui"
 import type definition from "./index"
 import type en from "./i18n/en"
 

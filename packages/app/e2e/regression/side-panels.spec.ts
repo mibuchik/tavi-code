@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 import { fileDiff, openSession } from "../utils/workspace"
 import { openReviewLauncher } from "../utils/side-panel"
-import { base64Encode } from "@xall-ai/util/encode"
+import { base64Encode } from "@aperfold/util/encode"
 
 test("review content stays aligned with the side region in both directions", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 })
@@ -35,7 +35,7 @@ test("review content stays aligned with the side region in both directions", asy
 
 test("new tab selection and closing stay in the focused pane", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const directory = "C:/XaLL Code/PaneNewTabs"
+  const directory = "C:/Tavi Code/PaneNewTabs"
   const key = `local\u0000${base64Encode(directory)}/ses_panenewtabs`
 
   await openSession(page, {
@@ -98,7 +98,7 @@ test("new tab selection and closing stay in the focused pane", async ({ page }) 
 
 test("closing another pane's tab keeps the side pane's New tab", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const directory = "C:/XaLL Code/OtherPaneClose"
+  const directory = "C:/Tavi Code/OtherPaneClose"
   const key = `local\u0000${base64Encode(directory)}/ses_otherpaneclose`
 
   await openSession(page, {
@@ -225,7 +225,7 @@ test("tabs in a narrow side strip shrink to keep their close buttons, and a tab'
   page,
 }) => {
   await page.setViewportSize({ width: 1000, height: 700 })
-  const directory = "C:/XaLL Code/NarrowStrip"
+  const directory = "C:/Tavi Code/NarrowStrip"
   const key = `local\u0000${base64Encode(directory)}/ses_narrowstrip`
   const files = ["a.md", "a-file-name-long-enough-to-overflow-the-side-strip-by-itself.md", "b.md"]
 
@@ -276,7 +276,7 @@ test("tabs in a narrow side strip shrink to keep their close buttons, and a tab'
 
 test("a reopened side tab returns to where it closed", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const directory = "C:/XaLL Code/ReopenPlace"
+  const directory = "C:/Tavi Code/ReopenPlace"
   const key = `local\u0000${base64Encode(directory)}/ses_reopenplace`
   const files = ["a.md", "b.md", "c.md"]
 
@@ -327,7 +327,7 @@ test("the new tab view lists recently closed tabs, expands to the rest, and keep
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const directory = "C:/XaLL Code/RecentlyClosed"
+  const directory = "C:/Tavi Code/RecentlyClosed"
   const key = `local\u0000${base64Encode(directory)}/ses_recentlyclosed`
 
   // Twelve files closed earlier, newest first, as the app stores them beside the strip.
@@ -390,7 +390,7 @@ test("the new tab view lists recently closed tabs, expands to the rest, and keep
 
 test("Mod+F finds in Markdown and HTML previews with the code view's find bar", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const directory = "C:/XaLL Code/PreviewFind"
+  const directory = "C:/Tavi Code/PreviewFind"
   const key = `local\u0000${base64Encode(directory)}/ses_previewfind`
 
   const files = new Map([

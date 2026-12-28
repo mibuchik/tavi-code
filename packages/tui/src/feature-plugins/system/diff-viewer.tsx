@@ -1,8 +1,8 @@
 /** @jsxImportSource @opentui/solid */
-import type { FileDiffInfo, LocationRef } from "@xall-ai/client"
-import type { Vcs } from "@xall-ai/schema/vcs"
-import { Plugin } from "@xall-ai/plugin/tui"
-import type { KeymapCommand, PanelInput, Route } from "@xall-ai/plugin/tui/context"
+import type { FileDiffInfo, LocationRef } from "@aperfold/client"
+import type { Vcs } from "@aperfold/schema/vcs"
+import { Plugin } from "@aperfold/plugin/tui"
+import type { KeymapCommand, PanelInput, Route } from "@aperfold/plugin/tui/context"
 import {
   MouseButton,
   TextAttributes,

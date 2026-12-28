@@ -1,13 +1,13 @@
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep, type WorkflowStepConfig } from "cloudflare:workers"
-import { R2Sql } from "@xall-ai/data-core/r2-sql"
-import { layer } from "@xall-ai/data-core/runtime"
+import { R2Sql } from "@aperfold/data-core/r2-sql"
+import { layer } from "@aperfold/data-core/runtime"
 import {
   deterministicFailureAsResult,
   planDataSync,
   syncRetentionCohort,
   syncStatPeriod,
   type DataSyncError,
-} from "@xall-ai/data-core/stat-sync"
+} from "@aperfold/data-core/stat-sync"
 import { Effect, Layer } from "effect"
 import type { DataSyncParams } from "./schedule"
 

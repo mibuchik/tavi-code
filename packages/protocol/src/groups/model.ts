@@ -1,5 +1,5 @@
-import { Model } from "@xall-ai/schema/model"
-import { Location } from "@xall-ai/schema/location"
+import { Model } from "@aperfold/schema/model"
+import { Location } from "@aperfold/schema/location"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import { ServiceUnavailableError } from "../errors.js"

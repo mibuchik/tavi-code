@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { FileContent } from "@xall-ai/plugin/gui"
+import type { FileContent } from "@aperfold/plugin/gui"
 import {
   createArtifactViewerState,
   createVideoOverlayState,

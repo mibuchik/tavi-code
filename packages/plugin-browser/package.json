@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@xall-ai/plugin-browser",
+  "name": "@aperfold/plugin-browser",
   "version": "2.4.1",
-  "description": "XaLL Code's desktop browser plugin",
+  "description": "Tavi Code's desktop browser plugin",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/mibuchik/tavi-code.git",
     "directory": "packages/plugin-browser"
   },
   "publishConfig": {
@@ -29,8 +29,8 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@xall-ai/plugin": "workspace:*",
-    "@xall-ai/schema": "workspace:*",
+    "@aperfold/plugin": "workspace:*",
+    "@aperfold/schema": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

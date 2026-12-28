@@ -1,10 +1,10 @@
 import "./product-lockup.css"
-import "@xall-ai/nav-menus/nav-menus.css"
-import { installNavMenus } from "@xall-ai/nav-menus"
+import "@aperfold/nav-menus/nav-menus.css"
+import { installNavMenus } from "@aperfold/nav-menus"
 import { onCleanup, onMount } from "solid-js"
 
 /**
- * The XaLL Code lockup, as on xall.local and the Console: the XaLL Code mark, linking to the site's home (right-click
+ * The Tavi Code lockup, as on xall.local and the Console: the Tavi Code mark, linking to the site's home (right-click
  * for the logo menu), then DATA, linking to the Data home (hover, or its chevron on touch screens, for the product
  * menu). The menus are the shared ones in packages/nav-menus.
  */

@@ -2,7 +2,8 @@
 node_modules
 .worktrees
 .env
-.env.local
+.env.*
+!.env.example
 .idea
 .vscode
 .codex
@@ -21,7 +22,10 @@ ts-dist
 /result
 refs
 Session.vim
+/tavi.json
+/tavi.jsonc
 /xall.json
+/xall.jsonc
 /opencode.json
 .venv
 .venv/
@@ -33,6 +37,7 @@ target
 .direnv/
 
 # Local dev files
+tavi-dev
 xall-dev
 opencode-dev
 RELEASE_REVIEW.md

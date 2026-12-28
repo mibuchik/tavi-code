@@ -1,4 +1,4 @@
-import { Xall, withMediaRefs, type MediaRequestOptions } from "@xall-ai/client/promise"
+import { Xall, withMediaRefs, type MediaRequestOptions } from "@aperfold/client/promise"
 import type { ServerConnection } from "@/runtime/server/registry"
 import { decode64 } from "@/runtime/persistence/base64"
 

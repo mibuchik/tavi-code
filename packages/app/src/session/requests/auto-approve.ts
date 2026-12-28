@@ -1,9 +1,9 @@
 import { createEffect, onCleanup, untrack } from "solid-js"
 import { createStore, produce } from "solid-js/store"
-import type { PermissionRequest } from "@xall-ai/client/promise"
-import type { Data } from "@xall-ai/client/solid"
-import { abort } from "@xall-ai/util/abort"
-import { uuid } from "@xall-ai/util/uuid"
+import type { PermissionRequest } from "@aperfold/client/promise"
+import type { Data } from "@aperfold/client/solid"
+import { abort } from "@aperfold/util/abort"
+import { uuid } from "@aperfold/util/uuid"
 import type { ServerSDK } from "@/runtime/server/client"
 import { projectSettingsKey, useSettings } from "@/settings/model"
 import {

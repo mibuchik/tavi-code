@@ -1,6 +1,6 @@
 import type { JSX } from "solid-js"
 import type { CliRenderer, MouseEvent, RGBA } from "@opentui/core"
-import { openUrl } from "@xall-ai/util/open"
+import { openUrl } from "@aperfold/util/open"
 
 export interface LinkProps {
   href: string

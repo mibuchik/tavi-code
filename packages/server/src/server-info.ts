@@ -9,7 +9,7 @@ export class Service extends Context.Service<
     readonly app: NonNullable<ServerOptions["app"]>
     readonly paths: { readonly tmp: string }
   }
->()("@xall-ai/server/ServerInfo") {}
+>()("@aperfold/server/ServerInfo") {}
 
 export function layer(urls: () => ReadonlyArray<string>, tmp: string, app: ServerOptions["app"] = {}) {
   return Layer.succeed(Service, Service.of({ urls, app, paths: { tmp } }))

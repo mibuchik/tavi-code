@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { Location } from "@xall-ai/core/location"
-import { Project } from "@xall-ai/core/project"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { Workspace } from "@xall-ai/core/workspace"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { Location } from "@aperfold/core/location"
+import { Project } from "@aperfold/core/project"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { Workspace } from "@aperfold/core/workspace"
 import { testEffect } from "./lib/effect"
 
 const workspaceID = Workspace.ID.make("wrk_test")

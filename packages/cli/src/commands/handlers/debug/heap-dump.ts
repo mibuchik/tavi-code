@@ -1,5 +1,5 @@
-import { ClientError, Xall } from "@xall-ai/client"
-import { Service } from "@xall-ai/client/effect/service"
+import { ClientError, Xall } from "@aperfold/client"
+import { Service } from "@aperfold/client/effect/service"
 import { Effect, Option, Predicate } from "effect"
 import { EOL } from "node:os"
 import path from "node:path"

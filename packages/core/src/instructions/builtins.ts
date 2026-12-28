@@ -1,8 +1,8 @@
 export * as InstructionBuiltIns from "./builtins.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, DateTime, Effect, Layer, Schema } from "effect"
-import { Global } from "@xall-ai/util/global"
+import { Global } from "@aperfold/util/global"
 import { Location } from "../location.js"
 import { Instructions } from "./index.js"
 
@@ -10,7 +10,7 @@ export interface Interface {
   readonly load: () => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/InstructionBuiltIns") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/InstructionBuiltIns") {}
 
 const layer = Layer.effect(
   Service,

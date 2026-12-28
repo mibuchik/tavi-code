@@ -1,11 +1,11 @@
-import { useDialog } from "@xall-ai/ui/context/dialog"
-import { uuid } from "@xall-ai/util/uuid"
+import { useDialog } from "@aperfold/ui/context/dialog"
+import { uuid } from "@aperfold/util/uuid"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
 import { ServerProvider } from "@/runtime/server/current"
 import { useGlobal } from "@/runtime/server/runtime"
 import { usePlatform } from "@/runtime/platform/platform"
 import { createEffect, lazy, Suspense } from "solid-js"
-import type { LocationRef } from "@xall-ai/client/promise"
+import type { LocationRef } from "@aperfold/client/promise"
 import { directoryPickerKind } from "./policy"
 
 const DirectoryPickerDialog = lazy(() =>

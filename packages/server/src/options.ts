@@ -1,8 +1,8 @@
-import { Database } from "@xall-ai/core/database/database"
-import { ModelsDev } from "@xall-ai/core/models-dev"
-import { PersistentPty } from "@xall-ai/core/persistent-pty"
+import { Database } from "@aperfold/core/database/database"
+import { ModelsDev } from "@aperfold/core/models-dev"
+import { PersistentPty } from "@aperfold/core/persistent-pty"
 import { Schema } from "effect"
-import type { LayerNodePlatform } from "@xall-ai/util/effect/app-node-platform"
+import type { LayerNodePlatform } from "@aperfold/util/effect/app-node-platform"
 
 export const ServerOptions = Schema.Struct({
   app: Schema.optional(
@@ -26,7 +26,7 @@ export const ServerOptions = Schema.Struct({
   ),
   models: Schema.optional(ModelsDev.Options),
   /**
-   * Replaces `globalThis.fetch` for XaLL Code's own HTTP requests: XaLL Code Console config, model requests, web fetch
+   * Replaces `globalThis.fetch` for Tavi Code's own HTTP requests: Tavi Code Console config, model requests, web fetch
    * and search, well-known config, and remote MCP servers. Agent code in Code Mode keeps `globalThis.fetch`. For
    * example, a Cloudflare Worker can route requests through a Service Binding.
    */

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { PersistentPtyInfo } from "@xall-ai/client"
+import type { PersistentPtyInfo } from "@aperfold/client"
 import {
   initialState,
   serverAvailable,

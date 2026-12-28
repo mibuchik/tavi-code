@@ -1,5 +1,5 @@
-import { Generate } from "@xall-ai/schema/generate"
-import { Model } from "@xall-ai/schema/model"
+import { Generate } from "@aperfold/schema/generate"
+import { Model } from "@aperfold/schema/model"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import {

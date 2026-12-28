@@ -44,7 +44,7 @@ import {
   type SessionMessageUser,
   type SessionInfo,
   type ModelInfo,
-} from "@xall-ai/client"
+} from "@aperfold/client"
 import { useLocal } from "../../context/local"
 import { Locale } from "../../util/locale"
 import { FilePath } from "../../ui/file-path"
@@ -73,6 +73,9 @@ import { statusLabel } from "../../component/dialog-workspace-file-changes"
 import { DialogMessage } from "./dialog-message"
 import { DialogFork } from "./dialog-fork"
 import { DialogTimeline } from "./dialog-timeline"
+import { TurnStrip } from "./turn-strip"
+import { SweepText } from "../../component/sweep-text"
+import { glow, illuminate, timing, useMotion } from "../../ui/motion"
 import { UsageLimitNotice, useLimitNotice, useUsageAlerts } from "../../component/usage"
 import { Composer } from "./composer"
 import { filetype } from "../../util/filetype"
@@ -116,9 +119,9 @@ import { switchLabel } from "../../util/model"
 import { findMessageBoundary, messageNavigationSlack } from "./message-navigation"
 import { stringWidth } from "../../util/string-width"
 import { useArgs } from "../../context/args"
-import { withTimestampedFallback } from "@xall-ai/util/session-title-fallback"
-import { SessionTurn } from "@xall-ai/util/session-turn"
-import { TextBoundary } from "@xall-ai/util/text-boundary"
+import { withTimestampedFallback } from "@aperfold/util/session-title-fallback"
+import { SessionTurn } from "@aperfold/util/session-turn"
+import { TextBoundary } from "@aperfold/util/text-boundary"
 import { useSessionTabs, type ScrollAnchor } from "../../context/session-tabs"
 import { createSingleFlight } from "../../util/single-flight"
 import { createDelayedPresence } from "../../util/delayed-presence"
@@ -296,6 +299,7 @@ export function Session(props: {
   )
   const boundaries = createMemo(() => messageBoundaryIDs(rows, messages()))
   const anchors = createTimelineAnchors()
+  const [viewportMessage, setViewportMessage] = createSignal<string>()
   const [navigationMessage, setNavigationMessage] = createSignal<string>()
   const [navigationSlack, setNavigationSlack] = createSignal(0)
   const [firstJump, setFirstJump] = createSignal<() => void>()
@@ -303,6 +307,11 @@ export function Session(props: {
   const sessionTabs = useSessionTabs()
   const [awayFromBottom, setAwayFromBottom] = createSignal(false)
   const [latestHovered, setLatestHovered] = createSignal(false)
+  const latestLight = useMotion()
+  createEffect(() => {
+    if (awayFromBottom() && !firstJump()) latestLight.play(timing.signal)
+    else latestLight.stop()
+  })
   let ensureAllRowsPending: (() => void)[] | undefined
   createEffect(() => {
     if (!awayFromBottom()) setLatestHovered(false)
@@ -569,6 +578,7 @@ export function Session(props: {
       if (item.screenY <= inset && (!anchor || item.screenY > anchor.screenY)) anchor = item
     }
     anchor ??= first
+    if (!unmounting) setViewportMessage(anchor?.target.type === "part" ? anchor.target.ref.messageID : undefined)
     if (anchor) sessionTabs.setScrollAnchor(sessionID, anchor)
     else sessionTabs.setScrollAnchor(sessionID, undefined)
   }
@@ -1488,6 +1498,18 @@ export function Session(props: {
               </scrollbox>
             </box>
             <box height={1} flexShrink={0} flexDirection="row" justifyContent="flex-end">
+              <Show when={!firstJump() && !disabled() && !composer.open && !session()?.parentID && contentWidth() >= 44 && terminalHeight() >= 16}>
+                <TurnStrip
+                  messages={messagesBeforeRevert()}
+                  models={models()}
+                  position={navigationMessage() ?? (awayFromBottom() ? viewportMessage() : undefined)}
+                  away={awayFromBottom()}
+                  more={data.session.message.more(route.sessionID)}
+                  sidebar={props.sidebarVisible}
+                  permission={promptedPermissions().length > 0}
+                  onJump={jumpToMessage}
+                />
+              </Show>
               <Show when={firstJump()}>
                 <text fg={theme.text.feedback.info.base}>Loading session history…</text>
               </Show>
@@ -1495,15 +1517,20 @@ export function Session(props: {
                 <box
                   id="session-jump-to-latest"
                   paddingLeft={1}
-                  onMouseOver={() => setLatestHovered(true)}
+                  onMouseOver={() => {
+                    setLatestHovered(true)
+                    latestLight.play(timing.focus)
+                  }}
                   onMouseOut={() => setLatestHovered(false)}
                   onMouseUp={toBottom}
                 >
-                  <text
+                  <SweepText
+                    sweep={latestLight.progress()}
+                    light={theme.text.action.primary.selected}
                     fg={latestHovered() ? theme.text.action.secondary.hovered : theme.text.action.secondary.base}
                   >
                     Jump to latest ↓
-                  </text>
+                  </SweepText>
                 </box>
               </Show>
             </box>
@@ -2399,6 +2426,8 @@ function UserMessage(props: { message: SessionMessageUser }) {
 
 function QueuedPromptDock(props: { prompts: { id: string; text: string }[]; onOpen: () => void }) {
   const theme = useTheme()
+  const queue = useMotion()
+  createEffect(on(() => props.prompts.length, () => queue.play(timing.signal, "join")))
   const [hover, setHover] = createSignal(false)
   const next = createMemo(() => props.prompts[0]?.text.replaceAll("\n", " "))
 
@@ -2406,7 +2435,7 @@ function QueuedPromptDock(props: { prompts: { id: string; text: string }[]; onOp
     <box
       marginBottom={1}
       border={["left"]}
-      borderColor={theme.border.base}
+      borderColor={illuminate(theme.border.base, theme.text.action.primary.selected, glow(queue.progress()))}
       customBorderChars={SplitBorder.customBorderChars}
       onMouseOver={() => setHover(true)}
       onMouseOut={() => setHover(false)}
@@ -2421,10 +2450,19 @@ function QueuedPromptDock(props: { prompts: { id: string; text: string }[]; onOp
         backgroundColor={hover() ? theme.decrease(theme.background.raised.base) : theme.background.raised.base}
         flexDirection="row"
       >
-        <text fg={theme.text.muted} wrapMode="none" truncate flexGrow={1} flexShrink={1} minWidth={0}>
+        <SweepText
+          sweep={queue.progress()}
+          light={theme.text.action.primary.selected}
+          fg={theme.text.muted}
+          wrapMode="none"
+          truncate
+          flexGrow={1}
+          flexShrink={1}
+          minWidth={0}
+        >
           <span style={{ fg: theme.text.base }}>{props.prompts.length} queued</span>
           <Show when={next()}>{(text) => <> · {text()}</>}</Show>
-        </text>
+        </SweepText>
       </box>
     </box>
   )
@@ -2450,7 +2488,7 @@ function FreeLimitNotice(props: { message: Pick<SessionMessageAssistant, "error"
     <box paddingLeft={3} flexDirection="column">
       <text fg={theme.text.muted}>You've used today's free messages.{reset() ? ` They reset at ${reset()}.` : ""}</text>
       <text fg={theme.text.muted}>
-        Upgrade to XaLL Code Go → <span style={{ fg: theme.text.base }}>/connect</span> · Switch model →{" "}
+        Upgrade to Tavi Code Go → <span style={{ fg: theme.text.base }}>/connect</span> · Switch model →{" "}
         <span style={{ fg: theme.text.base }}>/models</span>
       </text>
     </box>
@@ -2752,26 +2790,29 @@ function InlineTool(props: {
 
   const failed = createMemo(() => Boolean(error() && !denied()))
   const clickable = createMemo(() => Boolean(props.onClick || failed()))
+  const active = () => props.part.state.status === "running" || props.part.state.status === "streaming" || props.running
   const fg = createMemo(() => {
     if (props.color) return props.color
     if (permission()) return theme.text.feedback.warning.base
     if (failed()) return theme.text.feedback.error.base
     if (hover() && props.onClick) return theme.text.base
+    if (active()) return theme.text.action.primary.selected
     return theme.text.muted
   })
 
   return (
     <InlineToolRow
-      icon={props.icon}
+      icon={failed() ? "✗" : denied() ? "×" : props.icon}
+      iconColor={props.part.state.status === "completed" && !active() && props.icon === "✓" ? theme.text.feedback.success.base : undefined}
       color={fg()}
       errorColor={theme.text.feedback.error.base}
       failed={failed()}
       denied={Boolean(denied())}
       error={error()}
       errorExpanded={errorExpanded()}
-      complete={props.complete}
+      complete={props.complete || denied()}
       pending={props.pending}
-      spinner={props.spinner}
+      spinner={props.spinner ?? (active() && Boolean(props.complete))}
       status={props.status}
       onMouseOver={() => clickable() && setHover(true)}
       onMouseOut={() => setHover(false)}
@@ -2808,6 +2849,7 @@ type BlockToolProps = {
   children?: JSX.Element
   onClick?: () => void
   part?: SessionMessageAssistantTool
+  active?: boolean
   spinner?: boolean
   error?: string
   errorColor?: RGBA
@@ -2823,6 +2865,13 @@ function BlockTool(props: BlockToolProps) {
     stripAnsi(props.error ?? (props.part?.state.status === "error" ? props.part.state.error.message : "")),
   )
   const permission = useToolPermission(() => props.part)
+  const edge = createMemo(() => {
+    if (permission()) return theme.text.feedback.warning.base
+    if (error()) return props.errorColor ?? theme.text.feedback.error.base
+    if (props.active || props.spinner || props.part?.state.status === "running" || props.part?.state.status === "streaming")
+      return theme.text.action.primary.selected
+    return theme.border.base
+  })
   return (
     <box
       border={["left"]}
@@ -2834,7 +2883,7 @@ function BlockTool(props: BlockToolProps) {
       gap={1}
       backgroundColor={hover() ? theme.decrease(background()) : background()}
       customBorderChars={SplitBorder.customBorderChars}
-      borderColor={theme.background.base}
+      borderColor={edge()}
       onMouseOver={() => props.onClick && setHover(true)}
       onMouseOut={() => setHover(false)}
       onMouseUp={() => {
@@ -3037,7 +3086,7 @@ function ShellDisplay(props: {
   }
 
   return (
-    <BlockTool part={props.part} error={props.error} onClick={expandable() ? toggle : undefined}>
+    <BlockTool part={props.part} active={isRunning()} error={props.error} onClick={expandable() ? toggle : undefined}>
       <box gap={1}>
         <Show
           when={props.command}

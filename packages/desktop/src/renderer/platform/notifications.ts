@@ -1,4 +1,4 @@
-import type { Platform } from "@xall-ai/app/desktop"
+import type { Platform } from "@aperfold/app/desktop"
 import type { ElectronAPI } from "../api-types"
 
 type DesktopNotifyAPI = Pick<ElectronAPI, "getWindowFocused" | "showWindow" | "setWindowFocus">
@@ -15,7 +15,7 @@ export function createDesktopNotify(api: DesktopNotifyAPI): Platform["notify"] {
 
     const notification = new Notification(title, {
       body: description ?? "",
-      icon: "https://xall.local/favicon-96x96-v3.png",
+      icon: "https://aperfold.vercel.app/brand/favicon.svg",
       silent: true,
     })
 

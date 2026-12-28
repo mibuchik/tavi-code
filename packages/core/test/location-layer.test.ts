@@ -1,9 +1,9 @@
-import type { FileSystem } from "@xall-ai/core/filesystem"
+import type { FileSystem } from "@aperfold/core/filesystem"
 import fs from "fs/promises"
 import path from "path"
 import { describe, expect } from "bun:test"
-import { Event } from "@xall-ai/schema/config"
-import { Money } from "@xall-ai/schema/money"
+import { Event } from "@aperfold/schema/config"
+import { Money } from "@aperfold/schema/money"
 import {
   Context,
   DateTime,
@@ -24,26 +24,26 @@ import {
   Stream,
 } from "effect"
 import { TestClock } from "effect/testing"
-import { Agent } from "@xall-ai/core/agent"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Global } from "@xall-ai/util/global"
-import { LocationServiceMap, type LocationServices } from "@xall-ai/core/location-services"
-import { LocationActivity } from "@xall-ai/core/location-activity"
-import { Location } from "@xall-ai/core/location"
-import { LocationLifecycle } from "@xall-ai/core/location-lifecycle"
-import { Config } from "@xall-ai/core/config"
-import { LocationWatcher } from "@xall-ai/core/filesystem/location-watcher"
-import { Plugin } from "@xall-ai/core/plugin"
-import { Model } from "@xall-ai/core/model"
-import { Project } from "@xall-ai/core/project"
-import { PluginHooks } from "@xall-ai/core/plugin/hooks"
-import { Provider } from "@xall-ai/core/provider"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { Session } from "@xall-ai/core/session"
-import { Workspace } from "@xall-ai/core/workspace"
-import { SessionEvent } from "@xall-ai/core/session/event"
-import { SessionRunnerModel } from "@xall-ai/core/session/runner/model"
+import { Agent } from "@aperfold/core/agent"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Global } from "@aperfold/util/global"
+import { LocationServiceMap, type LocationServices } from "@aperfold/core/location-services"
+import { LocationActivity } from "@aperfold/core/location-activity"
+import { Location } from "@aperfold/core/location"
+import { LocationLifecycle } from "@aperfold/core/location-lifecycle"
+import { Config } from "@aperfold/core/config"
+import { LocationWatcher } from "@aperfold/core/filesystem/location-watcher"
+import { Plugin } from "@aperfold/core/plugin"
+import { Model } from "@aperfold/core/model"
+import { Project } from "@aperfold/core/project"
+import { PluginHooks } from "@aperfold/core/plugin/hooks"
+import { Provider } from "@aperfold/core/provider"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { Session } from "@aperfold/core/session"
+import { Workspace } from "@aperfold/core/workspace"
+import { SessionEvent } from "@aperfold/core/session/event"
+import { SessionRunnerModel } from "@aperfold/core/session/runner/model"
 import { tmpdir, tmpdirScoped } from "./fixture/tmpdir"
 import { tempGlobalLayer } from "./fixture/global"
 import { offlineModels } from "./fixture/models"
@@ -712,7 +712,7 @@ describe("LocationServiceMap", () => {
             const modelState = yield* Model.Service
             yield* providers.transform((editor) => {
               editor.update(Provider.ID.make("aliased"), (provider) => {
-                provider.package = "@xall-ai/ai/providers/openai"
+                provider.package = "@aperfold/ai/providers/openai"
               })
               editor.models.update(Provider.ID.make("aliased"), Model.ID.make("fast"), (model) => {
                 // Catalog id and package model id intentionally differ, like gpt-5.5-fast -> gpt-5.5.
@@ -765,7 +765,7 @@ describe("LocationServiceMap", () => {
             yield* providers.transform((editor) => {
               for (const id of ["router", "other"])
                 editor.update(Provider.ID.make(id), (provider) => {
-                  provider.package = "@xall-ai/ai/providers/openai"
+                  provider.package = "@aperfold/ai/providers/openai"
                 })
               editor.models.update(router, Model.ID.make("auto"), () => {})
               editor.models.update(router, Model.ID.make("hidden"), (model) => {

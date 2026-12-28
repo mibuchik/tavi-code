@@ -1,14 +1,14 @@
-# XaLL Code V2 Effect Plugin API
+# Tavi Code V2 Effect Plugin API
 
 The Effect plugin API grants plugins two in-process capabilities:
 
-- `hook` installs behavior at an XaLL Code extension point.
+- `hook` installs behavior at a Tavi Code extension point.
 - `reload` reruns every transform hook for a stateful domain.
 
 ## Defining A Plugin
 
 ```ts
-import { Plugin } from "@xall-ai/plugin/effect"
+import { Plugin } from "@aperfold/plugin/effect"
 import { Effect } from "effect"
 
 export default Plugin.define({

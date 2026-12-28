@@ -1,10 +1,10 @@
 export * as McpPool from "./pool.js"
 
 import type { AuthProvider } from "@modelcontextprotocol/client"
-import type { Mcp } from "@xall-ai/schema/mcp"
-import { CrossSpawnSpawner } from "@xall-ai/util/cross-spawn-spawner"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import { httpFetch } from "@xall-ai/util/effect/app-node-platform"
+import type { Mcp } from "@aperfold/schema/mcp"
+import { CrossSpawnSpawner } from "@aperfold/util/cross-spawn-spawner"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import { httpFetch } from "@aperfold/util/effect/app-node-platform"
 import { Cause, Context, Deferred, Effect, Exit, Fiber, FiberSet, Layer, Scope, Semaphore } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
@@ -38,7 +38,7 @@ export interface Interface {
   readonly connection: (input: Input) => McpConnection.Connection
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/McpPool") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/McpPool") {}
 
 /**
  * Everything that could make two connections behave differently, so only identical ones are shared.

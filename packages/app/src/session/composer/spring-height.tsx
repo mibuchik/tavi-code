@@ -16,8 +16,8 @@ import {
   prefersReducedMotion,
   Spring,
   type DurationOptions,
-} from "@xall-ai/ui/motion"
-import { motionTuning } from "@xall-ai/ui/motion-tuning"
+} from "@aperfold/ui/motion"
+import { motionTuning } from "@aperfold/ui/motion-tuning"
 import {
   createGrowState,
   createMorphState,

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@xall-ai/plugin",
+  "name": "@aperfold/plugin",
   "version": "2.4.1",
   "type": "module",
   "license": "MIT",
@@ -42,15 +42,15 @@
   ],
   "dependencies": {
     "@ai-sdk/provider": "3.0.8",
-    "@xall-ai/ai": "workspace:*",
-    "@xall-ai/client": "workspace:*",
-    "@xall-ai/protocol": "workspace:*",
-    "@xall-ai/schema": "workspace:*",
-    "@xall-ai/util": "workspace:*",
+    "@aperfold/ai": "workspace:*",
+    "@aperfold/client": "workspace:*",
+    "@aperfold/protocol": "workspace:*",
+    "@aperfold/schema": "workspace:*",
+    "@aperfold/util": "workspace:*",
     "effect": "catalog:"
   },
   "peerDependencies": {
-    "@xall-ai/theme": "workspace:*",
+    "@aperfold/theme": "workspace:*",
     "@opentui/core": ">=0.8.4",
     "@opentui/solid": ">=0.8.4",
     "electron": "*",
@@ -59,7 +59,7 @@
     "vite-plugin-solid": ">=2.11"
   },
   "peerDependenciesMeta": {
-    "@xall-ai/theme": {
+    "@aperfold/theme": {
       "optional": true
     },
     "@opentui/core": {
@@ -82,7 +82,7 @@
     }
   },
   "devDependencies": {
-    "@xall-ai/theme": "workspace:*",
+    "@aperfold/theme": "workspace:*",
     "@opentui/core": "catalog:",
     "@opentui/solid": "catalog:",
     "@tsconfig/bun": "catalog:",
@@ -97,7 +97,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/mibuchik/tavi-code.git",
     "directory": "packages/plugin"
   }
 }

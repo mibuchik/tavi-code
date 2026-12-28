@@ -1,6 +1,6 @@
 import { EOL } from "node:os"
 import { Cause, Effect, Exit, Option } from "effect"
-import { Npm } from "@xall-ai/util/npm"
+import { Npm } from "@aperfold/util/npm"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
 import { inspect } from "./inventory"

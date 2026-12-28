@@ -1,23 +1,23 @@
 import { describe, expect } from "bun:test"
 import { Context, Effect, Layer } from "effect"
 import type { HttpClientError } from "effect/http"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Permission } from "@xall-ai/core/permission"
-import { KV } from "@xall-ai/core/kv"
-import { Form } from "@xall-ai/core/form"
-import { WebSearch } from "@xall-ai/core/websearch"
-import { Session } from "@xall-ai/core/session"
-import { toSessionError } from "@xall-ai/core/session/to-session-error"
-import { Tool } from "@xall-ai/core/tool"
-import { WebSearchTool } from "@xall-ai/core/tool/plugin/websearch"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Permission } from "@aperfold/core/permission"
+import { KV } from "@aperfold/core/kv"
+import { Form } from "@aperfold/core/form"
+import { WebSearch } from "@aperfold/core/websearch"
+import { Session } from "@aperfold/core/session"
+import { toSessionError } from "@aperfold/core/session/to-session-error"
+import { Tool } from "@aperfold/core/tool"
+import { WebSearchTool } from "@aperfold/core/tool/plugin/websearch"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { testEffect } from "./lib/effect"
 import { permissionLayer } from "./lib/permission"
 import { toolIdentity, executeTool, registerToolPlugin, toolDefinitions, toolNodeReplacements } from "./lib/tool"
 import { webSearchHost } from "./plugin/host"
 import { TestWebSearch } from "./lib/websearch"
-import type { SessionContext } from "@xall-ai/plugin/effect/session"
+import type { SessionContext } from "@aperfold/plugin/effect/session"
 
 // The plugin's `context` hook, which edits the tools offered to the model.
 const contextHooks: ((event: SessionContext) => Effect.Effect<void>)[] = []
@@ -236,7 +236,7 @@ describe("WebSearchTool registration", () => {
           fields: [
             {
               key: "choice",
-              description: "Allow XaLL Code to search the web for up-to-date information?",
+              description: "Allow Tavi Code to search the web for up-to-date information?",
               type: "string",
               required: true,
               custom: false,

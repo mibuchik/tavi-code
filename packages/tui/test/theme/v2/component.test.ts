@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test"
 import { createSignal } from "solid-js"
 import { RGBA } from "@opentui/core"
-import { resolveTheme, selectTheme } from "@xall-ai/theme/tui"
+import { resolveTheme, selectTheme } from "@aperfold/theme/tui"
 import { createComponentTheme } from "../../../src/theme/component"
-import { getXallTheme } from "../../../src/theme"
+import { getTaviTheme } from "../../../src/theme"
 
 test("provides reactive properties, states, surfaces, and color operations", () => {
-  const [resolved, setResolved] = createSignal(resolveTheme(selectTheme(getXallTheme(), "light")))
+  const [resolved, setResolved] = createSignal(resolveTheme(selectTheme(getTaviTheme(), "light")))
   const theme = createComponentTheme(resolved)
   const current = theme.surface("dialog")
 
@@ -74,12 +74,12 @@ test("provides reactive properties, states, surfaces, and color operations", () 
   expect(current.surface("dialog")).toBe(current)
   expect(current.categorical.map((scale) => scale[500])).toEqual(resolved().categorical.map((scale) => scale[500]))
   expect(current.text.base).toBe(resolved().surface("dialog").text.base)
-  expect(current.background.base).toBe(resolved().background.raised.base)
+  expect(current.background.base).toBe(resolved().hue.neutral[900])
   expect(current.background.action.primary.focused).toBe(resolved().surface("dialog").background.action.primary.focused)
   expect(current.background.action.primary.hovered).toBe(resolved().background.raised.high)
   expect(current.background.formfield.selected).toBe(resolved().surface("dialog").background.formfield.selected)
 
-  setResolved(resolveTheme(selectTheme(getXallTheme(), "dark")))
+  setResolved(resolveTheme(selectTheme(getTaviTheme(), "dark")))
   expect(current.text.base).toBe(resolved().surface("dialog").text.base)
   expect(current.background.base).toBe(resolved().background.raised.base)
   expect(current.decrease(current.background.raised.base, 1)).toBe(resolved().hue.neutral[600])

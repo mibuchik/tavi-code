@@ -1,5 +1,5 @@
-import { Service, type Endpoint, type EnsureOptions } from "@xall-ai/client/effect/service"
-import { ClientError, isUnauthorizedError, Xall } from "@xall-ai/client/promise"
+import { Service, type Endpoint, type EnsureOptions } from "@aperfold/client/effect/service"
+import { ClientError, isUnauthorizedError, Xall } from "@aperfold/client/promise"
 import { XALL_VERSION } from "../version"
 import { Effect, Option, Redacted } from "effect"
 import { Server as ServerFlag, Standalone as StandaloneFlag } from "../commands/commands"

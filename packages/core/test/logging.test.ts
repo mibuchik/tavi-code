@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import path from "path"
-import { Global } from "@xall-ai/util/global"
-import { Logging } from "@xall-ai/util/observability/logging"
+import { Global } from "@aperfold/util/global"
+import { Logging } from "@aperfold/util/observability/logging"
 
 describe("Logging", () => {
   test("uses a local-specific log file for local installs", () => {

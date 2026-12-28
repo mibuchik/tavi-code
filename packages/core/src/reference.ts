@@ -1,9 +1,9 @@
 export * as Reference from "./reference.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, Effect, Layer, Scope } from "effect"
-import { Reference } from "@xall-ai/schema/reference"
-import { Global } from "@xall-ai/util/global"
+import { Reference } from "@aperfold/schema/reference"
+import { Global } from "@aperfold/util/global"
 import { Bus } from "./bus.js"
 import { Repository } from "./repository.js"
 import { RepositoryCache } from "./repository-cache.js"
@@ -19,7 +19,7 @@ export type GitSource = Reference.GitSource
 export const Source = Reference.Source
 export type Source = Reference.Source
 
-export { Event } from "@xall-ai/schema/reference"
+export { Event } from "@aperfold/schema/reference"
 
 export const Info = Reference.Info
 export type Info = Reference.Info
@@ -39,7 +39,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly list: () => Effect.Effect<Info[]>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Reference") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Reference") {}
 
 const layer = Layer.effect(
   Service,

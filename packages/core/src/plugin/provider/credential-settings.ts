@@ -1,5 +1,5 @@
 import { Effect } from "effect"
-import type { Context } from "@xall-ai/plugin/effect/plugin"
+import type { Context } from "@aperfold/plugin/effect/plugin"
 import { Credential } from "../../credential.js"
 import type { Provider } from "../../provider.js"
 import { ProviderRefresh } from "./refresh.js"

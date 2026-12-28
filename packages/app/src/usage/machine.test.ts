@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { UsageLimitsInfo } from "@xall-ai/client/promise"
+import type { UsageLimitsInfo } from "@aperfold/client/promise"
 import {
   selectUsageDialogView,
   startUsageDialog,

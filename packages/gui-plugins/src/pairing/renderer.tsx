@@ -1,6 +1,6 @@
 import { lazy, onCleanup, Suspense } from "solid-js"
-import { Command, SettingsPage, type Plugin } from "@xall-ai/plugin/gui"
-import { onIdle } from "@xall-ai/plugin/gui/builtin"
+import { Command, SettingsPage, type Plugin } from "@aperfold/plugin/gui"
+import { onIdle } from "@aperfold/plugin/gui/builtin"
 import { Pairing } from "./contract"
 import type definition from "./index"
 

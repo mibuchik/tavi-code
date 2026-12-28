@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
-import { ConfigModel } from "@xall-ai/schema/config/model"
-import { Model } from "@xall-ai/schema/model"
-import { Provider } from "@xall-ai/schema/provider"
+import { ConfigModel } from "@aperfold/schema/config/model"
+import { Model } from "@aperfold/schema/model"
+import { Provider } from "@aperfold/schema/provider"
 import { Schema } from "effect"
 
 const decode = Schema.decodeUnknownSync(ConfigModel.Selection)

@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "bun:test"
-import type { SessionMessageAssistantTool } from "@xall-ai/client/promise"
+import type { SessionMessageAssistantTool } from "@aperfold/client/promise"
 import {
   CliRenderEvents,
   MarkdownRenderable,

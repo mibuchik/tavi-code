@@ -16,7 +16,7 @@ import { awsErrorType, providerCodes } from "./utils/provider-codes.js"
 const patterns = [
   /prompt is too long/i,
   /input is too long for (?:the )?(?:requested|selected) model/i,
-  // XaLL Code Go
+  // Tavi Code Go
   /too large for the model'?s configured input limit/i,
   // Cloudflare Workers AI reports this as HTTP 413.
   /exceeded this model context window limit/i,
@@ -86,7 +86,7 @@ export const isContextOverflowFailure = (failure: unknown) =>
  */
 export const isRetryable = (error: AIError) => error.isRetryable
 
-// XaLL Code Zen reports account caps as typed 429/402 errors that are not throttles.
+// Tavi Code Zen reports account caps as typed 429/402 errors that are not throttles.
 const QUOTA_CODES = new Set([
   "insufficient_quota",
   "usage_not_included",
@@ -138,7 +138,7 @@ const CONTENT_POLICY_CODES = new Set([
   "image_safety",
   "content_blocked",
 ])
-// XaLL Code Zen replaces upstream codes outside its allow-list but keeps the original
+// Tavi Code Zen replaces upstream codes outside its allow-list but keeps the original
 // as a `[code]` label at the start of the rewritten message.
 const GATEWAY_CODE_LABEL = /^[^:\n]+: \[([A-Za-z0-9_.-]+)\]/
 // xAI reports an invalid API key as HTTP 400 with the generic `invalid-argument` code.

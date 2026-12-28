@@ -1,9 +1,9 @@
 import { Effect } from "effect"
 import { ChildProcess } from "effect/process"
-import { isRecord } from "@xall-ai/util/record"
-import { FSUtil } from "@xall-ai/util/fs-util"
-import { Npm } from "@xall-ai/util/npm"
-import { AppProcess } from "@xall-ai/util/process"
+import { isRecord } from "@aperfold/util/record"
+import { FSUtil } from "@aperfold/util/fs-util"
+import { Npm } from "@aperfold/util/npm"
+import { AppProcess } from "@aperfold/util/process"
 import { which } from "../util/which.js"
 
 export interface Info {

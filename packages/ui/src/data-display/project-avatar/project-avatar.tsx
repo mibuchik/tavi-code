@@ -80,7 +80,7 @@ export function getProjectAvatarSource(id?: string, icon?: { color?: string; url
 
   if (icon?.color) return undefined
 
-  if (id && XALL_PROJECT_IDS.has(id)) return "https://xall.local/favicon.svg"
+  if (id && XALL_PROJECT_IDS.has(id)) return "https://aperfold.vercel.app/brand/favicon.svg"
 
   return icon?.url
 }

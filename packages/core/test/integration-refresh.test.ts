@@ -1,10 +1,10 @@
 import { expect } from "bun:test"
 import { Context, Deferred, Effect, Fiber, Layer } from "effect"
 import { TestClock } from "effect/testing"
-import { Node } from "@xall-ai/util/effect/app-node"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Credential } from "@xall-ai/core/credential"
-import { Integration } from "@xall-ai/core/integration"
+import { Node } from "@aperfold/util/effect/app-node"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Credential } from "@aperfold/core/credential"
+import { Integration } from "@aperfold/core/integration"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(Layer.empty)

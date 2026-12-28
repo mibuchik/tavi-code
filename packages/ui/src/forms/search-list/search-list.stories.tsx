@@ -1,6 +1,6 @@
 import { createEffect, createMemo } from "solid-js"
 import { createStore } from "solid-js/store"
-import { Keybind } from "@xall-ai/ui/keybind"
+import { Keybind } from "@aperfold/ui/keybind"
 import { SearchHighlight, SearchList } from "./search-list"
 
 type Row = { id: string; section: string; title: string; description: string; keybind?: string[] }

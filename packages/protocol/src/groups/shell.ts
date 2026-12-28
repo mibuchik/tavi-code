@@ -1,5 +1,5 @@
-import { Shell } from "@xall-ai/schema/shell"
-import { Location } from "@xall-ai/schema/location"
+import { Shell } from "@aperfold/schema/shell"
+import { Location } from "@aperfold/schema/location"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import { ShellNotFoundError } from "../errors.js"

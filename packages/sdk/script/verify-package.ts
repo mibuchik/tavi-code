@@ -101,8 +101,8 @@ try {
     ),
     Bun.write(
       join(consumer, "worker.js"),
-      `import { bodyDigest } from "@xall-ai/core/models-dev"
-import { XallWorkerd } from "@xall-ai/sdk/workerd"
+      `import { bodyDigest } from "@aperfold/core/models-dev"
+import { XallWorkerd } from "@aperfold/sdk/workerd"
 
 export class XallDO {
   constructor(state) {
@@ -191,21 +191,21 @@ try {
     Bun.write(
       join(consumer, "imports.mjs"),
       `const modules = await Promise.all([
-  import("@xall-ai/sdk"),
-  import("@xall-ai/sdk/effect"),
-  import("@xall-ai/sdk/workerd"),
-  import("@xall-ai/sdk/workerd/effect"),
+  import("@aperfold/sdk"),
+  import("@aperfold/sdk/effect"),
+  import("@aperfold/sdk/workerd"),
+  import("@aperfold/sdk/workerd/effect"),
 ])
 
 for (const module of modules) {
-  const api = module.XaLL Code ?? module.XallWorkerd
+  const api = module.Tavi Code ?? module.XallWorkerd
   if (typeof api?.create !== "function") throw new Error("Packed SDK entrypoint is missing create()")
 }
 `,
     ),
   ])
 
-  const sdk = archives.get("@xall-ai/sdk")
+  const sdk = archives.get("@aperfold/sdk")
   if (!sdk) throw new Error("Packed SDK archive was not created")
   await $`npm install --ignore-scripts --no-audit --no-fund --package-lock=false ${sdk} wrangler@4.110.0`.cwd(consumer)
   const runtimes = (await $`npm ls effect --all --parseable`.cwd(consumer).text()).trim().split("\n")

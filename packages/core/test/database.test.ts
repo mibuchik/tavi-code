@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test"
 import { chmod, stat, writeFile } from "node:fs/promises"
 import path from "path"
 import { Effect, Layer } from "effect"
-import { Database } from "@xall-ai/core/database/database"
-import { Global } from "@xall-ai/util/global"
+import { Database } from "@aperfold/core/database/database"
+import { Global } from "@aperfold/util/global"
 import { tmpdir } from "./fixture/tmpdir"
 
 // Read while the connection is open: SQLite may remove the sidecars on close.

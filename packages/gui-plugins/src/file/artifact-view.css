@@ -1,4 +1,4 @@
-@import "@xall-ai/ui/document-surface.css";
+@import "@aperfold/ui/document-surface.css";
 
 [data-slot="artifact-view"] {
   --opencode-diffs-bg: var(--v2-background-bg-layer-01);

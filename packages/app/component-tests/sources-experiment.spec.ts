@@ -1,5 +1,5 @@
-import type { SessionMessageInfo } from "@xall-ai/client/promise"
-import type { MotionKnob } from "@xall-ai/ui/motion-tuning"
+import type { SessionMessageInfo } from "@aperfold/client/promise"
+import type { MotionKnob } from "@aperfold/ui/motion-tuning"
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 
 const source = (path: string) => sourceURL(new URL(path, import.meta.url))

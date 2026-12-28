@@ -59,17 +59,16 @@ export function DocsCodeGallery(props: { reference?: boolean }) {
         <Tabs files label="Files" items={files} />
       </Item>
 
-      <Item name="Package-manager tabs" when="The same install command in npm, bun, pnpm and yarn.">
+      <Item name="Installation tabs" when="Choose a platform or build from source.">
         <Tabs
           label="Package manager"
           items={docsInstalls
-            .filter((item) => ["npm", "bun", "pnpm", "yarn"].includes(item.label))
             .map((item) => ({ label: item.label, code: item.code, shell: true }))}
         />
       </Item>
 
       <Item name="Terminal command" when="Something to paste into a shell; Copy drops the $ prompt.">
-        <Terminal lines={['$ opencode run "Explain this repository"']} />
+        <Terminal lines={['$ tavi run "Explain this repository"']} />
       </Item>
 
       <Show when={!props.reference}>
@@ -121,10 +120,10 @@ export function DocsCodeGallery(props: { reference?: boolean }) {
       <Item name="Long multi-command script" when="A setup run top to bottom, one command per line.">
         <Terminal
           lines={[
-            "$ curl -fsSL https://xall.local/v2/install | bash",
+            "$ curl -fsSL https://raw.githubusercontent.com/mibuchik/tavi-code/main/scripts/install.sh | bash",
             "$ cd my-app",
             "$ opencode auth login",
-            '$ opencode run --model opencode/claude-opus-5-5 "Add a health check route"',
+            '$ tavi run --model opencode/claude-opus-5-5 "Add a health check route"',
             "$ opencode service restart",
           ]}
         />
@@ -214,7 +213,7 @@ export function DocsCodeGallery(props: { reference?: boolean }) {
       <Item name="Long lines" when="Wider than the column, so the block scrolls sideways; code never wraps.">
         <Terminal
           lines={[
-            '$ opencode run --standalone --model opencode/claude-opus-5-5 "Review this repository for correctness and summarize any issues with file and line references"',
+            '$ tavi run --standalone --model opencode/claude-opus-5-5 "Review this repository for correctness and summarize any issues with file and line references"',
           ]}
         />
       </Item>
@@ -250,9 +249,9 @@ export function DocsCodeGallery(props: { reference?: boolean }) {
       </Item>
 
       <Item name="CLI reference" when="Each command, its flags and an example.">
-        <CodeFrame variant="cli" kind="usage" label="Usage" copy="opencode run [message..]">
+        <CodeFrame variant="cli" kind="usage" label="Usage" copy="tavi run [message..]">
           <pre>
-            <code>opencode run [message..]</code>
+            <code>tavi run [message..]</code>
           </pre>
         </CodeFrame>
         <Table
@@ -310,7 +309,7 @@ export function DocsCodeGallery(props: { reference?: boolean }) {
           </li>
           <li>
             <p>
-              <strong>Restart XaLL Code.</strong> Plugins load on start.
+              <strong>Restart Tavi Code.</strong> Plugins load on start.
             </p>
             <Terminal lines={["$ opencode service restart"]} />
           </li>
@@ -320,7 +319,7 @@ export function DocsCodeGallery(props: { reference?: boolean }) {
       <Item name="Inline code" when="Names in running text: files, keys, commands.">
         <p>
           Set <code>model</code> to <code>opencode/claude-opus-5-5</code> in <code>opencode.jsonc</code>, then run{" "}
-          <code>opencode run "fix the tests"</code>.
+          <code>tavi run "fix the tests"</code>.
         </p>
       </Item>
     </div>
@@ -649,7 +648,7 @@ const permissionsFile = `{
   ],
 }`
 
-const workflow = `name: XaLL Code review
+const workflow = `name: Tavi Code review
 on: [pull_request]
 
 jobs:
@@ -657,8 +656,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm install --global @xall-ai/cli
-      - run: opencode run --standalone --model opencode/claude-opus-5-5 "Review this repository"`
+      - run: curl -fsSL https://raw.githubusercontent.com/mibuchik/tavi-code/main/scripts/install.sh | bash
+      - run: tavi run --standalone --model opencode/claude-opus-5-5 "Review this repository"`
 
 const env = `# Loaded by your shell or CI, never committed
 ANTHROPIC_API_KEY=sk-ant-...

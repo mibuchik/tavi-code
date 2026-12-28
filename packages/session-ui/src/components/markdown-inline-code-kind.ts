@@ -1,4 +1,4 @@
-import { parsePathLineSuffix } from "@xall-ai/util/path"
+import { parsePathLineSuffix } from "@aperfold/util/path"
 
 // Common files with no extension. Anything else needs a `.` or `/` to look like a file.
 const fileNames = new Set([

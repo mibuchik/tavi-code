@@ -47,7 +47,7 @@ describe("sortModelOptions", () => {
     expect(sorted.map((model) => model.title)).toEqual(["xallmi-lem:latest", "Claude Opus 4", "GPT 5"])
   })
 
-  test("keeps ungrouped results free-first regardless of XaLL Code provider", () => {
+  test("keeps ungrouped results free-first regardless of Tavi Code provider", () => {
     const sorted = sortModelOptions(
       [
         { providerID: "opencode-go", title: "Go model" },
@@ -80,7 +80,7 @@ describe("sortModelOptions", () => {
     expect(sorted.map((model) => model.title)).toEqual(["Claude Sonnet 4", "Claude Opus 4"])
   })
 
-  test("preserves the server's order for free XaLL Code models", () => {
+  test("preserves the server's order for free Tavi Code models", () => {
     // `Model.available()` puts the preferred free models first, then the rest newest-first.
     const serverOrder = [
       "Big Pickle",
@@ -92,7 +92,7 @@ describe("sortModelOptions", () => {
     const options = serverOrder.map((title, index) => ({
       value: { providerID: "opencode", modelID: title.toLowerCase().replaceAll(" ", "-") },
       providerID: "opencode",
-      providerName: "XaLL Code Zen",
+      providerName: "Tavi Code Zen",
       releaseDate: index === 0 ? 1000 : 5000 - index,
       title,
       free: true,

@@ -1,5 +1,5 @@
-import type { XallEvent } from "@xall-ai/client"
-import type { SelectedEvent, SubscribeOptions } from "@xall-ai/client/promise/api"
+import type { XallEvent } from "@aperfold/client"
+import type { SelectedEvent, SubscribeOptions } from "@aperfold/client/promise/api"
 
 type EventType = Exclude<XallEvent["type"], "server.connected">
 

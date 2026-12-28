@@ -1,5 +1,5 @@
-import type { ReferenceApi } from "@xall-ai/client/promise/api"
-import type { ReferenceGitSource, ReferenceLocalSource } from "@xall-ai/client"
+import type { ReferenceApi } from "@aperfold/client/promise/api"
+import type { ReferenceGitSource, ReferenceLocalSource } from "@aperfold/client"
 import type { Transform } from "./registration.js"
 
 export interface ReferenceEditor {

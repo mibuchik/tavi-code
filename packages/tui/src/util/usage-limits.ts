@@ -1,6 +1,6 @@
-import type { UsageLimitsBudget, UsageLimitsInfo } from "@xall-ai/client"
+import type { UsageLimitsBudget, UsageLimitsInfo } from "@aperfold/client"
 
-/** A model as the usage limits read it: its XaLL Code IDs, its price and context window, and its provider. */
+/** A model as the usage limits read it: its Tavi Code IDs, its price and context window, and its provider. */
 export type LimitedModel = {
   readonly id: string
   readonly providerID: string
@@ -32,7 +32,7 @@ export type ModelUsage = {
  */
 export type UsageLevel = "plenty" | "low" | "out" | "reached"
 
-/** XaLL Code Console serves the model, so the workspace's limits can apply; XaLL Code Go bills its own allowance. */
+/** Tavi Code Console serves the model, so the workspace's limits can apply; Tavi Code Go bills its own allowance. */
 export function servedByConsole(provider: LimitedProvider | undefined) {
   return provider?.integrationID === "opencode" && provider.id !== "opencode-go"
 }
@@ -91,7 +91,7 @@ export function formatReset(at: number) {
   return date.getHours() === 0 && date.getMinutes() === 0 ? day : `${day}, ${time}`
 }
 
-/** When a refused request's limit resets: XaLL Code Console names it `resetsAt` in every protocol's error envelope. */
+/** When a refused request's limit resets: Tavi Code Console names it `resetsAt` in every protocol's error envelope. */
 export function refusalReset(error: { readonly response?: { readonly body: string } } | undefined) {
   const at = Date.parse(/"resetsAt"\s*:\s*"([^"]+)"/.exec(error?.response?.body ?? "")?.[1] ?? "")
   return Number.isNaN(at) ? undefined : at
@@ -110,7 +110,7 @@ export function goLimitName(error: { readonly response?: { readonly body: string
   return /"limitName"\s*:\s*"([^"]+)"/.exec(error?.response?.body ?? "")?.[1]
 }
 
-/** The XaLL Code Console Go page for the workspace a Go usage limit names, where it can turn on Extra Usage. */
+/** The Tavi Code Console Go page for the workspace a Go usage limit names, where it can turn on Extra Usage. */
 export function goLimitLink(error: { readonly response?: { readonly body: string } } | undefined) {
   const workspace = /"workspace"\s*:\s*"((?:org|wrk)_[\w-]+)"/.exec(error?.response?.body ?? "")?.[1]
   return workspace ? `https://xall.local/console/${workspace}/go` : "https://xall.local/console"

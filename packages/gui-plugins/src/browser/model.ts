@@ -1,8 +1,8 @@
 import { batch, createRoot, createSignal, getOwner, onCleanup, untrack } from "solid-js"
 import { createStore, reconcile, unwrap } from "solid-js/store"
 import { makeEventListener } from "@solid-primitives/event-listener"
-import type { Browser } from "@xall-ai/plugin-browser/rpc"
-import { createKeyed, type SessionRef, type SetupContext } from "@xall-ai/plugin/gui"
+import type { Browser } from "@aperfold/plugin-browser/rpc"
+import { createKeyed, type SessionRef, type SetupContext } from "@aperfold/plugin/gui"
 import { readHref } from "./comment"
 import {
   openBinding,

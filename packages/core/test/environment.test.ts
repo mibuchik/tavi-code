@@ -2,8 +2,8 @@ import fs from "node:fs/promises"
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
-import { CrossSpawnSpawner } from "@xall-ai/util/cross-spawn-spawner"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { CrossSpawnSpawner } from "@aperfold/util/cross-spawn-spawner"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
 import { EnvironmentUnavailable } from "../src/environment/unavailable"
 import {
   execDefaults,

@@ -3,10 +3,10 @@ import { Portal } from "solid-js/web"
 import { Option, Schema } from "effect"
 import { createRemoteControls, type ControlDescriptor, type State, type Value } from "knobs"
 import { KnobsPanel } from "knobs/solid"
-import { Icon } from "@xall-ai/ui/icon"
-import { IconButton } from "@xall-ai/ui/icon-button"
-import { springStyle } from "@xall-ai/ui/motion/solid"
-import { motionPresets, motionTuning, type MotionKnob } from "@xall-ai/ui/motion-tuning"
+import { Icon } from "@aperfold/ui/icon"
+import { IconButton } from "@aperfold/ui/icon-button"
+import { springStyle } from "@aperfold/ui/motion/solid"
+import { motionPresets, motionTuning, type MotionKnob } from "@aperfold/ui/motion-tuning"
 import {
   activeFeaturePreset,
   applyFeaturePreset,
@@ -17,9 +17,9 @@ import {
   reset,
   resetFeature,
   type MotionFeature,
-} from "@xall-ai/ui/motion-tuning-features"
-import { applyMotion } from "@xall-ai/ui/motion-tuning-fields"
-import { usePlugin } from "@xall-ai/plugin/gui"
+} from "@aperfold/ui/motion-tuning-features"
+import { applyMotion } from "@aperfold/ui/motion-tuning-fields"
+import { usePlugin } from "@aperfold/plugin/gui"
 import {
   createMotionState,
   MOTION_WIDE_AT,

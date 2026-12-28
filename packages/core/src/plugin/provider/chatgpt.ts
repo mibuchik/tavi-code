@@ -1,6 +1,6 @@
-import type { IntegrationOAuthMethodRegistration } from "@xall-ai/plugin/effect/integration"
-import type { Context } from "@xall-ai/plugin/effect/plugin"
-import { define } from "@xall-ai/plugin/effect/plugin"
+import type { IntegrationOAuthMethodRegistration } from "@aperfold/plugin/effect/integration"
+import type { Context } from "@aperfold/plugin/effect/plugin"
+import { define } from "@aperfold/plugin/effect/plugin"
 // import { Deferred, Duration, Effect, Option, Schema, Semaphore, Stream } from "effect"
 import { Deferred, Effect, Equal, Option, Schema, Semaphore } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
@@ -21,7 +21,7 @@ import { ProviderRefresh } from "./refresh.js"
 
 // First-time sign-in registers a user-owned client; OpenAI returns its issued client ID on the callback.
 const registrationClientID = "dynamic_agent_client"
-const agentName = "XaLL Code"
+const agentName = "Tavi Code"
 const issuer = "https://auth.openai.com"
 const tokenURL = `${issuer}/api/accounts/oauth/token`
 const resource = "https://api.openai.com/v1"
@@ -446,7 +446,7 @@ function deriveModel(remote: RemoteModel, previous: Model.Info): Model.Info {
   return {
     ...previous,
     name: previous.id === previous.modelID ? remote.display_name : previous.name,
-    package: previous.package ?? "@xall-ai/ai/providers/openai",
+    package: previous.package ?? "@aperfold/ai/providers/openai",
     capabilities: {
       ...previous.capabilities,
       input: remote.input_modalities.filter((modality) => modality === "text" || modality === "image"),

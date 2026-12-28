@@ -1,11 +1,11 @@
 import { createSignal, Show } from "solid-js"
 import { render } from "solid-js/web"
-import { DialogProvider } from "@xall-ai/ui/context/dialog"
-import { I18nProvider, useI18n } from "@xall-ai/ui/context/i18n"
+import { DialogProvider } from "@aperfold/ui/context/dialog"
+import { I18nProvider, useI18n } from "@aperfold/ui/context/i18n"
 import { Markdown } from "../src/components/markdown"
 import { preloadMarkdown } from "../src/components/markdown-cache"
 import { MarkdownProvider, type MarkdownLocalFileExists } from "../src/context/markdown"
-import { Xall } from "@xall-ai/client/promise"
+import { Xall } from "@aperfold/client/promise"
 import { readLocalImage } from "../../app/src/runtime/server/image"
 
 export {

@@ -25,7 +25,7 @@ export const dict = {
   "session.background.subagent.many": "{{count}} підагентів",
   "settings.about.otherContributor.few": "{{count}} інші",
   "settings.about.otherContributor.many": "{{count}} інших",
-  "desktop.menu.app": "XaLL Code",
+  "desktop.menu.app": "Tavi Code",
   "desktop.menu.file": "Файл",
   "desktop.menu.edit": "Редагування",
   "desktop.menu.view": "Вигляд",
@@ -64,19 +64,19 @@ export const dict = {
   "desktop.menu.nextProject": "Наступний проєкт",
   "desktop.menu.minimize": "Згорнути",
   "desktop.menu.maximize": "Розгорнути",
-  "desktop.menu.documentation": "Документація XaLL Code",
+  "desktop.menu.documentation": "Документація Tavi Code",
   "desktop.menu.supportForum": "Форум підтримки",
   "desktop.menu.shareFeedback": "Надіслати відгук",
   "desktop.menu.reportBug": "Повідомити про помилку",
-  "desktop.menu.ariaLabel": "Меню XaLL Code",
+  "desktop.menu.ariaLabel": "Меню Tavi Code",
 
   "desktop.recovery.action.relaunch": "Запустити повторно",
   "desktop.recovery.action.exportLogs": "Експортувати журнали",
   "desktop.recovery.action.keepWaiting": "Продовжити очікування",
   "desktop.recovery.action.quit": "Завершити роботу",
-  "desktop.recovery.loadFailed": "Не вдалося завантажити XaLL Code",
-  "desktop.recovery.terminated": "Роботу вікна XaLL Code несподівано завершено",
-  "desktop.recovery.unresponsive": "XaLL Code не відповідає",
+  "desktop.recovery.loadFailed": "Не вдалося завантажити Tavi Code",
+  "desktop.recovery.terminated": "Роботу вікна Tavi Code несподівано завершено",
+  "desktop.recovery.unresponsive": "Tavi Code не відповідає",
   "desktop.recovery.unresponsive.detail":
     "Ви можете повторно запустити програму, відкрити журнали або продовжити очікування.",
   "desktop.recovery.loadFailed.detail": "Вікно: {{window}}\nURL: {{url}}\nПомилка: {{code}} {{description}}",
@@ -181,7 +181,7 @@ export const dict = {
   "dialog.model.manage": "Керувати моделями",
   "dialog.model.manage.description": "Налаштуйте, які моделі відображатимуться у виборі моделей.",
 
-  "dialog.model.unpaid.freeModels.title": "Безкоштовні моделі від XaLL Code",
+  "dialog.model.unpaid.freeModels.title": "Безкоштовні моделі від Tavi Code",
   "dialog.model.unpaid.addMore.title": "Додати більше моделей від популярних провайдерів",
   "dialog.model.unpaid.viewMoreProviders": "Переглянути ще понад 70 провайдерів",
 
@@ -193,7 +193,7 @@ export const dict = {
   "provider.connect.status.waiting": "Очікування авторизації",
   "provider.connect.status.failed": "Авторизація не вдалася: {{error}}",
   "provider.connect.apiKey.description":
-    "Введіть ключ API {{provider}}, щоб підключити обліковий запис і використовувати моделі {{provider}} у XaLL Code.",
+    "Введіть ключ API {{provider}}, щоб підключити обліковий запис і використовувати моделі {{provider}} у Tavi Code.",
   "provider.connect.apiKey.label": "Ключ API {{provider}}",
   "provider.connect.apiKey.placeholder": "Ключ API",
   "provider.connect.apiKey.required": "Ключ API обов'язковий",
@@ -329,7 +329,7 @@ export const dict = {
   "error.page.action.checkUpdates": "Перевірити оновлення",
   "error.page.action.updateTo": "Оновити до {{version}}",
   "error.page.circular": "[Циклічне]",
-  "error.page.report.prefix": "Будь ласка, повідомте про цю помилку команді XaLL Code",
+  "error.page.report.prefix": "Будь ласка, повідомте про цю помилку команді Tavi Code",
   "error.page.report.discord": "у Discord",
   "error.page.version": "Версія: {{version}}",
 
@@ -352,9 +352,9 @@ export const dict = {
   "error.chain.responseBody": "Тіло відповіді:\n{{body}}",
   "error.chain.didYouMean": "Можливо, ви мали на увазі: {{suggestions}}",
   "error.chain.modelNotFound": "Модель не знайдено: {{provider}}/{{model}}",
-  "error.chain.checkConfig": "Перевірте назви провайдерів/моделей у конфігурації (xall.json)",
+  "error.chain.checkConfig": "Перевірте назви провайдерів/моделей у конфігурації (tavi.json)",
   "error.chain.mcpFailed":
-    'Сервер MCP "{{name}}" не працює. Зверніть увагу, XaLL Code ще не підтримує автентифікацію MCP.',
+    'Сервер MCP "{{name}}" не працює. Зверніть увагу, Tavi Code ще не підтримує автентифікацію MCP.',
   "error.chain.providerAuthFailed": "Автентифікація провайдера не вдалася ({{provider}}): {{message}}",
   "error.chain.providerInitFailed":
     'Не вдалося ініціалізувати провайдера "{{provider}}". Перевірте облікові дані та конфігурацію.',
@@ -474,16 +474,16 @@ export const dict = {
   "settings.general.section.sounds": "Звукові ефекти",
 
   "settings.general.row.language.title": "Мова",
-  "settings.general.row.language.description": "Змінити мову інтерфейсу XaLL Code",
+  "settings.general.row.language.description": "Змінити мову інтерфейсу Tavi Code",
   "settings.general.row.shell.title": "Командна оболонка термінала",
   "settings.general.row.shell.description":
     "Виберіть оболонку для термінала. Сумісні оболонки також використовуються для викликів інструментів агента.",
   "settings.general.row.shell.autoDefault": "Автоматично (за замовчуванням)",
   "settings.general.row.shell.terminalOnly": "тільки термінал",
   "settings.general.row.colorScheme.title": "Кольорова схема",
-  "settings.general.row.colorScheme.description": "Виберіть, чи XaLL Code використовує системну, світлу або темну тему",
+  "settings.general.row.colorScheme.description": "Виберіть, чи Tavi Code використовує системну, світлу або темну тему",
   "settings.general.row.theme.title": "Тема",
-  "settings.general.row.theme.description": "Налаштуйте тему XaLL Code.",
+  "settings.general.row.theme.description": "Налаштуйте тему Tavi Code.",
   "settings.general.row.font.title": "Шрифт коду",
   "settings.general.row.font.description": "Налаштуйте шрифт, який використовується в блоках коду",
   "settings.general.row.terminalFont.title": "Шрифт термінала",
@@ -700,7 +700,7 @@ export const dict = {
   "command.project.copyID": "Копіювати ідентифікатор проєкту",
   "command.session.copyID": "Копіювати ідентифікатор сеансу",
   "server.row.incompatible":
-    "На цьому сервері працює XaLL Code {{version}}, несумісний із застосунком. Щоб продовжити, оновіть його до XaLL Code V2.",
+    "На цьому сервері працює Tavi Code {{version}}, несумісний із застосунком. Щоб продовжити, оновіть його до Tavi Code V2.",
   "toast.session.copyID.failed.title": "Не вдалося скопіювати ідентифікатор сеансу",
   "toast.session.copyID.failed.description": "Під час копіювання ідентифікатора сеансу сталася помилка",
   "toast.project.copyID.failed.title": "Не вдалося скопіювати ідентифікатор проєкту",
@@ -710,7 +710,7 @@ export const dict = {
   "error.page.action.reload": "Перезавантажити",
   "session.error.incompatible": "Ця версія сервера не підтримується",
   "session.error.incompatible.description":
-    "На сервері {{server}} працює XaLL Code {{version}}, несумісний із застосунком. Щоб продовжити, оновіть сервер до XaLL Code V2.",
+    "На сервері {{server}} працює Tavi Code {{version}}, несумісний із застосунком. Щоб продовжити, оновіть сервер до Tavi Code V2.",
   "session.background.moveInline": "Натисніть {{keybind}}, щоб перемістити поточну роботу у фоновий режим",
   "dialog.server.menu.hide": "Сховати зі списку проєктів",
   "dialog.server.menu.show": "Показати у списку проєктів",
@@ -763,9 +763,9 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} іншого",
   "settings.about.firstPublished": "Вперше опубліковано в Міссурі, США",
   "settings.about.firstIllustrated": "Вперше проілюстровано в Лондоні, Англія",
-  "settings.about.website": "www.xall.local",
-  "settings.about.description": "XaLL Code, агент кодування з відкритим кодом",
-  "settings.about.trademark": "XaLL Code є зареєстрованою торговою маркою Anomaly Innovations, Inc.",
+  "settings.about.website": "aperfold.vercel.app",
+  "settings.about.description": "Tavi Code, агент кодування з відкритим кодом",
+  "settings.about.publisher": "Tavi Code · Aperfold",
   "settings.about.typeset": "Набір на Inter та IBM Plex Mono",
   "settings.about.tagline": "AI не може створити чудове програмне забезпечення без вас",
   "settings.about.copyright": "© Anomaly Innovations, Inc.",
@@ -817,7 +817,7 @@ export const dict = {
   "server.connect.failed": "Не вдалося підключитися. Перевірте адресу сервера та пароль, потім повторіть спробу.",
   "server.connect.scan": "Сканувати QR-код",
   "server.connect.scan.description": "Наведіть камеру на QR-код, показаний opencode pair.",
-  "server.connect.scan.invalid": "Це не код підключення XaLL Code. Відскануйте код, показаний opencode pair.",
+  "server.connect.scan.invalid": "Це не код підключення Tavi Code. Відскануйте код, показаний opencode pair.",
   "server.connect.camera": "Камера для сполучення",
   "server.connect.camera.starting": "Відкриваємо камеру…",
   "server.connect.mixedContent":
@@ -857,19 +857,19 @@ export const dict = {
     "Виберіть провайдера пошуку, якого агенти використовуватимуть для пошуку в інтернеті.",
   "settings.projects.search.placeholder": "Шукати проєкти",
   "project.settings.name.title": "Назва проєкту",
-  "project.settings.name.description": "Назва, що відображається для цього проєкту у всьому XaLL Code",
+  "project.settings.name.description": "Назва, що відображається для цього проєкту у всьому Tavi Code",
   "project.settings.icon.description":
     "Рекомендовано: 128×128px. Клацніть або перетягніть для завантаження зображення.",
   "project.settings.color.description": "Використовується для іконки проєкту, коли не встановлено власне зображення",
   "project.settings.worktree.startup.description": "Виконується один раз після створення нового робочого дерева",
-  "project.settings.worktree.startup.hint.base": "Використовуйте $XALL_WORKTREE_BASE для базового робочого дерева.",
-  "project.settings.worktree.startup.hint.new": "Використовуйте $XALL_WORKTREE_PATH для нового робочого дерева.",
+  "project.settings.worktree.startup.hint.base": "Використовуйте $TAVI_WORKTREE_BASE для базового робочого дерева.",
+  "project.settings.worktree.startup.hint.new": "Використовуйте $TAVI_WORKTREE_PATH для нового робочого дерева.",
   "project.settings.extensions.empty.mcps.title": "Поки немає MCP",
-  "project.settings.extensions.empty.mcps.description": "MCP, доступні для XaLL Code, з’являться тут",
+  "project.settings.extensions.empty.mcps.description": "MCP, доступні для Tavi Code, з’являться тут",
   "project.settings.extensions.empty.plugins.title": "Поки немає плагінів",
-  "project.settings.extensions.empty.plugins.description": "Плагіни, доступні для XaLL Code, з’являться тут",
+  "project.settings.extensions.empty.plugins.description": "Плагіни, доступні для Tavi Code, з’являться тут",
   "project.settings.extensions.empty.skills.title": "Поки немає навичок",
-  "project.settings.extensions.empty.skills.description": "Навички, доступні для XaLL Code, з’являться тут",
+  "project.settings.extensions.empty.skills.description": "Навички, доступні для Tavi Code, з’являться тут",
   "project.settings.extensions.lsp.configured": "Налаштовані мовні сервери",
   "project.settings.extensions.lsp.status.enabled": "Увімкнено в конфігурації",
   "project.settings.extensions.lsp.status.disabled": "Вимкнено в конфігурації",
@@ -889,7 +889,7 @@ export const dict = {
   "settings.timeline.collapsed.label": "{{activity}} згорнуте",
   "session.new.workspace.search.empty": "Немає підходящих робочих дерев",
   "settings.workspaces.description": "Перегляньте робочі дерева та керуйте використанням диска",
-  "settings.workspaces.empty.description": "Робочі дерева, створені в XaLL Code, з’являться тут",
+  "settings.workspaces.empty.description": "Робочі дерева, створені в Tavi Code, з’являться тут",
   "settings.workspaces.sessions.filtered.one": "{{count}} сесія",
   "settings.workspaces.sessions.filtered.other": "{{count}} сесії",
   "settings.workspaces.deleteAll.confirm.one": "Це назавжди видалить {{count}} вибране робоче дерево.",
@@ -925,22 +925,22 @@ export const dict = {
   "voice.captions.hide": "Приховати субтитри",
   "voice.connecting": "Підключення…",
   "voice.you": "Ви:",
-  "voice.assistant": "XaLL Code:",
+  "voice.assistant": "Tavi Code:",
   "voice.failure.unavailable": "Для голосових викликів на цьому сервері потрібен ключ API OpenAI.",
   "voice.failure.microphone": "Для виклику потрібен доступ до мікрофона.",
   "voice.failure.dropped": "Виклик перервано.",
   "voice.failure.connection": "Не вдалося встановити виклик.",
-  "desktop.microphoneUsage": "XaLL Code використовує ваш мікрофон для голосових викликів.",
+  "desktop.microphoneUsage": "Tavi Code використовує ваш мікрофон для голосових викликів.",
   "desktop.documentsFolderUsage":
-    "XaLL Code використовує файли з папки «Документи» для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
+    "Tavi Code використовує файли з папки «Документи» для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
   "desktop.desktopFolderUsage":
-    "XaLL Code використовує файли на робочому столі для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
+    "Tavi Code використовує файли на робочому столі для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
   "desktop.downloadsFolderUsage":
-    "XaLL Code використовує файли з папки «Завантаження» для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
+    "Tavi Code використовує файли з папки «Завантаження» для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
   "desktop.networkVolumesUsage":
-    "XaLL Code використовує файли на мережевих томах для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
+    "Tavi Code використовує файли на мережевих томах для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
   "desktop.removableVolumesUsage":
-    "XaLL Code використовує файли на знімних томах для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
+    "Tavi Code використовує файли на знімних томах для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
   "desktop.contextMenu.spellcheck": "Перевірка правопису",
   "desktop.contextMenu.spellcheckLanguages": "Мови перевірки правопису",
   "session.location.unavailable": "Розташування сесії недоступне",
@@ -953,7 +953,7 @@ export const dict = {
   "session.location.moving": "Переміщення сесії…",
   "session.location.moveFailed": "Не вдалося перемістити сесію",
   "server.thisComputer": "Цей комп’ютер",
-  "command.provider.connect.description": "Увійдіть в XaLL Code Go, XaLL Code Console або до іншого провайдера моделей",
+  "command.provider.connect.description": "Увійдіть в Tavi Code Go, Tavi Code Console або до іншого провайдера моделей",
   "command.config.reload": "Перезавантажити конфігурацію",
   "command.config.reload.description":
     "Перезавантажити агентів, команди, навички, сервери MCP і плагіни з вашої конфігурації",
@@ -961,7 +961,7 @@ export const dict = {
   "command.config.reload.done": "Конфігурацію перезавантажено",
   "command.config.reload.failed": "Не вдалося перезавантажити конфігурацію",
   "command.usage.view": "Переглянути використання",
-  "command.usage.view.description": "Переглянути ліміт XaLL Code Go і бюджети Console",
+  "command.usage.view.description": "Переглянути ліміт Tavi Code Go і бюджети Console",
   "command.session.branch.choose": "Вибрати базову гілку",
   "session.location.toggle": "Перемкнути розташування сесії",
   "command.commands.search": "Пошук команд",
@@ -982,7 +982,7 @@ export const dict = {
   "palette.group.settings": "Налаштування",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Інтеграції",
-  "dialog.provider.description": "Підключіть сервіси, щоб XaLL Code міг їх використовувати.",
+  "dialog.provider.description": "Підключіть сервіси, щоб Tavi Code міг їх використовувати.",
   "dialog.provider.group.services": "Сервіси",
   "dialog.provider.environmentOnly": "Лише середовище",
   "dialog.provider.signInRequired": "Потрібно увійти →",
@@ -1011,11 +1011,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Підключення",
   "provider.connect.breadcrumb.label": "Кроки підключення",
   "provider.connect.methods.description": "Виберіть спосіб підключення {{provider}}.",
-  "provider.connect.opencode.name": "XaLL Code Console",
-  "provider.connect.opencode.freeName": "XaLL Code Free",
+  "provider.connect.opencode.name": "Tavi Code Console",
+  "provider.connect.opencode.freeName": "Tavi Code Free",
   "provider.connect.console.retry": "Спробувати ще раз",
   "provider.connect.console.serviceKeyDescription":
-    "Підключіться за допомогою ключа API сервісного облікового запису з XaLL Code Console.",
+    "Підключіться за допомогою ключа API сервісного облікового запису з Tavi Code Console.",
   "provider.connect.console.instructions":
     "Продовжте у браузері. Переконайтеся, що показаний там код збігається з кодом нижче.",
   "provider.connect.console.deviceCode": "Код пристрою",
@@ -1040,7 +1040,7 @@ export const dict = {
   "provider.connect.models.available": "Доступні моделі",
   "provider.connect.chatgptWelcome.title": "ChatGPT підключено",
   "provider.connect.chatgptWelcome.description":
-    "Відповідні запити в XaLL Code можуть використовувати ваш план ChatGPT.",
+    "Відповідні запити в Tavi Code можуть використовувати ваш план ChatGPT.",
   "provider.connect.chatgptWelcome.usage": "Керуйте використанням у налаштуваннях ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Зрозуміло",
   "provider.connect.models.list": "Моделі, доступні від {{provider}}",
@@ -1050,7 +1050,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Закрити",
   "provider.connect.console.refreshFailed":
     "Обліковий запис підключено, але не вдалося завантажити ваші моделі. Спробуйте оновити їх ще раз.",
-  "provider.connect.console.connected": "XaLL Code підключено",
+  "provider.connect.console.connected": "Tavi Code підключено",
   "provider.connect.console.noModels":
     "Обліковий запис підключено, але в цьому робочому просторі Console немає доступних моделей. Перевірте його налаштування в Console, потім оновіть.",
   "provider.connect.console.modelsLoading": "Ваші моделі ще завантажуються. Оновіть, щоб перевірити знову.",
@@ -1058,7 +1058,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Відкриття браузера",
   "provider.connect.remote.label": "на {{server}}",
   "provider.connect.remote.description":
-    "Ваші облікові дані XaLL Code зберігатимуться на цьому сервері. Моделі будуть доступні через цей сервер.",
+    "Ваші облікові дані Tavi Code зберігатимуться на цьому сервері. Моделі будуть доступні через цей сервер.",
   "provider.connect.claudeAgent.description":
     "Використовуйте свій план Claude або інший вхід у Claude Code. Спершу встановіть Claude Code і увійдіть.",
   "provider.connect.claudeAgent.install": "Встановити Claude Code",
@@ -1092,7 +1092,7 @@ export const dict = {
     "Не вдалося відкрити браузер. Виберіть «Відкрити браузер», щоб спробувати ще раз.",
   "provider.connect.oauth.paste.toggle": "Входите з іншого пристрою?",
   "provider.connect.oauth.paste.description":
-    "Якщо браузер не може зв’язатися з машиною, на якій працює XaLL Code, вставте URL, на який вас перенаправило.",
+    "Якщо браузер не може зв’язатися з машиною, на якій працює Tavi Code, вставте URL, на який вас перенаправило.",
   "provider.connect.oauth.expired": "Термін дії авторизації минув",
   "model.details.input.text": "Текст",
   "model.details.input.image": "Зображення",
@@ -1129,7 +1129,7 @@ export const dict = {
   "dialog.mcp.signIn": "Увійти",
   "dialog.mcp.signIn.open": "Увійти в {{name}}",
   "dialog.mcp.signIn.description":
-    "Відкриється браузер, щоб ви могли увійти в {{name}}. Якщо він не може зв’язатися з машиною, на якій працює XaLL Code, вставте нижче URL, на який вас перенаправило.",
+    "Відкриється браузер, щоб ви могли увійти в {{name}}. Якщо він не може зв’язатися з машиною, на якій працює Tavi Code, вставте нижче URL, на який вас перенаправило.",
   "dialog.mcp.signIn.syncFailed": "Вхід виконано, але не вдалося оновити {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Сервер MCP: {{name}}\nСтатус: помилка\nКонфігурація: mcp.servers.{{name}}\nПомилка: {{error}}",
@@ -1171,7 +1171,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Не вдалося зв’язатися з {{url}}. Переконайтеся, що цей пристрій має доступ до сервера, і спробуйте ще раз.",
   "server.connect.link.legacy":
-    "Цей код сполучення зі старішої версії XaLL Code. Оновіть XaLL Code на сервері, потім знову виконайте opencode pair.",
+    "Цей код сполучення зі старішої версії Tavi Code. Оновіть Tavi Code на сервері, потім знову виконайте opencode pair.",
   "server.connect.camera.native":
     "Ця сторінка не може використовувати камеру через HTTP. Вставте посилання для сполучення вище.",
   "dialog.server.signedOut":
@@ -1193,7 +1193,7 @@ export const dict = {
   "home.sessions.load.timeout": "Сервер не відповідав занадто довго",
   "tips.browse.title": "Керуйте своїм браузером",
   "tips.browse.description":
-    "Дозвольте XaLL Code працювати у вашому браузері з вашими вкладками, входами та розширеннями.",
+    "Дозвольте Tavi Code працювати у вашому браузері з вашими вкладками, входами та розширеннями.",
   "tips.browse.install": "Встановити",
   "tips.hex.title": "Використовуйте голос",
   "tips.hex.description":
@@ -1406,7 +1406,7 @@ export const dict = {
     'Перемикачі вимикають лише інтерфейс плагіна в настільному застосунку. Щоб вимкнути його серверну частину, додайте "-<id>" до plugins у глобальному opencode.json, а щоб вимкнути частину TUI — додайте "-" та ID його TUI-плагіна до plugins у cli.json.',
   "settings.about.copyVersionFailed": "Не вдалося скопіювати версію",
   "settings.about.notices.title": "Повідомлення третіх сторін",
-  "settings.about.notices.description": "XaLL Code містить таке програмне забезпечення з відкритим кодом.",
+  "settings.about.notices.description": "Tavi Code містить таке програмне забезпечення з відкритим кодом.",
   "settings.about.notices.license": "Текст ліцензії",
   "settings.about.notices.fonts.title": "Шрифти в попередньому перегляді Office",
   "settings.about.notices.fonts.description":
@@ -1450,7 +1450,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Не вдалося завантажити джерела розширень",
   "settings.extensions.console.temporary":
     "Перемикачі тимчасово керують підключеннями MCP для поточного проєкту, а не вашими налаштуваннями Console. Зміни конфігурації сервера можуть знову їх підключити.",
-  "settings.extensions.console.replaced": "Замінює XaLL Code Console",
+  "settings.extensions.console.replaced": "Замінює Tavi Code Console",
   "settings.extensions.console.connect": "Підключити {{name}} у Console",
   "settings.extensions.console.manage": "Керувати {{name}} у Console",
   "project.settings.autoAccept.description": "Схвалювати запити дозволів цього проєкту без запитання",
@@ -1531,8 +1531,8 @@ export const dict = {
   "lab.noControls": "Ця історія не має елементів керування",
   "lab.grid": "Сітка",
   "usage.title": "Використання",
-  "usage.section.go": "XaLL Code Go",
-  "usage.section.console": "XaLL Code Console",
+  "usage.section.go": "Tavi Code Go",
+  "usage.section.console": "Tavi Code Console",
   "usage.workspace.fallback": "ваш робочий простір",
   "usage.time": "{{date}} о {{time}} ({{zone}})",
   "usage.go.rolling": "Ковзний",
@@ -1597,8 +1597,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Скидання бюджетів {{time}}",
   "usage.footer.creditsOnly": "Витрати обмежені лише кредитами {{workspace}}",
   "usage.footer.details": "Переглянути деталі",
-  "usage.signedOut.title": "Ви не увійшли в XaLL Code Console",
-  "usage.signedOut.body": "Підключіть XaLL Code Console, щоб бачити бюджети робочого простору та використання Go.",
+  "usage.signedOut.title": "Ви не увійшли в Tavi Code Console",
+  "usage.signedOut.body": "Підключіть Tavi Code Console, щоб бачити бюджети робочого простору та використання Go.",
   "usage.error": "Не вдалося завантажити ліміти використання.",
   "usage.retry": "Спробувати ще раз",
 }

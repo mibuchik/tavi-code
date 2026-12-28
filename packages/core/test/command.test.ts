@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test"
-import { Command } from "@xall-ai/core/command"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { Session } from "@xall-ai/schema/session"
+import { Command } from "@aperfold/core/command"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { Session } from "@aperfold/schema/session"
 import { Effect } from "effect"
 import { testEffect } from "./lib/effect"
 

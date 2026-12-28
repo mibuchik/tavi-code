@@ -1,4 +1,4 @@
-import { base64Encode } from "@xall-ai/util/encode"
+import { base64Encode } from "@aperfold/util/encode"
 import type { Page } from "@playwright/test"
 
 /**

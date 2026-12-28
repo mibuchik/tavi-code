@@ -2,16 +2,16 @@ import { expect } from "bun:test"
 import path from "path"
 import fs from "fs/promises"
 import { Effect, Exit, Fiber, Stream, Tracer } from "effect"
-import { AppNodeBuilder } from "@xall-ai/core/effect/app-node-builder"
-import { LayerNode } from "@xall-ai/util/effect/layer-node"
-import { Project } from "@xall-ai/core/project"
-import { ProjectIcon } from "@xall-ai/core/project/icon"
-import { ProjectSchema } from "@xall-ai/core/project/schema"
-import { ProjectTable } from "@xall-ai/core/project/sql"
-import { Database } from "@xall-ai/core/database/database"
-import { Bus } from "@xall-ai/core/bus"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import { AppNodeBuilder } from "@aperfold/core/effect/app-node-builder"
+import { LayerNode } from "@aperfold/util/effect/layer-node"
+import { Project } from "@aperfold/core/project"
+import { ProjectIcon } from "@aperfold/core/project/icon"
+import { ProjectSchema } from "@aperfold/core/project/schema"
+import { ProjectTable } from "@aperfold/core/project/sql"
+import { Database } from "@aperfold/core/database/database"
+import { Bus } from "@aperfold/core/bus"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { FSUtil } from "@aperfold/util/fs-util"
 import { tmpdirScoped } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
 
@@ -87,7 +87,7 @@ for (const fixture of [
     file: "assets/AppIcon.icon/Assets/logo.svg",
     manifest: "assets/AppIcon.icon/icon.json",
   },
-  { name: "direct-child Xcode catalog", file: "XaLL Code/Assets.xcassets/AppIcon.appiconset/icon128.svg" },
+  { name: "direct-child Xcode catalog", file: "Tavi Code/Assets.xcassets/AppIcon.appiconset/icon128.svg" },
   { name: "Windows nearest usable size", file: "resources/windows/icon-96.png" },
   { name: "Scrawl oversized flat icon", file: "site/public/icon.svg" },
 ]) {

@@ -1,6 +1,6 @@
 # Services
 
-Independently deployed services supporting XaLL Code live here. Runtime packages
+Independently deployed services supporting Tavi Code live here. Runtime packages
 and clients live in `packages/`.
 
 | Service                | Purpose                                  | Deployment                   |

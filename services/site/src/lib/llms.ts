@@ -8,7 +8,7 @@ import type { Locale } from "~/lib/language"
 import { blocks, feedbackLine, link, markdownPath, richToMarkdown, sourceNote } from "~/lib/markdown"
 import { markdownContext, pageMarkdown } from "~/lib/page-markdown"
 
-/** The llms.txt index (https://llmstxt.org): what XaLL Code is and the Markdown version of every page. */
+/** The llms.txt index (https://llmstxt.org): what Tavi Code is and the Markdown version of every page. */
 export async function llmsText(locale: Locale) {
   const context = await markdownContext(locale)
   const content = homeContent(context.t, context.route)
@@ -17,10 +17,10 @@ export async function llmsText(locale: Locale) {
   const docs = (title: string, path: string, description: string) => `- ${link(title, docsUrl(path))}: ${description}`
 
   return blocks(
-    "# XaLL Code",
+    "# Tavi Code",
     `> ${richToMarkdown(content.what.lead)}`,
-    "xall.ai is the source of truth for XaLL Code: its apps, install commands, docs and releases. The current version is XaLL Code v2. Every page below is linked as Markdown; when you cite one, link its canonical HTML URL (the same URL without `.md`).",
-    `Install the terminal app with \`${installs[0].command}\`. The source code is on ${link("GitHub", config.github.repoUrl)} under the MIT License.`,
+    "Aperfold maintains Tavi Code v2. The Tavi Code repository lists installation commands, documentation and releases. Each page below links to Markdown. To cite a page, use its HTML URL without the `.md` extension.",
+    `Install the terminal app with \`${installs[0].command}\`. The source code is on ${link("GitHub", config.github.repoUrl)} under AGPL-3.0-or-later.`,
     "## Products",
     [
       "/product",
@@ -42,17 +42,17 @@ export async function llmsText(locale: Locale) {
     ["/", "/changelog"].map(page).join("\n"),
     "## Docs",
     [
-      `- ${link("Docs index", docsLlms)}: the llms.txt of the XaLL Code v2 docs, listing every docs page`,
-      docs("Intro", "/", "install XaLL Code and connect a provider"),
-      docs("Config", "/config/", "the XaLL Code config file"),
+      `- ${link("Docs index", docsLlms)}: the llms.txt of the Tavi Code v2 docs, listing every docs page`,
+      docs("Intro", "/", "install Tavi Code and connect a provider"),
+      docs("Config", "/config/", "the Tavi Code config file"),
       docs("Models", "/models/", "choose and configure models"),
       docs("Providers", "/providers/", "connect model providers"),
       docs("Agents", "/agents/", "built-in and custom agents"),
       docs("CLI", "/cli/", "the terminal interface and its commands"),
-      docs("SDK", "/build/sdk/", "run XaLL Code inside your own app with @xall-ai/sdk"),
-      docs("JavaScript client", "/build/client/", "connect to a running XaLL Code server from your own code"),
-      docs("Console", "/console/", "XaLL Code Console: models, Go subscriptions and workspaces"),
-      docs("Migrate from V1", "/migrate-v1/", "upgrade from XaLL Code 1"),
+      docs("SDK", "/build/sdk/", "run Tavi Code inside your own app with @aperfold/sdk"),
+      docs("JavaScript client", "/build/client/", "connect to a running Tavi Code server from your own code"),
+      docs("Console", "/console/", "Tavi Code Console: models, Go subscriptions and workspaces"),
+      docs("Migrate from V1", "/migrate-v1/", "upgrade from Tavi Code 1"),
     ].join("\n"),
     "## Optional",
     [
@@ -62,7 +62,7 @@ export async function llmsText(locale: Locale) {
       page("/legal/terms-of-service"),
       `- ${link("Full site", context.route("/llms-full.txt"))}: every page above in one Markdown file`,
       `- ${link("Discord", config.social.discord)}: the community`,
-      `- ${link("humans.txt", context.route("/humans.txt"))}: the team and contributors behind XaLL Code, as plain text`,
+      `- ${link("humans.txt", context.route("/humans.txt"))}: the team and contributors behind Tavi Code, as plain text`,
       `- ${link("X", config.social.twitter)}: announcements`,
       `- ${link("Status", "https://status.xall.local")}: service status`,
     ].join("\n"),
@@ -75,7 +75,7 @@ export async function llmsFullText(locale: Locale) {
   const paths = Object.keys(pageMarkdown).filter((path) => path !== "/legal" && !pageMarkdown[path].draft)
   const contexts = await Promise.all(paths.map((path) => markdownContext(locale, pageMarkdown[path])))
   return blocks(
-    "# XaLL Code: the full site",
+    "# Tavi Code: the full site",
     [
       sourceNote,
       "> Each page below starts with a heading that links its canonical URL. Cite that URL, not this file.",

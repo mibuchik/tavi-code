@@ -4,7 +4,7 @@ import type {
   SessionMessageAssistant,
   SessionMessageAssistantTool,
   SessionMessageInfo,
-} from "@xall-ai/client/promise"
+} from "@aperfold/client/promise"
 import { createStore } from "solid-js/store"
 import {
   createTimelineProjection,

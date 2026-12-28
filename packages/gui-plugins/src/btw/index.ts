@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { Plugin, Store } from "@xall-ai/plugin/gui"
+import { Plugin, Store } from "@aperfold/plugin/gui"
 import en from "./i18n/en"
 
 const ChatModel = Schema.Struct({

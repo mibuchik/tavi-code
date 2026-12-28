@@ -1,4 +1,4 @@
-import type { SessionMessageAssistant, SessionMessageInfo } from "@xall-ai/client/promise"
+import type { SessionMessageAssistant, SessionMessageInfo } from "@aperfold/client/promise"
 import { Predicate } from "effect"
 import type { TimelineRow } from "./timeline-row"
 

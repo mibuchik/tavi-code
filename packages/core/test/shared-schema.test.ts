@@ -1,32 +1,32 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Agent } from "@xall-ai/core/agent"
-import { Session } from "@xall-ai/core/session"
-import { SessionStore } from "@xall-ai/core/session/store"
-import { Location } from "@xall-ai/schema/location"
-import { Model } from "@xall-ai/schema/model"
-import { Provider } from "@xall-ai/schema/provider"
-import { Project } from "@xall-ai/schema/project"
-import { Worktree } from "@xall-ai/schema/worktree"
-import { Prompt } from "@xall-ai/schema/prompt"
-import { SessionInbox } from "@xall-ai/schema/session-inbox"
-import { SessionMessage } from "@xall-ai/schema/session-message"
-import { Workspace } from "@xall-ai/schema/workspace"
-import { Command } from "@xall-ai/schema/command"
-import { Connection } from "@xall-ai/schema/connection"
-import { Credential } from "@xall-ai/schema/credential"
-import { FileSystem } from "@xall-ai/schema/filesystem"
-import { Integration } from "@xall-ai/schema/integration"
-import { LLM } from "@xall-ai/schema/llm"
-import { Permission } from "@xall-ai/schema/permission"
-import { Pty } from "@xall-ai/schema/pty"
-import { Reference } from "@xall-ai/schema/reference"
-import { Skill } from "@xall-ai/schema/skill"
-import { AbsolutePath, optional, statics } from "@xall-ai/schema/schema"
+import { Agent } from "@aperfold/core/agent"
+import { Session } from "@aperfold/core/session"
+import { SessionStore } from "@aperfold/core/session/store"
+import { Location } from "@aperfold/schema/location"
+import { Model } from "@aperfold/schema/model"
+import { Provider } from "@aperfold/schema/provider"
+import { Project } from "@aperfold/schema/project"
+import { Worktree } from "@aperfold/schema/worktree"
+import { Prompt } from "@aperfold/schema/prompt"
+import { SessionInbox } from "@aperfold/schema/session-inbox"
+import { SessionMessage } from "@aperfold/schema/session-message"
+import { Workspace } from "@aperfold/schema/workspace"
+import { Command } from "@aperfold/schema/command"
+import { Connection } from "@aperfold/schema/connection"
+import { Credential } from "@aperfold/schema/credential"
+import { FileSystem } from "@aperfold/schema/filesystem"
+import { Integration } from "@aperfold/schema/integration"
+import { LLM } from "@aperfold/schema/llm"
+import { Permission } from "@aperfold/schema/permission"
+import { Pty } from "@aperfold/schema/pty"
+import { Reference } from "@aperfold/schema/reference"
+import { Skill } from "@aperfold/schema/skill"
+import { AbsolutePath, optional, statics } from "@aperfold/schema/schema"
 
 test("Core reuses the canonical shared schemas", async () => {
-  const schemaAgent = await import("@xall-ai/schema/agent")
-  const schemaSession = await import("@xall-ai/schema/session")
+  const schemaAgent = await import("@aperfold/schema/agent")
+  const schemaSession = await import("@aperfold/schema/session")
   const [
     coreCommand,
     coreConnection,
@@ -48,25 +48,25 @@ test("Core reuses the canonical shared schemas", async () => {
     coreSchema,
     coreWorkspace,
   ] = await Promise.all([
-    import("@xall-ai/core/command"),
-    import("@xall-ai/core/integration/connection"),
-    import("@xall-ai/core/credential"),
-    import("@xall-ai/core/filesystem"),
-    import("@xall-ai/core/integration"),
-    import("@xall-ai/core/location"),
-    import("@xall-ai/ai/effect"),
-    import("@xall-ai/core/model"),
-    import("@xall-ai/core/permission"),
-    import("@xall-ai/core/worktree"),
-    import("@xall-ai/core/pty"),
-    import("@xall-ai/core/project/schema"),
-    import("@xall-ai/core/provider"),
-    import("@xall-ai/core/reference"),
-    import("@xall-ai/core/session/inbox"),
-    import("@xall-ai/core/session/message"),
-    import("@xall-ai/core/skill"),
-    import("@xall-ai/core/schema"),
-    import("@xall-ai/core/workspace"),
+    import("@aperfold/core/command"),
+    import("@aperfold/core/integration/connection"),
+    import("@aperfold/core/credential"),
+    import("@aperfold/core/filesystem"),
+    import("@aperfold/core/integration"),
+    import("@aperfold/core/location"),
+    import("@aperfold/ai/effect"),
+    import("@aperfold/core/model"),
+    import("@aperfold/core/permission"),
+    import("@aperfold/core/worktree"),
+    import("@aperfold/core/pty"),
+    import("@aperfold/core/project/schema"),
+    import("@aperfold/core/provider"),
+    import("@aperfold/core/reference"),
+    import("@aperfold/core/session/inbox"),
+    import("@aperfold/core/session/message"),
+    import("@aperfold/core/skill"),
+    import("@aperfold/core/schema"),
+    import("@aperfold/core/workspace"),
   ])
 
   const schemas = [

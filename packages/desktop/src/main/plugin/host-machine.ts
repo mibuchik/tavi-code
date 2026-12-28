@@ -1,5 +1,5 @@
-import type { BuiltinCatalog } from "@xall-ai/plugin/gui/builtin"
-import type { Messages } from "@xall-ai/plugin/gui/main"
+import type { BuiltinCatalog } from "@aperfold/plugin/gui/builtin"
+import type { Messages } from "@aperfold/plugin/gui/main"
 import { Predicate } from "effect"
 
 export const WATCH_RETRY_MS = 1_000

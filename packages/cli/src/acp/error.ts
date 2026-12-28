@@ -125,7 +125,7 @@ export function toRequestError(error: Error): RequestError {
         error.safeMessage,
       )
     case "ACPServerUnavailableError":
-      return RequestError.internalError({ errorName: "ServerUnavailable" }, "XaLL Code server is unavailable")
+      return RequestError.internalError({ errorName: "ServerUnavailable" }, "Tavi Code server is unavailable")
   }
   const exhaustive: never = error
   return exhaustive

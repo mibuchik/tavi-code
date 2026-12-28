@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { Browser } from "@xall-ai/plugin-browser/rpc"
+import { Browser } from "@aperfold/plugin-browser/rpc"
 import {
   createDocumentState,
   documentGeneration,

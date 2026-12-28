@@ -2,7 +2,7 @@ export * as Effort from "./effort.js"
 
 import { Schema } from "effect"
 
-/** Seven ordered compute-budget profiles shared across local XaLL AI models. */
+/** Seven ordered compute-budget profiles shared across local Aperfold models. */
 export const EFFORT_ORDER = ["ultra_low", "low", "advanced", "high", "mega", "ultra", "over_ultra"] as const
 
 export type EffortID = (typeof EFFORT_ORDER)[number]
@@ -159,7 +159,7 @@ export function normalizeEffortID(raw: string): EffortID | undefined {
   return Object.hasOwn(ALIASES, key) ? ALIASES[key] : undefined
 }
 
-/** Checks whether a model's variant list exposes the XaLL 7-effort profile set. */
+/** Checks whether a model's variant list exposes the Tavi 7-effort profile set. */
 export function hasAllEffortVariants(variants: readonly string[]): boolean {
   const set = new Set(variants)
   return EFFORT_ORDER.every((id) => set.has(id))
@@ -183,7 +183,7 @@ const ION_DEEP_MIN_TOKENS = 8192
 
 /**
  * Resolves runtime execution parameters for an active effort variant and/or `/mega-think` toggle.
- * Returns `undefined` when neither a XaLL effort variant nor `/mega-think` is active.
+ * Returns `undefined` when neither a Tavi effort variant nor `/mega-think` is active.
  */
 export function resolveEffective(input: {
   readonly variant?: string
@@ -195,7 +195,7 @@ export function resolveEffective(input: {
   if (!hasEffort && !megaThink) return undefined
 
   const base = hasEffort ? PROFILES[input.variant] : PROFILES.high
-  const isIon = (input.modelID ?? "").toLowerCase().includes("ion")
+  const isIon = /^(?:ion|xallbi-ion|dabl[ -]1)(?::[\w.-]+)?(?:#[\w-]+)?$/i.test(input.modelID ?? "")
   const baseTemp = isIon ? base.ionTemperature : base.lemTemperature
   const baseMaxTokens = isIon
     ? Math.max(base.maxTokens, base.nativeThink ? ION_DEEP_MIN_TOKENS : ION_FAST_MIN_TOKENS)

@@ -6,8 +6,8 @@ import {
   isPtyFeatureUnsupportedError,
   isPtyNotFoundError,
   isServiceUnavailableError,
-} from "@xall-ai/client"
-import type { Layout, Persisted, ServerRef, SessionRef, Storage, Toasts } from "@xall-ai/plugin/gui"
+} from "@aperfold/client"
+import type { Layout, Persisted, ServerRef, SessionRef, Storage, Toasts } from "@aperfold/plugin/gui"
 import { createDispatch } from "./dispatch"
 import { defaultTitle, titleNumber } from "./title"
 import {

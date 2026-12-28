@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { Xall, type IntegrationInfo, type IntegrationMethod, type XallClient } from "@xall-ai/client"
-import { Service } from "@xall-ai/client/effect/service"
+import { Xall, type IntegrationInfo, type IntegrationMethod, type XallClient } from "@aperfold/client"
+import { Service } from "@aperfold/client/effect/service"
 import { ServerConnection } from "../../../services/server-connection"
 import { waitForPlugins } from "../../../services/plugin-startup"
 

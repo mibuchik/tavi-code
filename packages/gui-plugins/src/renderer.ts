@@ -1,4 +1,4 @@
-import { compose, type Entry } from "@xall-ai/plugin/gui/host"
+import { compose, type Entry } from "@aperfold/plugin/gui/host"
 import context from "./context"
 import contextRenderer from "./context/renderer"
 import btw from "./btw"

@@ -1,4 +1,4 @@
-import { useDialog } from "@xall-ai/ui/context/dialog"
+import { useDialog } from "@aperfold/ui/context/dialog"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
 import type { JSX } from "solid-js"
 import { usePlugin, type IpcClient } from "../../../plugin/src/gui/index"

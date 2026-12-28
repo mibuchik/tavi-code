@@ -1,4 +1,4 @@
-import type { Attention } from "@xall-ai/plugin/tui/context"
+import type { Attention } from "@aperfold/plugin/tui/context"
 import { useRenderer } from "@opentui/solid"
 import { createContext, onCleanup, useContext, type ParentProps } from "solid-js"
 import { createTuiAttention } from "../attention"

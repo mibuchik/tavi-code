@@ -58,7 +58,7 @@ export default bench({
 
   targets: {
     web: web({
-      expect: { title: "XaLL Code" },
+      expect: { title: "Tavi Code" },
       viewport: { width: 1366, height: 768 },
       prepare: (ctx) =>
         mockTimelineSession(cached(ctx), {

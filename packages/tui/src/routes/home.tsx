@@ -1,6 +1,7 @@
 import { Prompt, type PromptRef } from "../component/prompt"
 import { createEffect, createMemo, createSignal, onMount, Show, untrack } from "solid-js"
-import { Logo } from "../component/logo"
+import { WorkspaceMark } from "../component/workspace-mark"
+import { HomeActions } from "../component/home-actions"
 import { useArgs } from "../context/args"
 import { useRouteData } from "../context/route"
 import { usePromptRef } from "../context/prompt"
@@ -18,7 +19,7 @@ import { FadeInText } from "../component/fade-in-text"
 
 let once = false
 const placeholder = {
-  normal: ["Fix a TODO in the codebase", "What is the tech stack of this project?", "Fix broken tests"],
+  normal: ["What should we build?  @ files   / commands"],
   shell: ["ls -la", "git status", "pwd"],
 }
 
@@ -87,20 +88,23 @@ export function Home() {
         paddingRight={dimensions().width < 44 ? 1 : 2}
       >
         <box flexGrow={1} minHeight={0} />
-        <box height={3} minHeight={0} flexShrink={1} />
+        <box height={dimensions().height >= 25 ? 2 : 0} minHeight={0} flexShrink={1} />
         <box
           flexShrink={0}
           onSizeChange={function () {
             setLogoWidth(this.width)
           }}
         >
-          <Logo />
+          <WorkspaceMark dimensions={dimensions} input={ref()?.current.text.length ?? 0} shell={ref()?.mode === "shell"} />
         </box>
-        <box height={1} flexShrink={0} />
+        <box height={dimensions().height >= 19 ? 1 : 0} flexShrink={0} />
         <UpdateNotification width={logoWidth()} />
-        <box width="100%" maxWidth={75} zIndex={1000} paddingTop={1} flexShrink={0} position="relative">
+        <box width="100%" maxWidth={86} zIndex={1000} paddingTop={dimensions().height < 11 ? 0 : 1} flexShrink={0} position="relative">
           <Prompt ref={bind} placeholders={placeholder} disabled={forms().length > 0} />
         </box>
+        <Show when={!forms().length && dimensions().height >= 17 && dimensions().width >= 38}>
+          <HomeActions dimensions={dimensions} />
+        </Show>
         <box flexGrow={1} minHeight={0} />
       </box>
       <box width="100%" flexShrink={0}>

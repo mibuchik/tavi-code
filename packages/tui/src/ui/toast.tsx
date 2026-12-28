@@ -1,10 +1,12 @@
-import { createContext, createSignal, onCleanup, useContext, type ParentProps, Show } from "solid-js"
+import { createContext, createEffect, createSignal, on, onCleanup, useContext, type ParentProps, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useTheme } from "../context/theme"
 import { useRenderer, useTerminalDimensions } from "@opentui/solid"
 import { SplitBorder } from "./border"
 import { TextAttributes } from "@opentui/core"
 import { errorMessage } from "../util/error"
+import { SweepText } from "../component/sweep-text"
+import { glow, illuminate, timing, useMotion } from "./motion"
 export type ToastOptions = {
   title?: string
   message: string
@@ -25,6 +27,9 @@ function ToastSurface(props: {
 }) {
   const theme = useTheme()
   const dimensions = useTerminalDimensions()
+  const notice = useMotion()
+  const ink = () => theme.text.feedback[props.toast.variant].base
+  createEffect(on(() => props.toast, () => notice.play(timing.signal)))
   const renderer = useRenderer()
   const [hovered, setHovered] = createSignal(false)
   const hover = (value: boolean) => {
@@ -51,7 +56,7 @@ function ToastSurface(props: {
       maxWidth={Math.min(60, dimensions().width - 6)}
       justifyContent="center"
       alignItems="flex-start"
-      borderColor={theme.text.feedback[props.toast.variant].base}
+      borderColor={illuminate(ink(), theme.text.base, glow(notice.progress()) * 0.52)}
       border={["left", "right"]}
       customBorderChars={SplitBorder.customBorderChars}
       renderAfter={function () {
@@ -81,17 +86,30 @@ function ToastSurface(props: {
           when={props.toast.title}
           fallback={
             <box flexDirection="row" width="100%">
-              <text fg={theme.text.base} wrapMode="word" flexGrow={1}>
+              <SweepText
+                sweep={props.toast.message.length > 240 ? 1 : notice.progress()}
+                light={ink()}
+                strength={0.65}
+                fg={theme.text.base}
+                wrapMode="word"
+                flexGrow={1}
+              >
                 {props.toast.message}
-              </text>
+              </SweepText>
               {affordance()}
             </box>
           }
         >
           <box flexDirection="row" width="100%" marginBottom={1}>
-            <text attributes={TextAttributes.BOLD} fg={theme.text.base}>
+            <SweepText
+              sweep={notice.progress()}
+              light={ink()}
+              strength={0.76}
+              attributes={TextAttributes.BOLD}
+              fg={theme.text.base}
+            >
               {props.toast.title}
-            </text>
+            </SweepText>
             <box flexGrow={1} />
             {affordance()}
           </box>

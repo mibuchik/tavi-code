@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { Scope } from "@xall-ai/plugin/gui/host"
+import { Scope } from "@aperfold/plugin/gui/host"
 import {
   initialState,
   isQuitting,

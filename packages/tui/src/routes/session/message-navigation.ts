@@ -1,4 +1,4 @@
-import type { SessionMessageInfo } from "@xall-ai/client"
+import type { SessionMessageInfo } from "@aperfold/client"
 
 type MessageChild = {
   readonly id?: string

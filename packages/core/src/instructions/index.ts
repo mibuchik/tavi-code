@@ -1,7 +1,7 @@
 export * as Instructions from "./index.js"
 
 import { createHash } from "crypto"
-import { Instruction } from "@xall-ai/schema/instruction"
+import { Instruction } from "@aperfold/schema/instruction"
 import { Data, Effect, Option, Schema } from "effect"
 import { canonicalJson } from "../util/canonical-json.js"
 

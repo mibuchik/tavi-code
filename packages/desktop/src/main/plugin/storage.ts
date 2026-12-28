@@ -1,5 +1,5 @@
-import type { BuiltinMainStorage, MainStoreFrom } from "@xall-ai/plugin/gui/builtin"
-import type { Mutable } from "@xall-ai/plugin/gui/main"
+import type { BuiltinMainStorage, MainStoreFrom } from "@aperfold/plugin/gui/builtin"
+import type { Mutable } from "@aperfold/plugin/gui/main"
 import { Option, Schema } from "effect"
 import type { StateStore } from "../storage/state"
 import type { SettingsStore } from "../storage/store"

@@ -1,55 +1,55 @@
 import { NodeFileSystem } from "@effect/platform-node"
-import { compile, emitEffectImported, emitEffectShape, emitPromise, write } from "@xall-ai/httpapi-codegen"
+import { compile, emitEffectImported, emitEffectShape, emitPromise, write } from "@aperfold/httpapi-codegen"
 import {
   ClientApi,
   clientNamespace,
   effectOmitEndpoints,
   groupNames,
   promiseOmitEndpoints,
-} from "@xall-ai/protocol/client"
-import { Agent } from "@xall-ai/schema/agent"
-import { Artifact } from "@xall-ai/schema/artifact"
-import { Command } from "@xall-ai/schema/command"
-import { Config } from "@xall-ai/schema/config"
-import { Credential } from "@xall-ai/schema/credential"
-import { Event } from "@xall-ai/schema/event"
-import { EventLog } from "@xall-ai/schema/event-log"
-import { FileDiff } from "@xall-ai/schema/file-diff"
-import { FileSystem } from "@xall-ai/schema/filesystem"
-import { Form } from "@xall-ai/schema/form"
-import { Generate } from "@xall-ai/schema/generate"
-import { Instruction } from "@xall-ai/schema/instruction"
-import { InstructionEntry } from "@xall-ai/schema/instruction-entry"
-import { Integration } from "@xall-ai/schema/integration"
-import { Job } from "@xall-ai/schema/job"
-import { Location } from "@xall-ai/schema/location"
-import { Mcp } from "@xall-ai/schema/mcp"
-import { Model } from "@xall-ai/schema/model"
-import { Money } from "@xall-ai/schema/money"
-import { Permission } from "@xall-ai/schema/permission"
-import { PermissionSaved } from "@xall-ai/schema/permission-saved"
-import { Plugin } from "@xall-ai/schema/plugin"
-import { Project } from "@xall-ai/schema/project"
-import { Worktree } from "@xall-ai/schema/worktree"
-import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@xall-ai/schema/prompt"
-import { PromptInput } from "@xall-ai/schema/prompt-input"
-import { Provider } from "@xall-ai/schema/provider"
-import { Pty } from "@xall-ai/schema/pty"
-import { PtyTicket } from "@xall-ai/schema/pty-ticket"
-import { Question } from "@xall-ai/schema/question"
-import { Reference } from "@xall-ai/schema/reference"
-import { AbsolutePath, RelativePath } from "@xall-ai/schema/schema"
-import { Schedule } from "@xall-ai/schema/schedule"
-import { Session } from "@xall-ai/schema/session"
-import { SessionMessage } from "@xall-ai/schema/session-message"
-import { SessionInbox } from "@xall-ai/schema/session-inbox"
-import { Shell } from "@xall-ai/schema/shell"
-import { Skill } from "@xall-ai/schema/skill"
-import { Snapshot } from "@xall-ai/schema/snapshot"
-import { UsageLimits } from "@xall-ai/schema/usage-limits"
-import { Vcs } from "@xall-ai/schema/vcs"
-import { WebSearch } from "@xall-ai/schema/websearch"
-import { Workspace } from "@xall-ai/schema/workspace"
+} from "@aperfold/protocol/client"
+import { Agent } from "@aperfold/schema/agent"
+import { Artifact } from "@aperfold/schema/artifact"
+import { Command } from "@aperfold/schema/command"
+import { Config } from "@aperfold/schema/config"
+import { Credential } from "@aperfold/schema/credential"
+import { Event } from "@aperfold/schema/event"
+import { EventLog } from "@aperfold/schema/event-log"
+import { FileDiff } from "@aperfold/schema/file-diff"
+import { FileSystem } from "@aperfold/schema/filesystem"
+import { Form } from "@aperfold/schema/form"
+import { Generate } from "@aperfold/schema/generate"
+import { Instruction } from "@aperfold/schema/instruction"
+import { InstructionEntry } from "@aperfold/schema/instruction-entry"
+import { Integration } from "@aperfold/schema/integration"
+import { Job } from "@aperfold/schema/job"
+import { Location } from "@aperfold/schema/location"
+import { Mcp } from "@aperfold/schema/mcp"
+import { Model } from "@aperfold/schema/model"
+import { Money } from "@aperfold/schema/money"
+import { Permission } from "@aperfold/schema/permission"
+import { PermissionSaved } from "@aperfold/schema/permission-saved"
+import { Plugin } from "@aperfold/schema/plugin"
+import { Project } from "@aperfold/schema/project"
+import { Worktree } from "@aperfold/schema/worktree"
+import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@aperfold/schema/prompt"
+import { PromptInput } from "@aperfold/schema/prompt-input"
+import { Provider } from "@aperfold/schema/provider"
+import { Pty } from "@aperfold/schema/pty"
+import { PtyTicket } from "@aperfold/schema/pty-ticket"
+import { Question } from "@aperfold/schema/question"
+import { Reference } from "@aperfold/schema/reference"
+import { AbsolutePath, RelativePath } from "@aperfold/schema/schema"
+import { Schedule } from "@aperfold/schema/schedule"
+import { Session } from "@aperfold/schema/session"
+import { SessionMessage } from "@aperfold/schema/session-message"
+import { SessionInbox } from "@aperfold/schema/session-inbox"
+import { Shell } from "@aperfold/schema/shell"
+import { Skill } from "@aperfold/schema/skill"
+import { Snapshot } from "@aperfold/schema/snapshot"
+import { UsageLimits } from "@aperfold/schema/usage-limits"
+import { Vcs } from "@aperfold/schema/vcs"
+import { WebSearch } from "@aperfold/schema/websearch"
+import { Workspace } from "@aperfold/schema/workspace"
 import { Effect, Schema } from "effect"
 import { fileURLToPath } from "url"
 
@@ -66,54 +66,54 @@ const effectContract = compile(ClientApi, {
   aliases: true,
 })
 const effectTypeReferences = [
-  ...namespaceTypes("Agent", "@xall-ai/schema/agent", Agent),
-  ...namespaceTypes("Artifact", "@xall-ai/schema/artifact", Artifact),
-  ...namespaceTypes("Command", "@xall-ai/schema/command", Command),
-  ...namespaceTypes("Config", "@xall-ai/schema/config", Config),
-  ...namespaceTypes("Credential", "@xall-ai/schema/credential", Credential),
-  ...namespaceTypes("Event", "@xall-ai/schema/event", Event),
-  ...namespaceTypes("EventLog", "@xall-ai/schema/event-log", EventLog),
-  ...namespaceTypes("FileDiff", "@xall-ai/schema/file-diff", FileDiff),
-  ...namespaceTypes("FileSystem", "@xall-ai/schema/filesystem", FileSystem),
-  ...namespaceTypes("Form", "@xall-ai/schema/form", Form),
-  ...namespaceTypes("Generate", "@xall-ai/schema/generate", Generate),
-  ...namespaceTypes("Instruction", "@xall-ai/schema/instruction", Instruction),
-  ...namespaceTypes("InstructionEntry", "@xall-ai/schema/instruction-entry", InstructionEntry),
-  ...namespaceTypes("Integration", "@xall-ai/schema/integration", Integration),
-  ...namespaceTypes("Job", "@xall-ai/schema/job", Job),
-  typeReference("Location.PublicRef", "@xall-ai/schema/location", Location.PublicRef),
-  typeReference("Location.PublicInfo", "@xall-ai/schema/location", Location.PublicInfo),
-  ...namespaceTypes("Mcp", "@xall-ai/schema/mcp", Mcp),
-  ...namespaceTypes("Model", "@xall-ai/schema/model", Model),
-  ...namespaceTypes("Money", "@xall-ai/schema/money", Money),
-  ...namespaceTypes("Permission", "@xall-ai/schema/permission", Permission),
-  ...namespaceTypes("PermissionSaved", "@xall-ai/schema/permission-saved", PermissionSaved),
-  ...namespaceTypes("Plugin", "@xall-ai/schema/plugin", Plugin),
-  ...namespaceTypes("Project", "@xall-ai/schema/project", Project),
-  ...namespaceTypes("Worktree", "@xall-ai/schema/worktree", Worktree),
-  ...namespaceTypes("PromptInput", "@xall-ai/schema/prompt-input", PromptInput),
-  ...namespaceTypes("Provider", "@xall-ai/schema/provider", Provider),
-  ...namespaceTypes("Pty", "@xall-ai/schema/pty", Pty),
-  ...namespaceTypes("PtyTicket", "@xall-ai/schema/pty-ticket", PtyTicket),
-  ...namespaceTypes("Question", "@xall-ai/schema/question", Question),
-  ...namespaceTypes("Reference", "@xall-ai/schema/reference", Reference),
-  ...namespaceTypes("Schedule", "@xall-ai/schema/schedule", Schedule),
-  ...namespaceTypes("Session", "@xall-ai/schema/session", Session),
-  ...namespaceTypes("SessionMessage", "@xall-ai/schema/session-message", SessionMessage),
-  ...namespaceTypes("SessionInbox", "@xall-ai/schema/session-inbox", SessionInbox),
-  ...namespaceTypes("Shell", "@xall-ai/schema/shell", Shell),
-  ...namespaceTypes("Skill", "@xall-ai/schema/skill", Skill),
-  ...namespaceTypes("Snapshot", "@xall-ai/schema/snapshot", Snapshot),
-  ...namespaceTypes("UsageLimits", "@xall-ai/schema/usage-limits", UsageLimits),
-  ...namespaceTypes("Vcs", "@xall-ai/schema/vcs", Vcs),
-  ...namespaceTypes("WebSearch", "@xall-ai/schema/websearch", WebSearch),
-  ...namespaceTypes("Workspace", "@xall-ai/schema/workspace", Workspace),
-  typeReference("Prompt", "@xall-ai/schema/prompt", Prompt),
-  typeReference("PromptMention", "@xall-ai/schema/prompt", PromptMention),
-  typeReference("FileAttachment", "@xall-ai/schema/prompt", FileAttachment),
-  typeReference("AgentAttachment", "@xall-ai/schema/prompt", AgentAttachment),
-  typeReference("AbsolutePath", "@xall-ai/schema/schema", AbsolutePath),
-  typeReference("RelativePath", "@xall-ai/schema/schema", RelativePath),
+  ...namespaceTypes("Agent", "@aperfold/schema/agent", Agent),
+  ...namespaceTypes("Artifact", "@aperfold/schema/artifact", Artifact),
+  ...namespaceTypes("Command", "@aperfold/schema/command", Command),
+  ...namespaceTypes("Config", "@aperfold/schema/config", Config),
+  ...namespaceTypes("Credential", "@aperfold/schema/credential", Credential),
+  ...namespaceTypes("Event", "@aperfold/schema/event", Event),
+  ...namespaceTypes("EventLog", "@aperfold/schema/event-log", EventLog),
+  ...namespaceTypes("FileDiff", "@aperfold/schema/file-diff", FileDiff),
+  ...namespaceTypes("FileSystem", "@aperfold/schema/filesystem", FileSystem),
+  ...namespaceTypes("Form", "@aperfold/schema/form", Form),
+  ...namespaceTypes("Generate", "@aperfold/schema/generate", Generate),
+  ...namespaceTypes("Instruction", "@aperfold/schema/instruction", Instruction),
+  ...namespaceTypes("InstructionEntry", "@aperfold/schema/instruction-entry", InstructionEntry),
+  ...namespaceTypes("Integration", "@aperfold/schema/integration", Integration),
+  ...namespaceTypes("Job", "@aperfold/schema/job", Job),
+  typeReference("Location.PublicRef", "@aperfold/schema/location", Location.PublicRef),
+  typeReference("Location.PublicInfo", "@aperfold/schema/location", Location.PublicInfo),
+  ...namespaceTypes("Mcp", "@aperfold/schema/mcp", Mcp),
+  ...namespaceTypes("Model", "@aperfold/schema/model", Model),
+  ...namespaceTypes("Money", "@aperfold/schema/money", Money),
+  ...namespaceTypes("Permission", "@aperfold/schema/permission", Permission),
+  ...namespaceTypes("PermissionSaved", "@aperfold/schema/permission-saved", PermissionSaved),
+  ...namespaceTypes("Plugin", "@aperfold/schema/plugin", Plugin),
+  ...namespaceTypes("Project", "@aperfold/schema/project", Project),
+  ...namespaceTypes("Worktree", "@aperfold/schema/worktree", Worktree),
+  ...namespaceTypes("PromptInput", "@aperfold/schema/prompt-input", PromptInput),
+  ...namespaceTypes("Provider", "@aperfold/schema/provider", Provider),
+  ...namespaceTypes("Pty", "@aperfold/schema/pty", Pty),
+  ...namespaceTypes("PtyTicket", "@aperfold/schema/pty-ticket", PtyTicket),
+  ...namespaceTypes("Question", "@aperfold/schema/question", Question),
+  ...namespaceTypes("Reference", "@aperfold/schema/reference", Reference),
+  ...namespaceTypes("Schedule", "@aperfold/schema/schedule", Schedule),
+  ...namespaceTypes("Session", "@aperfold/schema/session", Session),
+  ...namespaceTypes("SessionMessage", "@aperfold/schema/session-message", SessionMessage),
+  ...namespaceTypes("SessionInbox", "@aperfold/schema/session-inbox", SessionInbox),
+  ...namespaceTypes("Shell", "@aperfold/schema/shell", Shell),
+  ...namespaceTypes("Skill", "@aperfold/schema/skill", Skill),
+  ...namespaceTypes("Snapshot", "@aperfold/schema/snapshot", Snapshot),
+  ...namespaceTypes("UsageLimits", "@aperfold/schema/usage-limits", UsageLimits),
+  ...namespaceTypes("Vcs", "@aperfold/schema/vcs", Vcs),
+  ...namespaceTypes("WebSearch", "@aperfold/schema/websearch", WebSearch),
+  ...namespaceTypes("Workspace", "@aperfold/schema/workspace", Workspace),
+  typeReference("Prompt", "@aperfold/schema/prompt", Prompt),
+  typeReference("PromptMention", "@aperfold/schema/prompt", PromptMention),
+  typeReference("FileAttachment", "@aperfold/schema/prompt", FileAttachment),
+  typeReference("AgentAttachment", "@aperfold/schema/prompt", AgentAttachment),
+  typeReference("AbsolutePath", "@aperfold/schema/schema", AbsolutePath),
+  typeReference("RelativePath", "@aperfold/schema/schema", RelativePath),
 ]
 
 await Effect.runPromise(
@@ -139,7 +139,7 @@ await Effect.runPromise(
           outputTypes: {
             "event.subscribe": {
               name: "XallEvent",
-              import: 'import type { XallEvent } from "@xall-ai/protocol/groups/event"',
+              import: 'import type { XallEvent } from "@aperfold/protocol/groups/event"',
             },
           },
         }),

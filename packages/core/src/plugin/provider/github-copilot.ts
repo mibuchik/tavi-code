@@ -1,6 +1,6 @@
-import type { IntegrationOAuthMethodRegistration } from "@xall-ai/plugin/effect/integration"
-import type { SessionRequestKind, SessionTitle } from "@xall-ai/plugin/effect/session"
-import { isRecord } from "@xall-ai/util/record"
+import type { IntegrationOAuthMethodRegistration } from "@aperfold/plugin/effect/integration"
+import type { SessionRequestKind, SessionTitle } from "@aperfold/plugin/effect/session"
+import { isRecord } from "@aperfold/util/record"
 import { Clock, Effect, Option, Schema } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { IntegrationConnection } from "../../integration/connection.js"
@@ -10,10 +10,10 @@ import { App } from "../../app.js"
 import { Integration } from "../../integration.js"
 import { Model } from "../../model.js"
 import { Agent } from "../../agent.js"
-import { define } from "@xall-ai/plugin/effect/plugin"
+import { define } from "@aperfold/plugin/effect/plugin"
 import { Provider } from "../../provider.js"
 import { SessionAffinity } from "../../session/affinity.js"
-import type { Session } from "@xall-ai/schema/session"
+import type { Session } from "@aperfold/schema/session"
 import { SharedCache } from "../../shared-cache.js"
 import { activeCredential, credentialSettings } from "./credential-settings.js"
 import { ProviderRefresh } from "./refresh.js"
@@ -279,9 +279,9 @@ export const GithubCopilotPlugin = define({
         evt.models.update(item.provider.id, id, (model) => {
           const route = CopilotModels.routeFor(
             model.modelID ?? model.id,
-            model.package === "@xall-ai/ai/providers/anthropic"
+            model.package === "@aperfold/ai/providers/anthropic"
               ? "messages"
-              : model.package === "@xall-ai/ai/providers/openai"
+              : model.package === "@aperfold/ai/providers/openai"
                 ? "responses"
                 : undefined,
             url,

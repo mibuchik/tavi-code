@@ -1,9 +1,9 @@
 import path from "path"
 import { describe, expect, test } from "bun:test"
-import type { ConfigDiscovery } from "@xall-ai/core/config/discovery"
-import { ConfigWatch } from "@xall-ai/core/config/watch"
-import { AbsolutePath } from "@xall-ai/core/schema"
-import { FSUtil } from "@xall-ai/util/fs-util"
+import type { ConfigDiscovery } from "@aperfold/core/config/discovery"
+import { ConfigWatch } from "@aperfold/core/config/watch"
+import { AbsolutePath } from "@aperfold/core/schema"
+import { FSUtil } from "@aperfold/util/fs-util"
 
 const project = path.resolve("watch-plan-project")
 const root = AbsolutePath.make(path.join(project, ".xall"))

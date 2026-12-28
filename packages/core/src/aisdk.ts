@@ -1,7 +1,7 @@
 export * as AISDK from "./aisdk.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { httpFetch } from "@xall-ai/util/effect/app-node-platform"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { httpFetch } from "@aperfold/util/effect/app-node-platform"
 import { APICallError } from "@ai-sdk/provider"
 import { ClientTls } from "#client-tls"
 import type {
@@ -32,9 +32,9 @@ import {
   type ToolDefinition,
   type ToolMessage,
   type UsageInput,
-} from "@xall-ai/ai/effect"
-import { Auth, Endpoint, ProviderShared, RequestExecutor, type AnyRoute, type HttpMiddleware } from "@xall-ai/ai/route"
-import { isRecord } from "@xall-ai/util/record"
+} from "@aperfold/ai/effect"
+import { Auth, Endpoint, ProviderShared, RequestExecutor, type AnyRoute, type HttpMiddleware } from "@aperfold/ai/route"
+import { isRecord } from "@aperfold/util/record"
 import { Cause, Context, Effect, Layer, Option, Schema, Scope, Stream, Struct } from "effect"
 import { makeParser } from "effect/encoding/Sse"
 import { FetchHttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
@@ -259,7 +259,7 @@ export interface Interface {
   readonly model: (model: RuntimeInfo) => Effect.Effect<LanguageModel, InitError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/AISDK") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/AISDK") {}
 
 export const locationLayer = Layer.effect(
   Service,

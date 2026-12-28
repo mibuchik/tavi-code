@@ -1,4 +1,4 @@
-import type { MountedSession } from "@xall-ai/plugin/gui"
+import type { MountedSession } from "@aperfold/plugin/gui"
 import { SessionServerPanel, type McpControllers } from "./server-panel"
 
 export type DetailsPanelProps = {

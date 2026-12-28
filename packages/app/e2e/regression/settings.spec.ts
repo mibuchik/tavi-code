@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import type { ConfigEntry, XallEvent, SessionMessageInfo, WorktreeDirectory } from "@xall-ai/client/promise"
+import type { ConfigEntry, XallEvent, SessionMessageInfo, WorktreeDirectory } from "@aperfold/client/promise"
 import { NO_PROVIDER, REMOTE_SERVER, SERVER, holdRoute, project, seed, session } from "../utils/app"
 import { mockMissingLocation, mockXallServer } from "../utils/mock-server"
 import { mockRemoteServer, mockWorkspace, openSession, openSettings, type WorkspaceInput } from "../utils/workspace"
@@ -336,7 +336,7 @@ for (const locale of ["en", "ar"]) {
           id: "shell_activity_settings",
           status: "running",
           command: "sleep 120",
-          cwd: "C:/XaLL Code/Activity settings",
+          cwd: "C:/Tavi Code/Activity settings",
           shell: "bash",
           file: "/tmp/activity.out",
           metadata: { sessionID: id },
@@ -1145,7 +1145,7 @@ test.describe("pages open before slow data", () => {
     const { settings } = await open(page, {
       mcp: [{ name: "demo-mcp", status: { status: "connected" } }],
       skills: [
-        { id: "opencode", name: "XaLL Code", path: "skill://opencode/SKILL.md", content: "XaLL Code help" },
+        { id: "opencode", name: "Tavi Code", path: "skill://opencode/SKILL.md", content: "Tavi Code help" },
         { id: "plugin-skill", name: "Plugin skill", path: "skill://plugin-skill/SKILL.md", content: "Plugin help" },
       ],
     })
@@ -1160,7 +1160,7 @@ test.describe("pages open before slow data", () => {
     await expect(settings.getByRole("switch", { name: "demo-mcp" })).toBeChecked()
     // Without a Console sign-in, a virtual skill is never linked to Console.
     await settings.getByRole("tab", { name: "Skills", exact: true }).click()
-    await expect(settings.getByText("XaLL Code", { exact: true })).toBeVisible()
+    await expect(settings.getByText("Tavi Code", { exact: true })).toBeVisible()
     await expect(settings.getByText("Plugin skill", { exact: true })).toBeVisible()
     await expect(settings.getByRole("button", { name: /in Console$/ })).toHaveCount(0)
   })
@@ -1254,7 +1254,7 @@ test.describe("pages open before slow data", () => {
           path: "/home/test/.config/opencode/skills/review/SKILL.md",
           content: "Review code",
         },
-        { id: "opencode", name: "XaLL Code", path: "skill://opencode/SKILL.md", content: "XaLL Code help" },
+        { id: "opencode", name: "Tavi Code", path: "skill://opencode/SKILL.md", content: "Tavi Code help" },
         { id: "report", name: "Report", path: "skill://report/SKILL.md", content: "Report bugs" },
         { id: "browser", name: "Browser", path: "skill://browser/SKILL.md", content: "Browser help" },
         { id: "funnel", name: "Funnel analytics", path: "skill://funnel/SKILL.md", content: "Analyze the funnel" },
@@ -1273,11 +1273,11 @@ test.describe("pages open before slow data", () => {
     await expect(settings.getByRole("switch", { name: "figma", exact: true })).toBeChecked()
     await expect(settings.getByRole("switch", { name: "github", exact: true })).toHaveCount(0)
     await expect(settings.getByRole("button", { name: "Manage linear in Console" })).toHaveText(
-      "Replaces XaLL Code Console",
+      "Replaces Tavi Code Console",
     )
     await expect(settings.getByRole("button", { name: "Manage github in Console" })).toHaveText("github")
     await expect(settings.getByRole("button", { name: "Manage clickhouse in Console" })).toHaveText("clickhouse")
-    await expect(settings.getByText("XaLL Code Console", { exact: true })).toHaveCount(0)
+    await expect(settings.getByText("Tavi Code Console", { exact: true })).toHaveCount(0)
     await expect(settings.getByRole("button", { name: "Manage figma in Console" })).toHaveCount(0)
 
     const connection = page.waitForEvent("popup")
@@ -1303,7 +1303,7 @@ test.describe("pages open before slow data", () => {
       "Browser",
       "Code review",
       "Funnel analytics",
-      "XaLL Code",
+      "Tavi Code",
       "Report",
     ])
     await expect(settings.getByRole("button", { name: /in Console$/ })).toHaveCount(1)
@@ -1724,7 +1724,7 @@ for (const row of [
         all: [
           {
             id: "opencode",
-            name: "XaLL Code Zen",
+            name: "Tavi Code Zen",
             models: {
               "claude-sonnet-4-6": {
                 id: "claude-sonnet-4-6",
@@ -1740,14 +1740,14 @@ for (const row of [
       integrations: [
         {
           id: "opencode",
-          name: "XaLL Code Console",
+          name: "Tavi Code Console",
           methods: [
-            { id: "device", type: "oauth", label: "XaLL Code Console account" },
+            { id: "device", type: "oauth", label: "Tavi Code Console account" },
             { type: "key", label: "API key (service account)" },
           ],
           connections: row.connections,
         },
-        { id: "opencode-go", name: "XaLL Code Go", methods: [{ type: "key" }], connections: [] },
+        { id: "opencode-go", name: "Tavi Code Go", methods: [{ type: "key" }], connections: [] },
         { id: "anthropic", name: "Anthropic", methods: [{ type: "key" }], connections: [] },
       ],
     })
@@ -1756,12 +1756,12 @@ for (const row of [
     await expect(settings.getByRole("heading", { name: "Popular providers" })).toBeVisible()
     const connected = settings.locator('[data-component="connected-providers-section"]')
 
-    if (row.paid) await expect(connected.getByText("XaLL Code Zen", { exact: true })).toBeVisible()
+    if (row.paid) await expect(connected.getByText("Tavi Code Zen", { exact: true })).toBeVisible()
 
     if (!row.paid) await expect(settings.getByText("No connected providers")).toBeVisible()
     // Anthropic only exists in the integration fixture, so its row proves the integration list has loaded.
     await expect(settings.getByText("Anthropic", { exact: true })).toBeVisible()
-    await expect(settings.getByText("XaLL Code Console", { exact: true })).toHaveCount(row.console ? 1 : 0)
+    await expect(settings.getByText("Tavi Code Console", { exact: true })).toHaveCount(row.console ? 1 : 0)
   })
 }
 
@@ -1771,43 +1771,43 @@ const connectDialog = (page: Page) =>
 const consoleIntegrations = [
   {
     id: "opencode",
-    name: "XaLL Code Console",
+    name: "Tavi Code Console",
     methods: [
-      { id: "device", type: "oauth", label: "XaLL Code Console account" },
+      { id: "device", type: "oauth", label: "Tavi Code Console account" },
       { type: "key", label: "API key (service account)" },
     ],
     connections: [],
   },
-  { id: "opencode-go", name: "XaLL Code Go", methods: [{ type: "key" }], connections: [] },
+  { id: "opencode-go", name: "Tavi Code Go", methods: [{ type: "key" }], connections: [] },
 ]
 
-test("providers: XaLL Code Console signs in from its method list", async ({ page, context }) => {
+test("providers: Tavi Code Console signs in from its method list", async ({ page, context }) => {
   const url = "https://auth.example.test/device?user_code=ABCD-EFGH"
   await context.route("https://auth.example.test/**", (route) => route.fulfill({ body: "Sign in" }))
   const { settings } = await open(page, { integrations: consoleIntegrations, onIntegrationOAuth: () => ({ url }) })
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   await settings
-    .locator(".settings-provider-row", { hasText: "XaLL Code Console" })
+    .locator(".settings-provider-row", { hasText: "Tavi Code Console" })
     .getByRole("button", { name: "Connect", exact: true })
     .click()
-  const methods = page.getByRole("dialog", { name: "Connect XaLL Code Console", exact: true })
+  const methods = page.getByRole("dialog", { name: "Connect Tavi Code Console", exact: true })
   // The methods come from the integration in the TUI's order: sign-ins first, API keys last.
   await expect(methods.locator('[data-action="provider-connect-method"]')).toHaveText([
-    "XaLL Code Console account",
+    "Tavi Code Console account",
     "API key (service account)",
   ])
 
   const popup = page.waitForEvent("popup")
-  await methods.getByRole("button", { name: "XaLL Code Console account", exact: true }).click()
+  await methods.getByRole("button", { name: "Tavi Code Console account", exact: true }).click()
   await expect(await popup).toHaveURL(url)
 
-  const signIn = page.getByRole("dialog", { name: "Connect XaLL Code Console", exact: true })
+  const signIn = page.getByRole("dialog", { name: "Connect Tavi Code Console", exact: true })
   await expect(signIn.getByRole("group", { name: "Device code: ABCD-EFGH", exact: true })).toBeVisible()
   await expect(signIn.getByRole("button", { name: "Copy sign-in link", exact: true })).toBeVisible()
 })
 
-test("providers: XaLL Code Go connects with its own methods, not the Console sign-in", async ({ page }) => {
+test("providers: Tavi Code Go connects with its own methods, not the Console sign-in", async ({ page }) => {
   const attempts: string[] = []
 
   const { settings } = await open(page, {
@@ -1821,10 +1821,10 @@ test("providers: XaLL Code Go connects with its own methods, not the Console sig
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   await settings
-    .locator(".settings-provider-row", { hasText: "XaLL Code Go" })
+    .locator(".settings-provider-row", { hasText: "Tavi Code Go" })
     .getByRole("button", { name: "Connect", exact: true })
     .click()
-  const dialog = page.getByRole("dialog", { name: "Connect XaLL Code Go", exact: true })
+  const dialog = page.getByRole("dialog", { name: "Connect Tavi Code Go", exact: true })
   await expect(dialog.getByPlaceholder("API key")).toBeVisible()
   expect(attempts).toEqual([])
 })
@@ -1924,7 +1924,7 @@ test("providers: the free tier upsell opens Go on its own, sized to its content"
     .getByRole("button", { name: "Subscribe", exact: true })
     .click()
 
-  const dialog = page.getByRole("dialog", { name: "Connect XaLL Code Go", exact: true })
+  const dialog = page.getByRole("dialog", { name: "Connect Tavi Code Go", exact: true })
   const container = page.locator('[data-slot="dialog-container"]')
   await expect(dialog.getByPlaceholder("API key")).toBeVisible()
   // Nothing to go back to: the upsell opened the dialog straight on Go.
@@ -2042,7 +2042,7 @@ test("providers: adding an account starts a lone method once", async ({ page, co
       ...consoleIntegrations.filter((integration) => integration.id !== "opencode-go"),
       {
         id: "opencode-go",
-        name: "XaLL Code Go",
+        name: "Tavi Code Go",
         methods: [{ type: "key" }],
         connections: [{ type: "credential", id: "cred_go", label: "Go key", method: "key" }],
       },
@@ -2068,7 +2068,7 @@ test("providers: adding an account starts a lone method once", async ({ page, co
   await expect(dialog.getByPlaceholder("API key")).toBeVisible()
   expect(attempts).toEqual([])
 
-  await dialog.getByRole("navigation").getByRole("button", { name: "XaLL Code Go", exact: true }).click()
+  await dialog.getByRole("navigation").getByRole("button", { name: "Tavi Code Go", exact: true }).click()
   await expect(dialog.getByRole("radio", { name: "Go key", exact: true })).toBeVisible()
   await dialog.getByRole("navigation").getByRole("button", { name: "Connect", exact: true }).click()
   await dialog.locator('[data-provider-id="github-copilot"]').click()
@@ -2156,7 +2156,7 @@ test("providers: Back from a Console connection without models returns to its si
       state.authorized
         ? {
             all: [
-              { id: "opencode", integrationID: "opencode", name: "Anomaly / XaLL Code", models: {} },
+              { id: "opencode", integrationID: "opencode", name: "Anomaly / Tavi Code", models: {} },
               { id: "console-google", integrationID: "opencode", name: "Anomaly / Google", models: {} },
             ],
             connected: ["opencode", "console-google"],
@@ -2174,18 +2174,18 @@ test("providers: Back from a Console connection without models returns to its si
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   await settings
-    .locator(".settings-provider-row", { hasText: "XaLL Code Console" })
+    .locator(".settings-provider-row", { hasText: "Tavi Code Console" })
     .getByRole("button", { name: "Connect", exact: true })
     .click()
   const dialog = connectDialog(page)
   const popup = page.waitForEvent("popup")
-  await dialog.getByRole("button", { name: "XaLL Code Console account", exact: true }).click()
+  await dialog.getByRole("button", { name: "Tavi Code Console account", exact: true }).click()
   await popup
-  await expect(page.getByRole("dialog").getByText("XaLL Code connected", { exact: true })).toBeVisible()
+  await expect(page.getByRole("dialog").getByText("Tavi Code connected", { exact: true })).toBeVisible()
 
-  await dialog.getByRole("navigation").getByRole("button", { name: "XaLL Code Console", exact: true }).click()
+  await dialog.getByRole("navigation").getByRole("button", { name: "Tavi Code Console", exact: true }).click()
   await expect(dialog.locator('[data-action="provider-connect-method"]')).toHaveText([
-    "XaLL Code Console account",
+    "Tavi Code Console account",
     "API key (service account)",
   ])
 })
@@ -2287,7 +2287,7 @@ test("providers: switching to a Zen API key does not wait for a Console workspac
       state.active === "cred_console"
         ? {
             all: [
-              { id: "opencode", integrationID: "opencode", name: "Anomaly / XaLL Code", models: {} },
+              { id: "opencode", integrationID: "opencode", name: "Anomaly / Tavi Code", models: {} },
               { id: "console-google", integrationID: "opencode", name: "Anomaly / Google", models: {} },
             ],
             connected: ["opencode", "console-google"],
@@ -2297,7 +2297,7 @@ test("providers: switching to a Zen API key does not wait for a Console workspac
             all: [
               {
                 id: "opencode",
-                name: "XaLL Code Zen",
+                name: "Tavi Code Zen",
                 models: { paid: { id: "paid", name: "Paid", cost: { input: 3 } } },
               },
             ],
@@ -2307,8 +2307,8 @@ test("providers: switching to a Zen API key does not wait for a Console workspac
     integrations: () => [
       {
         id: "opencode",
-        name: "XaLL Code Console",
-        methods: [{ id: "device", type: "oauth", label: "XaLL Code Console account" }],
+        name: "Tavi Code Console",
+        methods: [{ id: "device", type: "oauth", label: "Tavi Code Console account" }],
         connections: accounts.toSorted((a, b) => Number(b.id === state.active) - Number(a.id === state.active)),
       },
     ],
@@ -2318,7 +2318,7 @@ test("providers: switching to a Zen API key does not wait for a Console workspac
   })
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
-  const trigger = settings.getByRole("button", { name: "Manage XaLL Code Console accounts", exact: true })
+  const trigger = settings.getByRole("button", { name: "Manage Tavi Code Console accounts", exact: true })
   await expect(trigger).toHaveText("Anomaly")
   await trigger.click()
 
@@ -2329,7 +2329,7 @@ test("providers: switching to a Zen API key does not wait for a Console workspac
       catalogReads.push(request.url())
   })
   await page.getByRole("menuitemradio", { name: "Zen key", exact: true }).click()
-  await expect(page.getByText("XaLL Code Console account switched")).toBeVisible()
+  await expect(page.getByText("Tavi Code Console account switched")).toBeVisible()
   // One refresh after the switch; a Console workspace poll would keep reading the catalog.
   expect(catalogReads).toHaveLength(1)
 })
@@ -2342,7 +2342,7 @@ test("providers: adding a Console account keeps the Console row in place", async
 
   const workspace = {
     all: [
-      { id: "opencode", integrationID: "opencode", name: "Anomaly / XaLL Code", models: {} },
+      { id: "opencode", integrationID: "opencode", name: "Anomaly / Tavi Code", models: {} },
       { id: "console-google", integrationID: "opencode", name: "Anomaly / Google", models: {} },
     ],
     connected: ["opencode", "console-google"],
@@ -2353,7 +2353,7 @@ test("providers: adding a Console account keeps the Console row in place", async
     if (state.pendingReads > 0) {
       state.pendingReads--
 
-      return { all: [{ id: "opencode", name: "XaLL Code", models: {} }], connected: ["opencode"], default: {} }
+      return { all: [{ id: "opencode", name: "Tavi Code", models: {} }], connected: ["opencode"], default: {} }
     }
 
     return workspace
@@ -2364,14 +2364,14 @@ test("providers: adding a Console account keeps the Console row in place", async
     integrations: () => [
       {
         id: "opencode",
-        name: "XaLL Code Console",
-        methods: [{ id: "device", type: "oauth", label: "XaLL Code Console account" }],
+        name: "Tavi Code Console",
+        methods: [{ id: "device", type: "oauth", label: "Tavi Code Console account" }],
         connections: [
           { type: "credential", id: "cred_console", label: "Anomaly", method: "oauth" },
           ...(state.authorized ? [{ type: "credential", id: "cred_clara", label: "Clara", method: "oauth" }] : []),
         ],
       },
-      { id: "opencode-go", name: "XaLL Code Go", methods: [{ type: "key" }], connections: [] },
+      { id: "opencode-go", name: "Tavi Code Go", methods: [{ type: "key" }], connections: [] },
     ],
     onIntegrationOAuth: () => ({ url: "https://auth.example.test/device?user_code=GOGO-1234" }),
     onIntegrationOAuthStatus: () => {
@@ -2386,10 +2386,10 @@ test("providers: adding a Console account keeps the Console row in place", async
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   const connected = settings.locator('[data-component="connected-providers-section"]')
-  await expect(connected.getByText("XaLL Code Console", { exact: true })).toBeVisible()
+  await expect(connected.getByText("Tavi Code Console", { exact: true })).toBeVisible()
   await connected.evaluate((element) => {
     new MutationObserver(() => {
-      if (!element.textContent?.includes("XaLL Code Console")) element.dataset.flashed = ""
+      if (!element.textContent?.includes("Tavi Code Console")) element.dataset.flashed = ""
     }).observe(element, { childList: true, subtree: true, characterData: true })
   })
 
@@ -2399,9 +2399,9 @@ test("providers: adding a Console account keeps the Console row in place", async
   const popup = page.waitForEvent("popup")
   await dialog.getByRole("button", { name: "Add account", exact: true }).click()
   await popup
-  await expect(page.getByText("XaLL Code Console connected", { exact: true })).toBeVisible()
+  await expect(page.getByText("Tavi Code Console connected", { exact: true })).toBeVisible()
 
-  await expect(connected.getByText("XaLL Code Console", { exact: true })).toBeVisible()
+  await expect(connected.getByText("Tavi Code Console", { exact: true })).toBeVisible()
   await expect(connected).not.toHaveAttribute("data-flashed")
 })
 
@@ -2420,7 +2420,7 @@ test("providers: switching Console accounts keeps the list until the new workspa
       state.pendingReads--
 
       return {
-        all: [{ id: "opencode", name: "XaLL Code", models: { free: { id: "free", name: "Free", cost: { input: 0 } } } }],
+        all: [{ id: "opencode", name: "Tavi Code", models: { free: { id: "free", name: "Free", cost: { input: 0 } } } }],
         connected: ["opencode"],
         default: {},
       }
@@ -2428,7 +2428,7 @@ test("providers: switching Console accounts keeps the list until the new workspa
 
     return {
       all: [
-        { id: "opencode", integrationID: "opencode", name: `${workspace()} / XaLL Code`, models: {} },
+        { id: "opencode", integrationID: "opencode", name: `${workspace()} / Tavi Code`, models: {} },
         { id: "console-google", integrationID: "opencode", name: `${workspace()} / Google`, models: {} },
       ],
       connected: ["opencode", "console-google"],
@@ -2441,8 +2441,8 @@ test("providers: switching Console accounts keeps the list until the new workspa
     integrations: () => [
       {
         id: "opencode",
-        name: "XaLL Code Console",
-        methods: [{ id: "device", type: "oauth", label: "XaLL Code Console account" }],
+        name: "Tavi Code Console",
+        methods: [{ id: "device", type: "oauth", label: "Tavi Code Console account" }],
         connections: accounts.toSorted((a, b) => Number(b.id === state.active) - Number(a.id === state.active)),
       },
     ],
@@ -2454,7 +2454,7 @@ test("providers: switching Console accounts keeps the list until the new workspa
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   const connected = settings.locator('[data-component="connected-providers-section"]')
-  const trigger = connected.getByRole("button", { name: "Manage XaLL Code Console accounts", exact: true })
+  const trigger = connected.getByRole("button", { name: "Manage Tavi Code Console accounts", exact: true })
   await expect(trigger).toHaveText("Clara")
   await connected.evaluate((element) => {
     new MutationObserver(() => {
@@ -2464,7 +2464,7 @@ test("providers: switching Console accounts keeps the list until the new workspa
 
   await trigger.click()
   await page.getByRole("menuitemradio", { name: "Anomaly", exact: true }).click()
-  await expect(page.getByText("XaLL Code Console account switched")).toBeVisible()
+  await expect(page.getByText("Tavi Code Console account switched")).toBeVisible()
   await expect(trigger).toHaveText("Anomaly")
   await expect(connected).not.toHaveAttribute("data-flashed")
 })
@@ -2480,7 +2480,7 @@ test("models: a Console provider picked on Providers opens its collapsed group, 
         {
           id: "opencode",
           integrationID: "opencode",
-          name: "Anomaly / XaLL Code",
+          name: "Anomaly / Tavi Code",
           models: model("console-model", "Console Model"),
         },
         {
@@ -2497,8 +2497,8 @@ test("models: a Console provider picked on Providers opens its collapsed group, 
     integrations: [
       {
         id: "opencode",
-        name: "XaLL Code Console",
-        methods: [{ id: "device", type: "oauth", label: "XaLL Code Console account" }],
+        name: "Tavi Code Console",
+        methods: [{ id: "device", type: "oauth", label: "Tavi Code Console account" }],
         connections: [{ type: "credential", id: "cred_anomaly", label: "Anomaly", method: "oauth" }],
       },
     ],
@@ -2506,7 +2506,7 @@ test("models: a Console provider picked on Providers opens its collapsed group, 
 
   const group = settings
     .locator('[data-component="settings-models-console"]')
-    .getByRole("button", { name: /^XaLL Code Console/ })
+    .getByRole("button", { name: /^Tavi Code Console/ })
 
   await settings.getByRole("tab", { name: "Models", exact: true }).click()
   await group.click()

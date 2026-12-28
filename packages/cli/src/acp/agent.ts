@@ -9,7 +9,7 @@ import {
   type JsonRpcId,
   type Stream,
 } from "@agentclientprotocol/sdk"
-import type { XallClient } from "@xall-ai/client/effect"
+import type { XallClient } from "@aperfold/client/effect"
 import { Cause, Deferred, Effect, Ref, Result, Schema, type Scope } from "effect"
 import { ACPCapabilities } from "./capabilities"
 import { ACPCatalog } from "./catalog"
@@ -55,7 +55,7 @@ export const connect = Effect.fnUntraced(function* (client: XallClient, stream: 
       )
       return (ctx: HandlerContext<Params>) => run(handler(ctx))
     }
-  const app = agent({ name: "xall" })
+  const app = agent({ name: "tavi" })
   const request = <Method extends AgentRequestMethod>(
     method: Method,
     make: (name: string) => AgentRequestHandlersByMethod[Method],

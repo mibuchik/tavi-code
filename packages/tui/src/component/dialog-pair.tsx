@@ -1,7 +1,7 @@
 import { TextAttributes } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createMemo, createResource, createSignal, For, Show } from "solid-js"
-import { renderUnicodeCompact } from "@xall-ai/util/qr"
+import { renderUnicodeCompact } from "@aperfold/util/qr"
 import { useClient } from "../context/client"
 import { useTheme } from "../context/theme"
 import { DialogHeader, DialogLayout, useDialog } from "../ui/dialog"
@@ -68,7 +68,7 @@ export function DialogPair() {
           </box>
           <Show when={value.loopback}>
             <text fg={theme.text.muted} wrapMode="word">
-              Run `xall service set hostname 0.0.0.0` to access the service remotely.
+              Run `tavi service set hostname 0.0.0.0` to access the service remotely.
             </text>
           </Show>
         </box>

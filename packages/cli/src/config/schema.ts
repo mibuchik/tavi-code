@@ -1,4 +1,4 @@
-import { Config } from "@xall-ai/tui/config"
+import { Config } from "@aperfold/tui/config"
 import { Schema } from "effect"
 
 export const SchemaURL = "https://xall.local/v2/cli.json"

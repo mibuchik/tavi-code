@@ -1,4 +1,4 @@
-import type { IntegrationMethod } from "@xall-ai/client/promise"
+import type { IntegrationMethod } from "@aperfold/client/promise"
 
 type ProviderAuthMethod = Extract<IntegrationMethod, { type: "key" | "oauth" }>
 

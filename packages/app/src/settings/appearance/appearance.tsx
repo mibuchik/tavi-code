@@ -1,6 +1,6 @@
 import { Component, Show } from "solid-js"
-import { Select } from "@xall-ai/ui/select"
-import { TextInput } from "@xall-ai/ui/text-input"
+import { Select } from "@aperfold/ui/select"
+import { TextInput } from "@aperfold/ui/text-input"
 import { useLanguage } from "@/runtime/i18n/language"
 import { ExternalLink } from "@/runtime/platform/external-link"
 import { SettingsList } from "@/settings/list"
@@ -113,7 +113,7 @@ export const SettingsAppearance: Component = () => {
               description={
                 <>
                   {language.t("settings.general.row.theme.description")}{" "}
-                  <ExternalLink class="settings-link" href="https://xall.local/docs/themes">
+                  <ExternalLink class="settings-link" href="https://github.com/mibuchik/tavi-code/blob/main/services/site/src/docs/content/themes.mdx">
                     {language.t("common.learnMore")}
                   </ExternalLink>
                 </>

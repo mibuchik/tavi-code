@@ -1,11 +1,11 @@
 export * as SessionRunnerModel from "./model.js"
 
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { LanguageModel } from "@xall-ai/ai/effect"
-import { Model } from "@xall-ai/schema/model"
-import { Provider } from "@xall-ai/schema/provider"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { LanguageModel } from "@aperfold/ai/effect"
+import { Model } from "@aperfold/schema/model"
+import { Provider } from "@aperfold/schema/provider"
 import { Context, Effect, Layer, Schema } from "effect"
-import type { SessionRequestKind } from "@xall-ai/plugin/effect/session"
+import type { SessionRequestKind } from "@aperfold/plugin/effect/session"
 import { Agent } from "../../agent.js"
 import { ModelResolver } from "../../model-resolver.js"
 import { PluginHooks } from "../../plugin/hooks.js"
@@ -44,7 +44,7 @@ export interface Interface {
   ) => Effect.Effect<Resolved, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/SessionRunnerModel") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/SessionRunnerModel") {}
 
 /** Builds a Resolved whose catalog identity mirrors the route model. Test or embedding seam. */
 export const resolved = (

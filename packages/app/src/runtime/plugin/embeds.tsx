@@ -1,9 +1,9 @@
 import { createEffect, createMemo, createSignal, on, onCleanup, Show, untrack } from "solid-js"
 import { createEventListener } from "@solid-primitives/event-listener"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
-import { observeReducedMotion, prefersReducedMotion } from "@xall-ai/ui/motion"
-import type { EmbedProps, Embeds } from "@xall-ai/plugin/gui"
-import type { Bridge } from "@xall-ai/plugin/gui/host"
+import { observeReducedMotion, prefersReducedMotion } from "@aperfold/ui/motion"
+import type { EmbedProps, Embeds } from "@aperfold/plugin/gui"
+import type { Bridge } from "@aperfold/plugin/gui/host"
 import {
   createEmbedStillState,
   INITIAL_FLIGHT_STATE,

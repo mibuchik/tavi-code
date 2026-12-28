@@ -4,11 +4,11 @@ import {
   parseThemeDocument,
   type ThemeDocument,
   type ModeDefinition,
-} from "@xall-ai/theme/tui"
+} from "@aperfold/theme/tui"
 import { resolveThemeColors } from "./resolve"
 import { DEFAULT_THEMES, type Theme, type ThemeV1Json } from "./v1"
-import xall from "./assets/v2/xall.json" with { type: "json" }
-import xallAlt from "./assets/v2/xall-alt.json" with { type: "json" }
+import tavi from "./assets/v2/tavi.json" with { type: "json" }
+import taviAlt from "./assets/v2/tavi-alt.json" with { type: "json" }
 
 export { DEFAULT_THEMES, type Theme, type ThemeV1Json } from "./v1"
 
@@ -18,37 +18,44 @@ let customThemes: Record<string, ThemeDocumentSource> = {}
 let systemTheme: ThemeDocumentSource | undefined
 const listeners = new Set<(themes: Record<string, ThemeDocumentSource>) => void>()
 const parsed = { current: new WeakMap<object, ThemeDocument>(), newDesigns: new WeakMap<object, ThemeDocument>() }
-let xallTheme: (ThemeDocument & {
+let taviTheme: (ThemeDocument & {
   readonly light: ModeDefinition
   readonly dark: ModeDefinition
 }) | undefined
 
-export function getXallTheme() {
-  if (xallTheme) return xallTheme
-  const document = parseThemeDocument(xall, "xall") as NonNullable<typeof xallTheme>
-  xallTheme = document
+export function getTaviTheme() {
+  if (taviTheme) return taviTheme
+  const document = parseThemeDocument(tavi, "tavi") as NonNullable<typeof taviTheme>
+  taviTheme = document
   return document
 }
 
-let xallAltTheme: ThemeDocument | undefined
+let taviAltTheme: ThemeDocument | undefined
 
 // Temporary theme for the "new-designs" experiment. It is not part of allThemes(), so only the
 // TUI theme context offers it, and only while the experiment is enabled.
-export function getXallAltTheme() {
-  xallAltTheme ??= parseThemeDocument(xallAlt, "xall-alt")
-  return xallAltTheme
+export function getTaviAltTheme() {
+  taviAltTheme ??= parseThemeDocument(taviAlt, "tavi-alt")
+  return taviAltTheme
+}
+
+// Preserve custom source names even when a user overrides a built-in theme ID.
+export function themeLabel(name: string, source: ThemeDocumentSource | undefined) {
+  if (name === "tavi" && source === getTaviTheme()) return "Tavi Code"
+  if (name === "tavi-alt" && source === getTaviAltTheme()) return "Tavi Code Alt"
+  return name
 }
 
 function listThemes(): Record<string, ThemeDocumentSource> {
   // Priority: defaults < custom files < generated system.
   const themes: Record<string, ThemeDocumentSource> = {
     ...DEFAULT_THEMES,
-    xall: getXallTheme(),
+    tavi: getTaviTheme(),
     ...customThemes,
   }
   return {
     ...themes,
-    system: systemTheme ?? themes.system ?? themes.xall,
+    system: systemTheme ?? themes.system ?? themes.tavi,
   }
 }
 

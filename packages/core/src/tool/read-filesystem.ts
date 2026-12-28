@@ -2,8 +2,8 @@ export * as ReadToolFileSystem from "./read-filesystem.js"
 
 import path from "path"
 import { pathToFileURL } from "url"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
-import { TextBoundary } from "@xall-ai/util/text-boundary"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
+import { TextBoundary } from "@aperfold/util/text-boundary"
 import { Context, Effect, Layer, Schema } from "effect"
 import { lookup } from "mime-types"
 import { Environment } from "../environment/index.js"
@@ -112,7 +112,7 @@ export interface Interface {
   ) => Effect.Effect<FileContent | TextPage | ListPage, ReadError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/ReadToolFileSystem") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/ReadToolFileSystem") {}
 
 const mimeType = (value: string) => lookup(value) || "application/octet-stream"
 

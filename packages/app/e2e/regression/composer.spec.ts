@@ -66,7 +66,7 @@ test("a bare @ lists sessions, and a multi-word title matches while file search 
         id: "ses_0123456789otherprojecthome",
         title: "HOME elsewhere",
         projectID: "proj_other",
-        directory: "C:/XaLL Code/Other",
+        directory: "C:/Tavi Code/Other",
         created: T0 + 3,
       },
     ],
@@ -167,7 +167,7 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
       all: [
         {
           id: "opencode",
-          name: "XaLL Code",
+          name: "Tavi Code",
           models: {
             "big-pickle": {
               id: "big-pickle",
@@ -182,7 +182,7 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
               {
                 id: "opencode-go",
                 integrationID: "opencode-go",
-                name: "XaLL Code Go",
+                name: "Tavi Code Go",
                 models: {
                   "glm-5-go": {
                     id: "glm-5-go",
@@ -201,15 +201,15 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
     integrations: () => [
       {
         id: "opencode",
-        name: "XaLL Code Console",
-        methods: [{ id: "device", type: "oauth", label: "XaLL Code Console account" }],
+        name: "Tavi Code Console",
+        methods: [{ id: "device", type: "oauth", label: "Tavi Code Console account" }],
         connections: state.authorized
           ? [{ type: "credential", id: "cred_console", label: "Anomaly", method: "oauth" }]
           : [],
       },
       {
         id: "opencode-go",
-        name: "XaLL Code Go",
+        name: "Tavi Code Go",
         methods: [{ type: "key" }],
         connections: state.authorized ? [{ type: "credential", id: "cred_go", label: "Go key", method: "key" }] : [],
       },
@@ -258,10 +258,10 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
 
   // Subscribe -> Go API key -> Continue switches the model in the current session without opening a new draft tab.
   await upsell.getByRole("button", { name: "Subscribe", exact: true }).click()
-  const connect = page.getByRole("dialog", { name: "Connect XaLL Code Go", exact: true })
+  const connect = page.getByRole("dialog", { name: "Connect Tavi Code Go", exact: true })
   await connect.getByPlaceholder("API key").fill("sk-go-test")
   await connect.getByRole("button", { name: "Continue", exact: true }).click()
-  const connected = page.getByRole("dialog", { name: "Connected to XaLL Code Go" })
+  const connected = page.getByRole("dialog", { name: "Connected to Tavi Code Go" })
   await expect(connected.getByRole("radio", { name: "GLM-5 Go", exact: true })).toHaveAttribute("aria-checked", "true")
   await connected.getByRole("button", { name: "Continue", exact: true }).click()
   await expect(page.getByRole("dialog")).toHaveCount(0)
@@ -355,7 +355,7 @@ for (const action of ["tray", "picker"] as const) {
         all: [
           {
             id: "opencode",
-            name: "XaLL Code",
+            name: "Tavi Code",
             models: {
               "big-pickle": {
                 id: "big-pickle",
@@ -367,7 +367,7 @@ for (const action of ["tray", "picker"] as const) {
           },
           {
             id: "opencode-go",
-            name: "XaLL Code Go",
+            name: "Tavi Code Go",
             models: {
               "glm-5-go": {
                 id: "glm-5-go",
@@ -391,7 +391,7 @@ for (const action of ["tray", "picker"] as const) {
 
     await expect(page.getByText("Refactor the parser", { exact: true })).toBeVisible()
 
-    // The refusal XaLL Code Console sends a Go subscriber at a limit, as core records it.
+    // The refusal Tavi Code Console sends a Go subscriber at a limit, as core records it.
     const body = {
       type: "error",
       error: { type: "GoUsageLimitError", message: "Go usage limit exceeded" },
@@ -410,7 +410,7 @@ for (const action of ["tray", "picker"] as const) {
           assistantMessageID: "msg_go_assistant",
           error: {
             type: "provider.go-limit",
-            message: "XaLL Code Go 5 hour usage limit reached.",
+            message: "Tavi Code Go 5 hour usage limit reached.",
             status: 429,
             response: { body: JSON.stringify(body) },
             retryAfterMs: 3_600_000,
@@ -422,13 +422,13 @@ for (const action of ["tray", "picker"] as const) {
     const tray = page.locator('[data-component="session-go-limit-tray"]')
     await expect(tray).toContainText(/Go 5 hour usage limit reached\. It resets at .+?\./)
     await expect(
-      page.getByRole("status").filter({ hasText: /^You've reached your XaLL Code Go usage limit\. It resets at / }),
+      page.getByRole("status").filter({ hasText: /^You've reached your Tavi Code Go usage limit\. It resets at / }),
     ).toBeVisible()
     await expect(view.editor).toHaveText("Refactor the parser")
-    await expect(page.getByText("XaLL Code Go 5 hour usage limit reached.")).toHaveCount(0)
+    await expect(page.getByText("Tavi Code Go 5 hour usage limit reached.")).toHaveCount(0)
     await expect(page.getByRole("dialog")).toHaveCount(0)
 
-    // Extra Usage is turned on from the workspace's Go page in XaLL Code Console.
+    // Extra Usage is turned on from the workspace's Go page in Tavi Code Console.
     const popup = page.waitForEvent("popup")
     await tray.getByRole("button", { name: "Turn on Extra Usage", exact: true }).click()
     await expect(await popup).toHaveURL("https://xall.local/console/wrk_go_limit/go")
@@ -674,7 +674,7 @@ test("a send pressed while the Location's plugins activate waits, Esc cancels it
 test("an opened session in another Location names its model from a loaded catalog before its agents load", async ({
   page,
 }) => {
-  const other = "C:/XaLL Code/WarmOther"
+  const other = "C:/Tavi Code/WarmOther"
   await mockWorkspace(page, {
     name: "WarmOpen",
     sessions: [
@@ -763,7 +763,7 @@ test("a managed composer label follows direct connections, not picker filtering 
         {
           id: "opencode",
           integrationID: "opencode",
-          name: "Anomaly / XaLL Code",
+          name: "Anomaly / Tavi Code",
           models: {},
         },
         {
@@ -821,15 +821,15 @@ test("a managed composer label follows direct connections, not picker filtering 
       data: {},
     },
   ])
-  await expect(control).toHaveText("XaLL Code / OpenAI / GPT")
-  await expect(control).toHaveAccessibleName("XaLL Code / OpenAI / GPT")
+  await expect(control).toHaveText("Tavi Code / OpenAI / GPT")
+  await expect(control).toHaveAccessibleName("Tavi Code / OpenAI / GPT")
   await control.click()
   const search = picker.getByRole("combobox", { name: "Search models", exact: true })
   await expect(picker.locator('[data-option-key="openai:direct-model"]')).toBeVisible()
   await search.fill("GPT")
   await expect(picker.locator('[data-option-key="openai:direct-model"]')).toHaveCount(0)
   await expect(selected).toHaveAttribute("aria-current", "true")
-  await expect(control).toHaveText("XaLL Code / OpenAI / GPT")
+  await expect(control).toHaveText("Tavi Code / OpenAI / GPT")
   await search.press("Escape")
   await expect(picker).toBeHidden()
 
@@ -1177,7 +1177,7 @@ test("shows the dropzone and attaches a dropped file", async ({ page }) => {
     .toEqual([
       {
         path: expect.stringMatching(/\/uploads\/[0-9a-f-]{36}\/dropzone\.txt$/),
-        directory: "C:/XaLL Code/ComposerDraft",
+        directory: "C:/Tavi Code/ComposerDraft",
         body: "Dropzone fixture",
       },
     ])
@@ -1315,7 +1315,7 @@ test("keeps focus in a dialog that replaces the model dialog and returns it to t
   await expect(editor).toHaveText("keep, me")
 })
 
-test("lists XaLL Code's free models in the model picker however old they are", async ({ page }) => {
+test("lists Tavi Code's free models in the model picker however old they are", async ({ page }) => {
   await page.clock.setFixedTime(T0)
   const year = { released: T0 - 365 * 24 * 60 * 60 * 1000 }
   await openSession(page, {
@@ -1560,7 +1560,7 @@ test("marks a Console provider with its workspace only when it is also connected
     name: "ComposerConsoleProviders",
     provider: {
       all: [
-        managed("opencode", "opencode", "XaLL Code", model("console-model", "Console Model")),
+        managed("opencode", "opencode", "Tavi Code", model("console-model", "Console Model")),
         managed("console-google", "google", "Google", model("managed-gemini", "Managed Gemini")),
         managed("console-openai", "openai", "OpenAI", model("managed-gpt", "Managed GPT")),
         { id: "google", canonical: "google", name: "Google", models: model("direct-gemini", "Direct Gemini") },

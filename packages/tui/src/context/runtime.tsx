@@ -15,6 +15,7 @@ export type TuiApp = Readonly<{
 
 export type TuiPaths = Readonly<{
   cwd: string
+  config?: string
   home: string
   state: string
   worktree: string

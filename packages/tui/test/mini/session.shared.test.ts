@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, mock, spyOn, test } from "bun:test"
-import { Xall, type SessionMessageUser } from "@xall-ai/client/promise"
+import { Xall, type SessionMessageUser } from "@aperfold/client/promise"
 import {
   createSession,
   resolveCurrentSession,

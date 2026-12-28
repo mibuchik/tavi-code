@@ -1,5 +1,5 @@
-import { CrossSpawnSpawner } from "@xall-ai/util/cross-spawn-spawner"
-import { makeLocationNode } from "@xall-ai/util/effect/app-node"
+import { CrossSpawnSpawner } from "@aperfold/util/cross-spawn-spawner"
+import { makeLocationNode } from "@aperfold/util/effect/app-node"
 import { Context, Effect, Layer } from "effect"
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
 import type { Files } from "./files.js"
@@ -13,7 +13,7 @@ export interface Interface {
   readonly spawner: ChildProcessSpawner["Service"]
 }
 
-export class Service extends Context.Service<Service, Interface>()("@xall-ai/Environment") {}
+export class Service extends Context.Service<Service, Interface>()("@aperfold/Environment") {}
 
 const layer = Layer.effect(
   Service,

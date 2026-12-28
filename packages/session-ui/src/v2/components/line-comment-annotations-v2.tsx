@@ -9,8 +9,8 @@ import {
   type SavedLineComment,
 } from "../../components/line-comment-annotations"
 import { viewCommentItem } from "../../components/line-comment-machine"
-import { useI18n } from "@xall-ai/ui/context/i18n"
-import { LineCommentEditor, LineComment, type LineCommentEditorMention } from "@xall-ai/ui/line-comment"
+import { useI18n } from "@aperfold/ui/context/i18n"
+import { LineCommentEditor, LineComment, type LineCommentEditorMention } from "@aperfold/ui/line-comment"
 
 type LineCommentControllerV2Props<T extends SavedLineComment> = {
   comments: Accessor<T[]>

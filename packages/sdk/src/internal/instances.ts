@@ -1,12 +1,12 @@
 export * as SdkInstances from "./instances"
 
-import { Instance } from "@xall-ai/core/instance"
-import { LocationServiceMap } from "@xall-ai/core/location-service-map"
-import { Plugin } from "@xall-ai/core/plugin"
-import type { InstancePlugins } from "@xall-ai/core/plugin/instance"
-import type { Session } from "@xall-ai/schema/session"
-import { makeGlobalNode } from "@xall-ai/util/effect/app-node"
-import type { LayerNode } from "@xall-ai/util/effect/layer-node"
+import { Instance } from "@aperfold/core/instance"
+import { LocationServiceMap } from "@aperfold/core/location-service-map"
+import { Plugin } from "@aperfold/core/plugin"
+import type { InstancePlugins } from "@aperfold/core/plugin/instance"
+import type { Session } from "@aperfold/schema/session"
+import { makeGlobalNode } from "@aperfold/util/effect/app-node"
+import type { LayerNode } from "@aperfold/util/effect/layer-node"
 import { Context, Duration, Effect, Layer, LayerMap, RcMap, Scope } from "effect"
 
 export interface Configuration {

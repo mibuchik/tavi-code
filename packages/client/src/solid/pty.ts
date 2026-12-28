@@ -1,4 +1,4 @@
-import { PersistentPty } from "@xall-ai/schema/persistent-pty"
+import { PersistentPty } from "@aperfold/schema/persistent-pty"
 import { Schema } from "effect"
 import type { ExperimentalPersistentPtyConnectTokenInput, XallClient } from "../promise"
 

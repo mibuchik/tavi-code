@@ -3,17 +3,17 @@
   packages/core/src/plugin/skill.ts.
 -->
 
-# Report a XaLL Code Issue
+# Report a Tavi Code Issue
 
-Collect standard diagnostics and clear reproduction steps when diagnosing a bug in XaLL Code.
+Collect standard diagnostics and clear reproduction steps when diagnosing a bug in Tavi Code.
 
 ## Standard Diagnostics
 
-- `xall` version: run `xall --version`
+- `tavi` version: run `tavi --version`
 - Operating system: run `uname -a`
 - Terminal: inspect `$TERM`, `$TERM_PROGRAM`, `$COLORTERM`
 - Shell: inspect `$SHELL`
-- Active config: inspect `xall.json`, `xall.jsonc`, `.xall/xall.json`, `~/.config/xall/xall.json`, and `~/.config/xall/cli.json`
-- Local runtime: check Ollama availability (`curl -fsS http://127.0.0.1:11434/api/tags`) and logs under `~/.local/share/xall/log/`
+- Active config: inspect `tavi.json`, `tavi.jsonc`, `.tavi/tavi.json`, `~/.config/tavi/tavi.json`, and `~/.config/tavi/cli.json`
+- Local runtime: check Ollama availability (`curl -fsS http://127.0.0.1:11434/api/tags`) and logs under `~/.local/share/tavi/log/`
 
 Redact API keys, authorization headers, and sensitive tokens before sharing diagnostics.
