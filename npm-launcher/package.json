@@ -1,6 +1,6 @@
 {
   "name": "xall-code",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "description": "Tavi Code — local-first terminal coding agent CLI & TUI for Aperfold models (Linux x64 & Windows x64)",
   "license": "AGPL-3.0-or-later",
   "type": "module",

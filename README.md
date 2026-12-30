@@ -31,7 +31,7 @@ On Windows x64, run `.\packages\cli\dist\cli-windows-x64\bin\tavi.exe --help` fr
 
 ## Install a release
 
-The installers below fetch the latest Linux x64 or Windows x64 archive from [GitHub Releases](https://github.com/mibuchik/tavi-code/releases) and verify its SHA-256 checksum. Earlier releases keep their original filenames and interface. Build from source for the latest commands and workspace.
+The installers below fetch the latest Linux x64 or Windows x64 archive from [GitHub Releases](https://github.com/mibuchik/tavi-code/releases) and verify its SHA-256 checksum. The commands in this guide target the 2.4.2 source tree and later. Archives through 2.4.1 contain `xall` or `xall.exe` and support the commands listed by that executable's `--help`. The installer can give a legacy executable the name `tavi` without upgrading its interface. Check `tavi --version` after installation. If the latest archive is still 2.4.1, build the source above to use the new commands.
 
 ```bash
 # Linux x64, installs to ~/.local/bin by default
@@ -69,6 +69,10 @@ Use `/about` to check the installed version. Run `tavi debug paths` to locate yo
 For an existing provider, pass the exact ID from `tavi models` to `tavi run -m provider/model`. Interactive terminals show friendly names alongside the IDs. Piped output keeps one ID per line for scripts. With Ollama, Tavi reads local model capabilities and context limits from `/api/tags` and `/api/show`.
 
 Choose an effort level with `--effort` (`ultra_low`, `low`, `advanced`, `high`, `mega`, `ultra`, `over_ultra`) or use `--mega-think` for deeper planning and review.
+
+## Permissions and isolation
+
+Permission prompts let you approve or decline tool requests. Approved commands and local plugin processes run with the operating system permissions of the account that launched Tavi Code. They can read accessible files outside the workspace and use the network according to host policy. A workspace selection or permission preset alone provides no OS sandbox. For untrusted projects, use a separate restricted account, container or VM with explicit file mounts and network limits.
 
 ## Terminal workspace
 
